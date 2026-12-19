@@ -3,6 +3,8 @@
 :root{--jv3-emerald:#073b32;--jv3-emerald-2:#0b5948;--jv3-gold:#d4b16a;--jv3-cream:#fff7e5;--jv3-line:rgba(212,177,106,.34)}
 header{background:rgba(7,35,29,.97)!important;border-bottom:1px solid var(--jv3-line)!important;box-shadow:0 5px 22px rgba(3,20,16,.16)!important;color:var(--jv3-cream)!important}
 header h1,header button,header #phd,header #rnav{color:var(--jv3-cream)!important}
+/* Keep the two action links legible over their existing blue backgrounds. */
+header #phd,header #rnav,header #phd *,header #rnav *{color:#fff!important}
 header button{border-color:rgba(212,177,106,.28)!important}
 header .brand-logo{border-radius:12px;filter:drop-shadow(0 2px 7px rgba(212,177,106,.18))}
 #sami-sbar{border:1px solid var(--jv3-line)!important;border-radius:16px!important;background:linear-gradient(115deg,#082e27,#0c4a3c)!important;box-shadow:0 8px 24px rgba(4,32,25,.12)!important;overflow:hidden}
