@@ -25,9 +25,14 @@ header .brand-logo{border-radius:12px;filter:drop-shadow(0 2px 7px rgba(212,177,
 #home .shelf-h{margin-top:14px}
 #home .shelf-h h2{color:var(--jq-green,#0e7490)!important;letter-spacing:.1px}
 #home .shelf-row>.card{border-radius:18px!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-#home .shelf-row>.card:hover{transform:translateY(-3px);border-color:rgba(168,130,76,.55)!important;box-shadow:0 10px 24px rgba(20,35,27,.08)!important}
+@media(hover:hover) and (pointer:fine){#home .shelf-row>.card:hover{transform:translateY(-3px);border-color:rgba(168,130,76,.55)!important;box-shadow:0 10px 24px rgba(20,35,27,.08)!important}}
 #home .card:not(.hero){scroll-margin-top:86px}
 #drawer{border-inline-start:1px solid var(--jv3-line)}
 @media(min-width:900px){#home>.card.hero{padding:34px 42px!important}#home .mx-chips{flex-wrap:wrap;overflow:visible}}
 @media(max-width:600px){header{min-height:60px}#home>.card.hero{border-radius:19px!important;padding:19px 15px!important}#home>.card.hero:before{inset:8px}#home>.card.hero:after{font-size:86px}#home .mx-chips button{min-height:42px;padding:8px 13px!important}#sami-sbar{margin-inline:0!important}}
 @media(prefers-reduced-motion:reduce){#home .shelf-row>.card,#home .mx-chips button{transition:none!important}}
+
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #d4b16a!important;outline-offset:3px!important}
+#home .mx-chips button:focus-visible,#sami-sbar button:focus-visible{outline-color:#fff!important;outline-offset:3px!important}
+@media(max-width:600px){#home .shelf-row>.card{min-width:0}#home .shelf-row{overscroll-behavior-inline:contain;scrollbar-width:thin}}
+@media(forced-colors:active){#home>.card.hero,#sami-sbar{border:1px solid CanvasText!important}#home>.card.hero *{text-shadow:none!important}}
