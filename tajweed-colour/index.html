@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المصحف الملوّن بأحكام التجويد — جنة القرءان</title>
+<meta name="description" content="مصحف ملوّن بأحكام التجويد (رواية حفص عن عاصم): غنة، إخفاء، إدغام، إظهار، إقلاب، مدود، قلقلة — بالنص العثماني نفسه، مع مفتاح ألوان لكل حكم.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/tajweed-colour/">
+<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
+<style>
+@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:JHafs;src:url("/fonts/KFGQPC-Hafs-V30.woff2") format("woff2");font-display:swap}
+:root{--ink:#14212a;--teal:#0c7f8a;--line:#dde7ea;--gold:#7a5a0c;--paper:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px}
+header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:900px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:25px;margin:10px 0 6px;line-height:1.5}
+.intro{font-size:17px;color:#33505e;margin:0 0 14px}
+.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 14px}
+select{font:inherit;font-size:17px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:200px}
+.legend{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:16px}
+.legend h2{font-size:17px;margin:0 0 8px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 10px}
+.k{display:inline-flex;align-items:center;gap:7px;font-size:16px}
+.k i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.note{font-size:15px;color:#5a3d0a;background:#fff8e8;border:1px solid #f0dcae;border-radius:10px;padding:9px 11px;margin:8px 0 0}
+.note b{color:#7a5a0c}
+.mushaf{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 14px}
+.ay{font-family:JHafs,JNaskh,serif;font-size:27px;line-height:2.35;padding:14px 0;border-bottom:1px solid #f0e8d6;word-spacing:2px}
+.ay:last-child{border-bottom:0}
+.ay .num{font-family:JNaskh,sans-serif;font-size:15px;color:#0a5b64;background:#e9f6f7;border-radius:20px;padding:1px 9px;margin-inline-start:8px;white-space:nowrap}
+.load{text-align:center;color:#4d6a76;padding:18px}
+footer{max-width:900px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:#4d6a76;line-height:1.8}
+footer a{color:#0a5b64}
+@media(max-width:420px){.ay{font-size:24px}.legend{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/">جنة القرءان</a>
+  <a href="/tajweed/" style="font-size:16px">دروس التجويد</a>
+</header>
+<main>
+  <h1>المصحف الملوّن بأحكام التجويد</h1>
+  <p class="intro">رواية حفص عن عاصم · النص العثماني كما هو في طبعته، بلا أي تغيير أو تشكيل من عندنا.</p>
+
+  <div class="pick">
+    <label for="surah">اختر السورة</label>
+    <select id="surah"></select>
+    <span id="cnt" style="font-size:15px;color:#4d6a76"></span>
+  </div>
+
+  <div class="legend">
+    <h2>مفتاح الألوان</h2>
+    <div class="keys" id="keys"></div>
+    <div class="note">
+      <b>مش ملوّن:</b> التفخيم والترقيق، واللام الشمسية والقمرية، وهمزة الوصل — دي صفات حروف مش أحكام مستقلة، وسايبينها بدون لون عشان الصفحة تفضل واضحة. المصدر: إصدار corpus 0.5.0 من quran-tajweed.
+    </div>
+  </div>
+
+  <div class="mushaf" id="mushaf"><div class="load">بنجهّز…</div></div>
+</main>
+<footer>
+  النص العثماني والتلوين من مشروع <a href="https://github.com/quran-ws/quran-tajweed" target="_blank" rel="noopener">quran-tajweed</a>
+  (corpus 0.5.0، طبعة uthmani-hafs)، مرخّص
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="noopener">CC BY 4.0</a>.
+  النص القرآني لا يُعدَّل ولا يُنشر بغير مطابقته للطبعة الأصلية.
+</footer>
+<script>
+(function(){
+  'use strict';
+  var CATS=[
+    {id:'ghunnah',ar:'غنة',c:'#6a1b9a'},
+    {id:'ikhfa',ar:'إخفاء',c:'#00838f'},
+    {id:'idgham',ar:'إدغام',c:'#1565c0'},
+    {id:'izhar',ar:'إظهار',c:'#4e342e'},
+    {id:'iqlab',ar:'إقلاب',c:'#c2185b'},
+    {id:'madd_tabee',ar:'مدّ طبيعي (٢)',c:'#2e7d32'},
+    {id:'madd_long',ar:'مدّ متصل/لازم (٤-٦)',c:'#b71c1c'},
+    {id:'madd_munfasil',ar:'مدّ منفصل (٤-٥)',c:'#e65100'},
+    {id:'madd_far',ar:'مدّ بدل/لين/عوض',c:'#f9a825'},
+    {id:'silah_kubra',ar:'صلة كبرى (٤-٥)',c:'#283593'},
+    {id:'qalqalah',ar:'قلقلة',c:'#37474f'}
+  ];
+  var el=document.getElementById('surah'),box=document.getElementById('mushaf'),
+      cnt=document.getElementById('cnt'),keys=document.getElementById('keys'),names=[];
+  CATS.forEach(function(k){
+    var s=document.createElement('span');s.className='k';
+    var i=document.createElement('i');i.style.background=k.c;
+    s.appendChild(i);s.appendChild(document.createTextNode(k.ar));keys.appendChild(s);
+  });
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function render(n){
+    box.innerHTML='<div class="load">بنجهّز…</div>';
+    fetch('data/s'+n+'.json').then(function(r){return r.json()}).then(function(d){
+      var html='',count=0;
+      Object.keys(d).sort(function(a,b){return +a.split(':')[1]-+b.split(':')[1]}).forEach(function(k){
+        var a=d[k],t=a.t,out='',pos=0;
+        a.s.forEach(function(r){
+          if(r[0]>pos) out+=esc(t.slice(pos,r[0]));
+          out+='<span style="color:'+CATS[r[2]].c+'">'+esc(t.slice(r[0],r[1]))+'</span>';
+          pos=r[1];
+        });
+        out+=esc(t.slice(pos));
+        count++;
+        html+='<div class="ay">'+out+'<span class="num">'+k.split(':')[1]+'</span></div>';
+      });
+      box.innerHTML=html;
+      cnt.textContent=count+' آية';
+    }).catch(function(){box.innerHTML='<div class="load">تعذّر تحميل السورة. جرّب تاني.</div>';});
+  }
+  fetch('data/names.json').then(function(r){return r.json()}).then(function(list){
+    names=list;
+    list.forEach(function(s){
+      var o=document.createElement('option');o.value=s.n;o.textContent=s.n+' · '+s.ar+' ('+s.c+')';el.appendChild(o);
+    });
+    el.addEventListener('change',function(){render(el.value)});
+    var q=location.hash.match(/s(\d+)/); if(q&&q[1]>=1&&q[1]<=114) el.value=q[1];
+    render(el.value||1);
+  });
+})();
+</script>
+</body>
+</html>
