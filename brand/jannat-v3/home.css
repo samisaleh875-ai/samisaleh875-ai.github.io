@@ -119,7 +119,7 @@ html body{
   backdrop-filter:blur(8px);
 }
 #home>.card.hero .bprimary{
-  background:linear-gradient(135deg,var(--t-accent2,#d4b16a),var(--t-accent,#8a5a30))!important;
+  background:linear-gradient(135deg,var(--t-accent2,#d4b16a),var(--t-accent,#0b5a46))!important;
   color:#fff!important;
   border:1px solid rgba(255,255,255,.32)!important;
   box-shadow:0 8px 24px color-mix(in srgb,var(--t-h1,#073f32) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.24)!important;
