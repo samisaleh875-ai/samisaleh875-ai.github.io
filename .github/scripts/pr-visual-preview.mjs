@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = process.cwd();
 const beforeDir = path.join(root, 'before');
 const afterDir = path.join(root, 'after');
-const outDir = path.join(root, 'visual-preview');
+const outDir = path.join(afterDir, 'visual-preview');
 await mkdir(outDir, { recursive: true });
 
 function serve(dir, port) {
