@@ -176,3 +176,183 @@ html body.dark #home>.card.hero{
 html body.dark #home>.card.hero h2{color:#f2d9a7!important}
 html body.dark #home>.card.hero .ayah{color:#fffaf0!important}
 html body.dark #home>.card.hero .src{color:#c5d5ce!important}
+
+
+/* Jannah Library identity — the whole homepage reads as a curated Islamic book library.
+   CSS-only and additive: no markup, content, links, scripts, or app behaviour changed. */
+:root{
+  --jlib-ink:#172c25;
+  --jlib-forest:#123d32;
+  --jlib-forest-2:#1b5845;
+  --jlib-brass:#b9975b;
+  --jlib-parchment:#f4eddf;
+  --jlib-paper:#fffaf0;
+  --jlib-rule:rgba(145,112,62,.24);
+}
+html body{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(185,151,91,.13),transparent 42%),
+    repeating-linear-gradient(0deg,rgba(93,67,35,.018) 0 1px,transparent 1px 5px),
+    linear-gradient(145deg,#f7f1e5,#eee5d5)!important;
+  color:var(--jlib-ink)!important;
+}
+main{max-width:1320px!important}
+header{
+  background:linear-gradient(110deg,#102e27 0%,#174b3c 54%,#102e27 100%)!important;
+  border-bottom:1px solid rgba(210,179,119,.55)!important;
+  box-shadow:0 8px 30px rgba(20,35,27,.18)!important;
+}
+header:after{
+  content:"";
+  display:block;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(219,187,124,.85),transparent);
+}
+#home>.card.hero{
+  min-height:clamp(340px,39vw,470px)!important;
+  border:1px solid rgba(213,183,125,.68)!important;
+  border-radius:9px!important;
+  outline:1px solid rgba(213,183,125,.24);
+  outline-offset:-9px;
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(224,194,135,.18),transparent 42%),
+    linear-gradient(90deg,rgba(4,24,19,.22),transparent 24% 76%,rgba(4,24,19,.22)),
+    linear-gradient(135deg,#102f28 0%,#174d3d 48%,#102e27 100%)!important;
+  box-shadow:0 24px 58px rgba(18,42,32,.2),inset 0 0 0 1px rgba(255,255,255,.07)!important;
+}
+#home>.card.hero:before{
+  inset:17px!important;
+  border:1px solid rgba(220,190,132,.42)!important;
+  border-radius:4px!important;
+  background:
+    linear-gradient(90deg,transparent 49.8%,rgba(221,190,132,.09) 50%,transparent 50.2%),
+    repeating-linear-gradient(45deg,transparent 0 27px,rgba(221,190,132,.035) 28px 29px)!important;
+}
+#home>.card.hero:after{
+  content:"❧"!important;
+  inset-inline-end:clamp(22px,6vw,76px)!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  font-size:clamp(150px,25vw,310px)!important;
+  color:rgba(221,190,132,.13)!important;
+  text-shadow:0 0 50px rgba(221,190,132,.12)!important;
+}
+#home>.card.hero h2{
+  background:rgba(9,30,24,.42)!important;
+  border:1px solid rgba(221,190,132,.65)!important;
+  color:#ead5a9!important;
+  letter-spacing:.04em;
+}
+#home>.card.hero .ayah{
+  max-width:980px!important;
+  color:#fff9ec!important;
+  text-shadow:0 4px 24px rgba(0,0,0,.38)!important;
+}
+#home>.card.hero .bprimary{
+  background:linear-gradient(135deg,#d6b778,#a98143)!important;
+  color:#1d3028!important;
+  border:1px solid rgba(255,245,220,.55)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.45)!important;
+}
+#home .shelf{position:relative;margin:25px 0 30px!important}
+#home .shelf-h{
+  gap:14px!important;
+  margin:0 0 13px!important;
+  padding:0 3px 9px!important;
+  border-bottom:1px solid var(--jlib-rule);
+}
+#home .shelf-h h2{
+  color:#214d3d!important;
+  font-size:clamp(18px,1.7vw,22px)!important;
+  font-weight:900!important;
+  letter-spacing:.01em;
+}
+#home .shelf-h h2:before{
+  content:"";
+  display:inline-block;
+  width:5px;height:22px;
+  margin-inline-end:9px;
+  border-radius:2px;
+  vertical-align:-5px;
+  background:linear-gradient(#d5b77d,#92703e);
+  box-shadow:2px 0 0 rgba(146,112,62,.18);
+}
+#home .shelf-h .ln{background:linear-gradient(90deg,rgba(185,151,91,.06),rgba(185,151,91,.5),rgba(185,151,91,.06))!important}
+#home .shelf-h a{color:#98733d!important;font-weight:800}
+#home .shelf-row>.card,
+#home .shelf-row .card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(151,119,70,.24)!important;
+  border-radius:8px!important;
+  background:
+    linear-gradient(90deg,rgba(185,151,91,.07),transparent 22px),
+    linear-gradient(180deg,#fffdf7,#fdf7eb)!important;
+  box-shadow:0 8px 24px rgba(55,43,25,.065),inset 0 1px rgba(255,255,255,.95)!important;
+}
+#home .shelf-row>.card:before,
+#home .shelf-row .card:before{
+  content:"";
+  position:absolute;
+  inset-block:10px;
+  inset-inline-start:0;
+  width:3px;
+  border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,transparent,#c5a66c 18% 82%,transparent);
+  opacity:.85;
+  pointer-events:none;
+}
+#home .shelf-row .card h2{
+  color:#28513f!important;
+  border-bottom:1px solid rgba(185,151,91,.24)!important;
+}
+#home .shelf-row .card p{color:#35463d!important}
+#home .mx-search input{
+  border:1px solid rgba(153,121,72,.34)!important;
+  background:#fffdf7!important;
+  box-shadow:inset 0 1px 3px rgba(50,40,25,.04),0 5px 18px rgba(40,32,20,.045)!important;
+}
+#home .mx-chips button{
+  border:1px solid rgba(153,121,72,.25)!important;
+  background:linear-gradient(#fffdf8,#f5eddf)!important;
+  color:#345344!important;
+}
+#home .mx-chips button.on{
+  background:linear-gradient(135deg,#174c3b,#0d3028)!important;
+  border-color:#b9975b!important;
+  color:#fff8e9!important;
+  box-shadow:0 4px 13px rgba(18,55,41,.2)!important;
+}
+#home #pinshelf .shelf-row>.card{border-top:3px solid #b9975b!important}
+#home .card:not(.hero){scroll-margin-top:90px}
+footer{
+  border-top:1px solid rgba(185,151,91,.35)!important;
+  background:linear-gradient(180deg,transparent,rgba(185,151,91,.055))!important;
+}
+@media(min-width:900px){
+  #home>.card.hero{min-height:430px!important}
+  #home .shelf-row{gap:18px!important}
+  #home .shelf{margin-block:30px 36px!important}
+}
+@media(max-width:600px){
+  #home>.card.hero{min-height:330px!important;border-radius:7px!important}
+  #home>.card.hero:before{inset:11px!important}
+  #home>.card.hero:after{font-size:145px!important;opacity:.8}
+  #home .shelf-h{margin-bottom:10px!important}
+  #home .shelf-row{gap:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #home>.card.hero:before,#home>.card.hero:after{animation:none!important}
+}
+html body.dark{
+  background:linear-gradient(145deg,#101d19,#17251f)!important;
+}
+html body.dark #home .shelf-h h2{color:#e2c78f!important}
+html body.dark #home .shelf-row .card{
+  background:linear-gradient(90deg,rgba(185,151,91,.08),transparent 24px),linear-gradient(180deg,#202c26,#19241f)!important;
+  border-color:rgba(202,173,117,.25)!important;
+}
+html body.dark #home .shelf-row .card h2{color:#e3c98f!important}
+html body.dark #home .shelf-row .card p{color:#e0e5dd!important}
+html body.dark #home .mx-search input{background:#202b25!important;color:#f4f0e5!important}
+html body.dark #home .mx-chips button{background:#202b25!important;color:#e8e1d2!important}
