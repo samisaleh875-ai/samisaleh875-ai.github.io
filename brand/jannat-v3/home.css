@@ -14,7 +14,7 @@ header .brand-logo{border-radius:12px;filter:drop-shadow(0 2px 7px rgba(212,177,
 #home .mx-top{padding:12px 0 8px}
 #home .mx-search input{border-radius:15px!important;border-color:var(--t-line,var(--jv3-line))!important;background:var(--jq-card,#fffdf8)!important;min-height:54px}
 #home .mx-chips{gap:9px!important;padding:5px 1px 12px!important}
-#home .mx-chips button{border-radius:999px!important;border-color:var(--jv3-line)!important;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+#home .mx-chips button{border-radius:999px!important;border-color:var(--t-line,var(--jv3-line))!important;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 #home .mx-chips button.on{background:var(--t-accent,#0b5a46)!important;border-color:var(--t-accent2,#0d6b52)!important;color:#fff!important;box-shadow:0 3px 12px color-mix(in srgb,var(--t-accent,#0b5a46) 18%,transparent)}
 #home>.card.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--t-line,var(--jv3-line))!important;border-radius:24px!important;background:radial-gradient(ellipse at 85% 12%,color-mix(in srgb,var(--t-accent2,#0d6b52) 22%,transparent),transparent 34%),radial-gradient(ellipse at 8% 95%,color-mix(in srgb,var(--t-accent,#0b5a46) 28%,transparent),transparent 42%),linear-gradient(135deg,var(--t-h1,#073f32) 0%,var(--t-accent,#0b5a46) 55%,var(--t-h2,#0b5a46) 100%)!important;color:#fff!important;box-shadow:0 15px 38px rgba(4,30,24,.16)!important;padding:clamp(20px,3vw,34px)!important}
 #home>.card.hero:before{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--t-accent2,#0d6b52) 22%,transparent);border-radius:17px;pointer-events:none;z-index:-1}
