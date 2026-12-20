@@ -1,6 +1,8 @@
 name: PR visual preview
 
 on:
+  push:
+    branches: [feat/jannah-home-visual-refresh]
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
@@ -16,12 +18,12 @@ jobs:
       - name: Checkout base (before)
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
           path: before
       - name: Checkout PR head (after)
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: after
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -41,24 +43,3 @@ jobs:
           path: after/visual-preview/*.png
           if-no-files-found: error
           retention-days: 14
-      - name: Add preview link to PR
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const body = [
-              '## معاينة الواجهة — قبل / بعد',
-              '',
-              'تم إنشاء 4 لقطات شاشة من المتصفح الفعلي: قبل وبعد عند عرض 360px وعرض 1440px.',
-              '',
-              'افتح رابط تشغيل GitHub Actions ثم قسم **Artifacts** لتنزيل الصور: **jannat-pr2-visual-preview**.',
-              '',
-              runUrl
-            ].join('\\n');
-            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
-            const old = comments.find(c => c.user.type === 'Bot' && c.body.includes('معاينة الواجهة — قبل / بعد'));
-            if (old) {
-              await github.rest.issues.updateComment({ ...context.repo, comment_id: old.id, body });
-            } else {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
-            }
