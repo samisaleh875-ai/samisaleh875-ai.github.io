@@ -185,3 +185,26 @@ async function hFirst(){
   else{applyHash(0)}
   addEventListener("hashchange",function(){applyHash(0)});
 })();
+
+
+/* Jannat Living Portal — functional navigation + live dashboard */
+(function(){
+  if(window.__JLP_READY)return;window.__JLP_READY=true;
+  function boot(){
+    if(document.getElementById("jlp"))return;
+    var main=document.querySelector("main");if(!main)return;
+    var el=document.createElement("section");el.id="jlp";el.setAttribute("aria-label","بوابة جنة القرآن الرقمية");
+    el.innerHTML='<div class="jlp-top"><div class="jlp-brand">جَنَّةُ القُرءَانِ<small>عَالَمٌ لِلذِّكْرِ وَالمَعْرِفَة</small></div><div class="jlp-live"><span id="jlp-greeting">أهلًا بك في رحاب القرآن</span></div></div>'+
+    '<div class="jlp-main"><nav class="jlp-side" aria-label="عوالم القرآن"><button class="jlp-tile" data-go="quran"><span class="jlp-ico">۞</span><span><b>عالم القرآن</b><small>تلاوة وتدبر وحفظ</small></span></button><button class="jlp-tile" data-go="tafsir"><span class="jlp-ico">📖</span><span><b>التفسير</b><small>افهم معاني الآيات</small></span></button><button class="jlp-tile" data-go="hadith"><span class="jlp-ico">✧</span><span><b>السنة والحديث</b><small>أحاديث ومصادرها</small></span></button><button class="jlp-tile" data-go="azkar"><span class="jlp-ico">◉</span><span><b>الأذكار</b><small>أذكار اليوم والليلة</small></span></button></nav>'+
+    '<div class="jlp-core"><div class="jlp-orbit"></div><div class="jlp-dome"><span class="jlp-star">✦</span><div class="jlp-arch"></div></div><div><h1>ادخل إلى عالَمٍ من السَّكينة</h1><p>بوابتك إلى القرآن والسنة والذكر والعلم</p><div class="jlp-verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div><div class="jlp-cta"><button type="button" data-go="quran">ابدأ رحلتك</button><button type="button" class="alt" data-scroll="portal-explore">اكتشف العوالم</button></div></div></div>'+
+    '<nav class="jlp-side" aria-label="عوالم المعرفة"><button class="jlp-tile" data-go="salah"><span class="jlp-ico">☾</span><span><b>الصلاة والقبلة</b><small>مواقيت واتجاه القبلة</small></span></button><button class="jlp-tile" data-go="library"><span class="jlp-ico">▤</span><span><b>المكتبة</b><small>كتب ومراجع نافعة</small></span></button><button class="jlp-tile" data-go="kids"><span class="jlp-ico">✿</span><span><b>عالم الأطفال</b><small>تعلم مبسط وآمن</small></span></button><button class="jlp-tile" data-go="tasbih"><span class="jlp-ico">◎</span><span><b>المسبحة</b><small>تسبيحك ووردك</small></span></button></nav></div>'+
+    '<div class="jlp-dash"><div class="jlp-stat"><small>الوقت الآن</small><strong id="jlp-clock">--:--</strong></div><div class="jlp-stat"><small>تاريخ اليوم</small><strong id="jlp-date">—</strong></div><div class="jlp-stat"><small>وردك اليوم</small><strong id="jlp-count">٠ تسبيحات</strong></div><div class="jlp-stat"><small>خطوتك التالية</small><strong>ابدأ بالذكر</strong></div></div><div class="jlp-foot"><span>تجربة رقمية متجددة — صُممت لترافق يومك</span><span>المحتوى الأصلي للموقع محفوظ كما هو بالأسفل</span></div>';
+    main.insertBefore(el,main.firstChild);
+    function digits(n){return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d])}
+    function tick(){var d=new Date();var c=document.getElementById("jlp-clock"),dt=document.getElementById("jlp-date");if(c)c.textContent=d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});if(dt)dt.textContent=d.toLocaleDateString("ar-EG",{weekday:"short",day:"numeric",month:"short"});var count=0;try{count=+(localStorage.getItem("jlp-dhikr-"+d.toDateString())||0)}catch{}var out=document.getElementById("jlp-count");if(out)out.textContent=digits(count)+" تسبيحات"}
+    tick();setInterval(tick,15000);
+    el.addEventListener("click",function(e){var b=e.target.closest("[data-go],[data-scroll]");if(!b)return;if(b.dataset.scroll){var target=document.getElementById("portal-explore")||document.querySelector(".mx-top")||main.children[1];if(target)target.scrollIntoView({behavior:"smooth",block:"start"});return}var key=b.dataset.go,map={quran:["quran","idxcard"],tafsir:["tafsir"],hadith:["hadith"],azkar:["azkar"],salah:["salah","prayer"],library:["library","books"],kids:["kids","children"],tasbih:["tasbih"]};var candidates=map[key]||[key],found=null;for(var i=0;i<candidates.length;i++){found=document.getElementById(candidates[i]);if(found)break}if(found){if(typeof window.show==="function"){try{window.show(found.id);return}catch(e){}}found.scrollIntoView({behavior:"smooth",block:"start"});found.classList.add("jlp-arrive");setTimeout(function(){found.classList.remove("jlp-arrive")},1400)}else{var fallback=document.querySelector(".mx-top")||main.children[1];if(fallback)fallback.scrollIntoView({behavior:"smooth"})}});
+    var explore=document.querySelector(".mx-top");if(explore)explore.id="portal-explore";
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
