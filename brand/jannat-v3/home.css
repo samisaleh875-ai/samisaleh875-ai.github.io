@@ -243,3 +243,100 @@ html[data-jqdark="1"] #home .shelf-row>.card{
   background:linear-gradient(155deg,var(--t-card,#16202c),color-mix(in srgb,var(--t-bg2,#16202c) 78%,#000))!important;
   border-color:var(--t-line,#26333f)!important;
 }
+
+/* Unified cinematic treatment for the inner sections — visual-only enhancements */
+main{isolation:isolate}
+section.on{animation:jv3-section-in .32s ease both}
+section:not(#home)>.card{
+  border-radius:20px!important;
+  border-color:color-mix(in srgb,var(--t-line,#dfd3c0) 78%,var(--t-accent2,#a8763f))!important;
+  box-shadow:0 10px 28px rgba(24,35,28,.055)!important;
+  background:linear-gradient(155deg,var(--t-card,#fffdf8),color-mix(in srgb,var(--t-bg2,#efe6d4) 16%,var(--t-card,#fffdf8)))!important;
+}
+section:not(#home)>.card h2,
+section:not(#home)>.card h3{
+  color:var(--t-h1,#6d4526)!important;
+  border-bottom:1px solid var(--t-line,#dfd3c0);
+  padding-bottom:10px;
+}
+section:not(#home) .b{
+  border-radius:13px!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+section:not(#home) .b:active{transform:translateY(1px) scale(.985)}
+section:not(#home) .dhikr{
+  border-inline-start:3px solid var(--t-accent2,#a8763f)!important;
+  border-radius:14px!important;
+  background:color-mix(in srgb,var(--t-soft,#f6f0e4) 72%,var(--t-card,#fffdf8))!important;
+  padding:12px 15px!important;
+}
+section:not(#home) .site{
+  border-inline-start:3px solid var(--t-accent2,#a8763f)!important;
+  border-radius:13px!important;
+  background:var(--t-card,#fffdf8)!important;
+  box-shadow:0 4px 14px rgba(24,35,28,.035);
+}
+section:not(#home) audio{
+  border-radius:999px;
+  accent-color:var(--t-accent,#8a5a30);
+}
+#drawer{
+  background:linear-gradient(165deg,var(--t-card,#fffdf8),var(--t-soft,#f6f0e4))!important;
+  box-shadow:-12px 0 38px rgba(12,28,22,.16)!important;
+  backdrop-filter:blur(14px);
+}
+#drawer h3{
+  color:var(--t-h1,#6d4526)!important;
+  border-color:var(--t-line,#dfd3c0)!important;
+}
+#drawer button{
+  border:1px solid transparent;
+  border-radius:12px!important;
+  transition:background-color .16s ease,border-color .16s ease,transform .16s ease;
+}
+#drawer button.on{
+  background:color-mix(in srgb,var(--t-accent2,#a8763f) 12%,var(--t-card,#fffdf8))!important;
+  border-color:color-mix(in srgb,var(--t-accent2,#a8763f) 28%,var(--t-line,#dfd3c0))!important;
+  color:var(--t-h1,#6d4526)!important;
+  font-weight:800;
+}
+#ov{backdrop-filter:blur(3px)}
+:where(button,a,input,select,textarea):focus-visible{
+  outline:3px solid var(--t-accent2,#a8763f)!important;
+  outline-offset:3px!important;
+}
+html[data-jqdark="1"] section:not(#home)>.card{
+  background:linear-gradient(155deg,#12303f,#0e2a38)!important;
+  border-color:#2b5a70!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.16)!important;
+}
+html[data-jqdark="1"] section:not(#home)>.card h2,
+html[data-jqdark="1"] section:not(#home)>.card h3,
+html[data-jqdark="1"] #drawer h3{color:#e9d4a5!important}
+html[data-jqdark="1"] section:not(#home) .dhikr,
+html[data-jqdark="1"] section:not(#home) .site{
+  background:#0e2a38!important;
+  border-color:#45665b!important;
+  color:#e6f1f5!important;
+}
+html[data-jqdark="1"] #drawer{
+  background:linear-gradient(165deg,#12303f,#0b1d27)!important;
+}
+html[data-jqdark="1"] #drawer button.on{
+  background:#1b4037!important;
+  border-color:#45665b!important;
+  color:#f2d9a7!important;
+}
+@keyframes jv3-section-in{
+  from{opacity:.72;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+  section:not(#home)>.card{border-radius:17px!important;padding:16px!important}
+  #drawer{width:min(86vw,340px);max-width:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  section.on{animation:none!important}
+  section:not(#home) .b,#drawer button{transition:none!important}
+}
+
