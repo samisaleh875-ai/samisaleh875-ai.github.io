@@ -1,40 +1,40 @@
 /* Jannat Al-Quran v3 — progressive homepage skin
    Additive only: preserves existing markup, app logic, theme controls and section routing. */
 :root{--jv3-emerald:#073b32;--jv3-emerald-2:#0b5948;--jv3-gold:#d4b16a;--jv3-cream:#fff7e5;--jv3-line:rgba(212,177,106,.34)}
-header{background:rgba(7,35,29,.97)!important;border-bottom:1px solid var(--jv3-line)!important;box-shadow:0 5px 22px rgba(3,20,16,.16)!important;color:var(--jv3-cream)!important}
-header h1,header button,header #phd,header #rnav{color:var(--jv3-cream)!important}
+header{background:linear-gradient(135deg,var(--t-h1,#073f32),var(--t-h2,#0b5a46))!important;border-bottom:1px solid color-mix(in srgb,var(--t-accent2,#0d6b52) 45%,transparent)!important;box-shadow:0 5px 22px rgba(3,20,16,.16)!important;color:#fff!important}
+header h1,header button,header #phd,header #rnav{color:#fff!important}
 /* Keep the two action links legible over their existing blue backgrounds. */
 header #phd,header #rnav,header #phd *,header #rnav *{color:#fff!important}
-header button{border-color:rgba(212,177,106,.28)!important}
+header button{border-color:color-mix(in srgb,var(--t-accent2,#0d6b52) 45%,transparent)!important}
 header .brand-logo{border-radius:12px;filter:drop-shadow(0 2px 7px rgba(212,177,106,.18))}
-#sami-sbar{border:1px solid var(--jv3-line)!important;border-radius:16px!important;background:linear-gradient(115deg,#082e27,#0c4a3c)!important;box-shadow:0 8px 24px rgba(4,32,25,.12)!important;overflow:hidden}
+#sami-sbar{border:1px solid var(--t-line,#d9e5dc)!important;border-radius:16px!important;background:linear-gradient(115deg,var(--t-h1,#073f32),var(--t-accent,#0b5a46))!important;box-shadow:0 8px 24px rgba(4,32,25,.12)!important;overflow:hidden}
 #sami-sbar input{color:#fff!important;background:transparent!important}
-#sami-sbar input::placeholder{color:rgba(255,247,229,.72)!important}
-#sami-sbar button{background:linear-gradient(135deg,#e0c27f,#b58b43)!important;color:#102b22!important;border:0!important}
+#sami-sbar input::placeholder{color:rgba(255,255,255,.78)!important}
+#sami-sbar button{background:var(--t-accent2,#0d6b52)!important;color:#fff!important;border:1px solid color-mix(in srgb,var(--t-card,#fff) 35%,transparent)!important}
 #home .mx-top{padding:12px 0 8px}
-#home .mx-search input{border-radius:15px!important;border-color:var(--jv3-line)!important;background:var(--jq-card,#fffdf8)!important;min-height:54px}
+#home .mx-search input{border-radius:15px!important;border-color:var(--t-line,var(--jv3-line))!important;background:var(--jq-card,#fffdf8)!important;min-height:54px}
 #home .mx-chips{gap:9px!important;padding:5px 1px 12px!important}
 #home .mx-chips button{border-radius:999px!important;border-color:var(--jv3-line)!important;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
-#home .mx-chips button.on{background:var(--jv3-emerald)!important;border-color:var(--jv3-gold)!important;color:#fff!important;box-shadow:0 3px 12px rgba(7,59,50,.16)}
-#home>.card.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--jv3-line)!important;border-radius:24px!important;background:radial-gradient(ellipse at 85% 12%,rgba(212,177,106,.17),transparent 34%),radial-gradient(ellipse at 8% 95%,rgba(27,128,99,.28),transparent 42%),linear-gradient(135deg,#062820 0%,#0b4a3c 55%,#082d27 100%)!important;color:var(--jv3-cream)!important;box-shadow:0 15px 38px rgba(4,30,24,.16)!important;padding:clamp(20px,3vw,34px)!important}
-#home>.card.hero:before{content:"";position:absolute;inset:12px;border:1px solid rgba(212,177,106,.16);border-radius:17px;pointer-events:none;z-index:-1}
-#home>.card.hero:after{content:"۞";position:absolute;inset-inline-end:18px;top:8px;font-size:clamp(76px,12vw,150px);line-height:1;color:rgba(238,211,153,.055);pointer-events:none;z-index:-1}
-#home>.card.hero h2,#home>.card.hero h2 span,#home>.card.hero p,#home>.card.hero .src,#home>.card.hero .note{color:var(--jv3-cream)!important}
-#home>.card.hero h2{border-color:rgba(212,177,106,.28)!important}
-#home>.card.hero .ayah{color:#fff2cf!important;text-shadow:0 2px 18px rgba(0,0,0,.16)}
-#home>.card.hero .b{background:rgba(255,247,229,.1)!important;color:#fff4d8!important;border:1px solid rgba(212,177,106,.55)!important;box-shadow:none!important}
-#home>.card.hero .bprimary{background:linear-gradient(135deg,#e2c47f,#b88d45)!important;color:#15372c!important;box-shadow:0 3px 0 #805d2d!important}
+#home .mx-chips button.on{background:var(--t-accent,#0b5a46)!important;border-color:var(--t-accent2,#0d6b52)!important;color:#fff!important;box-shadow:0 3px 12px color-mix(in srgb,var(--t-accent,#0b5a46) 18%,transparent)}
+#home>.card.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--t-line,var(--jv3-line))!important;border-radius:24px!important;background:radial-gradient(ellipse at 85% 12%,color-mix(in srgb,var(--t-accent2,#0d6b52) 22%,transparent),transparent 34%),radial-gradient(ellipse at 8% 95%,color-mix(in srgb,var(--t-accent,#0b5a46) 28%,transparent),transparent 42%),linear-gradient(135deg,var(--t-h1,#073f32) 0%,var(--t-accent,#0b5a46) 55%,var(--t-h2,#0b5a46) 100%)!important;color:#fff!important;box-shadow:0 15px 38px rgba(4,30,24,.16)!important;padding:clamp(20px,3vw,34px)!important}
+#home>.card.hero:before{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--t-accent2,#0d6b52) 22%,transparent);border-radius:17px;pointer-events:none;z-index:-1}
+#home>.card.hero:after{content:"۞";position:absolute;inset-inline-end:18px;top:8px;font-size:clamp(76px,12vw,150px);line-height:1;color:color-mix(in srgb,var(--t-accent2,#0d6b52) 12%,transparent);pointer-events:none;z-index:-1}
+#home>.card.hero h2,#home>.card.hero h2 span,#home>.card.hero p,#home>.card.hero .src,#home>.card.hero .note{color:#fff!important}
+#home>.card.hero h2{border-color:color-mix(in srgb,var(--t-accent2,#0d6b52) 40%,transparent)!important}
+#home>.card.hero .ayah{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.16)}
+#home>.card.hero .b{background:color-mix(in srgb,var(--t-card,#fff) 12%,transparent)!important;color:#fff!important;border:1px solid color-mix(in srgb,var(--t-accent2,#0d6b52) 55%,transparent)!important;box-shadow:none!important}
+#home>.card.hero .bprimary{background:var(--t-accent2,#0d6b52)!important;color:#fff!important;box-shadow:0 3px 0 var(--t-h1,#073f32)!important}
 #home .shelf-h{margin-top:14px}
-#home .shelf-h h2{color:var(--jq-green,#0e7490)!important;letter-spacing:.1px}
+#home .shelf-h h2{color:var(--t-h1,var(--jq-green,#0e7490))!important;letter-spacing:.1px}
 #home .shelf-row>.card{border-radius:18px!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-@media(hover:hover) and (pointer:fine){#home .shelf-row>.card:hover{transform:translateY(-3px);border-color:rgba(168,130,76,.55)!important;box-shadow:0 10px 24px rgba(20,35,27,.08)!important}}
+@media(hover:hover) and (pointer:fine){#home .shelf-row>.card:hover{transform:translateY(-3px);border-color:var(--t-accent2,#a8763f)!important;box-shadow:0 10px 24px rgba(20,35,27,.08)!important}}
 #home .card:not(.hero){scroll-margin-top:86px}
-#drawer{border-inline-start:1px solid var(--jv3-line)}
+#drawer{border-inline-start:1px solid var(--t-line,var(--jv3-line))}
 @media(min-width:900px){#home>.card.hero{padding:34px 42px!important}#home .mx-chips{flex-wrap:wrap;overflow:visible}}
 @media(max-width:600px){header{min-height:60px}#home>.card.hero{border-radius:19px!important;padding:19px 15px!important}#home>.card.hero:before{inset:8px}#home>.card.hero:after{font-size:86px}#home .mx-chips button{min-height:42px;padding:8px 13px!important}#sami-sbar{margin-inline:0!important}}
 @media(prefers-reduced-motion:reduce){#home .shelf-row>.card,#home .mx-chips button{transition:none!important}}
 
-:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #d4b16a!important;outline-offset:3px!important}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--t-accent2,#d4b16a)!important;outline-offset:3px!important}
 #home .mx-chips button:focus-visible,#sami-sbar button:focus-visible{outline-color:#fff!important;outline-offset:3px!important}
 @media(max-width:600px){#home .shelf-row>.card{min-width:0}#home .shelf-row{overscroll-behavior-inline:contain;scrollbar-width:thin}}
 @media(forced-colors:active){#home>.card.hero,#sami-sbar{border:1px solid CanvasText!important}#home>.card.hero *{text-shadow:none!important}}
