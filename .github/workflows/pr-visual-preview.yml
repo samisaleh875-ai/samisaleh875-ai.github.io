@@ -1,0 +1,45 @@
+name: PR visual preview
+
+on:
+  push:
+    branches: [feat/jannah-home-visual-refresh]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout base (before)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          path: before
+      - name: Checkout PR head (after)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: after
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Capture before/after at 360px and 1440px
+        run: node after/.github/scripts/pr-visual-preview.mjs
+      - name: Upload comparison screenshots
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jannat-pr2-visual-preview
+          path: after/visual-preview/*.png
+          if-no-files-found: error
+          retention-days: 14
