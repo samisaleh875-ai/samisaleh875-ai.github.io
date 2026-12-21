@@ -89,3 +89,20 @@
     document.body.classList.add('jnav-on');
   });
 })();
+
+/* تسجيل الـService Worker في كل الصفحات.
+   كان مسجّل في الرئيسية وبعض الصفحات بس، فالكاش وتحسين الشبكة الضعيفة
+   مكانوا واصلين أغلب الموقع. الملف ده متحمّل في 810 صفحة من 817. */
+(function () {
+  "use strict";
+  if (window.__jnSwReg) return;
+  window.__jnSwReg = 1;
+  if (!("serviceWorker" in navigator)) return;
+  function reg() {
+    try {
+      navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(function () {});
+    } catch (e) {}
+  }
+  if (document.readyState === "complete") reg();
+  else window.addEventListener("load", reg);
+})();
