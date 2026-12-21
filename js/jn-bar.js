@@ -83,6 +83,15 @@ var darkCss=''
         var hd = oldHd[oi];
         if (!hd) continue;
         /* ننقل عناصر الهيدر الوظيفية للشريط (نقل مش نسخ: نفس المستمعين) */
+        /* لو الهيدر فيه روابط تنقّل حقيقية: منلمسوش خالص (التنقّل لسه في الدرج) */
+        var navLinks = 0;
+        var asAll = hd.querySelectorAll("a");
+        for (var qi = 0; qi < asAll.length; qi++) {
+          if (/sami-headbar-/.test(asAll[qi].className || "")) continue;
+          var qh = asAll[qi].getAttribute("href") || "";
+          if (!/^(\.\/|\/)?$/.test(qh)) navLinks++;
+        }
+        if (navLinks > 0) continue;
         var ctrls = hd.querySelectorAll("button, input, select");
         var movedAny = false;
         for (var k = ctrls.length - 1; k >= 0; k--) {
@@ -95,15 +104,7 @@ var darkCss=''
               bar.querySelector("button#lb, button.sami-headbar-lang")) continue;
           try { bar.insertBefore(el2, bar.firstChild); movedAny = true; } catch (e) {}
         }
-        /* الهيدر بيتخفي بس لو مبقى فيه روابط تنقّل غير اللوجو */
-        var navLinks = 0;
-        var as = hd.querySelectorAll("a");
-        for (var ai = 0; ai < as.length; ai++) {
-          var hr = as[ai].getAttribute("href") || "";
-          if (/\.sami-headbar-/.test(as[ai].className || "")) continue;
-          if (!/^(\.\/|\/)?$/.test(hr)) navLinks++;
-        }
-        if (navLinks === 0) {
+        {
           hd.setAttribute("data-jn-off", "1");
           hd.style.setProperty("display", "none", "important");
         }
