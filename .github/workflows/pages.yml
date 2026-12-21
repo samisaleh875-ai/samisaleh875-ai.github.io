@@ -34,6 +34,22 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+
+      - name: بصمة النشرة في sw.js (كاش جديد لكل نشر)
+        run: |
+          set -e
+          SHA="$(printf '%s' "$GITHUB_SHA" | cut -c1-12)"
+          for f in _site/sw.js _site/index.html; do
+            if grep -q '__BUILD__' "$f"; then
+              sed -i "s/__BUILD__/${SHA}/g" "$f"
+            fi
+          done
+          if grep -q '__BUILD__' _site/sw.js || grep -q '__BUILD__' _site/index.html; then
+            echo "::error::لم يتم استبدال __BUILD__ — النشر متوقف لأن كاش الزوار مش هيتجدد"
+            exit 1
+          fi
+          echo "sw.js cache build: ${SHA}"
+          grep -n "const V =" _site/sw.js
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
