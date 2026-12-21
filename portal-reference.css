@@ -1,71 +1,106 @@
-/* Supplied Jannat Al-Quran portal composition — styling only. */
-:root{--p-navy:#06183f;--p-blue:#0b3478;--p-gold:#dfbd75;--p-cream:#fff8e8}
-html,body{background:#061735!important;color:var(--p-cream)!important}
-body{background-image:radial-gradient(ellipse at 50% 0,#153d78 0,transparent 46%),linear-gradient(180deg,#061735,#081f49 60%,#061735)!important}
-header,.jn-topbar,.jn-top-in{background:linear-gradient(100deg,#06183f,#0b3478 58%,#06183f)!important;color:#fff!important;border-bottom:2px solid var(--p-gold)!important;box-shadow:0 8px 28px #020d27a6!important}
-header *, .jn-topbar *, .jn-top-in *{color:#fff!important}
-header button,.jn-topbar button,.jn-top-in button{background:#0a2b68!important;border:1px solid #dfbd7599!important;color:#fff!important}
-main{max-width:1540px!important;padding:14px clamp(10px,2vw,28px) 30px!important}
-#home{max-width:1500px!important}
-#home>.jv-digital-home{display:grid!important;gap:18px!important;padding:8px 0 20px!important}
-.jv-stage{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:610px!important;padding:clamp(20px,3vw,42px)!important;border:2px solid var(--p-gold)!important;border-radius:26px!important;color:#fff!important;background:linear-gradient(90deg,rgba(3,18,52,.86),rgba(5,31,79,.64) 52%,rgba(4,23,63,.30)),linear-gradient(0deg,rgba(2,16,46,.48),transparent 48%),url('/hero_azhar_c.jpg') center 43%/cover no-repeat!important;box-shadow:0 22px 60px #020e2d88!important}
-.jv-stage:before{content:""!important;position:absolute!important;inset:10px!important;border:1px solid #f1d99b99!important;border-radius:18px!important;pointer-events:none!important;background:repeating-linear-gradient(45deg,transparent 0 42px,#fff1 43px 44px)!important}
-.jv-stage-top,.jv-stage-bottom{position:relative!important;z-index:2!important;color:#fff7e7!important;text-shadow:0 2px 8px #00102f!important}
-.jv-live-dot{background:#e7c77f!important;box-shadow:0 0 12px #f5d996!important}
-.jv-stage-body{position:relative!important;z-index:2!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(170px,.58fr) minmax(245px,.72fr)!important;align-items:center!important;gap:18px!important;min-height:410px!important}
-.jv-stage-copy{grid-column:1!important;grid-row:1!important;max-width:680px!important;padding:26px 0!important}
-.jv-stage-overline{color:#f4d99e!important;font-weight:800!important;text-shadow:0 2px 8px #00102f!important}
-.jv-stage :is(h1,h2){font-size:clamp(48px,6.5vw,88px)!important;line-height:1.25!important;color:#fff!important;text-shadow:0 5px 25px #00102f!important}
-.jv-stage :is(h1,h2) em{color:#f4d18a!important}
-.jv-stage-description{max-width:590px!important;color:#fff!important;font-size:clamp(16px,1.55vw,21px)!important;line-height:2!important;text-shadow:0 2px 9px #00102f!important}
-.jv-stage-actions{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
-.jv-stage-actions button{min-height:54px!important;border-radius:12px!important;font-weight:800!important}
-.jv-action-primary{background:linear-gradient(135deg,#ffedbd,#c69b50)!important;color:#09275d!important;border:1px solid #fff0c6!important;box-shadow:0 8px 25px #00143c66!important}
-.jv-action-glass{background:#082b69b8!important;color:#fff!important;border:1px solid #f4d99c!important}
-.jv-stage-art{grid-column:2!important;grid-row:1!important;position:relative!important;min-height:300px!important;display:grid!important;place-items:center!important;opacity:1!important;filter:drop-shadow(0 8px 22px #001b4e)!important}
-.jv-arch{border-color:#f2d99b!important;box-shadow:0 0 55px #e5c47b44,inset 0 0 40px #e5c47b22!important}
-.jv-art-star{color:#ffe3a1!important;text-shadow:0 0 45px #fff9!important}
-.jv-art-caption{color:#f3d99e!important}
-.jv-prayer-widget{grid-column:3!important;grid-row:1!important;align-self:center!important;min-height:0!important;padding:17px!important;border:1px solid #e6c77f!important;border-radius:18px!important;background:linear-gradient(150deg,#071d4bef,#0b3478ef)!important;color:#fff!important;box-shadow:0 14px 35px #00102f80!important;backdrop-filter:blur(8px)!important}
+/* Exact composition pass for the supplied Jannat Al-Quran reference. Existing content/actions remain intact. */
+:root{--portal-night:#031b43;--portal-mid:#07366f;--portal-gold:#e4bd68;--portal-ivory:#fff7e8}
+html,body{background:#031b43!important;color:var(--portal-ivory)!important}
+body{background:linear-gradient(180deg,#031b43,#062b5b 62%,#031a3d)!important}
+.jn-topbar{position:relative!important;z-index:50!important;min-height:72px!important;background:linear-gradient(90deg,#041a40,#092f68 50%,#041a40)!important;border-bottom:1px solid var(--portal-gold)!important;box-shadow:0 5px 25px #0008!important}
+.jn-top-in{position:relative!important;min-height:72px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:8px clamp(12px,3.5vw,56px)!important}
+.jn-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;white-space:nowrap!important}
+.jn-logo{display:none!important}
+.jn-brand-txt{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important}
+.jn-brand-txt b{font-size:clamp(22px,2.4vw,34px)!important;color:#fff!important;text-shadow:0 2px 12px #000!important}
+.jn-brand-txt i{font-size:12px!important;color:#f4d99e!important;font-style:normal!important}
+.jn-top-links{margin-inline-start:auto!important;display:flex!important;align-items:center!important;gap:0!important;position:relative!important;z-index:2!important}
+.jn-top-links a{padding:12px 17px!important;color:#fff!important;border-inline-start:1px solid #d9b66f55!important;font-weight:700!important;text-decoration:none!important}
+.jn-top-links a:last-child{color:#ffe2a0!important}
+.jn-icons{position:absolute!important;inset-inline-start:18px!important;top:50%!important;transform:translateY(-50%)!important;z-index:3!important;display:flex!important;gap:8px!important}
+.jn-ico{width:40px!important;height:40px!important;border:1px solid #dfbd75!important;border-radius:50%!important;background:#071f4b!important;color:#fff!important}
+.jn-ico svg{stroke:currentColor!important}
+body>header{display:none!important}
+main{max-width:none!important;padding:0 clamp(8px,2vw,26px) 28px!important}
+#jnHero,.jn-cats,.jn-tiles,.jn-main-grid{display:none!important}
+#home{display:block!important;max-width:1500px!important;margin:0 auto!important}
+#home>.jv-digital-home{display:grid!important;gap:0!important;padding:0 0 22px!important}
+.jv-stage{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:800px!important;margin:0!important;padding:28px clamp(18px,3.3vw,52px) 22px!important;border:2px solid var(--portal-gold)!important;border-top:0!important;border-radius:0 0 22px 22px!important;color:#fff!important;background:linear-gradient(90deg,rgba(2,20,54,.06) 0%,rgba(2,20,54,.12) 40%,rgba(2,20,54,.88) 67%,rgba(2,20,54,.95) 100%),linear-gradient(0deg,rgba(2,14,40,.7),transparent 38%),url('/hero-portal-crop.jpg') center center/cover no-repeat!important;box-shadow:0 18px 50px #0008!important}
+.jv-stage:before{content:""!important;position:absolute!important;inset:8px!important;z-index:0!important;border:1px solid #f2d99b88!important;border-radius:0 0 16px 16px!important;pointer-events:none!important;box-shadow:inset 0 0 24px #f5d58c22!important}
+.jv-stage-atmosphere{display:none!important}
+.jv-stage-top{position:absolute!important;top:20px!important;left:50%!important;transform:translateX(-50%)!important;z-index:3!important;display:none!important}
+.jv-stage-body{position:relative!important;z-index:2!important;display:grid!important;grid-template-columns:minmax(230px,.68fr) minmax(130px,.48fr) minmax(360px,1fr)!important;grid-template-rows:minmax(350px,1fr)!important;align-items:center!important;gap:16px!important;min-height:405px!important;padding-top:40px!important}
+.jv-stage-copy{grid-column:3!important;grid-row:1!important;justify-self:end!important;width:100%!important;max-width:560px!important;padding:18px 0!important;text-align:right!important}
+.jv-stage-overline{font-size:clamp(21px,2.5vw,34px)!important;color:#fff!important;font-weight:800!important;letter-spacing:0!important;margin:0 0 5px!important;text-shadow:0 3px 12px #00122f!important}
+.jv-stage :is(h1,h2){font-size:clamp(48px,5vw,76px)!important;line-height:1.2!important;margin:0!important;color:#ffdf91!important;font-weight:900!important;text-shadow:0 5px 22px #000!important}
+.jv-stage :is(h1,h2) em{color:#ffdf91!important}
+.jv-stage-description{max-width:530px!important;color:#fff!important;font-size:clamp(17px,1.55vw,22px)!important;line-height:1.8!important;margin:14px 0 23px!important;text-shadow:0 2px 9px #00122f!important;font-weight:600!important}
+.jv-stage-actions{display:flex!important;justify-content:flex-start!important;gap:10px!important;flex-wrap:wrap!important}
+.jv-stage-actions button{min-height:62px!important;padding:12px 26px!important;border-radius:18px!important;font-size:clamp(17px,1.5vw,22px)!important;font-weight:900!important}
+.jv-action-primary{background:linear-gradient(135deg,#fff0bf,#d4a344 55%,#8d5a12)!important;color:#fff!important;border:2px solid #ffdf91!important;box-shadow:0 0 0 2px #8a5a18,0 0 24px #ffcf63!important}
+.jv-action-primary span,.jv-action-primary b{color:#fff!important}
+.jv-action-glass{display:none!important}
+.jv-stage-art{grid-column:2!important;grid-row:1!important;min-height:320px!important;opacity:.15!important;pointer-events:none!important}
+.jv-arch{border-color:#f2d99b!important}
+.jv-art-star{color:#ffe3a1!important}
+.jv-art-caption{display:none!important}
+.jv-prayer-widget{grid-column:1!important;grid-row:1!important;align-self:center!important;justify-self:center!important;width:min(100%,250px)!important;min-height:0!important;padding:18px 15px!important;border:2px solid #e9c56f!important;border-radius:25px!important;background:linear-gradient(150deg,rgba(3,24,57,.96),rgba(5,44,88,.93))!important;color:#fff!important;box-shadow:0 0 0 3px #071b3d,0 0 28px #ffcf63aa!important;backdrop-filter:blur(7px)!important}
 .jv-prayer-widget *{color:#fff!important}
-.jv-prayer-widget .jv-widget-label{color:#ffe5ac!important;font-size:15px!important;font-weight:800!important}
-.jv-prayer-place{color:#e7d8b5!important}
-.jv-prayer-times{grid-template-columns:1fr!important;gap:5px!important}
-.jv-prayer-times span{display:flex!important;justify-content:space-between!important;padding:7px 9px!important;border:1px solid #e3c77a55!important;border-radius:8px!important;background:#ffffff12!important;color:#fff!important;font-size:13px!important}
-.jv-prayer-times b{color:#ffe3a1!important}
-#jvPrayerLocate{background:linear-gradient(135deg,#ffe9b5,#c69a4c)!important;color:#09265e!important;border:0!important;font-weight:800!important}
-.jv-prayer-widget>small{color:#e4d7b9!important}
-.jv-search-mount{position:relative!important;z-index:3!important;max-width:850px!important;margin:0 auto 18px!important}
-.jv-search-mount .sami-sbar{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;margin:0 auto!important;padding:7px 9px!important;border:2px solid var(--p-gold)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 12px 30px #001b4e66!important}
-.jv-search-mount .sami-sbar input{flex:1!important;min-height:50px!important;border:0!important;background:transparent!important;color:#102c61!important;font-size:17px!important}
-.jv-search-mount .sami-sbar button{width:82px!important;height:48px!important;border:0!important;border-radius:10px!important;background:linear-gradient(135deg,#155db6,#082c70)!important;color:#fff!important}
-.jv-stage-bottom{border-color:#f2d99b77!important;padding-top:13px!important}
-.jv-control-deck,.jv-discover{background:linear-gradient(145deg,#0a285f,#071b43)!important;border:1px solid #d9b66f88!important;border-radius:20px!important;box-shadow:0 12px 35px #020d2770!important;color:#fff!important}
-.jv-deck-heading h2,.jv-discover-heading h2{color:#fff!important}
-.jv-deck-heading small,.jv-discover-heading small{color:#f0cf8a!important}
-.jv-deck-status{color:#d9e9ff!important}
-.jv-widget{background:linear-gradient(150deg,#123b7b,#09275b)!important;border:1px solid #d9b66f77!important;border-radius:14px!important;box-shadow:0 8px 22px #020d2755!important;color:#fff!important}
-.jv-widget-label,.jv-widget-label span,.jv-widget small,.jv-clock-widget>div:nth-of-type(2){color:#e6d9bc!important}
-.jv-clock-widget strong,.jv-counter-widget>strong{color:#ffe1a0!important}
-.jv-counter-controls button{background:#f6e7c7!important;color:#102d65!important;border-color:#dfbd75!important}
-.jv-counter-controls button:first-child{background:#d9b66f!important;color:#09265e!important}
-.jv-journey-links button{background:#ffffff12!important;border:1px solid #d9b66f66!important;color:#fff!important}
-.jv-journey-links b{color:#f5d58f!important}
-.jv-discover-heading p{color:#d8e3f4!important}
-.jv-discover-heading>span{color:#e3c17a!important}
-.jv-discover-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:11px!important}
-.jv-world-card{min-height:170px!important;padding:15px 12px!important;border-radius:13px!important;border:1px solid #dfbd75!important;box-shadow:0 8px 20px #020d2755!important;background:linear-gradient(145deg,#15498d,#08265e)!important;color:#fff!important}
-.jv-world-card:before{border-color:#f1d99b44!important}
-.jv-world-symbol{color:#f3d28c!important}
-.jv-world-card small{color:#e8d6ad!important}
-.jv-world-card b{font-size:16px!important;color:#fff!important}
-.jv-world-arrow{color:#f3d28c!important}
-.world-quran{background:linear-gradient(0deg,#08275fee,#08275f44),url('/kaaba_ayah_px.jpg') center/cover!important}
-.world-tafsir{background:linear-gradient(145deg,#1556a7,#09285f)!important}
-.world-hadith{background:linear-gradient(145deg,#146c7d,#073d61)!important}
-.world-adhkar{background:linear-gradient(145deg,#237b63,#07543e)!important}
-.world-prayer{background:linear-gradient(145deg,#1b75a6,#123a78)!important}
-.world-library{background:linear-gradient(145deg,#96712e,#4e3515)!important}
-@media(max-width:1100px){.jv-stage-body{grid-template-columns:minmax(0,1fr) minmax(210px,.65fr)!important}.jv-stage-copy{grid-column:1!important}.jv-stage-art{grid-column:2!important;grid-row:1!important}.jv-prayer-widget{grid-column:1/-1!important;grid-row:2!important;max-width:100%!important}.jv-prayer-times{grid-template-columns:repeat(5,minmax(0,1fr))!important}.jv-discover-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media(max-width:650px){main{padding:8px 9px 22px!important}.jv-stage{min-height:0!important;padding:17px 14px 13px!important;border-radius:18px!important;background-position:55% center!important}.jv-stage-body{display:grid!important;grid-template-columns:1fr!important;min-height:0!important;gap:8px!important}.jv-stage-copy{grid-column:1!important;grid-row:1!important;padding:28px 0 10px!important}.jv-stage :is(h1,h2){font-size:clamp(43px,11.8vw,61px)!important}.jv-stage-description{font-size:15px!important;line-height:1.9!important}.jv-stage-art{position:absolute!important;grid-column:auto!important;grid-row:auto!important;left:-10px!important;top:66px!important;width:105px!important;min-height:125px!important;opacity:.22!important;pointer-events:none!important}.jv-prayer-widget{grid-column:1!important;grid-row:2!important;width:auto!important;margin:4px 0 10px!important}.jv-prayer-times{grid-template-columns:repeat(2,minmax(0,1fr))!important}.jv-search-mount{margin:10px 0 14px!important}.jv-search-mount .sami-sbar{padding:4px!important;gap:4px!important}.jv-search-mount .sami-sbar input{font-size:14px!important;min-height:45px!important;padding:7px!important}.jv-search-mount .sami-sbar button{width:60px!important;height:43px!important}.jv-stage-actions{gap:7px!important}.jv-stage-actions button{width:100%!important;min-height:47px!important}.jv-stage-bottom{font-size:9px!important;line-height:1.6!important}.jv-control-deck,.jv-discover{padding:13px!important;border-radius:16px!important}.jv-deck-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}.jv-widget{padding:11px!important;min-height:145px!important}.jv-clock-widget strong,.jv-counter-widget>strong{font-size:30px!important}.jv-journey-widget{grid-column:1/-1!important}.jv-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.jv-world-card{min-height:140px!important;padding:12px 10px!important}.jv-world-card b{font-size:14px!important}.jv-world-symbol{font-size:26px!important;margin-bottom:7px!important}}
-@media(prefers-reduced-motion:reduce){.jv-art-star,.jv-world-card{animation:none!important;transition:none!important}}
+.jv-prayer-widget .jv-widget-label{display:flex!important;justify-content:center!important;color:#ffe2a0!important;font-size:17px!important;font-weight:900!important}
+.jv-prayer-place{text-align:center!important;color:#f5e4c2!important;font-size:14px!important}
+.jv-prayer-times{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;margin:10px 0!important}
+.jv-prayer-times span{display:flex!important;justify-content:space-between!important;padding:7px 5px!important;border:0!important;border-bottom:1px solid #dfbd7566!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-size:14px!important}
+.jv-prayer-times b{color:#ffd46e!important;font-size:17px!important}
+#jvPrayerLocate{background:linear-gradient(135deg,#ffe9b5,#c69a4c)!important;color:#09265e!important;border:0!important;font-weight:900!important;border-radius:10px!important}
+.jv-prayer-widget>small{color:#f0dfbd!important;font-size:10px!important}
+.jv-search-mount{display:none!important}
+.jv-stage-bottom{display:none!important}
+.jv-control-deck{display:none!important}
+.jv-discover{position:relative!important;z-index:4!important;margin:-2px auto 0!important;width:100%!important;padding:12px clamp(10px,2vw,28px) 18px!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,#041c43,#062b5b)!important;box-shadow:none!important}
+.jv-discover-heading{display:none!important}
+.jv-discover-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:14px!important}
+.jv-world-card{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:145px!important;padding:12px 8px!important;border:1px solid #d8ad5b!important;border-radius:24px!important;background:linear-gradient(145deg,#061d42,#073365)!important;color:#fff!important;text-align:center!important;box-shadow:inset 0 0 22px #4aa8e922,0 7px 18px #0006!important}
+.jv-world-card:before{display:none!important}
+.jv-world-card:after{background:linear-gradient(120deg,transparent 35%,#fff1)!important}
+.jv-world-symbol{display:grid!important;place-items:center!important;width:62px!important;height:58px!important;margin:0 0 4px!important;color:#f6cf7a!important;font-size:38px!important;filter:drop-shadow(0 2px 7px #f7c85c55)!important}
+.jv-world-symbol svg{width:42px!important;height:42px!important}
+.jv-world-card small{display:none!important}
+.jv-world-card b{position:relative!important;margin:0!important;color:#fff!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.5!important;font-weight:800!important}
+.jv-world-arrow{display:none!important}
+.world-quran{background:linear-gradient(145deg,#082b57,#041a39)!important}
+.jv-world-card:focus-visible{outline:3px solid #ffe4a0!important;outline-offset:3px!important}
+.jv-verse-mount{display:none!important}
+#pinshelf{display:none!important}
+#sami-counter{display:flex!important;max-width:1150px!important;margin:8px auto 20px!important;padding:13px 20px!important;border:2px solid #d8ad5b!important;border-radius:50px!important;background:linear-gradient(90deg,#061b40,#0b3972,#061b40)!important;color:#fff!important;box-shadow:0 8px 24px #0006!important}
+#sami-counter *{color:#fff!important}
+@media(max-width:1050px){
+ .jv-stage{min-height:700px!important}
+ .jv-stage-body{grid-template-columns:minmax(210px,.7fr) minmax(300px,1fr)!important;grid-template-rows:auto auto!important;min-height:430px!important}
+ .jv-prayer-widget{grid-column:1!important;grid-row:1!important}
+ .jv-stage-copy{grid-column:2!important;grid-row:1!important}
+ .jv-stage-art{display:none!important}
+ .jv-discover-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+ .jn-topbar,.jn-top-in{min-height:62px!important}
+ .jn-top-in{padding:6px 8px!important}
+ .jn-brand{position:static!important;transform:none!important;margin-inline:auto!important}
+ .jn-brand-txt b{font-size:20px!important}
+ .jn-brand-txt i{font-size:9px!important}
+ .jn-top-links{display:none!important}
+ .jn-icons{inset-inline-start:7px!important;gap:4px!important}
+ .jn-ico{width:32px!important;height:32px!important}
+ main{padding:0 7px 18px!important}
+ .jv-stage{min-height:0!important;padding:14px 12px!important;background-position:center!important;border-radius:0 0 14px 14px!important}
+ .jv-stage-body{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;min-height:0!important;padding-top:0!important}
+ .jv-stage-copy{order:1!important;max-width:none!important;padding:18px 4px 8px!important}
+ .jv-stage-overline{font-size:18px!important}
+ .jv-stage :is(h1,h2){font-size:clamp(42px,12vw,58px)!important}
+ .jv-stage-description{font-size:15px!important;line-height:1.8!important;margin:8px 0 14px!important}
+ .jv-stage-actions button{width:100%!important;min-height:52px!important}
+ .jv-prayer-widget{order:2!important;width:100%!important;max-width:none!important;margin:4px 0 2px!important;padding:12px!important}
+ .jv-prayer-times{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .jv-discover{padding:10px 6px 14px!important}
+ .jv-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .jv-world-card{min-height:126px!important;border-radius:15px!important;padding:9px 6px!important}
+ .jv-world-symbol{width:48px!important;height:44px!important;font-size:30px!important}
+ .jv-world-symbol svg{width:34px!important;height:34px!important}
+ .jv-world-card b{font-size:14px!important}
+ #sami-counter{border-radius:18px!important;gap:4px!important;font-size:13px!important;padding:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.jv-world-card{transition:none!important}}

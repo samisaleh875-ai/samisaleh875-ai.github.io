@@ -1,11 +1,12 @@
-/* Move the existing prayer panel into the hero grid; do not clone it or alter its behavior. */
+/* Keep the existing prayer-time widget and its geolocation behavior; only place it in the hero panel. */
 (function(){
  'use strict';
- function placePrayerPanel(){
-  var stage=document.querySelector('#jvDigitalHome .jv-stage-body');
-  var panel=document.querySelector('#jvDigitalHome .jv-prayer-widget');
+ function mount(){
+  var root=document.getElementById('jvDigitalHome');
+  var stage=root&&root.querySelector('.jv-stage-body');
+  var panel=root&&root.querySelector('.jv-prayer-widget');
   if(stage&&panel&&panel.parentElement!==stage)stage.appendChild(panel);
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placePrayerPanel,{once:true});
- else placePrayerPanel();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
+ else mount();
 })();
