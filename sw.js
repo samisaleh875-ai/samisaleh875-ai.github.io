@@ -59,7 +59,10 @@ function fetchWithTimeout(request, timeoutMs, options) {
   var controller = new AbortController();
   var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
   var init = Object.assign({}, options || {}, { signal: controller.signal });
-  return fetch(request, init).then(function (response) {
+  /* طلبات التنقّل لازم تتطلب بالرابط: تمرير init مع كائن Request وضعُه navigate بيرمي TypeError في كروم،
+     وساعتها كنا بنرجع للكاش ونعرض صفحة قديمة. */
+  var target = (request && request.url) ? request.url : request;
+  return fetch(target, init).then(function (response) {
     clearTimeout(timer);
     return response;
   }, function (error) {
