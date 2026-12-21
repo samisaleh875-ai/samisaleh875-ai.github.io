@@ -64,6 +64,12 @@ function fetchWithTimeout(request, timeoutMs, options) {
   var target = (request && request.url) ? request.url : request;
   return fetch(target, init).then(function (response) {
     clearTimeout(timer);
+    /* تنقّل والشبكة حوّلت العنوان (Pages بيحوّل /x.html إلى /x):
+       إرجاع الرد النهائي مباشرة لمتصفح بيعمل ERR_FAILED، فبنرجّع التحويل
+       نفسه والمتصفح يكمله. */
+    if (request && request.mode === 'navigate' && response && response.redirected && response.url) {
+      try { return Response.redirect(response.url, 302); } catch (e) {}
+    }
     return response;
   }, function (error) {
     clearTimeout(timer);
