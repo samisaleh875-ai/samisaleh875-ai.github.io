@@ -2,8 +2,9 @@
 (function () {
   "use strict";
   if (window.__jnBar) return; window.__jnBar = 1;
-  var KEY = "jq_portal_theme";
-  function getTheme() { try { return localStorage.getItem(KEY) === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+  /* مفتاح جديد: أي إعداد قديم محفوظ على "ليلي" ما يغلبش الفاتح. الفاتح افتراضي. */
+  var KEY = "jn_appearance";
+  function getTheme() { try { return localStorage.getItem(KEY) === "dark" ? "dark" : "light"; } catch (e) { return "light"; } }
   function setTheme(t) { try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); }
   function apply(t) {
     var h = document.documentElement;
