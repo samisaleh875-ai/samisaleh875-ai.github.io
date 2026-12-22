@@ -87,7 +87,7 @@ footer.jfoot{margin-top:26px}
 /* فهرس البحث: ملفين بيتحمّلوا مرة واحدة وقت فتح الصفحة، وبعد كده كل البحث في الذاكرة.
    مفيش أي طلب للمحتوى مع كل حرف، ومفيش أي طلب خارج الموقع غير بحث الآيات. */
 var CORE='search-index.json', HADITH='search-hadith.json', QURAN='search-quran.json';
-var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0;
+var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],AYAT_N=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0;
 var AR='٠١٢٣٤٥٦٧٨٩';
 var state={q:'',sec:-1,open:{},openAyah:0};
 
@@ -96,6 +96,18 @@ var elQ=document.getElementById('q'),elOut=document.getElementById('out'),elSt=d
 
 function arNum(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(+d)})}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+/* ---------- تطبيع للبحث في الآيات: الرسم العثماني مقابل الإملاء الحديث ----------
+   «الصلاة» مكتوبة في المصحف «ٱلصَّلَوٰة» — فبنطبّع الطرفين بنفس القاعدة قبل المقارنة،
+   والنص الأصلي بيفضل زي ما هو للعرض. */
+function normAr(s){
+  s=String(s).replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u08F0-\u08F3]/g,'');
+  s=s.replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627');
+  s=s.replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');
+  s=s.replace(/\u0648(?=\u0627)/g,'');
+  s=s.replace(/\u0648\u0647/g,'\u0627\u0647');
+  return s.replace(/\s+/g,' ');
+}
 
 /* ---------- مطابقة عربية: تتجاهل التشكيل وتوحّد الألف والهاء والياء ---------- */
 var DIAC='[\\u064B-\\u0652\\u0670\\u0640]*';
@@ -114,6 +126,15 @@ function wordPat(w){
   }
   return out;
 }
+function normHit(text,alts){
+  var i,j,ok;
+  for(i=0;i<alts.length;i++){
+    ok=false;
+    for(j=0;j<alts[i].length;j++){ if(alts[i][j]&&text.indexOf(alts[i][j])>=0){ ok=true; break; } }
+    if(!ok) return false;
+  }
+  return true;
+}
 function buildQuery(q){
   var ws=q.replace(/[\u064B-\u0652\u0670\u0640]/g,'').split(/\s+/),words=[],i,rx=[];
   for(i=0;i<ws.length;i++){ if(ws[i]) words.push(wordPat(ws[i])); }
@@ -121,7 +142,7 @@ function buildQuery(q){
   for(i=0;i<words.length;i++){ try{ rx.push(new RegExp(words[i])) }catch(e){ return null } }
   var any=null;
   try{ any=new RegExp(words.join('|'),'g') }catch(e){ any=null }
-  return {rx:rx,any:any};
+  return {rx:rx,any:any,words:(function(){var a=q.replace(/[\u064B-\u0652\u0670\u0640]/g,'').split(/\s+/),o=[],i;for(i=0;i<a.length;i++){if(a[i])o.push(a[i])}return o})()};
 }
 function hitText(text,rx){
   var i;
@@ -176,7 +197,7 @@ function load(){
     paint();
   });
   getJSON(QURAN,function(d){
-    if(d&&d.ayat){ AYAT=d.ayat; Q_OK=1; }
+    if(d&&d.ayat){ AYAT=d.ayat; for(var qn=0;qn<AYAT.length;qn++){ AYAT_N.push(normAr(AYAT[qn][2])); } Q_OK=1; }
     paint();
   });
   getJSON(HADITH,function(d){
@@ -202,7 +223,7 @@ function merge(){
 function paint(){
   merge();
   var q=state.q.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
-  var b=q.length>=2?buildQuery(q):null,rx=b?b.rx:[],any=b?b.any:null;
+  var b=q.length>=2?buildQuery(q):null,rx=b?b.rx:[],any=b?b.any:null,qwords=b?b.words:[];
   var counts=[],groups=[],total=0,i,j,it,sec;
 
   for(i=0;i<SECS.length;i++){ counts.push(0); groups.push([]); }
@@ -232,29 +253,34 @@ function paint(){
   }
   elChips.innerHTML=ch;
 
-  /* الحالة */
-  if(!CORE_OK){ elSt.textContent='بنجهّز الفهرس…'; }
-  else if(!rx.length){ elSt.textContent='الفهرس جاهز: '+arNum(ITEMS.length)+' مادة. اكتب حرفين على الأقل.'; }
-  else if(!total){ elSt.textContent='مفيش نتايج لـ«'+q+'» في الموقع.'; }
-  else { elSt.textContent='النتايج: '+arNum(total)+(HAD_OK?'':' — لسه بنكمّل الحديث…'); }
-
-  /* آيات القرآن — من نص المصحف المحمّل مع الصفحة، من غير أي طلب خارجي */
-  var ah='',an=0,ashow=0,alim=state.openAyah?200:12,ai,av;
+  /* آيات القرآن — مطابقة على النص المطبَّع، والعرض بالنص الأصلي */
+  var ah='',an=0,ashow=0,alim=state.openAyah?200:12,ai,av,aq=[],aqi;
   if(rx.length&&Q_OK){
+    for(aqi=0;aqi<qwords.length;aqi++){
+      var nw=normAr(qwords[aqi]),alts=[nw];
+      if(nw.indexOf('\u0627\u0644')===0&&nw.length>4) alts.push(nw.slice(2));
+      aq.push(alts);
+    }
     for(ai=0;ai<AYAT.length;ai++){
-      av=AYAT[ai];
-      if(!hitText(av[2],rx)) continue;
+      if(!normHit(AYAT_N[ai],aq)) continue;
       an++;
       if(ashow<alim){
+        av=AYAT[ai];
         ah+='<a class="res" href="/quran/'+av[0]+'.html#a'+av[1]+'"><b class="t">'+esc(SUR[av[0]-1]||('سورة '+av[0]))+' — الآية '+arNum(av[1])+'</b><span class="s">'+hi(av[2],any)+'</span></a>';
         ashow++;
       }
     }
-    if(an){
-      elAyah.innerHTML='<section class="grp"><h2>آيات القرآن<span class="cnt">'+arNum(an)+'</span></h2>'+ah+
-        (an>ashow?'<button class="more" type="button" data-ayah="1">عرض باقي الآيات ('+arNum(an-ashow)+')</button>':'')+'</section>';
-    } else { elAyah.innerHTML=''; }
-  } else if(!rx.length){ elAyah.innerHTML=''; }
+  }
+  if(an){
+    elAyah.innerHTML='<section class="grp"><h2>آيات القرآن<span class="cnt">'+arNum(an)+'</span></h2>'+ah+
+      (an>ashow?'<button class="more" type="button" data-ayah="1">عرض باقي الآيات ('+arNum(an-ashow)+')</button>':'')+'</section>';
+  } else { elAyah.innerHTML=''; }
+
+  /* الحالة */
+  if(!CORE_OK){ elSt.textContent='بنجهّز الفهرس…'; }
+  else if(!rx.length){ elSt.textContent='الفهرس جاهز: '+arNum(ITEMS.length)+' مادة. اكتب حرفين على الأقل.'; }
+  else if(!total){ elSt.textContent='مفيش نتايج لـ«'+q+'» في الموقع.'; }
+  else { elSt.textContent='النتايج: '+arNum(total)+' في الموقع'+(an?' · '+arNum(an)+' آية':'')+(HAD_OK?'':' — لسه بنكمّل الحديث…'); }
 
   /* النتايج */
   var html='',cap,shown,j2;
