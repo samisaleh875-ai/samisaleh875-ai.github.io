@@ -197,7 +197,7 @@ var darkCss=''
 })();
 
 /* شريط شبكة المعرفة — صفحات داخلية فقط (الرئيسية و/cards/ مستثنيين).
-   المكوّن: /network-bar.js — بيشتغل في shadow root ومش بيتأثر بأنماط الموقع. */
+   المكوّن: /network-bar.js — shadow root، مش بيتأثر بأنماط الموقع. */
 (function () {
   "use strict";
   if (window.__samiNetBarBoot) return;
