@@ -208,7 +208,7 @@ var darkCss=''
     if (document.documentElement.hasAttribute("data-jn-warm")) return;
     if (!document.querySelector('script[src*="network-bar.js"]')) {
       var sc = document.createElement("script");
-      sc.src = "/network-bar.js?v=20261222a";
+      sc.src = "/network-bar.js?v=20261222b";
       sc.defer = true;
       (document.head || document.documentElement).appendChild(sc);
     }

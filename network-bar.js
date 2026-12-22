@@ -42,10 +42,10 @@
   var CSS = [
     ":host{display:block;direction:rtl;font-family:inherit;line-height:1.35;-webkit-text-size-adjust:100%}",
     "*{box-sizing:border-box}",
-    ".bar{container-type:inline-size;padding:10px 12px;border-radius:16px;border:1px solid var(--snb-line);background:var(--snb-bg);color:var(--snb-ink);font-family:inherit}",
+    ".bar{container-type:inline-size;padding:0;border-radius:16px;border:1px solid var(--snb-line);background:var(--snb-bg);color:var(--snb-ink);font-family:inherit}",
     ".bar[data-t=light]{--snb-bg:#fffdf9;--snb-line:#e7dcc2;--snb-ink:#16202c;--snb-mut:#5b6a7c;--snb-acc:#9a7326;--snb-chip:#f7f1e3;--snb-hi:rgba(201,162,78,.15);--snb-ring:#b8902f}",
     ".bar[data-t=dark]{--snb-bg:#111f33;--snb-line:rgba(228,199,120,.32);--snb-ink:#eef3fa;--snb-mut:#a9b8cc;--snb-acc:#e4c778;--snb-chip:rgba(228,199,120,.13);--snb-hi:rgba(228,199,120,.1);--snb-ring:#e4c778}",
-    ".in{display:flex;align-items:stretch;gap:14px}",
+    ".in{display:flex;align-items:stretch;gap:14px;padding:10px 12px}",
     ".lead{display:flex;align-items:center;gap:10px;padding-inline-end:15px;border-inline-end:1px solid var(--snb-line);flex:0 0 auto}",
     ".lead .mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--snb-chip);color:var(--snb-acc);border:1px solid var(--snb-line);flex:0 0 auto}",
     ".lead .mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}",
@@ -64,7 +64,7 @@
     ".it[aria-current=page] .ico{background:var(--snb-ring);color:var(--snb-bg);border-color:var(--snb-ring)}",
     ".tx .short{display:none}",
     ".sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
-    "@container (max-width:1000px){.bar{padding:7px 8px}.lead{display:none}.items{gap:6px}.it{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 4px;min-height:0}.ico{width:28px;height:28px;border-radius:9px}.ico svg{width:17px;height:17px}.tx{width:100%}.tx b{font-size:.92rem;white-space:nowrap;text-align:center}.tx small{display:none}}","@container (max-width:560px){.tx .full{display:none}.tx .short{display:block}}","@media (max-width:1000px){.bar{padding:7px 8px}.lead{display:none}.items{gap:6px}.it{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 4px;min-height:0}.ico{width:28px;height:28px;border-radius:9px}.ico svg{width:17px;height:17px}.tx{width:100%}.tx b{font-size:.92rem;white-space:nowrap;text-align:center}.tx small{display:none}}","@media (max-width:560px){.tx .full{display:none}.tx .short{display:block}}","@media (prefers-reduced-motion:reduce){*{transition:none!important}}"
+    "@container (max-width:1000px){.in{flex-direction:row;align-items:center;gap:6px;padding:6px 8px}.lead{display:none}.items{gap:5px}.it{flex-direction:row;align-items:center;justify-content:center;gap:5px;padding:5px 4px;min-height:40px;border:1px solid var(--snb-line);background:var(--snb-chip)}.ico{width:22px;height:22px;border-radius:7px}.ico svg{width:14px;height:14px}.tx{width:auto}.tx b{font-size:.85rem;white-space:nowrap;text-align:center}.tx small{display:none}}","@container (max-width:560px){.tx .full{display:none}.tx .short{display:block}}","@media (max-width:1000px){.in{flex-direction:row;align-items:center;gap:6px;padding:6px 8px}.lead{display:none}.items{gap:5px}.it{flex-direction:row;align-items:center;justify-content:center;gap:5px;padding:5px 4px;min-height:40px;border:1px solid var(--snb-line);background:var(--snb-chip)}.ico{width:22px;height:22px;border-radius:7px}.ico svg{width:14px;height:14px}.tx{width:auto}.tx b{font-size:.85rem;white-space:nowrap;text-align:center}.tx small{display:none}}","@media (max-width:560px){.tx .full{display:none}.tx .short{display:block}}","@media (prefers-reduced-motion:reduce){*{transition:none!important}}"
   ].join("");
 
   var MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.6 8.1v7.8L12 20.8l8.4-4.9V8.1Z"/><path d="M12 8.2l4 2.3v4.6l-4 2.3-4-2.3v-4.6Z"/></svg>';
