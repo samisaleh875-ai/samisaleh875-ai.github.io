@@ -93,7 +93,9 @@ jobs:
             if curl -sf -o /dev/null http://127.0.0.1:8080/; then break; fi
             sleep 1
           done
-          python3 .github/scripts/check_pages_rendered.py --base http://127.0.0.1:8080 --out render-artifacts
+          mkdir -p render-artifacts
+          python3 .github/scripts/check_pages_rendered.py --base http://127.0.0.1:8080 --out render-artifacts 2>&1 | tee render-artifacts/gate.log
+          exit "${PIPESTATUS[0]}"
       - name: اختبار المسارات الحقيقية (نقر بكسلي — الزائر بيوصل؟)
         run: |
           set -euo pipefail
