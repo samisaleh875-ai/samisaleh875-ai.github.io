@@ -425,7 +425,10 @@
           if (p.state === 'granted' || p.state === 'prompt') go();
           else failNoCity();
         }).catch(function () { go(); });
-      } catch (e) {}
+      } catch (e) { go(); }
+    } else {
+      /* المتصفح مالوش navigator.permissions: نجرب التحديد على طول بدل ما نسكت */
+      go();
     }
   }
   /* الاسم المعروض: لا «دسوق» افتراضية حتى يختار الزائر بنفسه */
