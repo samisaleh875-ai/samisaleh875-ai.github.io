@@ -16,7 +16,7 @@
     navy:    ['#101a2b','#16223a','#16223a','#e6edf7','#9fb0c9','#24334f','#3a6ea5','#4f86c0'],
     violet:  ['#f4f1fb','#e9e2f7','#ffffff','#221b33','#5a4f74','#ddd3f0','#5b3f9e','#7a5fc0'],
     charcoal:['#1b1d20','#23262a','#23262a','#e9ecef','#a3adb6','#343a40','#6b7a86','#8b9aa6'],
-    night:   ['#0f1620','#16202c','#16202c','#e8eef4','#9fb0bf','#26333f','#2f6f8f','#4a90b0']
+    night:   ['#0f1620','#16202c','#16202c','#e8eef4','#9fb0bf','#26333f','#7fc8e8','#a8d8ee']
   };
   var VARS = ['--t-bg1','--t-bg2','--t-card','--t-ink','--t-muted','--t-line','--t-accent','--t-accent2'];
   var ALT = {
