@@ -72,11 +72,15 @@
       grid.appendChild(a);
     }
   }
-  document.getElementById("clearFav").onclick = function(ev){
-    ev.preventDefault();
-    write([]);
-    render();
-  };
+  function bindClear(){
+    var cf = document.getElementById("clearFav");
+    if (!cf){
+      clearWrap.innerHTML = '<button class="btn" id="clearFav" type="button">امسح المفضلة</button>';
+      cf = document.getElementById("clearFav");
+    }
+    if (cf) cf.onclick = function(ev){ ev.preventDefault(); write([]); render(); };
+  }
+  bindClear();
   render();
 })();
 </script>
