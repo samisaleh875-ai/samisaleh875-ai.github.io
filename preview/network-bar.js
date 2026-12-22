@@ -10,22 +10,22 @@
 
   var SITES = [
     {
-      id: "jannat", name: "جَنَّة القرءان", desc: "الموسوعة الإسلامية",
+      id: "jannat", name: "جَنَّة القرءان", short: "جَنَّة", desc: "الموسوعة الإسلامية",
       url: "https://samisaleh875-ai.github.io/",
       icon: '<path d="M12 6.6C10.2 5.3 7.8 4.7 5 4.7H3.4v13.1H5c2.8 0 5.2.6 7 1.9 1.8-1.3 4.2-1.9 7-1.9h1.6V4.7H19c-2.8 0-5.2.6-7 1.9Z"/><path d="M12 6.6v13.1"/>'
     },
     {
-      id: "shuyukh", name: "موسوعة الشيوخ", desc: "خطب ودروس وسلاسل",
+      id: "shuyukh", name: "موسوعة الشيوخ", short: "الشيوخ", desc: "خطب ودروس وسلاسل",
       url: "https://shuyukh.pages.dev/",
       icon: '<rect x="9" y="2.8" width="6" height="10.2" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V21M8.8 21h6.4"/>'
     },
     {
-      id: "quran", name: "القرآن والقبلة", desc: "المصحف والمواقيت",
+      id: "quran", name: "القرآن والقبلة", short: "القرآن", desc: "المصحف والمواقيت",
       url: "https://raspy-flower-e4bf.samisaleh875.workers.dev/",
       icon: '<circle cx="12" cy="12" r="8.6"/><path d="M15.3 8.7l-1.9 4.6-4.7 1.9 1.9-4.6z"/>'
     },
     {
-      id: "miraj", name: "مِعراج", desc: "مكتبة المعرفة",
+      id: "miraj", name: "مِعراج", short: "مِعراج", desc: "مكتبة المعرفة",
       url: "https://miraj-7ng.pages.dev/",
       icon: '<path d="M3.6 20.6V9.1L12 3.4l8.4 5.7v11.5"/><path d="M7.6 20.6v-6.1a4.4 4.4 0 0 1 8.8 0v6.1"/><path d="M2.4 20.6h19.2"/>'
     }
@@ -62,11 +62,9 @@
     ".tx small{display:block;font-size:.78rem;font-weight:600;color:var(--snb-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}",
     ".it[aria-current=page]{background:var(--snb-hi);border-color:var(--snb-ring)}",
     ".it[aria-current=page] .ico{background:var(--snb-ring);color:var(--snb-bg);border-color:var(--snb-ring)}",
+    ".tx .short{display:none}",
     ".sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
-    "@container (max-width:1080px){.in{flex-direction:column;gap:9px}.lead{border-inline-end:0;padding-inline-end:0;padding-bottom:9px;border-bottom:1px solid var(--snb-line)}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.it{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;min-height:88px}.ico{width:34px;height:34px}.ico svg{width:19px;height:19px}.tx{width:100%}.tx b{font-size:.98rem;white-space:normal;line-height:1.3}.tx small{font-size:.74rem;white-space:normal;line-height:1.3}}",
-    "@container (max-width:330px){.items{grid-template-columns:1fr}}",
-    "@media (max-width:1080px){.in{flex-direction:column;gap:9px}.lead{border-inline-end:0;padding-inline-end:0;padding-bottom:9px;border-bottom:1px solid var(--snb-line)}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.it{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;min-height:88px}.ico{width:34px;height:34px}.ico svg{width:19px;height:19px}.tx{width:100%}.tx b{font-size:.98rem;white-space:normal;line-height:1.3}.tx small{font-size:.74rem;white-space:normal;line-height:1.3}}",
-    "@media (prefers-reduced-motion:reduce){*{transition:none!important}}"
+    "@container (max-width:1000px){.bar{padding:7px 8px}.lead{display:none}.items{gap:6px}.it{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 4px;min-height:0}.ico{width:28px;height:28px;border-radius:9px}.ico svg{width:17px;height:17px}.tx{width:100%}.tx b{font-size:.92rem;white-space:nowrap;text-align:center}.tx small{display:none}}","@container (max-width:560px){.tx .full{display:none}.tx .short{display:block}}","@media (max-width:1000px){.bar{padding:7px 8px}.lead{display:none}.items{gap:6px}.it{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 4px;min-height:0}.ico{width:28px;height:28px;border-radius:9px}.ico svg{width:17px;height:17px}.tx{width:100%}.tx b{font-size:.92rem;white-space:nowrap;text-align:center}.tx small{display:none}}","@media (max-width:560px){.tx .full{display:none}.tx .short{display:block}}","@media (prefers-reduced-motion:reduce){*{transition:none!important}}"
   ].join("");
 
   var MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.6 8.1v7.8L12 20.8l8.4-4.9V8.1Z"/><path d="M12 8.2l4 2.3v4.6l-4 2.3-4-2.3v-4.6Z"/></svg>';
@@ -108,7 +106,7 @@
       var here = s.id === cur;
       return '<li><a class="it" href="' + s.url + '"' + (here ? ' aria-current="page"' : '') + '>' +
         '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + s.icon + '</svg></span>' +
-        '<span class="tx"><b>' + s.name + '</b><small>' + s.desc + '</small></span>' +
+        '<span class="tx"><b class="full">' + s.name + '</b><b class="short">' + (s.short || s.name) + '</b><small>' + s.desc + '</small></span>' +
         (here ? '<span class="sr">الصفحة الحالية</span>' : '') +
         '</a></li>';
     }).join("");
