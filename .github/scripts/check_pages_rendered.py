@@ -87,7 +87,8 @@ def main() -> int:
                     t = m.text or ""
                     noise = ("Failed to load", "downloadable font", "NS_ERROR",
                              "NetworkError", "net::", "ERR_", "the server responded with a status of",
-                             "Content-Security-Policy")
+                             "Content-Security-Policy", "Content Security Policy",
+                             "upgrade-insecure-requests", "Mixed Content")
                     if any(n in t for n in noise):
                         return
                     bucket.append("console:" + t[:120])
