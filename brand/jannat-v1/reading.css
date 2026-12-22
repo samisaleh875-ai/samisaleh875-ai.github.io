@@ -329,3 +329,6 @@ html[data-rd="1"] body,html[data-rd="1"][data-jqt] body{background-color:var(--r
 html[data-rd="1"][data-jqt] .wrap,html[data-rd="1"] .wrap{background-color:transparent!important}
 html[data-rd="1"][data-jqt] .card,html[data-rd="1"] .card,
 html[data-rd="1"][data-jqt] section.card,html[data-rd="1"] section.card{background:var(--rd-page)!important}
+
+/* الوضع الليلي: روابط الصفحات اللي مش جوه .wrap (زي /lib) كانت بتطلع كحلي على كحلي */
+html[data-jn-dark="1"] a, html[data-jn-theme="dark"] a{color:var(--rd-link)}
