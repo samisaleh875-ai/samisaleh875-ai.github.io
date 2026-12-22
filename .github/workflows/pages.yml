@@ -81,10 +81,10 @@ jobs:
           set -euo pipefail
           ok=0
           for i in 1 2; do
-            if pip install --quiet playwright && python -m playwright install --with-deps firefox; then ok=1; break; fi
+            if pip install --quiet playwright && python -m playwright install --with-deps chromium; then ok=1; break; fi
             echo "محاولة $i فشلت — إعادة"; sleep 10
           done
-          if [ "$ok" != "1" ]; then echo "::error::البيئة مش قادرة تشغّل فايرفوكس — البوابة مابتعّديش"; exit 1; fi
+          if [ "$ok" != "1" ]; then echo "::error::البيئة مش قادرة تشغّل كروم — البوابة مابتعّديش"; exit 1; fi
       - name: بوابة العرض (لقطات + سحب أفقي + كونسول) على العيّنة المعلنة
         run: |
           set -euo pipefail

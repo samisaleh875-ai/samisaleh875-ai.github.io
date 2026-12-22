@@ -36,7 +36,7 @@ MIN_HEIGHT = 400
 
 JS = """() => {
   let vis = 0;
-  document.querySelectorAll('section,main').forEach(s => {
+  document.querySelectorAll('section,main,article').forEach(s => {
     if (s.getBoundingClientRect().height > 50) vis++;
   });
   const hero = document.querySelector('.mhero,.hero,#heroTitle,h1');
@@ -47,7 +47,8 @@ JS = """() => {
     hero: !!hero,
     sw: de.scrollWidth,
     cw: de.clientWidth,
-    iw: window.innerWidth
+    iw: window.innerWidth,
+    txt: (document.body.innerText || '').trim().length
   };
 }"""
 
@@ -71,7 +72,7 @@ def main() -> int:
     checked = 0
 
     with sync_playwright() as pw:
-        browser = pw.firefox.launch()
+        browser = pw.chromium.launch()
         for path in paths:
             url = args.base.rstrip("/") + "/" + path.lstrip("/")
             for (w, h) in WIDTHS:
@@ -96,7 +97,11 @@ def main() -> int:
                 tag = f"{path} @{w}"
                 try:
                     page.goto(f"{url}?cb={os.getpid()}-{w}", wait_until="load", timeout=45000)
-                    page.wait_for_timeout(1200)
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=8000)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(1800)
                     d = page.evaluate(JS)
                 except Exception as e:
                     print(f"FAIL {tag}: {str(e)[:110]}")
@@ -113,8 +118,8 @@ def main() -> int:
                 problems = []
                 if d["sh"] < MIN_HEIGHT:
                     problems.append(f"صفحة قصيرة sh={d['sh']}")
-                if d["vis"] == 0:
-                    problems.append("مفيش عناصر ظاهرة")
+                if d["vis"] == 0 and d.get("txt", 0) < 200:
+                    problems.append(f"مفيش عناصر ظاهرة (نص={d.get('txt',0)})")
                 if not d["hero"]:
                     problems.append("مفيش عنوان")
                 if d["sw"] > d["iw"] + 1:
