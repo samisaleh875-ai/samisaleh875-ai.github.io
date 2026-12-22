@@ -46,9 +46,16 @@
     (document.head || document.documentElement).appendChild(s);
   }
 
-  function get(){ try{ var v = localStorage.getItem(KEY); return P[v] ? v : DEF; }catch(e){ return DEF; } }
+  function get(){
+    try{ var v = localStorage.getItem(KEY); if (P[v]) return v; }catch(e){}
+    /* صفحات القراءة (data-rd): الفاتح هو الافتراضي — نطبّق البالِتة الغامقة بس
+       لو الزائر اختارها بنفسه (محفوظة في localStorage). */
+    if (document.documentElement.hasAttribute('data-rd')) { return ''; }
+    return DEF;
+  }
 
   function apply(k){
+    if (!k) { return; }
     /* الرئيسية: البالِتة الدافية (برونزي #12100c) — مش كحلي الموقع */
     if (document.documentElement.hasAttribute('data-jn-warm')) { k = 'bronze'; }
     if (!P[k]) k = DEF;
