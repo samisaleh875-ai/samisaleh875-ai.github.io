@@ -21,7 +21,7 @@
     '.sh-tools svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}',
     '.sh-tools>*:hover,.sh-tools>*:focus-visible{background:rgba(255,255,255,.2)!important}',
     'sami-a11y,.sami-a11y,.sami-a11y-host,[data-sami-a11y]{display:none!important}',
-    '@media(max-width:420px){header.topbar .wrap.bar{gap:7px!important;padding-inline:10px!important}.sh-brand b{font-size:17px!important}.sh-tools{gap:5px!important}.sh-tools>*{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}}'
+    '@media(max-width:420px){header.topbar .wrap.bar{gap:7px!important;padding-inline:10px!important}.sh-brand b{font-size:17px!important}.sh-tools{gap:5px!important}.sh-tools>*{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}}'
   ].join('');
   var st=document.createElement('style');st.id='sami-header-v3-css';st.textContent=css;(document.head||document.documentElement).appendChild(st);
   function svg(path){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>'}
