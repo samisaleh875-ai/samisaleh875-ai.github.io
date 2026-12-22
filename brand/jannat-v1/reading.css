@@ -364,3 +364,11 @@ html[data-rd="1"]:not([data-jn-dark="1"]) .src,
 html[data-rd="1"]:not([data-jn-dark="1"]) small{color:var(--rd-muted)!important}
 html[data-rd="1"]:not([data-jn-dark="1"]) .card,
 html[data-rd="1"]:not([data-jn-dark="1"]) section.card{background:var(--rd-page)!important}
+
+html[data-rd="1"]:not([data-jn-dark="1"]) .pos,
+html[data-rd="1"]:not([data-jn-dark="1"]) .note,
+html[data-rd="1"]:not([data-jn-dark="1"]) .crumb{color:var(--rd-muted)!important}
+html[data-rd="1"]:not([data-jn-dark="1"]) .foot{background:var(--rd-page)!important;color:var(--rd-ink)!important}
+html[data-rd="1"]:not([data-jn-dark="1"]) .foot p,
+html[data-rd="1"]:not([data-jn-dark="1"]) .foot a,
+html[data-rd="1"]:not([data-jn-dark="1"]) .foot div{color:var(--rd-ink)!important}
