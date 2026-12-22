@@ -576,6 +576,11 @@ body.light .sami-counts{color:#4d6a8a}
   .pt-cell svg{width:16px;height:16px;color:#f7e3b0;opacity:.95}
   .pt-cell .n{font-size:13px;line-height:1.5;color:rgba(255,255,255,.88);font-weight:700;white-space:nowrap}
   .pt-cell .t{display:block;width:100%;text-align:center;font-size:15px;line-height:1.6;font-weight:800;color:#f7e3b0;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:0}
+  /* ٢٣ ديسمبر: كارت المواقيت الفاتح — خلايا الصلوات كانت نص أبيض على كارت أبيض (1:1) */
+  body.light .pt-cell:not(.nx){background:rgba(13,39,69,.055);border-color:rgba(13,39,69,.16)}
+  body.light .pt-cell:not(.nx) .n{color:#0d2745}
+  body.light .pt-cell:not(.nx) .t{color:#8a6a2a}
+  body.light .pt-cell:not(.nx) svg{color:#8a6a2a;opacity:1}
   .stage .pt-row{flex-wrap:nowrap;gap:calc(5*var(--u));margin-top:calc(5*var(--u))}
   .stage .pt-cell{flex:1 1 0;padding:calc(7*var(--u)) calc(1*var(--u)) calc(6*var(--u));border-radius:calc(10*var(--u));gap:calc(3*var(--u))}
   .stage .pt-cell svg{width:calc(18*var(--u));height:calc(18*var(--u))}
