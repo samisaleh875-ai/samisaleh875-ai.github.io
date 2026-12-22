@@ -38,6 +38,7 @@ import zlib from 'node:zlib';
 const ROOT = process.cwd();
 const OUT_CORE = 'search-index.json';
 const OUT_HADITH = 'search-hadith.json';
+const OUT_QURAN = 'search-quran.json';
 
 const CAP = {
   page: 240,
@@ -515,6 +516,23 @@ for (const f of pageFiles) {
 }
 need(pageCount, 40, 'صفحات الموقع');
 
+/* ---------- آيات القرآن: نص المصحف كامل للبحث المحلي ---------- */
+
+const ayahRows = [];
+for (const f of walk('qtext', [], '.txt')) {
+  const lines = read(f).split('\n');
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const parts = line.split('|');
+    if (parts.length < 3) continue;
+    const s = parseInt(parts[0], 10), a = parseInt(parts[1], 10);
+    const text = clean(parts.slice(2).join('|'));
+    if (!s || !a || !text) continue;
+    ayahRows.push([s, a, text]);
+  }
+}
+need(ayahRows.length, 6200, 'آيات القرآن (qtext)');
+
 /* ---------- الكتابة ---------- */
 
 function gz(str) {
@@ -539,6 +557,8 @@ const coreJson = JSON.stringify({
 
 fs.writeFileSync(path.join(ROOT, OUT_CORE), coreJson);
 fs.writeFileSync(path.join(ROOT, OUT_HADITH), hadithJson);
+const quranJson = JSON.stringify({ v: 1, built: new Date().toISOString().slice(0, 10), ayat: ayahRows });
+fs.writeFileSync(path.join(ROOT, OUT_QURAN), quranJson);
 
 const perSec = {};
 items.forEach((it) => {
@@ -551,6 +571,7 @@ SECTIONS.forEach((s) => {
 });
 console.log('  الحديث (ملف تاني) ' + String(hadithItems.length).padStart(6) + ' حديث');
 console.log('  ' + OUT_CORE + ': ' + (coreJson.length / 1048576).toFixed(2) + ' م.ب — ' + Math.round(gz(coreJson) / 1024) + ' ك.ب مضغوط');
+console.log('  ' + OUT_QURAN + ': ' + (quranJson.length / 1048576).toFixed(2) + ' م.ب — ' + Math.round(gz(quranJson) / 1024) + ' ك.ب مضغوط');
 console.log('  ' + OUT_HADITH + ': ' + (hadithJson.length / 1048576).toFixed(2) + ' م.ب — ' + Math.round(gz(hadithJson) / 1024) + ' ك.ب مضغوط');
 
 if (fail.length) {
