@@ -345,3 +345,22 @@ html[data-rd="1"] a{color:var(--rd-link)}
 html[data-rd="1"] a:hover,html[data-rd="1"] a:focus-visible{color:var(--rd-gold-ink)}
 html[data-rd="1"] .meta,html[data-rd="1"] .src{color:var(--rd-muted)!important}
 html[data-rd="1"] .jn-bar{background:linear-gradient(180deg,#061225,#0b2035)!important;border-bottom-color:rgba(226,193,118,.55)!important}
+
+/* ---------- ١٤) الوضع الفاتح: منع نص فاتح موروث من تصميم غامق ----------
+   صفحات كتير كانت مكتوبة للوضع الغامق (نص #e8eef4)؛ لما الخلفية بقت فاتحة
+   النص بقى 1.17:1 يعني مش مقروء. القواعد دي بتفرض حبر القراءة على النصوص. */
+html[data-rd="1"]:not([data-jn-dark="1"]) body{background:var(--rd-bg)!important;color:var(--rd-ink)!important}
+html[data-rd="1"]:not([data-jn-dark="1"]) p,
+html[data-rd="1"]:not([data-jn-dark="1"]) li,
+html[data-rd="1"]:not([data-jn-dark="1"]) td,
+html[data-rd="1"]:not([data-jn-dark="1"]) th,
+html[data-rd="1"]:not([data-jn-dark="1"]) div.a,
+html[data-rd="1"]:not([data-jn-dark="1"]) .ex,
+html[data-rd="1"]:not([data-jn-dark="1"]) .zt,
+html[data-rd="1"]:not([data-jn-dark="1"]) .zr{color:var(--rd-ink)!important}
+html[data-rd="1"]:not([data-jn-dark="1"]) .sub,
+html[data-rd="1"]:not([data-jn-dark="1"]) .meta,
+html[data-rd="1"]:not([data-jn-dark="1"]) .src,
+html[data-rd="1"]:not([data-jn-dark="1"]) small{color:var(--rd-muted)!important}
+html[data-rd="1"]:not([data-jn-dark="1"]) .card,
+html[data-rd="1"]:not([data-jn-dark="1"]) section.card{background:var(--rd-page)!important}
