@@ -609,7 +609,7 @@
   }
 
   /* ---------- صوت الأذان ---------- */
-  var ADHAN_REMOTE = 'https://raspy-flower-e4bf.samisaleh875.workers.dev/';
+  var ADHAN_REMOTE = new URL('./', document.baseURI).href;  /* نفس الأصل: ملفات الأذان من الموقع مباشرة، مش من Worker ممكن يرجع 1027 */
   var ADHAN_CACHE = 'qapp2-adhan-v1';
   var ADHAN_BUNDLED = 4;
   var ADHAN_LIST = [
