@@ -117,7 +117,8 @@ jobs:
 
   build:
     needs: [guard, render]
-    if: ${{ !cancelled() && !inputs.dry_run && needs.guard.outputs.gate_ok == 'true' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    # بوابة العرض إجبارية: مفيش build لو render مش success (skipped = فشل).
+    if: ${{ !cancelled() && !inputs.dry_run && needs.guard.outputs.gate_ok == 'true' && needs.render.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

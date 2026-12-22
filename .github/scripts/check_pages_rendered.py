@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""بوابة العرض: فحص بصري حقيقي لعيّنة معلنة من صفحات جَنَّة بفايرفوكس.
+"""بوابة العرض: فحص بصري حقيقي لعيّنة معلنة من صفحات جَنَّة.
 
-بتشتغل بـPlaywright (فايرفوكس بتاعه) لأن firefox-esr مش متاح على ubuntu-latest.
-لو Playwright مش متاح، بترجع فشل — البوابة مابتعّديش لما تكون البيئة عاجزة.
+بتشتغل بـPlaywright (فايرفوكس في الـCI). لو Playwright مش متاح، بترجع فشل —
+البوابة مابتعّديش لما تكون البيئة عاجزة.
 
 الفحص لكل صفحة على عرضين (١٣٦٦ و٣٩٠):
   1. الصفحة مش فاضية: scrollHeight + عناصر ظاهرة + وجود عنوان.
   2. مفيش سحب أفقي: scrollWidth <= innerWidth + 1
   3. صفر أخطاء كونسول (console.error) وصفر pageerror.
+  4. المقدمة (الرئيسية): نص زر المقدمة «القرءان الكريم» ظاهر حرفيًا،
+     وصورة المقدمة محمّلة فعلًا (naturalWidth>0)، والعنوان ظاهر.
+  5. الفوتر على ٣٩٠ و١٣٦٦ بعد النزول لآخر الصفحة: «صدقة جارية» + «© ٢٠٢٦ سامي صالح»
+     + لينكات + العدادات.
+  6. كروت الشبكة (الرئيسية): مفيش تقاطع بين كرتين، ومفيش كارت خارج حد الأب،
+     وعدد الأعمدة/الصفوف على ١٣٦٦ صح.
 لقطة شاشة بتتحفظ مع كل فشل في مجلد المخرجات (artifact في الـCI).
 
 الاستخدام:
@@ -16,15 +22,14 @@
 import argparse
 import os
 import sys
+import urllib.request
+from urllib.parse import urljoin
 
-# العيّنة المعلنة: الرئيسية + الـ١٣ صفحة + ٢٠ صفحة بالاسم
 SAMPLE = [
     "/",
-    # الـ١٣
     "/quran/", "/terms.html", "/radio.html", "/apps.html", "/kids.html", "/lib.html",
     "/ruqya.html", "/tasbeeh.html", "/contact.html", "/copyright.html", "/privacy.html",
     "/cards/", "/khaled-mohamed-khaled/",
-    # ٢٠ بالاسم
     "/quran/1.html", "/tafsir.html", "/adhkar.html", "/hadith.html", "/prayer.html",
     "/search.html", "/v4/", "/about/", "/qurra/", "/qiraat/", "/cards/copyright.html",
     "/app/", "/quran/2.html", "/quran/50.html", "/quran/112.html", "/quran/114.html",
@@ -36,7 +41,7 @@ MIN_HEIGHT = 400
 
 JS = """() => {
   let vis = 0;
-  document.querySelectorAll('section,main,article').forEach(s => {
+  document.querySelectorAll('section,main').forEach(s => {
     if (s.getBoundingClientRect().height > 50) vis++;
   });
   const hero = document.querySelector('.mhero,.hero,#heroTitle,h1');
@@ -47,16 +52,155 @@ JS = """() => {
     hero: !!hero,
     sw: de.scrollWidth,
     cw: de.clientWidth,
-    iw: window.innerWidth,
-    txt: (document.body.innerText || '').trim().length
+    iw: window.innerWidth
   };
 }"""
+
+# فحص المقدمة + الفوتر + الكروت (بيتنفّذ بعد النزول لآخر الصفحة)
+JS_STRUCT = """() => {
+  const T = el => el ? (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim() : '';
+  const R = el => { const r = el.getBoundingClientRect(); return {x: r.x, y: r.y, w: r.width, h: r.height, top: r.top, bottom: r.bottom, left: r.left, right: r.right}; };
+  const vis = el => !!el && el.getBoundingClientRect().height > 0 && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none';
+
+  // ---- المقدمة ----
+  const h1 = document.querySelector('h1');
+  const norm = s => (s || '').replace(/[\\u064B-\\u065F\\u0670]/g, '').replace(/[\\u0623\\u0625\\u0622\\u0671]/g, '\\u0627');
+  const ctaAll = Array.from(document.querySelectorAll('a,button')).filter(e => {
+    const t = norm(T(e));
+    return t.indexOf(norm('القرءان الكريم')) > -1 || t.indexOf(norm('القرآن الكريم')) > -1;
+  });
+  const cta = ctaAll.find(e => { const r = e.getBoundingClientRect(); return r.height > 0 && r.width > 0; }) || ctaAll[0];
+  const heroBox = document.querySelector('.mhero,.hero,#heroTitle,header');
+  let heroImg = null, heroBg = null;
+  const scope = heroBox || document;
+  const imgs = Array.from(document.querySelectorAll('img'));
+  for (const im of imgs) {
+    const r = im.getBoundingClientRect();
+    if (r.width > 60 && r.height > 40 && r.top < window.innerHeight * 1.5 && im.naturalWidth > 0) { heroImg = im; break; }
+  }
+  if (!heroImg) {
+    const cands = Array.from(document.querySelectorAll('.mhero,.hero,#heroTitle,header,body > div'));
+    for (const e of cands) {
+      const r = e.getBoundingClientRect();
+      if (r.height < 150) continue;
+      const bgi = getComputedStyle(e).backgroundImage || '';
+      const m = bgi.match(/url\(["']?([^"')]+)["']?\)/);
+      if (m) { heroBg = m[1]; break; }
+    }
+  }
+
+  // ---- الفوتر ----
+  const foot = document.querySelector('footer, .footer, [class*=footer]');
+  const ft = T(foot);
+  const footLinks = foot ? foot.querySelectorAll('a[href]').length : 0;
+  const counters = document.querySelector('.sami-counts,[class*=count],[id*=count]');
+  const footRect = foot ? R(foot) : null;
+
+  // ---- الكروت ----
+  const grids = Array.from(document.querySelectorAll('.tiles,[class*=grid],[class*=cards]'))
+      .filter(g => g.children.length >= 4 && vis(g));
+  let cards = [], overlaps = [], outside = [], cols = 0, rows = 0, gname = '';
+  if (grids.length) {
+    const g = grids[0];
+    gname = (g.className || '').toString().slice(0, 40);
+    const gr = g.getBoundingClientRect();
+    const kids = Array.from(g.children).filter(k => vis(k));
+    cards = kids.map(k => R(k));
+    for (let i = 0; i < cards.length; i++) {
+      const a = cards[i];
+      if (a.left < gr.left - 2 || a.right > gr.right + 2 || a.bottom > gr.bottom + 2 || a.top < gr.top - 2) {
+        outside.push({ i: i, card: a, grid: R(g) });
+      }
+      for (let j = i + 1; j < cards.length; j++) {
+        const b = cards[j];
+        const ix = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+        const iy = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        if (ix * iy > 4) overlaps.push({ i: i, j: j, area: Math.round(ix * iy) });
+      }
+    }
+    const lefts = {}, tops = {};
+    cards.forEach(c => { lefts[Math.round(c.left)] = 1; tops[Math.round(c.top)] = 1; });
+    cols = Object.keys(lefts).length;
+    rows = Object.keys(tops).length;
+  }
+
+  return {
+    h1: T(h1), h1vis: vis(h1),
+    cta: cta ? T(cta).slice(0, 60) : null, ctavis: cta ? vis(cta) : false,
+    heroImg: heroImg ? { src: heroImg.getAttribute('src'), nw: heroImg.naturalWidth, h: Math.round(heroImg.getBoundingClientRect().height) } : null,
+    heroBg: heroBg,
+    footer: ft.slice(0, 200), footerVis: foot ? vis(foot) : false, footLinks: footLinks,
+    counters: !!counters, countersVis: counters ? vis(counters) : false, footRect: footRect,
+    cards: cards.length, overlaps: overlaps.slice(0, 5), outside: outside.slice(0, 5),
+    cols: cols, rows: rows, grid: gname, gridW: grids.length ? Math.round(grids[0].getBoundingClientRect().width) : 0
+  };
+}"""
+
+
+BASE_URL = 'http://127.0.0.1:8080'
+
+
+def check_struct(path, w, d):
+    """يرجّع ليستة مشاكل من فحص المقدمة/الفوتر/الكروت."""
+    p = []
+    # ١) المقدمة — على الرئيسية بس
+    if path in ("/", ""):
+        if not d["h1vis"] or not d["h1"]:
+            p.append("المقدمة: العنوان مش ظاهر")
+        if not d["cta"] or not d["ctavis"]:
+            p.append("المقدمة: نص زر «القرءان الكريم» مش ظاهر")
+        elif "القر" not in d["cta"]:
+            p.append(f"المقدمة: نص الزر مختلف: {d['cta'][:40]}")
+        if d["heroImg"]:
+            if not d["heroImg"]["nw"]:
+                p.append(f"المقدمة: الصورة مش محمّلة ({d['heroImg']['src']})")
+        elif d.get("heroBg"):
+            u = urljoin(BASE_URL, d["heroBg"])
+            try:
+                with urllib.request.urlopen(u, timeout=15) as r:
+                    if r.status != 200 or not r.read(64):
+                        p.append(f"المقدمة: خلفية المقدمة مش محمّلة ({u})")
+            except Exception as e:
+                p.append(f"المقدمة: خلفية المقدمة مش متاحة ({u}) — {str(e)[:60]}")
+        else:
+            p.append("المقدمة: مفيش صورة")
+    # ٢) الفوتر — الرئيسية: كامل. باقي الصفحات: لازم يكون ظاهر بمحتوى.
+    if not d["footerVis"]:
+        p.append("الفوتر مش ظاهر")
+    elif path not in ("/", ""):
+        if len(d["footer"]) < 20:
+            p.append("الفوتر فاضي")
+    else:
+        if "صدقة جارية" not in d["footer"]:
+            p.append("الفوتر: «صدقة جارية» مش موجود")
+        if "٢٠٢٦" not in d["footer"] or "سامي صالح" not in d["footer"]:
+            p.append("الفوتر: «© ٢٠٢٦ سامي صالح» مش موجود")
+        if d["footLinks"] < 2:
+            p.append(f"الفوتر: لينكات قليلة ({d['footLinks']})")
+        if not d["counters"] or not d["countersVis"]:
+            p.append("الفوتر: العدادات مش ظاهرة")
+    # ٣+٤) الكروت
+    if path in ("/", ""):
+        if d["cards"] < 4:
+            p.append(f"الكروت: عدد قليل ({d['cards']})")
+        if d["overlaps"]:
+            o = d["overlaps"][0]
+            p.append(f"تراكب كروت: {len(d['overlaps'])} تقاطع (أولها {o['i']}/{o['j']} بمساحة {o['area']}px²)")
+        if d["outside"]:
+            p.append(f"كارت خارج حد الأب: {len(d['outside'])}")
+        if w == 1366:
+            if d["cols"] < 2:
+                p.append(f"شبكة ١٣٦٦: عمود واحد بس (cols={d['cols']})")
+            if d["rows"] < 2:
+                p.append(f"شبكة ١٣٦٦: صف واحد بس (rows={d['rows']})")
+    return p
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://127.0.0.1:8080")
     ap.add_argument("--out", default="render-artifacts")
+    ap.add_argument("--engine", default="chromium", choices=["firefox", "chromium"])
     ap.add_argument("paths", nargs="*")
     args = ap.parse_args()
 
@@ -66,13 +210,15 @@ def main() -> int:
         print("::error::Playwright مش متاح — البيئة مش قادرة تفحص")
         return 1
 
+    global BASE_URL
+    BASE_URL = args.base.rstrip('/')
     paths = args.paths or SAMPLE
     os.makedirs(args.out, exist_ok=True)
     bad = 0
     checked = 0
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = getattr(pw, args.engine).launch()
         for path in paths:
             url = args.base.rstrip("/") + "/" + path.lstrip("/")
             for (w, h) in WIDTHS:
@@ -87,8 +233,7 @@ def main() -> int:
                     t = m.text or ""
                     noise = ("Failed to load", "downloadable font", "NS_ERROR",
                              "NetworkError", "net::", "ERR_", "the server responded with a status of",
-                             "Content-Security-Policy", "Content Security Policy",
-                             "upgrade-insecure-requests", "Mixed Content")
+                             "Content-Security-Policy")
                     if any(n in t for n in noise):
                         return
                     bucket.append("console:" + t[:120])
@@ -98,12 +243,12 @@ def main() -> int:
                 tag = f"{path} @{w}"
                 try:
                     page.goto(f"{url}?cb={os.getpid()}-{w}", wait_until="load", timeout=45000)
-                    try:
-                        page.wait_for_load_state("networkidle", timeout=8000)
-                    except Exception:
-                        pass
-                    page.wait_for_timeout(1800)
+                    page.wait_for_timeout(1200)
                     d = page.evaluate(JS)
+                    # النزول لآخر الصفحة قبل فحص الفوتر
+                    page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_timeout(700)
+                    st = page.evaluate(JS_STRUCT)
                 except Exception as e:
                     print(f"FAIL {tag}: {str(e)[:110]}")
                     bad += 1
@@ -119,14 +264,15 @@ def main() -> int:
                 problems = []
                 if d["sh"] < MIN_HEIGHT:
                     problems.append(f"صفحة قصيرة sh={d['sh']}")
-                if d["vis"] == 0 and d.get("txt", 0) < 200:
-                    problems.append(f"مفيش عناصر ظاهرة (نص={d.get('txt',0)})")
+                if d["vis"] == 0:
+                    problems.append("مفيش عناصر ظاهرة")
                 if not d["hero"]:
                     problems.append("مفيش عنوان")
                 if d["sw"] > d["iw"] + 1:
                     problems.append(f"سحب أفقي sw={d['sw']} > iw={d['iw']}")
                 if errors:
                     problems.append(f"{len(errors)} خطأ كونسول: {errors[0]}")
+                problems += check_struct(path, w, st)
 
                 if problems:
                     bad += 1
@@ -138,7 +284,7 @@ def main() -> int:
                     except Exception:
                         pass
                 else:
-                    print(f"ok   {tag} sh={d['sh']} vis={d['vis']} sw={d['sw']}/{d['iw']}")
+                    print(f"ok   {tag} sh={d['sh']} vis={d['vis']} cards={st['cards']} cols={st['cols']} rows={st['rows']}")
                 page.close()
         browser.close()
 
