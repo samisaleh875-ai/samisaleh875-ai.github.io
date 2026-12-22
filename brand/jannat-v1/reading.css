@@ -317,3 +317,11 @@ html[data-jn-dark="1"] .foot, html[data-jn-theme="dark"] .foot{background:var(--
 .bis, .basmala, .quran-page, #mushaf, #quranText, #ayaText{
   font-family:'KGFQ Hafs','KFGQPC Hafs','KFGQPC Uthmanic Script HAFS','Amiri Quran','Amiri','Traditional Arabic',serif!important;
 }
+
+/* ---------- ١٢) تقييد لوحة الألوان (palette.js) على صفحات القراءة ----------
+   palette.js بيكتب --jn-bg/--jn-ink inline بـ!important وبيحطّ
+   html[data-jqt] body{background-color:...!important}. القواعد دي أعلى تخصيصًا
+   فبتخلّي ثيم القراءة هو الظاهر، من غير ما نشيل اللوحة نفسها من الهيدر. */
+html[data-rd="1"] body{background-color:var(--rd-bg)!important;color:var(--rd-ink)!important}
+html[data-rd="1"] .wrap{background-color:transparent!important}
+html[data-rd="1"] .card,html[data-rd="1"] section.card{background:var(--rd-page)!important}
