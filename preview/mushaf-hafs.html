@@ -37,6 +37,7 @@ nav.bar{flex:0 0 auto;padding:7px 10px 4px;display:flex;flex-direction:column;ga
 .row{display:flex;align-items:center;gap:8px;justify-content:center}
 button,select{font:inherit;font-size:13.5px;border-radius:10px;border:1px solid #0f8b8d44;background:#fff;color:#0b6b6d;padding:8px 11px}
 button:active{background:#e6f6f6}
+.an2{display:inline-block;min-width:1.5em;padding:0 .12em;margin:0 .06em;border:1px solid #0f8b8d99;border-radius:999px;font-size:.58em;line-height:1.5em;text-align:center;color:#0b6b6d;vertical-align:middle}
 .pager{font-size:13px;color:#3c5f5e;min-width:96px;text-align:center;direction:ltr}
 select{max-width:47vw;text-overflow:ellipsis}
 footer.src{flex:0 0 auto;padding:2px 14px 6px;font-size:10.5px;line-height:1.6;color:var(--muted);text-align:center}
@@ -66,7 +67,7 @@ footer.src b{color:#3c5f5e;font-weight:600}
   </div>
   <div class="row">
     <select id="surah" aria-label="اختيار السورة"></select>
-    <select id="riwayah" aria-label="اختيار الرواية"><option value="mushaf-hafs.html" selected>حفص عن عاصم</option><option value="mushaf-warsh.html">ورش عن نافع</option><option value="mushaf-qalun.html">قالون عن نافع</option></select>
+    <select id="riwayah" aria-label="اختيار الرواية"><option value="mushaf-hafs.html" selected>حفص عن عاصم</option><option value="mushaf-warsh.html">ورش عن نافع</option><option value="mushaf-qalun.html">قالون عن نافع</option><option value="mushaf-shubah.html">شعبة عن عاصم</option><option value="mushaf-susi.html">السوسي عن أبي عمرو</option><option value="mushaf-duri.html">الدوري عن أبي عمرو</option></select>
     <button id="info" aria-label="المصدر والترخيص">؟</button>
   </div>
 </nav>
@@ -190463,6 +190464,7 @@ const D = JSON.parse(document.getElementById('mushaf-data').textContent);
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const toAr = n => String(n).split('').map(c => AR[+c]).join('');
 const words = D.words, lineStarts = D.line_starts, pageStarts = D.page_starts, ayahStarts = D.ayah_starts;
+const AYAH_CSS = false;
 const surahOf = [];
 D.surahs.forEach(s => { for (let i = 0; i < s.ayah_count; i++) surahOf[s.first_ayah + i] = s.number; });
 const ayahEnd = new Map();
@@ -190506,7 +190508,8 @@ function renderPage(p){
       if (markBefore.has(w)) html += '<span class="mk">'+markBefore.get(w).join('')+'</span>';
       html += '<span class="wd">'+words[w]+'</span>';
       if (markAfter.has(w)) html += '<span class="mk">'+markAfter.get(w).join('')+'</span>';
-      if (ayahEnd.has(w)) html += '<span class="an">\u06DD'+toAr(ayahEnd.get(w))+'</span>';
+      if (ayahEnd.has(w)) html += AYAH_CSS ? ('<span class="an2">'+toAr(ayahEnd.get(w))+'</span>')
+                                          : ('<span class="an">\u06DD'+toAr(ayahEnd.get(w))+'</span>');
       html += ' ';
     }
     out.push('<div class="ln">'+html+'</div>');
