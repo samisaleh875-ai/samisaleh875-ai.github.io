@@ -1,4 +1,4 @@
-/* شريط شبكة سامي — مكوّن واحد يُضاف إلى المواقع الأربعة بنفس الترتيب ونفس الأيقونات.
+/* شريط شبكة المعرفة — مكوّن واحد يُضاف إلى المواقع الأربعة بنفس الترتيب ونفس الأيقونات.
    الاستخدام في أي صفحة:
      <script src="/preview/network-bar.js" defer></script>
      <sami-net-bar></sami-net-bar>
@@ -116,7 +116,7 @@
     bar.innerHTML =
       '<div class="in">' +
         '<div class="lead"><span class="mark" aria-hidden="true">' + MARK + '</span>' +
-          '<span><b>شبكة سامي</b><small>أربعة أبواب من مشروع واحد</small></span>' +
+          '<span><b>شبكة المعرفة</b><small>أربعة أبواب من مشروع واحد</small></span>' +
         '</div>' +
         '<ul class="items">' + items + '</ul>' +
       '</div>';
