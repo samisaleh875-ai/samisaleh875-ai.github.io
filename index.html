@@ -173,6 +173,11 @@ body.light .pt-city{color:#12241f}
 .tile.hot{border-width:2px;background-image:linear-gradient(180deg,#001b36 0%,#07305a 100%),linear-gradient(155deg,#fff6d8 0%,#f0d194 24%,#c9a24e 52%,#f7e3b0 82%,#e8c983 100%);box-shadow:0 0 0 1px rgba(255,240,190,.45),0 0 22px rgba(255,220,140,.55),0 0 44px rgba(255,210,120,.30),0 12px 30px rgba(0,0,0,.45)}
 .tile.hot .ic{color:#f8e3a8}
 .tile.hot .ic svg{width:48px;height:48px}
+.tile.card{padding:0;min-height:0;gap:0;overflow:hidden;background-image:none;background:#04203a;border:0;border-radius:14px;box-shadow:0 9px 24px rgba(0,0,0,.42)}
+.tile.card:hover,.tile.card:focus-visible{background-image:none;background:#04203a;box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 16px rgba(236,205,128,.35)}
+.tile.card img.ic{display:block;width:100%;height:auto;max-width:100%;border-radius:14px}
+.tile.card .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* ===== شريط الإحصاءات ===== */
 .stats{display:flex;align-items:stretch;justify-content:space-between;gap:0;margin:18px 0 18px;padding:11px 20px;border:1px solid transparent;border-radius:999px;background-image:linear-gradient(180deg,#0a2038 0%,#061a2f 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 30%,#8a6626 56%,#f4e0a8 100%);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 10px 26px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.07)}
 .stats .it{display:flex;align-items:center;gap:10px;flex:1;justify-content:center;padding:4px 10px;min-width:0}
@@ -816,16 +821,16 @@ body.light .sami-counts{color:#4d6a8a}
         <div class="pt-done" id="pDone"></div>
       </aside>
 <nav class="tiles" aria-label="أقسام الموسوعة">
-    <a class="tile" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span></a>
-    <a class="tile" href="/adhkar/" aria-label="الأذكار"><img class="ic" src="/cards-img/adhkar.webp" width="120" height="134" loading="lazy" decoding="async" alt="الأذكار"><span class="sr">الأذكاروالرقية</span></a>
-    <a class="tile" href="/quran/" aria-label="القرآن الكريم"><img class="ic" src="/cards-img/quran.webp" width="120" height="134" loading="lazy" decoding="async" alt="القرآن الكريم"><span class="sr">القرآن الكريموالتفسير</span></a>
-    <a class="tile" href="/hadith" aria-label="الحديث النبوي"><img class="ic" src="/cards-img/hadith.webp" width="120" height="134" loading="lazy" decoding="async" alt="الحديث النبوي"><span class="sr">الحديثالشريف</span></a>
-    <a class="tile" href="/seera/" aria-label="السيرة النبوية"><img class="ic" src="/cards-img/seera.webp" width="120" height="134" loading="lazy" decoding="async" alt="السيرة النبوية"><span class="sr">السيرةوالتاريخ</span></a>
-    <a class="tile" href="/ulama/" aria-label="موسوعة العلماء"><img class="ic" src="/cards-img/ulama.webp" width="120" height="134" loading="lazy" decoding="async" alt="موسوعة العلماء"><span class="sr">موسوعةالعلماء</span></a>
-    <a class="tile" href="/maktaba/" aria-label="المكتبة الإسلامية"><img class="ic" src="/cards-img/maktaba.webp" width="120" height="134" loading="lazy" decoding="async" alt="المكتبة الإسلامية"><span class="sr">المكتبةالإسلامية</span></a>
-    <a class="tile" href="/kids" aria-label="ركن الأطفال"><img class="ic" src="/cards-img/kids.webp" width="120" height="134" loading="lazy" decoding="async" alt="ركن الأطفال"><span class="sr">ركنالأطفال</span></a>
-    <a class="tile" href="/cards/#radio" aria-label="إذاعة القرآن"><img class="ic" src="/cards-img/radio.webp" width="120" height="134" loading="lazy" decoding="async" alt="إذاعة القرآن"><span class="sr">الإذاعةالإسلامية</span></a>
-    <a class="tile" href="/muraja3a/" aria-label="التسميع الصوتي"><img class="ic" src="/cards-img/tasmi3.webp" width="120" height="134" loading="lazy" decoding="async" alt="التسميع الصوتي"><span class="sr">التسميعوالتلاوات</span></a>
+    <a class="tile card" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span></a>
+    <a class="tile card" href="/adhkar/" aria-label="الأذكار"><img class="ic" src="/cards-img/adhkar.webp" width="120" height="134" loading="lazy" decoding="async" alt="الأذكار"><span class="sr">الأذكاروالرقية</span></a>
+    <a class="tile card" href="/quran/" aria-label="القرآن الكريم"><img class="ic" src="/cards-img/quran.webp" width="120" height="134" loading="lazy" decoding="async" alt="القرآن الكريم"><span class="sr">القرآن الكريموالتفسير</span></a>
+    <a class="tile card" href="/hadith" aria-label="الحديث النبوي"><img class="ic" src="/cards-img/hadith.webp" width="120" height="134" loading="lazy" decoding="async" alt="الحديث النبوي"><span class="sr">الحديثالشريف</span></a>
+    <a class="tile card" href="/seera/" aria-label="السيرة النبوية"><img class="ic" src="/cards-img/seera.webp" width="120" height="134" loading="lazy" decoding="async" alt="السيرة النبوية"><span class="sr">السيرةوالتاريخ</span></a>
+    <a class="tile card" href="/ulama/" aria-label="موسوعة العلماء"><img class="ic" src="/cards-img/ulama.webp" width="120" height="134" loading="lazy" decoding="async" alt="موسوعة العلماء"><span class="sr">موسوعةالعلماء</span></a>
+    <a class="tile card" href="/maktaba/" aria-label="المكتبة الإسلامية"><img class="ic" src="/cards-img/maktaba.webp" width="120" height="134" loading="lazy" decoding="async" alt="المكتبة الإسلامية"><span class="sr">المكتبةالإسلامية</span></a>
+    <a class="tile card" href="/kids" aria-label="ركن الأطفال"><img class="ic" src="/cards-img/kids.webp" width="120" height="134" loading="lazy" decoding="async" alt="ركن الأطفال"><span class="sr">ركنالأطفال</span></a>
+    <a class="tile card" href="/cards/#radio" aria-label="إذاعة القرآن"><img class="ic" src="/cards-img/radio.webp" width="120" height="134" loading="lazy" decoding="async" alt="إذاعة القرآن"><span class="sr">الإذاعةالإسلامية</span></a>
+    <a class="tile card" href="/muraja3a/" aria-label="التسميع الصوتي"><img class="ic" src="/cards-img/tasmi3.webp" width="120" height="134" loading="lazy" decoding="async" alt="التسميع الصوتي"><span class="sr">التسميعوالتلاوات</span></a>
     <a class="tile" href="/ulum/"><span class="ic"><svg><use href="#i-star8"/></svg></span><span class="lb">العلوم<br>الشرعية</span></a>
     <a class="tile" href="/fatawa/"><span class="ic"><svg><use href="#i-gear"/></svg></span><span class="lb">الفتاوى<br>والإرشادات</span></a>
     <a class="tile" href="/tadabbur/"><span class="ic"><svg><use href="#i-leaf"/></svg></span><span class="lb">مقالات<br>وخواطر</span></a>
