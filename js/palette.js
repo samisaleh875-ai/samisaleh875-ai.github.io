@@ -22,7 +22,7 @@
   };
   var NAMES = {bronze:'برونزي',gold:'ذهبي',emerald:'زمردي',sky:'سماوي',sand:'رملي',olive:'زيتوني',rose:'وردي',amber:'كهرماني',turquoise:'فيروزي',navy:'كحلي',violet:'بنفسجي',charcoal:'فحمي',night:'أسود'};
   var ORDER = ['bg','card','ink','muted','accent','accent2'];
-  var VAR = {bg:['--jn-bg','--bg','--jq-paper','--t-bg1'],card:['--jn-card','--card','--jq-card','--t-card'],
+  var VAR = {bg:['--jn-bg','--bg','--jq-paper','--t-bg1','--panel2'],card:['--jn-card','--card','--jq-card','--t-card','--panel'],
              ink:['--jn-ink','--ink','--jq-ink','--t-ink'],muted:['--jn-muted','--muted','--jq-muted','--t-muted'],
              accent:['--jn-gold','--brand','--link','--jq-gold','--t-accent','--t-accent2'],accent2:['--jn-gold2','--brand2','--t-accent2']};
 
