@@ -372,3 +372,7 @@ html[data-rd="1"]:not([data-jn-dark="1"]) .foot{background:var(--rd-page)!import
 html[data-rd="1"]:not([data-jn-dark="1"]) .foot p,
 html[data-rd="1"]:not([data-jn-dark="1"]) .foot a,
 html[data-rd="1"]:not([data-jn-dark="1"]) .foot div{color:var(--rd-ink)!important}
+
+html[data-rd="1"]:not([data-jn-dark="1"]) .aya,
+html[data-rd="1"]:not([data-jn-dark="1"]) .ayah,
+html[data-rd="1"]:not([data-jn-dark="1"]) .qtext{color:var(--rd-ink)!important}
