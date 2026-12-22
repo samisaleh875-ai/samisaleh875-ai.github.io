@@ -52,7 +52,7 @@
         + 'html[data-jn-dark="1"] .src,html[data-jn-dark="1"] .crumb,html[data-jn-dark="1"] .muted,html[data-jn-dark="1"] small{color:' + p[4] + '!important}'
         + 'html[data-jn-dark="1"] table,html[data-jn-dark="1"] tr,html[data-jn-dark="1"] td{border-color:' + p[5] + '!important}'
         + 'html[data-jn-dark="1"] input,html[data-jn-dark="1"] select{background:' + p[2] + '!important;color:' + p[3] + '!important;border-color:' + p[5] + '!important}'
-        + 'html[data-jn-dark="1"] a.btn,html[data-jn-dark="1"] .btn,html[data-jn-dark="1"] button,html[data-jn-dark="1"] a.dl,html[data-jn-dark="1"] .links a{background:#1D4B3B!important;color:#F0DDA8!important;border:1px solid #C8A24A!important}'
+        + 'html[data-jn-dark="1"] a.btn,html[data-jn-dark="1"] .btn,html[data-jn-dark="1"] button,html[data-jn-dark="1"] a.dl,html[data-jn-dark="1"] .links a{background:#1b3a5c!important;color:#F0DDA8!important;border:1px solid #C8A24A!important}'
         + 'html[data-jn-dark="1"] header,html[data-jn-dark="1"] .top{background:linear-gradient(180deg,#12241E,#0B1713)!important;border-bottom-color:#C8A24A!important}';
       var s = document.createElement('style');
       s.id = 'jn-dark-css';

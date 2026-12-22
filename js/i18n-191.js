@@ -107,24 +107,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         de: "In allen Sprachen"
       },
       tileLib: {
-        ar: "مكتبة مرئية",
-        en: "Video library",
-        fr: "Vidéothèque",
-        ur: "ویڈیو لائبریری",
-        id: "Perpustakaan video",
-        tr: "Video kütüphanesi",
-        es: "Biblioteca de vídeo",
-        de: "Videobibliothek"
+        ar: "مكتبة الكتب",        en: "Book library",        fr: "Bibliothèque de livres",        ur: "کتب خانہ",        id: "Perpustakaan buku",        tr: "Kitap kütüphanesi",        es: "Biblioteca de libros",        de: "Bücherbibliothek"
       },
       tileLibS: {
-        ar: "محاضرات ودروس",
-        en: "Lectures & lessons",
-        fr: "Conférences et leçons",
-        ur: "لیکچرز اور اسباق",
-        id: "Ceramah & pelajaran",
-        tr: "Dersler ve sohbetler",
-        es: "Conferencias y lecciones",
-        de: "Vorträge & Lektionen"
+        ar: "كتب إسلامية كاملة للتحميل",        en: "Complete Islamic books",        fr: "Livres islamiques complets",        ur: "مکمل اسلامی کتب",        id: "Buku Islam lengkap",        tr: "Tam İslami kitaplar",        es: "Libros islámicos completos",        de: "Vollständige islamische Bücher"
       },
       tileRadio: {
         ar: "إذاعة القرآن",

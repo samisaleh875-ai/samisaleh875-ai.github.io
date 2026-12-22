@@ -6,7 +6,7 @@
 #dm_t{color:var(--t-ink)!important;opacity:1!important}
 
 /* ٢) أزرار الهيرو */
-#jqHeroTaf,#jqHeroOpen,#jqHeroTaf *,#jqHeroOpen *{background-color:#0c3a2e!important;color:#fff!important;opacity:1!important}
+#jqHeroTaf,#jqHeroOpen,#jqHeroTaf *,#jqHeroOpen *{background-color:#0b2035!important;color:#fff!important;opacity:1!important}
 
 /* ٣) التواريخ */
 #gnow,#hjnow{opacity:1!important;color:var(--t-muted)!important}
@@ -44,7 +44,7 @@
 /* ٩) دفعة تانية */
 .shx{background-color:var(--t-card)!important}
 section.jn-ayah .jn-ayah-more,.jn-ayah .jn-ayah-more{background:#f6e7bd!important;color:#3a2a06!important;-webkit-text-fill-color:#3a2a06!important;opacity:1!important}
-#jqHero div.acts button#jqHeroOpen,#jqHero div.acts button#jqHeroTaf{background-color:#0c3a2e!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#jqHero div.acts button#jqHeroOpen,#jqHero div.acts button#jqHeroTaf{background-color:#0b2035!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 #jqHero .k,#jqHero #jqHeroS,#jqHero #jqHeroS *{color:#1a1206!important;-webkit-text-fill-color:#1a1206!important;text-shadow:none!important;opacity:1!important}
 .shelf-h a,.shelf-h a *{color:#6d5226!important;-webkit-text-fill-color:#6d5226!important}
 
