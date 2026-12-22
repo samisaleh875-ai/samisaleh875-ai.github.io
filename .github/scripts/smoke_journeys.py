@@ -205,7 +205,7 @@ def main():
 
     rec = Recorder()
     with sync_playwright() as pw:
-        browser = pw.firefox.launch()
+        browser = pw.chromium.launch()
         for (w, h) in widths:
             print(f"--- عرض {w} ---")
             journey_surah(browser, args.base, w, h, rec)

@@ -42,6 +42,10 @@ for base, _dirs, files in os.walk(ROOT):
                 d = d.strip()
                 if not d:
                     continue
+                # توجيهات مابتفهمش قيمة — لو زوّدنا لها أصل محلي المتصفح يرفضها
+                if d.split()[0].lower() in ("upgrade-insecure-requests", "block-all-mixed-content"):
+                    parts.append(d)
+                    continue
                 if LOCAL not in d:
                     d = d + " " + LOCAL
                 parts.append(d)
