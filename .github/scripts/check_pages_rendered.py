@@ -219,7 +219,23 @@ def main() -> int:
 
     with sync_playwright() as pw:
         browser = getattr(pw, args.engine).launch()
+        def _is_redirect(pth):
+            """صفحة تحويل (meta refresh / location.replace) مالهاش محتوى أصلاً — مش عيب إن مفيش فوتر.
+            الصفحة اللي بتحوّل لها موجودة في العيّنة وبتتفحص بنفسها."""
+            local = os.path.join("_site", pth.lstrip("/"))
+            if pth.endswith("/"):
+                local = os.path.join(local, "index.html")
+            try:
+                with open(local, encoding="utf-8", errors="ignore") as fh:
+                    head = fh.read(1500).lower()
+            except Exception:
+                return False
+            return ('http-equiv="refresh"' in head) or ("location.replace(" in head) or ("location.href=" in head)
+
         for path in paths:
+            if _is_redirect(path):
+                print(f"skip {path}: صفحة تحويل")
+                continue
             url = args.base.rstrip("/") + "/" + path.lstrip("/")
             for (w, h) in WIDTHS:
                 checked += 1
