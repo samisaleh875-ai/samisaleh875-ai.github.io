@@ -314,7 +314,10 @@ html[data-jn-dark="1"] .foot, html[data-jn-theme="dark"] .foot{background:var(--
 
 /* ---------- ١١) استثناء نص القرءان: خط المصحف لا يُلمس ---------- */
 [data-quran], .quran, .quran-text, .mushaf, .ayah, .aya, .ay, .qtext, .q-txt, .jq-aya, .jn-aya,
-.bis, .basmala, .quran-page, #mushaf, #quranText, #ayaText{
+.bis, .basmala, .quran-page, #mushaf, #quranText, #ayaText,
+/* نصوص الآيات والأحاديث والأذكار: خط عربي كامل الحركات — خط Cairo بيطلّع مربعات
+   مكان علامات الوقف والتحزيب (ۭ ۖ ۟). متشيلهاش. */
+.qf, .ex, .zt, .zr, .du_i{
   font-family:'KGFQ Hafs','KFGQPC Hafs','KFGQPC Uthmanic Script HAFS','Amiri Quran','Amiri','Traditional Arabic',serif!important;
 }
 
