@@ -29,9 +29,7 @@ POLICY = (
 )
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">' % POLICY
 
-# صفحات مؤجلة (تحت التحقيق): بوابة العرض بتقول «الفوتر مش ظاهر» عليها.
 # الفوتر مش فاضي — فيه محتوى؛ السبب الحقيقي لسه مش متحدد. الاستثناء ده مؤقت.
-SKIP = {"lib.html", "tafsir.html", "adhkar.html"}
 
 changed = 0
 skipped = 0
@@ -48,16 +46,14 @@ for base, _dirs, files in os.walk(ROOT):
         if "Content-Security-Policy" in src:
             skipped += 1
             continue
-        if name in SKIP:
             skipped += 1
             continue
-        head = src.find("<head")
-        if head < 0:
+        # آخر <head> مش أوله: صفحات التحويل بتحط meta refresh في أول ١٥٠٠ حرف،
+        # وبوابة العرض بتقرا من هناك عشان تعرف إنها صفحة تحويل. الحقن في الأول بيزحزحها برّه النافذة.
+        close = src.lower().find("</head>")
+        if close < 0:
             continue
-        end = src.find(">", head)
-        if end < 0:
-            continue
-        new = src[: end + 1] + TAG + src[end + 1 :]
+        new = src[:close] + TAG + src[close:]
         try:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(new)
