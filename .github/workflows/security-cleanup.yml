@@ -1,0 +1,28 @@
+name: security-cleanup
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: remove internal files from the public tree
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q --ignore-unmatch preview tools .github/scripts/__pycache__
+          git rm -q --ignore-unmatch DEFERRED.md ROLLBACK.md AI-BRIDGE.md OFFLINE.md
+          git status --short
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -q -m "security: remove internal files from the public tree (preview, tools, internal notes)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            echo "push retry $i"; sleep 10
+          done
+          exit 1
