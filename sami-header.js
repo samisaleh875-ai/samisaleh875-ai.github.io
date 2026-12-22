@@ -19,7 +19,7 @@
 
   var CSS = ''
     + '.sh-tools{display:inline-flex;flex-direction:row;align-items:center;gap:8px;direction:rtl;flex:0 0 auto;margin:0 0 0 6px;padding:0;list-style:none}'
-    + '.sh-tools>*{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;'
+    + '.sh-tools>*{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;'
     + 'border-radius:12px!important;border:1px solid rgba(255,255,255,.42)!important;background:rgba(255,255,255,.16)!important;color:#fff!important;padding:0!important;margin:0!important;cursor:pointer!important;'
     + 'box-shadow:none!important;text-decoration:none!important;line-height:1!important}'
     + '.sh-tools>*:hover,.sh-tools>*:focus-visible{background:rgba(255,255,255,.3)!important}'
@@ -28,10 +28,11 @@
     + '.sh-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex:0 0 auto!important}'
     + '.sh-brand img{width:40px!important;height:40px!important;min-width:40px!important;border-radius:10px!important;object-fit:cover!important;display:block!important;border:1px solid rgba(255,255,255,.5)!important;background:#fff!important}'
     + '.sh-brand b{font-size:21px!important;font-weight:800!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}'
-    + '@media(max-width:600px){.sh-brand b{font-size:17px!important}.sh-tools>*{width:44px!important;height:44px!important}}'
+    + '@media(max-width:600px){.sh-brand b{font-size:17px!important}.sh-tools>*{width:40px!important;height:40px!important}}'
     + '.sh-toast{position:fixed;z-index:2147483602;inset-inline-start:50%;transform:translateX(-50%);bottom:24px;background:#14202b;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;line-height:1.6;max-width:calc(100vw - 32px);box-shadow:0 8px 26px rgba(0,0,0,.35);direction:rtl;text-align:right}'
     + '.sh-toast[hidden]{display:none}'
-    + 'header.sh-sticky,header.site,header.topbar,.site-header{position:sticky!important;top:0!important;z-index:900!important}';
+    + 'header.sh-sticky,header.site,header.topbar,.site-header{position:sticky!important;top:0!important;z-index:900!important}'
+    + (SITE === 'jannat' ? '.topbar .bar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:64px!important}.topbar .nav,.topbar .tools,.topbar .brand{display:none!important}.topbar .sh-brand{margin-inline-end:auto!important}.topbar .sh-tools{margin-inline-start:auto!important}' : '');
   var st = document.createElement('style'); st.id = 'sami-header-css'; st.textContent = CSS;
   (document.head || document.documentElement).appendChild(st);
 
@@ -42,7 +43,7 @@
   };
 
   function pickHeader() {
-    var sels = ['header .wrap', 'header.site > .wrap', '.site-header .wrap', 'header.topbar .wrap', 'header .bar', 'header.site', '.site-header', 'header'];
+    var sels = ['header .bar', 'header .wrap', 'header.site > .wrap', '.site-header .wrap', 'header.topbar .wrap', 'header.site', '.site-header', 'header'];
     for (var i = 0; i < sels.length; i++) {
       var el = document.querySelector(sels[i]);
       if (el) return el;
@@ -65,6 +66,12 @@
     var t = document.createElement('b'); t.textContent = nm;
     b.appendChild(img); b.appendChild(t);
     if (old && old !== host) {
+      if (old.classList && old.classList.contains('brand') && SITE === 'jannat') {
+        old.style.display = 'none';
+        host.insertBefore(b, host.firstChild);
+        INFO.header = 'single-brand';
+        return b;
+      }
       if (old.classList && old.classList.contains('brand')) {
         old.insertBefore(b, old.firstChild);
         var inner = old.querySelector('img');
@@ -95,7 +102,8 @@
   function build() {
     var host = pickHeader();
     if (!host) { INFO.header = 'none'; return; }
-    host.classList.add('sh-sticky');
+    var stickyHeader = host.closest ? host.closest('header') : null;
+    (stickyHeader || host).classList.add('sh-sticky');
     ensureBrand(host);
 
     var tools = document.createElement('div');
