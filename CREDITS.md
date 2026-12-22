@@ -19,6 +19,19 @@
 | **`app/data/tafsir.json` — تفسير الجلالين** | ٦٢٣٦ مدخل آية بآية (التفسير المستخدم فعليًا في /tafsir/) | **مصدر:** Tanzil.net، المعرّف `ar.jalalayn`، «Last Update: December 1, 2010» مكتوبة جوه بيانات الملف. **نص شروط Tanzil الرسمي:** «The translations provided at this page are for non-commercial purposes only… Redistributing the following list in another website is not allowed, unless direct permission is granted by the Tanzil Project.» <https://tanzil.net/trans/> — اتقرأ ٢٢ ديسمبر ٢٠٢٦ | ذكر Tanzil والجلالين | ✅ **موثّق بشرط الاستخدام غير التجاري** — جَنَّة مجاني بلا إعلانات ولا بيع. لو بقى تجاري، التفسير يتشال أو يتطلب إذن |
 | ~~`app/data/taf/muyassar` و`app/data/taf/saadi`~~ | الميسر (١١٦ ملف) والسعدي (٥٠١ ملف) — ٤٢ ميجا | **اتشالوا ٢٢ ديسمبر ٢٠٢٦**: مش مستدعاة من أي صفحة ولا من `app.js`، ومصدرهم/ترخيصهم مش مثبت. قرار سامي: «متسيبش بيانات بلا مصدر» | — | ❌ **مش موجود** |
 
+## أساس الاستخدام لكل بند (٢٢ ديسمبر ٢٠٢٦)
+| البند | أساس الاستخدام |
+|---|---|
+| نص القرآن (تنزيل) | ترخيص صريح CC BY 3.0 |
+| تفسير الجلالين (`app/data/tafsir.json`) | ترخيص صريح من Tanzil — غير تجاري فقط |
+| التفسير الميسر (`tafsir/m/`) | منشور من جهته الرسمية — مجمع الملك فهد لطباعة المصحف الشريف |
+| تفسير السعدي (`tafsir/s/` + `tafsir-saadi/`) | ملك عام — المؤلف توفي ١٩٥٧، ومدة الحماية انتهت ٢٠٠٧ |
+| البخاري · مسلم · النووية · القدسية | The Unlicense — ملك عام (مستودع fawazahmed0/hadith-api) |
+| التلاوات (mp3quran) | سماح صريح مكتوب |
+| تلاوات آية بآية (Quran Foundation) | شروط مطوّري Quran Foundation — عرض داخل التطبيق |
+| خط KFGQPC Hafs | ترخيص المجمع، بدون تعديل |
+| فيديوهات YouTube | embed رسمي عبر youtube-nocookie |
+
 ## نص القرآن — إثبات المصدر (بالبصمة)
 
 | البند | التفاصيل |
