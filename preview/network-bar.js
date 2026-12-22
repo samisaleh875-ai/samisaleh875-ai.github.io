@@ -63,9 +63,9 @@
     ".it[aria-current=page]{background:var(--snb-hi);border-color:var(--snb-ring)}",
     ".it[aria-current=page] .ico{background:var(--snb-ring);color:var(--snb-bg);border-color:var(--snb-ring)}",
     ".sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
-    "@container (max-width:780px){.in{flex-direction:column;gap:9px}.lead{border-inline-end:0;padding-inline-end:0;padding-bottom:9px;border-bottom:1px solid var(--snb-line)}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.it{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;min-height:88px}.ico{width:34px;height:34px}.ico svg{width:19px;height:19px}.tx{width:100%}.tx b{font-size:.98rem;white-space:normal;line-height:1.3}.tx small{font-size:.74rem;white-space:normal;line-height:1.3}}",
+    "@container (max-width:1080px){.in{flex-direction:column;gap:9px}.lead{border-inline-end:0;padding-inline-end:0;padding-bottom:9px;border-bottom:1px solid var(--snb-line)}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.it{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;min-height:88px}.ico{width:34px;height:34px}.ico svg{width:19px;height:19px}.tx{width:100%}.tx b{font-size:.98rem;white-space:normal;line-height:1.3}.tx small{font-size:.74rem;white-space:normal;line-height:1.3}}",
     "@container (max-width:330px){.items{grid-template-columns:1fr}}",
-    "@media (max-width:780px){.in{flex-direction:column;gap:9px}.lead{border-inline-end:0;padding-inline-end:0;padding-bottom:9px;border-bottom:1px solid var(--snb-line)}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.it{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;min-height:88px}.ico{width:34px;height:34px}.ico svg{width:19px;height:19px}.tx{width:100%}.tx b{font-size:.98rem;white-space:normal;line-height:1.3}.tx small{font-size:.74rem;white-space:normal;line-height:1.3}}",
+    "@media (max-width:1080px){.in{flex-direction:column;gap:9px}.lead{border-inline-end:0;padding-inline-end:0;padding-bottom:9px;border-bottom:1px solid var(--snb-line)}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.it{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;min-height:88px}.ico{width:34px;height:34px}.ico svg{width:19px;height:19px}.tx{width:100%}.tx b{font-size:.98rem;white-space:normal;line-height:1.3}.tx small{font-size:.74rem;white-space:normal;line-height:1.3}}",
     "@media (prefers-reduced-motion:reduce){*{transition:none!important}}"
   ].join("");
 
@@ -132,6 +132,20 @@
 
   var Base = window.HTMLElement || function () {};
   var SamiNetBar = class extends Base {
+    static get observedAttributes() { return ["theme", "current"]; }
+    attributeChangedCallback(name, oldV, newV) {
+      if (!this.__built || oldV === newV) return;
+      if (name === "current") { this.__rebuild(); }
+      else { sync(this); }
+    }
+    __rebuild() {
+      var root = this.shadowRoot;
+      if (!root) return;
+      var old = root.querySelector(".bar");
+      if (old) old.remove();
+      this.__built = 0;
+      build(this);
+    }
     connectedCallback() {
       if (!this.__built) { this.__built = 1; build(this); }
       else { sync(this); }
