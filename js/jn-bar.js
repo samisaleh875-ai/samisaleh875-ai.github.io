@@ -5,6 +5,42 @@
   /* مفتاح جديد: أي إعداد قديم محفوظ على "ليلي" ما يغلبش الفاتح. الفاتح افتراضي. */
   var KEY = "jn_appearance";
   function getTheme() { try { return localStorage.getItem(KEY) === "dark" ? "dark" : "light"; } catch (e) { return "light"; } }
+  /* الوضع الليلي الحقيقي في الموقع = بالِتة theme.js: كلاس jn-theme-night + data-jqt="night".
+     الزرار القديم كان بيحطّ data-jn-theme وخلاص، ومكانش بيعمل حاجة على أي صفحة دافية (data-jn-warm). */
+  var LIGHTKEY = "jn_last_light";
+  function jnCurPalette() {
+    try { return document.documentElement.getAttribute("data-jqt") || ""; } catch (e) { return ""; }
+  }
+  function jnIsNight() {
+    var h = document.documentElement;
+    return jnCurPalette() === "night" || h.classList.contains("jn-theme-night");
+  }
+  function paintThemeBtn() {
+    var b = document.getElementById("jnThemeBtn");
+    if (!b) return;
+    var night = jnIsNight();
+    b.setAttribute("aria-label", night ? "الوضع النهاري" : "الوضع الليلي");
+    b.setAttribute("title", night ? "الوضع النهاري" : "الوضع الليلي");
+    b.innerHTML = night ? sun : moon;
+  }
+  function toggleNight() {
+    if (typeof window.jqSetTheme === "function") {
+      if (jnIsNight()) {
+        var last = "bronze";
+        try { last = localStorage.getItem(LIGHTKEY) || "bronze"; } catch (e) {}
+        if (last === "night") last = "bronze";
+        window.jqSetTheme(last);
+      } else {
+        var cur = jnCurPalette() || "bronze";
+        try { localStorage.setItem(LIGHTKEY, cur); } catch (e) {}
+        window.jqSetTheme("night");
+      }
+      paintThemeBtn();
+      return;
+    }
+    setTheme(getTheme() === "light" ? "dark" : "light");
+    paintThemeBtn();
+  }
   function setTheme(t) { try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); }
   function apply(t) {
     var h = document.documentElement;
@@ -168,10 +204,10 @@ var darkCss=''
     document.getElementById("jnBackBtn").addEventListener("click", function () {
       if (window.history && window.history.length > 1) window.history.back(); else location.href = "/";
     });
-    document.getElementById("jnThemeBtn").addEventListener("click", function () {
-      setTheme(getTheme() === "light" ? "dark" : "light");
-    });
+    document.getElementById("jnThemeBtn").addEventListener("click", toggleNight);
     apply(getTheme());
+    paintThemeBtn();
+    [300, 1200].forEach(function (ms) { setTimeout(paintThemeBtn, ms); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
   apply(getTheme());
