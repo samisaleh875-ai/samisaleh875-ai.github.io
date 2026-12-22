@@ -54,7 +54,11 @@ jobs:
             if [ "$res" != "success" ]; then echo "::warning::البوابة منعت النشر — $name: $res"; ok=false; fi
           done
           echo "gate_ok=$ok" >> "$GITHUB_OUTPUT"
-          if [ "$ok" != "true" ]; then echo "### البوابة منعت النشر — مفيش نشر في الدورة دي" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$ok" != "true" ]; then
+            echo "### ❌ البوابة منعت النشر — مفيش نشر في الدورة دي" >> "$GITHUB_STEP_SUMMARY"
+            echo "السبب مكتوب فوق في تحذيرات البوابة. النشر ما اشتغلش." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
   # بوابة العرض بتشتغل على كل push لـmain — البوابة اللي بتتخطى مش بوابة.
   render:

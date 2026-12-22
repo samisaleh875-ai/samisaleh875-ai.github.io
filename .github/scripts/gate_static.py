@@ -83,6 +83,10 @@ def main():
         n += 1
         raw = open(f, encoding="utf-8", errors="replace").read()
         r = rel(f)
+        # صفحة تحويل (redirect) مش صفحة محتوى — فحوص الثيم/النافبار/الرئيسية مش منطقية عليها.
+        # سبب الاستثناء: صفحة تحويل ناقصة ثيم أوقفت النشر بالكامل (٢٢ ديسمبر).
+        if re.search(r'http-equiv\s*=\s*["\']refresh["\']', raw, re.I) or re.search(r'location\.(replace|href)\s*=', raw):
+            continue
         # 1) الثيم
         if r not in ALLOW_NO_THEME:
             if 'data-jn-dark' not in raw and 'data-jn-theme' not in raw:
