@@ -266,6 +266,13 @@ var darkCss=''
    ومفيش إعادة تحميل عند أول زيارة (لما ما كانش فيه controller أصلاً). */
 (function () {
   if (!("serviceWorker" in navigator)) return;
+  /* تسجيل موحّد: أي صفحة بتحمّل jn-bar.js بتسجّل العامل بنفسها،
+     فمش لازم الزائر يبدأ من الرئيسية عشان يشتغل عنده أوفلاين. */
+  try {
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      .then(function (r) { try { r.update(); } catch (e) {} })
+      .catch(function () {});
+  } catch (e) {}
   var sawController = !!navigator.serviceWorker.controller;
   var done = false;
   function reloadOnce() {
