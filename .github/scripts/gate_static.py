@@ -22,6 +22,11 @@ ALLOW_NO_THEME = {
     "index.html": "الرئيسية — بالِتة دافية متعمدة، مش بتاخد طبقة الثيم",
     "google3ad5c865b30be6b6.html": "ملف تحقق جوجل — مش صفحة HTML كاملة",
 }
+# صفحات مستقلة بتتعرض جوه تطبيق/معاينة — مش صفحة موقع كاملة.
+# سبب مكتوب إجباري، والفحص الباقي (اللينكات) بيفضل شغال عليها.
+ALLOW_STANDALONE = {
+    "preview-prayer/index.html": "لوحة معاينة المواقيت والقبلة (noindex) بتتعرض جوه التطبيق — تصميمها الداخلي مقصود ومفيهاش نافبار الموقع",
+}
 SKIP_DIRS = {".git", "node_modules", "_site"}
 
 HREF = re.compile(r'(?:href|src)\s*=\s*["\']([^"\']+)["\']', re.I)
@@ -87,15 +92,17 @@ def main():
         # سبب الاستثناء: صفحة تحويل ناقصة ثيم أوقفت النشر بالكامل (٢٢ ديسمبر).
         if re.search(r'http-equiv\s*=\s*["\']refresh["\']', raw, re.I) or re.search(r'location\.(replace|href)\s*=', raw):
             continue
+        # 0) صفحات مستقلة معلنة — الثيم/النافبار/طريق الرئيسية مش منطقيين عليها
+        standalone = r in ALLOW_STANDALONE
         # 1) الثيم
-        if r not in ALLOW_NO_THEME:
+        if r not in ALLOW_NO_THEME and not standalone:
             if 'data-jn-dark' not in raw and 'data-jn-theme' not in raw:
                 problems.append((r, "theme", "مفيش data-jn-dark/data-jn-theme على <html>"))
         # 3) شريط التنقّل
-        if not NAV.search(raw):
+        if not standalone and not NAV.search(raw):
             problems.append((r, "nav", "مفيش header ولا jn-bar.js/site-nav.js"))
         # 4) طريق للرئيسية: لينك للجذر أو jn-bar.js (بيحقن «الرئيسية» في كل صفحة)
-        if not HOME_ROUTE.search(raw):
+        if not standalone and not HOME_ROUTE.search(raw):
             problems.append((r, "home", "مفيش طريق للرئيسية (لينك للجذر ولا jn-bar.js)"))
         # 2) اللينكات
         base = page_base(f, raw)

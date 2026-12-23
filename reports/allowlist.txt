@@ -2,6 +2,5 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-preview-prayer/
-reports/last-run.json
+.github/scripts/gate_static.py
 reports/allowlist.txt
