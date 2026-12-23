@@ -65,6 +65,7 @@ function apply(){var el=find();if(!el)return;
  if(bs[0]&&V!==null&&bs[0].textContent!==A(V))bs[0].textContent=A(V);
  if(bs[1]&&T!==null&&bs[1].textContent!==A(T))bs[1].textContent=A(T);
  if(bs[2]&&D!==null&&bs[2].textContent!==A(D))bs[2].textContent=A(D);
+ if(bs[2]){var showD=(typeof D==='number'&&D>0);bs[2].style.display=showD?'':'none';var dl=bs[2].nextElementSibling;if(dl)dl.style.display=showD?'':'none';var sp=bs[2].previousElementSibling;if(sp&&sp.getAttribute('aria-hidden')==='true')sp.style.display=showD?'':'none';}
  var tx='· آخر تحديث '+UPD,s=el.querySelector('.sami-upd');
  if(!s){s=document.createElement('span');s.className='sep sami-upd';s.setAttribute('dir','rtl');s.textContent=tx;el.appendChild(s)}
  else if(s.textContent!==tx)s.textContent=tx}
