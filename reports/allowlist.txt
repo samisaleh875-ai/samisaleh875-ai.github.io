@@ -2,16 +2,17 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-# إرجاع زرار «ركن الأطفال» اللي اتحط في الهيدر من غير طلب سامي
+# كسر كاش على لينك ركن الأطفال (?v=2) + إرجاع زرار الهيدر اللي اتحط من غير طلب
 js/jn-bar.js
-# /kids.html بقت صفحة تحويل لـ /kids/ (الملف نفسه موجود، المحتوى بقى تحويل)
+index.html
 kids.html
-# لينكات «المصحف المصوّر» في قسم الأطفال بتشاور على /kids/suwar/ مباشرة
 kids/
 cards/index.html
 problems/index.html
-# نسخة الكاش
+sections/index.html
+learn/index.html
 sw.js
+tasbeeh.html
 
 reports/baseline.json
 reports/last-run.json

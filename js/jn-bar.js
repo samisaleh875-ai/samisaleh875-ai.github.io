@@ -130,7 +130,7 @@ var darkCss=''
   var GROUPS = [
     { t: "القرآن والذكر", items: [["quran.html", "القرآن الكريم"], ["tafsir.html", "التفسير"], ["adhkar.html", "الأذكار"], ["hadith.html", "الحديث"]] },
     { t: "المواقيت والعبادة", items: [["prayer.html", "مواقيت الصلاة"], ["tasbeeh.html", "السبحة"], ["ruqya.html", "الرقية"], ["radio.html", "الإذاعة"]] },
-    { t: "المكتبة والتطبيقات", items: [["lib.html", "المكتبة"], ["kids/", "ركن الأطفال"], ["apps.html", "التطبيقات"]] }
+    { t: "المكتبة والتطبيقات", items: [["lib.html", "المكتبة"], ["kids/?v=2", "ركن الأطفال"], ["apps.html", "التطبيقات"]] }
   ];
   function drawerHTML() {
     var h = '<div class="jn-dr-head"><span class="jn-dr-t">جنة القرءان</span>'
