@@ -74,11 +74,7 @@
     + 'body{padding-top:56px!important}'
     + 'body>header,body>div>header,header.sticky{top:56px!important}'
     + 'body>header[data-jn-off],body>div>header[data-jn-off]{display:none!important}'
-    + '.jn-bar .jn-kids{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:12px;border:1.6px solid #E2C176;background:rgba(226,193,118,.14);color:#F6E7BE!important;font-weight:700;text-decoration:none}'
-    + '.jn-bar .jn-kids:hover{background:rgba(226,193,118,.24)}'
-    + '.jn-dr-kids{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:6px 0;border-radius:12px;border:1.5px solid #E2C176;color:#F6E7BE!important;font-weight:700}'
-    + '@media(max-width:430px){.jn-bar .jn-kids span{display:none}.jn-bar .jn-kids{padding:0 9px}}'
-    + '@media(max-width:520px){.jn-bar .jn-brand span{display:none}.jn-bar{padding:0 8px;gap:7px}.jn-bar .jn-home,.jn-bar .jn-back{padding:0 9px;font-size:15px}.jn-bar .jn-kids{padding:0 10px;font-size:15px}.jn-bar .jn-kids .jn-ico{width:18px;height:18px}}'
+    + '@media(max-width:520px){.jn-bar .jn-brand span{display:none}.jn-bar{padding:0 8px;gap:7px}.jn-bar .jn-home,.jn-bar .jn-back{padding:0 9px;font-size:15px}}'
     + '.jn-drawer{position:fixed;top:0;right:0;left:0;bottom:0;z-index:10000;display:none;background:#0a1626!important;direction:rtl}'
     + '.jn-drawer.on{display:block}'
     + '.jn-drawer .jn-dr-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:linear-gradient(180deg,#061225,#0a1c33)!important;border-bottom:1.5px solid rgba(226,193,118,.55)}'
@@ -126,7 +122,6 @@ var darkCss=''
   var st = document.createElement("style"); st.id = "jn-bar-css"; st.textContent = css; document.head.appendChild(st);
   var book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.4 4.4 5.5 4.5v13c2.9-.1 5 .5 6.5 2 1.5-1.5 3.6-2.1 6.5-2v-13c-2.9-.1-5 .5-6.5 2z"/><path d="M12 6.5v13"/></svg>';
   var home = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>';
-  var kids = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.2" r="3.1"/><path d="M5.4 20c.5-3.6 3.2-5.6 6.6-5.6s6.1 2 6.6 5.6"/><path d="M4.2 11.4l1.6.6M19.8 11.4l-1.6.6"/></svg>';
   var arrowL = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   var arrow = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var menu = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -141,8 +136,7 @@ var darkCss=''
     var h = '<div class="jn-dr-head"><span class="jn-dr-t">جنة القرءان</span>'
       + '<button class="jn-dr-x" id="jnDrawerClose" type="button" aria-label="قفل القائمة">' + close + '</button></div>'
       + '<div class="jn-dr-body">'
-      + '<a class="jn-dr-home" href="/?v=20261223k">' + home + '<span>الرئيسية</span></a>'
-      + '<a class="jn-dr-kids" href="/kids/">' + kids + '<span>ركن الأطفال</span></a>'
+      + '<a class="jn-dr-home" href="/">' + home + '<span>الرئيسية</span></a>'
       + '<button class="jn-dr-fwd" id="jnDrawerFwd" type="button">' + arrowL + '<span>تقدم</span></button>';
     for (var gi = 0; gi < GROUPS.length; gi++) {
       h += '<div class="jn-dr-g"><div class="jn-dr-gt">' + GROUPS[gi].t + '</div>';
@@ -160,8 +154,7 @@ var darkCss=''
     bar.className = "jn-bar"; bar.id = "jnBar"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "شريط جنة القرءان");
     /* اللوجو تعريف مش لينك — الرئيسية ليها زرارها */
     bar.innerHTML = '<span class="jn-brand" aria-hidden="true">' + book + '<span>جنة القرءان</span></span>'
-      + '<a class="jn-home" id="jnHomeBtn" href="/?v=20261223k">' + home + '<span>الرئيسية</span></a>'
-      + '<a class="jn-kids" id="jnKidsBtn" href="/kids/">' + kids + '<span>ركن الأطفال</span></a>'
+      + '<a class="jn-home" id="jnHomeBtn" href="/">' + home + '<span>الرئيسية</span></a>'
       + '<button class="jn-back" id="jnBackBtn" type="button">' + arrow + '<span>رجوع</span></button>'
       + '<button id="jnThemeBtn" type="button"></button>'
       + '<button class="jn-menu" id="jnMenuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="jnDrawer">' + menu + '</button>';
