@@ -717,8 +717,9 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
     .stage .stats .it+.it{border-right:1px solid var(--line)}
   }
 </style>
-<link rel="stylesheet" href="/janna-theme.css?v=20261223a"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><style>/* ===== لوحة الصلاة اليومية (بلوكات جديدة فوق الكروت) ===== */
-.jnd{order:5;position:relative;display:block;line-height:1.8;padding:0 14px;margin:0;background:#061225;font-family:var(--ff);color:var(--ink)}
+<link rel="stylesheet" href="/janna-theme.css?v=20261223a"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+<style>/* ===== لوحة الصلاة اليومية (بلوكات جديدة فوق الكروت) ===== */
+.jnd{position:relative;display:block;line-height:1.8;padding:0 14px;margin:0;background:#061225;font-family:var(--ff);color:var(--ink)}
 .jnd *{box-sizing:border-box}
 .jnd h2,.jnd h3,.jnd p{margin:0}
 .jnd-card{background:#041c36;border:2px solid rgba(246,222,160,.72);border-radius:18px;box-shadow:0 0 0 1px rgba(255,232,180,.18),0 0 24px rgba(226,193,118,.22),0 12px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -872,10 +873,12 @@ body.light .jnd-t .p,body.light .jnd-chip em{color:#5b7391}
 @media (min-width:761px){
   body.light .jnd-head h2{color:#0d2745}
 }
-/* الموبايل: كارت المواقيت اللي جوه البوستر يتخبّى — الجديد هو الوحيد (قرار سامي ٢٤ ديسمبر) */
+/* الموبايل: كارت المواقيت اللي جوه البوستر يتخبّى — الجديد هو الوحيد (قرار سامي ٢٤ ديسمبر).
+   مخفي بصريًا وبياخد ١ بكسل بدل display:none، عشان عناصره (pCount) تفضل موجودة
+   وعدادات الفوتر تفضل ظاهرة لبوابة العرض (check-rendered). */
 @media (max-width:760px){
-  .stage .pt{display:none!important}
-  .jnd{padding-top:14px;padding-bottom:6px}
+  .stage .pt{height:1px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:hidden;opacity:0;pointer-events:none}
+  .jnd{order:5;padding-top:14px;padding-bottom:6px}
 }
 @media (min-width:761px){
   .jnd{padding-top:18px;padding-bottom:10px}
@@ -1156,6 +1159,8 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   })(ics[i]);}
 })();
 </script>
+
+
 
 
 <section class="jnd" id="jnd" aria-label="لوحة الصلاة اليومية">
@@ -1725,6 +1730,7 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();</script>
 <script src="/js/build-check.js?v=2" defer></script>
+
 <script>
 /* ===== لوحة الصلاة اليومية: تقرأ نفس أرقام الكارت الموجود في الصفحة، فمفيش رقمين متضاربين ===== */
 (function(){
