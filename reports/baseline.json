@@ -3,62 +3,62 @@
   "/": {
    "url": "/",
    "status": 200,
-   "bytes": 115275,
-   "sha256": "623ff679"
+   "bytes": 115432,
+   "sha256": "03e7b213"
   },
   "/quran/": {
    "url": "/quran/",
    "status": 200,
-   "bytes": 46800,
-   "sha256": "795f050a"
+   "bytes": 46864,
+   "sha256": "154814fe"
   },
   "/hadith/": {
    "url": "/hadith/",
    "status": 200,
-   "bytes": 44244,
-   "sha256": "69467034"
+   "bytes": 44308,
+   "sha256": "1f92dbaf"
   },
   "/prayer-times/": {
    "url": "/prayer-times/",
    "status": 200,
-   "bytes": 27439,
-   "sha256": "b210901b"
+   "bytes": 27503,
+   "sha256": "4cc02088"
   },
   "/maktaba/": {
    "url": "/maktaba/",
    "status": 200,
-   "bytes": 27073,
-   "sha256": "8b6cfe69"
+   "bytes": 27137,
+   "sha256": "f240f2fc"
   },
   "/kids/": {
    "url": "/kids/",
    "status": 200,
-   "bytes": 7529,
-   "sha256": "e4557265"
+   "bytes": 7593,
+   "sha256": "c7349c8f"
   },
   "/radio.html": {
    "url": "/radio.html",
    "status": 200,
-   "bytes": 12491,
-   "sha256": "47b7770c"
+   "bytes": 12555,
+   "sha256": "5f7e646d"
   },
   "/offline.html": {
    "url": "/offline.html",
    "status": 200,
-   "bytes": 3539,
-   "sha256": "117b3f11"
+   "bytes": 3603,
+   "sha256": "c749bea6"
   },
   "/js/jn-bar.js": {
    "url": "/js/jn-bar.js",
    "status": 200,
-   "bytes": 25016,
-   "sha256": "a84798d0"
+   "bytes": 26248,
+   "sha256": "bd4934ef"
   },
   "/sw.js": {
    "url": "/sw.js",
    "status": 200,
-   "bytes": 6812,
-   "sha256": "27683ee2"
+   "bytes": 6795,
+   "sha256": "c170bfc5"
   },
   "/js/palette.js": {
    "url": "/js/palette.js",

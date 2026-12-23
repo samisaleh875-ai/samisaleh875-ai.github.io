@@ -2,5 +2,6 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-js/jn-bar.js
+reports/baseline.json
+reports/last-run.json
 reports/allowlist.txt
