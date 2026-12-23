@@ -35,6 +35,13 @@ def hx(h):
     return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
 
 
+# مسارات مستثناة بسبب مكتوب — مش استثناءات صامتة.
+# الاستثناء لملف واحد بس؛ أي صفحة تانية بأزرق/تيل بتترفض عادي.
+ALLOW_PATHS = {
+    "preview-prayer/index.html": "ألوان لوحة سامي المعتمدة للصلاة (٢٣ ديسمبر) — كحلي/تيل/ذهبي",
+}
+
+
 def scan():
     hits = {}
     for dp, dn, fn in os.walk(ROOT):
@@ -43,6 +50,8 @@ def scan():
             if not f.lower().endswith((".html", ".css", ".js")):
                 continue
             p = os.path.join(dp, f)
+            if os.path.relpath(p, ROOT).replace(os.sep, "/") in ALLOW_PATHS:
+                continue
             try:
                 s = open(p, encoding="utf-8", errors="replace").read()
             except Exception:
