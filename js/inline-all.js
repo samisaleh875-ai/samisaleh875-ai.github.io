@@ -5620,12 +5620,8 @@ function qrInit() {
     } catch (_unused155) {}
     var o = "";
     if (t) {
-      if (r) try {
-        fetch(o + "/own?me=1", {
-          method: "POST",
-          keepalive: !0
-        });
-      } catch (_unused156) {}
+      // عدّاد الزيارة على GitHub Pages مفيش عنده مسار POST — العدّاد الحقيقي في js/counter-hit.js
+
       return;
     }
     if (sessionStorage.getItem("vc1")) return;
@@ -5634,14 +5630,7 @@ function qrInit() {
       i = setTimeout(function () {
         c.abort();
       }, 8e3);
-    fetch(o + "/hit", {
-      method: "POST",
-      signal: c.signal
-    }).then(function () {
-      clearTimeout(i);
-    }).catch(function () {
-      clearTimeout(i);
-    });
+    clearTimeout(i);
   } catch (_unused157) {}
 })();
 ;
