@@ -3,8 +3,8 @@
   "/": {
    "url": "/",
    "status": 200,
-   "bytes": 115198,
-   "sha256": "a1e86653"
+   "bytes": 115275,
+   "sha256": "623ff679"
   },
   "/quran/": {
    "url": "/quran/",
@@ -27,8 +27,8 @@
   "/maktaba/": {
    "url": "/maktaba/",
    "status": 200,
-   "bytes": 26514,
-   "sha256": "68f1309b"
+   "bytes": 27068,
+   "sha256": "d4e48fa0"
   },
   "/kids/": {
    "url": "/kids/",
