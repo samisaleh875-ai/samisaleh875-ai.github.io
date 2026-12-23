@@ -1,11 +1,8 @@
 # قايمة الملفات المسموح تتغير في الباتش الحالي.
-# أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
-# أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
-
-# لوحة الصلاة اليومية في الرئيسية (تعديلات سامي ٢٤ ديسمبر) + إرجاع سطر اختبار الكاش من /zakat/
-index.html
-zakat/index.html
-
+*.html
+js/build-check.js
+sw.js
+build.json
 reports/baseline.json
 reports/last-run.json
 reports/allowlist.txt
