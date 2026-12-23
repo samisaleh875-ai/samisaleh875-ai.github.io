@@ -28,7 +28,22 @@ jobs:
     outputs:
       gate_ok: ${{ steps.summary.outputs.gate_ok }}
     steps:
+      # التاريخ كامل مطلوب لبوابة «التغيير المصرّح» (بتقارن الدفعة بالكوميت اللي قبلها).
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: بوابة التغيير المصرّح (قايمة الملفات المسموح تتغير في الباتش)
+        id: allow
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          set -uo pipefail
+          HEAD_SHA=$(git rev-parse HEAD)
+          BASE=${BASE_SHA:-}
+          case "$BASE" in ""|0000000000000000000000000000000000000000) BASE=$(git rev-parse HEAD^ 2>/dev/null || echo "$HEAD_SHA");; esac
+          echo "الدفعة: $BASE..$HEAD_SHA"
+          python3 .github/scripts/gate_allowlist.py --base "$BASE" --head "$HEAD_SHA" --allowlist reports/allowlist.txt
       - name: اختبار وحدات الحارس (بيمنع رجوع ثقب الوسوم المهرّبة)
         id: units
         continue-on-error: true
@@ -49,7 +64,7 @@ jobs:
         id: summary
         run: |
           ok=true
-          for pair in "اختبار الحارس=${{ steps.units.outcome }}" "فحص HTML=${{ steps.html.outcome }}" "البوابات الرخيصة=${{ steps.static.outcome }}" "بوابة التدرّجات=${{ steps.grad.outcome }}"; do
+          for pair in "اختبار الحارس=${{ steps.units.outcome }}" "قايمة الملفات=${{ steps.allow.outcome }}" "فحص HTML=${{ steps.html.outcome }}" "البوابات الرخيصة=${{ steps.static.outcome }}" "بوابة التدرّجات=${{ steps.grad.outcome }}"; do
             name="${pair%%=*}"; res="${pair#*=}"
             if [ "$res" != "success" ]; then echo "::warning::البوابة منعت النشر — $name: $res"; ok=false; fi
           done
