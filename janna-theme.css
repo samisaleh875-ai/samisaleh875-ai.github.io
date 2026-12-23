@@ -243,3 +243,11 @@ html[data-jn-dark="1"] .kidsstar, html[data-jn-theme="dark"] .kidsstar{
    القاعدة دي أعلى تخصيصًا فبتخلي الفاتح فاتح فعلاً. */
 html[data-jqt] body.light{ background-color:#eef4fb !important; color:#152238 !important; }
 html[data-jqt] body.light .bg{ background-color:#eef4fb; }
+
+/* بلوك «تطبيقاتي» — ضبط تباين للثيم الغامق (≥4.5:1) */
+#samiAppsBlock{--sc-ink:#16202C;--sc-panel:#fffdf8;--sc-panel2:#f6f2e8;--sc-line:#e2dccb;--sc-accent:#0b5c88;color:#16202C}
+#samiAppsBlock summary{color:#16202C}
+#samiAppsBlock .sa-card,#samiAppsBlock .sa-name{color:#16202C}
+#samiAppsBlock .sa-desc{color:#2A3A47;opacity:1}
+#samiAppsBlock .sa-meta{color:#3E4F5E;opacity:1}
+#samiAppsBlock .sa-dl{background:#0b5c88;color:#ffffff}
