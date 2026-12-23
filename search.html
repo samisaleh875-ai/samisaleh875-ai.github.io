@@ -208,6 +208,8 @@ function load(){
   });
 }
 
+function hadNum(t){var m=/([٠-٩0-9]+(?:\.[٠-٩0-9]+)?)\s*$/.exec(t||'');if(!m)return '';return m[1].replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d));}).replace(/\./g,'-');}
+function resUrl(it){var u=it[2];if(it[0]===HADITH_SEC){var n=hadNum(it[1]);if(n)u+='#h'+n;}return u;}
 /* ---------- الرسم ---------- */
 /* الحديث بيوصل ممكن قبل الأساسي — بنضمه هنا بعد ما القسمين يكونوا جاهزين */
 function merge(){
@@ -300,7 +302,7 @@ function paint(){
     shown=0;
     for(j=0;j<groups[i].length&&j<cap;j++){
       it=groups[i][j]; shown++;
-      html+='<a class="res" href="'+esc(it[2])+'"><b class="t">'+hi(it[1],any)+'</b><span class="s">'+hi(snippet(it[3],any),any)+'</span></a>';
+      html+='<a class="res" href="'+esc(resUrl(it))+'"><b class="t">'+hi(it[1],any)+'</b><span class="s">'+hi(snippet(it[3],any),any)+'</span></a>';
     }
     if(counts[i]>shown) html+='<button class="more" type="button" data-sec="'+i+'">عرض باقي نتايج '+esc(SECS[i].name)+' ('+arNum(counts[i]-shown)+')</button>';
     html+='</section>';
