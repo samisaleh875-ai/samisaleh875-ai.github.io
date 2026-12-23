@@ -2,12 +2,9 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-# كسر كاش تلقائي: build.json + سكربت صغير في كل صفحة + نسخة sw جديدة
-*.html
-js/build-check.js
-js/jn-bar.js
-sw.js
+# اختبار حقيقي لكسر الكاش: معرّف بناء جديد + تعديل ظاهر في صفحة واحدة
 build.json
+zakat/index.html
 
 reports/baseline.json
 reports/last-run.json
