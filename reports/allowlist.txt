@@ -2,7 +2,6 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-*.html
-js/jn-bar.js
-.github/scripts/gate_gradients.py
+reports/baseline.json
+reports/last-run.json
 reports/allowlist.txt

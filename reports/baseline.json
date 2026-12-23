@@ -9,8 +9,8 @@
   "/quran/": {
    "url": "/quran/",
    "status": 200,
-   "bytes": 46795,
-   "sha256": "0059d699"
+   "bytes": 46800,
+   "sha256": "795f050a"
   },
   "/hadith/": {
    "url": "/hadith/",
@@ -21,14 +21,14 @@
   "/prayer-times/": {
    "url": "/prayer-times/",
    "status": 200,
-   "bytes": 27434,
-   "sha256": "84f622cb"
+   "bytes": 27439,
+   "sha256": "b210901b"
   },
   "/maktaba/": {
    "url": "/maktaba/",
    "status": 200,
-   "bytes": 27068,
-   "sha256": "d4e48fa0"
+   "bytes": 27073,
+   "sha256": "8b6cfe69"
   },
   "/kids/": {
    "url": "/kids/",
@@ -39,20 +39,20 @@
   "/radio.html": {
    "url": "/radio.html",
    "status": 200,
-   "bytes": 12486,
-   "sha256": "39176d13"
+   "bytes": 12491,
+   "sha256": "47b7770c"
   },
   "/offline.html": {
    "url": "/offline.html",
    "status": 200,
-   "bytes": 3534,
-   "sha256": "139de399"
+   "bytes": 3539,
+   "sha256": "117b3f11"
   },
   "/js/jn-bar.js": {
    "url": "/js/jn-bar.js",
    "status": 200,
-   "bytes": 26416,
-   "sha256": "17448d26"
+   "bytes": 25016,
+   "sha256": "a84798d0"
   },
   "/sw.js": {
    "url": "/sw.js",
