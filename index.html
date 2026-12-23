@@ -718,7 +718,7 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   }
 </style>
 <link rel="stylesheet" href="/janna-theme.css?v=20261223a"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><style>/* ===== لوحة الصلاة اليومية (بلوكات جديدة فوق الكروت) ===== */
-.jnd{order:5;position:relative;display:block;line-height:1.8;padding:0 14px;margin:14px 0 6px;font-family:var(--ff);color:var(--ink)}
+.jnd{order:5;position:relative;display:block;line-height:1.8;padding:0 14px;margin:0;background:#061225;font-family:var(--ff);color:var(--ink)}
 .jnd *{box-sizing:border-box}
 .jnd h2,.jnd h3,.jnd p{margin:0}
 .jnd-card{background:#041c36;border:2px solid rgba(246,222,160,.72);border-radius:18px;box-shadow:0 0 0 1px rgba(255,232,180,.18),0 0 24px rgba(226,193,118,.22),0 12px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -752,9 +752,12 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
 .jnd-btn.on{background:#12324f;color:#ffeec2;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)}
 
 /* رأس القسم + الشريط */
-.jnd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 2px 9px}
-.jnd-head h2{font-size:17px;font-weight:800;color:#f3e3bb}
-.jnd-head a{font-size:13px;color:var(--gold-2);font-weight:700}
+.jnd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 2px 9px;flex-wrap:wrap}
+.jnd-head h2{font-size:17px;font-weight:800;color:#f3e3bb;min-width:0}
+.jnd-head a{font-size:13px;color:var(--gold-2);font-weight:700;display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;white-space:nowrap}
+.jnd-city{display:flex;align-items:center;justify-content:flex-start;gap:5px;margin:7px 2px 0;font-size:12px;color:var(--ink-3)}
+.jnd-city b{color:#f3e3bb;font-weight:700}
+.jnd-city svg{width:12px;height:12px;color:var(--gold-2)}
 .jnd-times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .jnd-t{position:relative;border-radius:14px;padding:8px 3px 9px;text-align:center;min-width:0;
   background:#04182d;border:1px solid rgba(226,193,118,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
@@ -796,7 +799,8 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
 .jnd-ref{font-size:11.5px;color:var(--ink-3);margin-top:2px}
 
 @media (min-width:761px){
-  .jnd{padding:0 18px;margin:18px auto 10px;max-width:1280px}
+  .jnd{padding:18px 18px 10px;margin:0}
+  .jnd-wrap{max-width:1280px;margin:0 auto}
   .jnd-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:stretch}
   .jnd-col{display:flex;flex-direction:column;gap:12px;min-width:0}
   .jnd-name{font-size:34px}
@@ -868,6 +872,17 @@ body.light .jnd-t .p,body.light .jnd-chip em{color:#5b7391}
 @media (min-width:761px){
   body.light .jnd-head h2{color:#0d2745}
 }
+/* الموبايل: كارت المواقيت اللي جوه البوستر يتخبّى — الجديد هو الوحيد (قرار سامي ٢٤ ديسمبر) */
+@media (max-width:760px){
+  .stage .pt{display:none!important}
+  .jnd{padding-top:14px;padding-bottom:6px}
+}
+@media (min-width:761px){
+  .jnd{padding-top:18px;padding-bottom:10px}
+}
+body.light .jnd{background:#eef4fb}
+body.light .jnd-city{color:#5b7391}
+body.light .jnd-city b{color:#0d2745}
 </style>
 </head>
 <body>
@@ -1158,8 +1173,9 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
         <button class="jnd-btn" id="jndAdhan" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.4 8.6a5 5 0 010 6.8"/></svg><span id="jndAdhanTxt">تفعيل الأذان</span></button>
       </div>
     </div>
-    <div class="jnd-head"><h2>مواقيت الصلاة</h2><a href="/prayer-times/">عرض الكل <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-start:2px"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a></div>
+    <div class="jnd-head"><h2>مواقيت الصلاة</h2><a href="/prayer-times/">عرض الكل</a></div>
     <div class="jnd-times" id="jndTimes"></div>
+    <div class="jnd-city">بتوقيت <b id="jndCity">القاهرة</b></div>
   </div>
   <div class="jnd-col">
     <div class="jnd-duo">
@@ -1957,6 +1973,9 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
     $("jndHijri").innerHTML=ar(hj.d)+" "+H_MONTHS[hj.m-1]+" <small>"+ar(hj.y)+" هـ</small>";
     $("jndHday").textContent=DAYS[cd.wd];
     $("jndGreg").textContent=ar(cd.d)+" "+G_MONTHS[cd.m-1]+" "+ar(cd.y);
+
+    var cEl2=$("pCityLbl");
+    if(cEl2){ var cn=String(cEl2.textContent||"").trim(); if(cn) $("jndCity").textContent=cn; }
 
     /* القبلة */
     var loc=locNow(), q=qiblaOf(loc.lat,loc.lng);
