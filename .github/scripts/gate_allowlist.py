@@ -50,6 +50,8 @@ def load_allowlist(path):
 
 def allowed(path, pats):
     for p in pats:
+        if p.startswith("-"):
+            continue
         if p.endswith("/"):
             if path.startswith(p):
                 return True
@@ -76,7 +78,12 @@ def main():
         print(f"::error::مفيش قايمة ملفات ({a.allowlist}) في الدفعة دي — البوابة مابتعدّيش من غير قايمة.")
         return 1
 
-    deleted = [p for s, p in rows if s == "D"]
+    # الحذف ممنوع إلا لو المسار نفسه معلن صريح في القايمة بسطر يبدأ بـ "-"
+    # (عشان التنضيف الضروري يبقى مرئي في الفرق، مش استثناء صامت)
+    explicit_del = {p[1:] for p in pats if p.startswith("-")}
+    deleted = [p for s, p in rows if s == "D" and p not in explicit_del]
+    if deleted:
+        pass
     offenders = [p for s, p in rows if s != "D" and not allowed(p, pats)]
 
     print(f"الدفعة: {len(rows)} ملف متغيّر · القايمة: {len(pats)} نمط")

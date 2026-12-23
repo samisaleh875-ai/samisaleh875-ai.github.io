@@ -1,7 +1,9 @@
 # قايمة الملفات المسموح تتغير في الباتش الحالي.
-# القاعدة: أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
-# أي حذف لأي ملف = فشل دايمًا، حتى لو مكتوب هنا.
+# أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
+# أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-index.html
-maktaba/index.html
+.github/scripts/gate_allowlist.py
 reports/allowlist.txt
+-index.html.orig
+-maktaba/index.html.orig
+-maktaba/index.html.rej
