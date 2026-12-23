@@ -92,24 +92,40 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
   sel.onchange=function(){sur=+sel.value;localStorage.setItem("jq_qiraat_s",sur);load()};
 
   function load(){
-    var box=el("ayat");box.innerHTML='<span class="state">بنجهّز…</span>';
+    var box=el("ayat");box.textContent="";
+    var st=document.createElement("span");st.className="state";st.textContent="بنجهّز…";box.appendChild(st);
     el("meta").textContent="";
-    var url="https://text.quran.ws/download?edition="+cur+"&format=json&surah="+sur;
+    var url="https://text.quran.ws/download?edition="+encodeURIComponent(cur)+"&format=json&surah="+encodeURIComponent(sur);
     fetch(url,{cache:"force-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
       var m=d.meta||{},ed=m.edition||{},sc=m.source||{};
       el("meta").textContent=(ed.name_ar||"")+" — "+(ed.qiraah_en||"")+" · عدد آيات المصحف في هذه الرواية: "+ar(ed.ayah_count||0);
-      var out="";
+      box.textContent="";
+      var any=false;
       (d.ayahs||[]).forEach(function(a){
-        var t=(a.text||"").trim();
-        if(a.ayah===0){out+='<div class="basm">'+t+'</div>';return}
-        out+='<span class="ayah">'+t+' <span class="num">﴿'+ar(a.ayah)+'﴾</span></span> ';
+        var t=String(a.text||"").trim();
+        if(a.ayah===0){var b=document.createElement("div");b.className="basm";b.textContent=t;box.appendChild(b);any=true;return}
+        var sp=document.createElement("span");sp.className="ayah";sp.textContent=t+" ";
+        var nm=document.createElement("span");nm.className="num";nm.textContent="\uFD3F"+ar(a.ayah)+"\uFD3E";
+        sp.appendChild(nm);box.appendChild(sp);box.appendChild(document.createTextNode(" "));any=true;
       });
       var FF={hafs:'QHafs',shubah:'QShubah',warsh:'QWarsh',qalun:'QQalun',duri:'QDuri',susi:'QSusi',bazzi:'QBazzi'};
       box.style.fontFamily=(FF[cur]||'QHafs')+',JNaskh,serif';
-      box.innerHTML=out||'<span class="state">مفيش نص في الملف ده.</span>';
-      el("source").innerHTML='<b>المصدر:</b> نص مجمع الملك فهد لطباعة المصحف الشريف، عن طريق مشروع <a href="https://github.com/quran-ws/quran-text" target="_blank" rel="noopener">quran-text</a> · الملف: <span class="hash">'+(sc.package||"")+'</span> · <b>SHA-256:</b> <span class="hash">'+(sc.sha256||"")+'</span><br><b>تنبيه:</b> '+(m.license||"النص لمجمع الملك فهد، وإعادة توزيعه تخضع لشروطهم.")+' · <a href="'+url+'" target="_blank" rel="noopener">الملف كما هو</a>';
+      if(!any){var e2=document.createElement("span");e2.className="state";e2.textContent="مفيش نص في الملف ده.";box.appendChild(e2)}
+      var src=el("source");src.textContent="";
+      var b1=document.createElement("b");b1.textContent="المصدر:";src.appendChild(b1);
+      src.appendChild(document.createTextNode(" نص مجمع الملك فهد لطباعة المصحف الشريف، عن طريق مشروع "));
+      var a1=document.createElement("a");a1.href="https://github.com/quran-ws/quran-text";a1.target="_blank";a1.rel="noopener";a1.textContent="quran-text";src.appendChild(a1);
+      src.appendChild(document.createTextNode(" · الملف: "));
+      var h1=document.createElement("span");h1.className="hash";h1.textContent=String(sc.package||"");src.appendChild(h1);
+      src.appendChild(document.createTextNode(" · "));
+      var b2=document.createElement("b");b2.textContent="SHA-256:";src.appendChild(b2);
+      var h2=document.createElement("span");h2.className="hash";h2.textContent=String(sc.sha256||"");src.appendChild(h2);
+      src.appendChild(document.createElement("br"));
+      var b3=document.createElement("b");b3.textContent="تنبيه:";src.appendChild(b3);
+      src.appendChild(document.createTextNode(" "+String(m.license||"النص لمجمع الملك فهد، وإعادة توزيعه تخضع لشروطهم.")+" · "));
+      var a2=document.createElement("a");a2.href=url;a2.target="_blank";a2.rel="noopener";a2.textContent="الملف كما هو";src.appendChild(a2);
     }).catch(function(){
-      box.innerHTML='<span class="state">تعذّر تحميل نص هذه الرواية دلوقتي. تأكد من النت وجرّب تاني.</span>';
+      box.textContent="";var e3=document.createElement("span");e3.className="state";e3.textContent="تعذّر تحميل نص هذه الرواية دلوقتي. تأكد من النت وجرّب تاني.";box.appendChild(e3);
     });
   }
   load();
