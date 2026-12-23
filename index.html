@@ -194,6 +194,21 @@ body.light .pt-city{color:#12241f}
 .foot .links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;font-size:14px;font-weight:700;margin-top:6px}
 .foot .links a{color:var(--gold-2);padding:6px 10px;white-space:nowrap}
 .foot .links a:not(:last-child):after{content:"·";color:var(--ink-3);margin-right:10px;font-weight:400}
+/* ٢٣ ديسمبر: الفوتر — تباين مقروء وخط أكبر على كل البالِتات، وكارت المواقيت على الديسكتوب */
+.foot{background:linear-gradient(165deg,#0a1d36,#0d2745)!important;color:#f2ece0!important;padding:18px 0 26px!important;border-top:1px solid rgba(226,193,118,.28)!important}
+.foot .thanks,.foot p,.foot small{color:#f2ece0!important;font-size:15.5px!important;line-height:1.9!important}
+.foot .links{font-size:15px!important}
+.foot .links a{color:#f0d49a!important;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.foot .links a:not(:last-child):after{color:rgba(240,212,154,.6)!important}
+.foot .all a{color:#f0d49a!important;font-size:14.5px!important}
+/* كارت المواقيت: فصل واضح بين الأقسام على الديسكتوب */
+.pt .pt-rem{margin-top:10px}
+.pt .pt-count{margin-top:6px}
+.pt .pt-now + .pt-now{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+@media (min-width:900px){
+  .pt{padding:18px 20px!important}
+  .pt .pt-now b,.pt .pt-now .v{font-size:clamp(26px,2.4vw,34px)!important}
+}
 .foot .sadaqa{margin:4px 0 0;font-size:14.5px;color:#e8c47f;font-weight:700}
 .foot .copy{color:#e2e9f3}
 body.light .foot .sadaqa{color:#8a5f24}
