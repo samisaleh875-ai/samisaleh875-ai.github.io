@@ -48,12 +48,16 @@ for base, _dirs, files in os.walk(ROOT):
             continue
             skipped += 1
             continue
-        # آخر <head> مش أوله: صفحات التحويل بتحط meta refresh في أول ١٥٠٠ حرف،
-        # وبوابة العرض بتقرا من هناك عشان تعرف إنها صفحة تحويل. الحقن في الأول بيزحزحها برّه النافذة.
-        close = src.lower().find("</head>")
-        if close < 0:
+        # أول <head> بذاته، مش آخر </head>: في صفحات كتير (٤٢ صفحة شيوخ) المتصفح بيقفل <head>
+        # قبل الآخر، فالوسم كان بيقع جوّه <body> والكروم يتجاهل السياسة كلها
+        # ("delivered via a <meta> element outside the document's <head>"). الحقن بعد <head> مباشرة
+        # بيضمن إنه جوّه الهيد مهما حصل في باقي المستند.
+        import re as _re
+        m = _re.search(r"<head\b[^>]*>", src, _re.I)
+        if not m:
             continue
-        new = src[:close] + TAG + src[close:]
+        at = m.end()
+        new = src[:at] + TAG + src[at:]
         try:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(new)
