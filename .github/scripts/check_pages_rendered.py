@@ -93,7 +93,12 @@ JS_STRUCT = """() => {
   const foot = document.querySelector('footer, .footer, [class*=footer]');
   const ft = T(foot);
   const footLinks = foot ? foot.querySelectorAll('a[href]').length : 0;
-  const counters = document.querySelector('.sami-counts,[class*=count],[id*=count]');
+  /* عدّادات الفوتر بالتحديد. الاختيار الفضفاض [class*=count] كان بيلقط أول عنصر
+     فيه كلمة count في الصفحة (pt-count بتاع عدّاد الصلاة) — وده بيتخبّى على الموبايل،
+     فالبوابة كانت بتحسب «العدادات مش ظاهرة» والعدادات الحقيقية ظاهرة (٣٥٤×٢٩ على ٣٩٠). */
+  const counters = document.querySelector('.sami-counts')
+    || document.querySelector('footer [class*=count],footer [id*=count]')
+    || document.querySelector('[class*=count],[id*=count]');
   const footRect = foot ? R(foot) : null;
 
   // ---- الكروت ----
