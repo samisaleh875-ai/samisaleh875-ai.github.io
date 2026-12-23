@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var SVC = 'https://sami-counters.samisaleh875.workers.dev/api/count';
-  var SITE = 'jannah';
+  var SITE = 'quran';
   var LS = 'jn_q_v1';
   var SS = 'jn_seen_v1';
   var VIDK = 'jn_vid_v1';

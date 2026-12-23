@@ -824,7 +824,7 @@ setLang = function (e) {
   };
 }(setLang), renderApk();
 try {
-  fetch("/counters.json", {
+  fetch("https://sami-counters.samisaleh875.workers.dev/?site=quran", {
     cache: "no-store",
     mode: "cors"
   }).then(function (e) {
