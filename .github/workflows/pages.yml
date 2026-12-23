@@ -73,6 +73,9 @@ jobs:
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
           python3 .github/scripts/inject_csp.py _site
+      - name: تحديث العدّاد من الخدمة (قراءة طازة — مش بيفشّل النشر)
+        continue-on-error: true
+        run: python3 .github/scripts/gen_counters.py _site/counters.json
           python3 .github/scripts/relax_csp_for_local.py _site
       - uses: actions/setup-python@v5
         with:
