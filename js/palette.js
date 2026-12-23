@@ -99,6 +99,9 @@
   }
 
   function wire(){
+    /* صفحة عندها لوحة ألوان خاصة بيها (زي الرئيسية): مانلمسش زرارها،
+       عشان ما يفتحوش قائمتين مع بعض. */
+    if (document.getElementById('palSheet')) return;
     var ids = ['btnPalette','sami_colors','jqtBtn'], i, b;
     for (i = 0; i < ids.length; i++){
       b = document.getElementById(ids[i]);
