@@ -8,6 +8,19 @@
   var SITE = 'jannah';
   var LS = 'jn_q_v1';
   var SS = 'jn_seen_v1';
+  var VIDK = 'jn_vid_v1';
+
+  // معرّف زائر دائم — الخدمة بترفض أي ضغطة من غير vid (قاعدة ٢١ ديسمبر)
+  function vid() {
+    try {
+      var v = localStorage.getItem(VIDK);
+      if (!v) {
+        v = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(VIDK, v);
+      }
+      return v;
+    } catch (e) { return ''; }
+  }
 
   function isInternal() {
     try {
@@ -35,7 +48,7 @@
     writeQ({});
     function send(type, n) {
       if (!n) return;
-      var url = SVC + '?site=' + SITE + '&type=' + type + '&n=' + n;
+      var url = SVC + '?site=' + SITE + '&type=' + type + '&n=' + n + '&vid=' + encodeURIComponent(vid());
       fetch(url, { method: 'POST', keepalive: !!sync, mode: 'cors' }).then(function (r) {
         if (!r.ok) throw new Error('bad');
       }).catch(function () {
