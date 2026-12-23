@@ -266,11 +266,11 @@ var darkCss=''
    ومفيش إعادة تحميل عند أول زيارة (لما ما كانش فيه controller أصلاً). */
 (function () {
   if (!("serviceWorker" in navigator)) return;
-  var hadController = !!navigator.serviceWorker.controller;
+  var sawController = !!navigator.serviceWorker.controller;
   var done = false;
   function reloadOnce() {
     if (done || window.__swReloaded) return;
-    if (!hadController) return;
+    if (!sawController) { sawController = true; return; } /* أول claim بعد أول زيارة: مفيش إعادة تحميل */
     done = true; window.__swReloaded = true;
     try { location.reload(); } catch (e) {}
   }
