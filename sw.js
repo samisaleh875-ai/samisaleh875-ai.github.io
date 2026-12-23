@@ -1,7 +1,7 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v487-20261223-clone-fix';
+const V = 'jannat-v488-20261223-imgcache';
 /* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
    قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
 const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
@@ -79,7 +79,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(r, { cache: 'no-store' })
         .then(x => { if (x && x.ok) { const cp = x.clone(); caches.open(V).then(c => c.put(r, cp)); } return x; })
-        .catch(() => caches.match(r, { ignoreSearch: true }))
+        .catch(() => caches.match(r))
     );
     return;
   }
