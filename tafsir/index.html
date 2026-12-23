@@ -216,6 +216,7 @@ function apply(){var el=find();if(!el)return;
  var bs=el.querySelectorAll('b');
  if(bs[0]&&V!==null&&bs[0].textContent!==A(V))bs[0].textContent=A(V);
  if(bs[1]&&T!==null&&bs[1].textContent!==A(T))bs[1].textContent=A(T);
+ if(bs[1]){var showT=(typeof T==='number'&&T>0);bs[1].style.display=showT?'':'none';var tl=bs[1].nextElementSibling;if(tl)tl.style.display=showT?'':'none';var sp2=bs[1].previousElementSibling;if(sp2&&sp2.getAttribute('aria-hidden')==='true')sp2.style.display=showT?'':'none';}
  if(bs[2]&&D!==null&&bs[2].textContent!==A(D))bs[2].textContent=A(D);
  if(bs[2]){var showD=(typeof D==='number'&&D>0);bs[2].style.display=showD?'':'none';var dl=bs[2].nextElementSibling;if(dl)dl.style.display=showD?'':'none';var sp=bs[2].previousElementSibling;if(sp&&sp.getAttribute('aria-hidden')==='true')sp.style.display=showD?'':'none';}
  var tx='· آخر تحديث '+UPD,s=el.querySelector('.sami-upd');
