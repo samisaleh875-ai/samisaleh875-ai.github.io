@@ -29,6 +29,9 @@ POLICY = (
 )
 TAG = '<meta http-equiv="Content-Security-Policy" content="%s">' % POLICY
 
+# سياسة المُحيل: تمنع تسريب المسار الكامل لأي موقع خارجي.
+REFERRER_TAG = '<meta name="referrer" content="strict-origin-when-cross-origin">'
+
 # الفوتر مش فاضي — فيه محتوى؛ السبب الحقيقي لسه مش متحدد. الاستثناء ده مؤقت.
 
 changed = 0
@@ -43,17 +46,21 @@ for base, _dirs, files in os.walk(ROOT):
                 src = f.read()
         except Exception:
             continue
+        tags = ""
         if "Content-Security-Policy" in src:
             skipped += 1
-            continue
-            skipped += 1
+        else:
+            tags += TAG
+        if 'name="referrer"' not in src:
+            tags += REFERRER_TAG
+        if not tags:
             continue
         # آخر <head> مش أوله: صفحات التحويل بتحط meta refresh في أول ١٥٠٠ حرف،
         # وبوابة العرض بتقرا من هناك عشان تعرف إنها صفحة تحويل. الحقن في الأول بيزحزحها برّه النافذة.
         close = src.lower().find("</head>")
         if close < 0:
             continue
-        new = src[:close] + TAG + src[close:]
+        new = src[:close] + tags + src[close:]
         try:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(new)
