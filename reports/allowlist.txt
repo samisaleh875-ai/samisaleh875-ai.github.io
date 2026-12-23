@@ -2,17 +2,12 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-# كسر كاش على لينك ركن الأطفال (?v=2) + إرجاع زرار الهيدر اللي اتحط من غير طلب
+# كسر كاش تلقائي: build.json + سكربت صغير في كل صفحة + نسخة sw جديدة
+*.html
+js/build-check.js
 js/jn-bar.js
-index.html
-kids.html
-kids/
-cards/index.html
-problems/index.html
-sections/index.html
-learn/index.html
 sw.js
-tasbeeh.html
+build.json
 
 reports/baseline.json
 reports/last-run.json
