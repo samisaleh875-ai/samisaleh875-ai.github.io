@@ -53,7 +53,9 @@ html[data-jn-theme="dark"] h1, html[data-jn-dark="1"] h1,
 html[data-jn-theme="dark"] h2, html[data-jn-dark="1"] h2,
 html[data-jn-theme="dark"] h3, html[data-jn-dark="1"] h3,
 html[data-jn-theme="dark"] .card h2, html[data-jn-dark="1"] .card h2,
-html[data-jn-theme="dark"] .card h3, html[data-jn-dark="1"] .card h3{ color:#E8F0F8 !important; }
+html[data-jn-theme="dark"] .card h3, html[data-jn-dark="1"] .card h3{ color:var(--jn-ink,#E8F0F8) !important; }
+/* ٢٣ ديسمبر: لون العنوان من متغيّر الوضع — مايكونش ثابت أبيض على بلاطة بيضا */
+html .card h3, html .tile h3{ color:var(--jn-ink,#0d2745); }
 /* الوضع الفاتح: البلاطة بيضا، فعنوان الكارت لازم يبقى كحلي — كان أبيض على أبيض */
 body.light .card h3, body.light .tile h3, body.light .tile .lb{ color:#0d2745 !important; }
 html[data-jn-theme="dark"] .nav a, html[data-jn-dark="1"] .nav a{ color:#C8D6E4 !important; }
@@ -234,3 +236,10 @@ html[data-jn-dark="1"] #hKidsStars, html[data-jn-theme="dark"] #hKidsStars,
 html[data-jn-dark="1"] .kidsstar, html[data-jn-theme="dark"] .kidsstar{
   background:transparent !important; color:#E4C778 !important; border-color:#26333F !important;
 }
+
+/* ===== ٢٣ ديسمبر ٢٠٢٦: خلفية الصفحة تتبع الوضع فعلًا =====
+   بالِتة الجافاسكريبت بتحط html[data-jqt] body{background-color:var(--jn-bg)!important}
+   فكانت بتغلب body.light وتخلي صفحة «فاتح» بخلفية غامقة (أو بيضا من غير ما تحدد).
+   القاعدة دي أعلى تخصيصًا فبتخلي الفاتح فاتح فعلاً. */
+html[data-jqt] body.light{ background-color:#eef4fb !important; color:#152238 !important; }
+html[data-jqt] body.light .bg{ background-color:#eef4fb; }

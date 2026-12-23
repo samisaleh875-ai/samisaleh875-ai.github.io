@@ -627,11 +627,75 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   .stage .tile:hover,.stage .tile:focus-visible{box-shadow:0 0 0 calc(2*var(--u)) rgba(246,222,160,.85),0 0 calc(22*var(--u)) rgba(226,193,118,.5)!important;border-radius:calc(18*var(--u))}
 }
 .sr,.tile.card .sr,.tile .sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+/* ===== ٢٣ ديسمبر ٢٠٢٦: الرئيسية نصّها حقيقي — صورة التصميم تحسين لا أساس =====
+   كان كل محتوى المشهد (الهيرو + أسماء الأقسام العشرة) مرسومًا داخل design.webp،
+   فلو الصورة اتأخرت أو فشلت تفضل الصفحة فاضية: نافبار وكارت مواقيت وشريط أعداد وبس.
+   هنا: طبقة نص حقيقية للهيرو + أسماء حقيقية للكروت، تظهر لما الصورة تغيب أو في
+   الوضع الفاتح، وتختفي لو الصورة نزلت — فالوضع الغامق يفضل زي ما هو بالحرف. */
+.stage-txt{display:none}
+@media (min-width:761px){
+  .stage{background:#050f1f}
+  .stage-txt{display:block;position:absolute;right:calc(176*var(--u));top:calc(120*var(--u));width:calc(322*var(--u));z-index:5;text-align:right;line-height:1.5;pointer-events:none}
+  .stage-txt .hello{margin:0;font-size:calc(26*var(--u));color:var(--gold-2);text-shadow:0 calc(1*var(--u)) calc(2*var(--u)) rgba(0,0,0,.7)}
+  .stage-txt .hero-title{font-size:calc(62*var(--u));line-height:1.14;margin:calc(2*var(--u)) 0 0}
+  .stage-txt .orn{margin:calc(9*var(--u)) 0 calc(7*var(--u)) auto;max-width:calc(190*var(--u))}
+  .stage-txt .lead{margin:0;max-width:none;font-size:calc(20*var(--u));line-height:1.72;color:#e9f0fa;text-shadow:0 calc(1*var(--u)) calc(3*var(--u)) rgba(0,0,0,.75)}
+  body:not(.light) .stage.img-ok .stage-txt{display:none}
+
+  /* غياب الصورة (أو الوضع الفاتح): كروت حقيقية بأسمائها على خلفية ثابتة */
+  .stage.no-img,body.light .stage{background:#050f1f}
+  body.light .stage{background:#eef4fb}
+  /* الوضع الفاتح: مشهد الليل مش خلفية فاتحة — نخفيه ونعرض النص والكروت الحقيقية */
+  body.light .stage-pic{display:none!important}
+  body.light .stage .stage-txt .hero-title{background-image:linear-gradient(180deg,#123a63 4%,#1d5183 46%,#2a6aa3 80%,#123a63 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+  body.light .stage .stage-txt .hello{color:#7a5f22;text-shadow:none}
+  body.light .stage .stage-txt .lead{color:#1d3352;text-shadow:none}
+  body.light .stage .pt-now .v{color:#6f5518}
+  body.light .stage .orn span{box-shadow:none}
+  .stage.no-img .tiles .tile,body.light .stage .tiles .tile{
+    background-image:linear-gradient(180deg,#00152a 0%,#062c50 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%)!important;
+    background-origin:border-box!important;background-clip:padding-box,border-box!important;
+    border:calc(1.5*var(--u)) solid transparent!important;box-shadow:0 calc(9*var(--u)) calc(24*var(--u)) rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08)!important;
+    padding:calc(12*var(--u)) calc(4*var(--u))!important;gap:calc(6*var(--u))!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  }
+  body.light .stage .tiles .tile{
+    background-image:linear-gradient(#fff,#fff),linear-gradient(155deg,#e9dcbe,#c9a24d 60%,#e9dcbe)!important;
+    box-shadow:0 calc(6*var(--u)) calc(16*var(--u)) rgba(18,40,70,.10)!important;
+  }
+  .stage.no-img .tiles .tile .lb,body.light .stage .tiles .tile .lb{
+    position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+    overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important;
+    font-size:calc(17*var(--u))!important;line-height:1.34!important;color:#ffffff!important;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.5)
+  }
+  body.light .stage .tiles .tile .lb{color:#152238!important;text-shadow:none}
+  .stage.no-img .tiles .tile .ic,body.light .stage .tiles .tile .ic{
+    display:flex!important;align-items:center!important;justify-content:center!important;width:calc(42*var(--u))!important;height:calc(42*var(--u))!important;color:var(--gold-2)
+  }
+  .stage.no-img .tiles .tile .ic svg,body.light .stage .tiles .tile .ic svg{width:calc(42*var(--u));height:calc(42*var(--u))}
+  body.light .stage .tiles .tile .ic{color:#9a7630}
+  .stage.no-img .tiles .tile.card img.ic,body.light .stage .tiles .tile.card img.ic{display:none!important}
+  /* زرار «القرءان الكريم»: كان نص ذهبي باهت طاير في الفراغ */
+  .stage.no-img .cta-hit,body.light .stage .cta-hit{
+    background:linear-gradient(180deg,#17385f 0%,#0e2442 48%,#0a1c33 100%);
+    border:calc(2*var(--u)) solid #d9b466;border-radius:calc(31*var(--u));
+    box-shadow:0 calc(8*var(--u)) calc(22*var(--u)) rgba(0,0,0,.42),0 0 calc(18*var(--u)) rgba(226,193,118,.26);
+  }
+  body.light .stage .cta-hit{background:#fffdf7;border-color:#c9a24e;box-shadow:0 calc(6*var(--u)) calc(16*var(--u)) rgba(18,40,70,.12)}
+  body.light .stage .cta-hit .pill-lbl{color:#7a5f22;text-shadow:none}
+}
+@media (max-width:760px){
+  /* الموبايل: صورة الكارت شايلة الاسم مرسوم جواها — لو فشلت يظهر النص */
+  .stage .tile.card .lb{display:none}
+  .stage .tile.card.no-ic .lb{display:block}
+  .stage .tile.card.no-ic img.ic{display:none}
+}
 </style>
-<link rel="stylesheet" href="/janna-theme.css?v=20261221a"></head>
+<link rel="stylesheet" href="/janna-theme.css?v=20261223a"></head>
 <body>
 <div class="stage">
 <picture class="stage-pic"><source media="(min-width:900px)" srcset="/brand/jannat-live/design.webp" type="image/webp"><img class="stage-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1536" height="1024" alt="جنة القرءان" loading="lazy" decoding="async"></picture>
+<div class="stage-txt"><p class="hello">مرحبًا بك في</p><h2 class="hero-title">جنة القرءان</h2><div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div><p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p></div>
 <div class="mbg" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E3B0"/><stop offset=".45" stop-color="#E2C176"/><stop offset=".78" stop-color="#C9A24E"/><stop offset="1" stop-color="#8E6A2A"/></linearGradient><linearGradient id="gGold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD19A"/><stop offset=".6" stop-color="#C9A24E"/><stop offset="1" stop-color="#9A7630"/></linearGradient>
@@ -851,16 +915,16 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
         <div class="pt-done" id="pDone"></div>
       </aside>
 <nav class="tiles" aria-label="أقسام الموسوعة">
-    <a class="tile card" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span></a>
-    <a class="tile card" href="/adhkar/" aria-label="الأذكار"><img class="ic" src="/cards-img/adhkar.webp" width="120" height="134" loading="lazy" decoding="async" alt="الأذكار"><span class="sr">الأذكاروالرقية</span></a>
-    <a class="tile card" href="/quran/" aria-label="القرآن الكريم"><img class="ic" src="/cards-img/quran.webp" width="120" height="134" loading="lazy" decoding="async" alt="القرآن الكريم"><span class="sr">القرآن الكريموالتفسير</span></a>
-    <a class="tile card" href="/hadith" aria-label="الحديث النبوي"><img class="ic" src="/cards-img/hadith.webp" width="120" height="134" loading="lazy" decoding="async" alt="الحديث النبوي"><span class="sr">الحديثالشريف</span></a>
-    <a class="tile card" href="/seera/" aria-label="السيرة النبوية"><img class="ic" src="/cards-img/seera.webp" width="120" height="134" loading="lazy" decoding="async" alt="السيرة النبوية"><span class="sr">السيرةوالتاريخ</span></a>
-    <a class="tile card" href="/ulama/" aria-label="موسوعة العلماء"><img class="ic" src="/cards-img/ulama.webp" width="120" height="134" loading="lazy" decoding="async" alt="موسوعة العلماء"><span class="sr">موسوعةالعلماء</span></a>
-    <a class="tile card" href="/maktaba/" aria-label="المكتبة الإسلامية"><img class="ic" src="/cards-img/maktaba.webp" width="120" height="134" loading="lazy" decoding="async" alt="المكتبة الإسلامية"><span class="sr">المكتبةالإسلامية</span></a>
-    <a class="tile card" href="/kids" aria-label="ركن الأطفال"><img class="ic" src="/cards-img/kids.webp" width="120" height="134" loading="lazy" decoding="async" alt="ركن الأطفال"><span class="sr">ركنالأطفال</span></a>
-    <a class="tile card" href="/cards/#radio" aria-label="إذاعة القرآن"><img class="ic" src="/cards-img/radio.webp" width="120" height="134" loading="lazy" decoding="async" alt="إذاعة القرآن"><span class="sr">الإذاعةالإسلامية</span></a>
-    <a class="tile card" href="/muraja3a/" aria-label="التسميع الصوتي"><img class="ic" src="/cards-img/tasmi3.webp" width="120" height="134" loading="lazy" decoding="async" alt="التسميع الصوتي"><span class="sr">التسميعوالتلاوات</span></a>
+    <a class="tile card" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span><span class="lb" aria-hidden="true">الصلاة<br>ومواعيدها</span></a>
+    <a class="tile card" href="/adhkar/" aria-label="الأذكار"><img class="ic" src="/cards-img/adhkar.webp" width="120" height="134" loading="lazy" decoding="async" alt="الأذكار"><span class="sr">الأذكاروالرقية</span><span class="lb" aria-hidden="true">الأذكار<br>والرقية</span></a>
+    <a class="tile card" href="/quran/" aria-label="القرآن الكريم"><img class="ic" src="/cards-img/quran.webp" width="120" height="134" loading="lazy" decoding="async" alt="القرآن الكريم"><span class="sr">القرآن الكريموالتفسير</span><span class="lb" aria-hidden="true">القرآن الكريم<br>والتفسير</span></a>
+    <a class="tile card" href="/hadith" aria-label="الحديث النبوي"><img class="ic" src="/cards-img/hadith.webp" width="120" height="134" loading="lazy" decoding="async" alt="الحديث النبوي"><span class="sr">الحديثالشريف</span><span class="lb" aria-hidden="true">الحديث<br>الشريف</span></a>
+    <a class="tile card" href="/seera/" aria-label="السيرة النبوية"><img class="ic" src="/cards-img/seera.webp" width="120" height="134" loading="lazy" decoding="async" alt="السيرة النبوية"><span class="sr">السيرةوالتاريخ</span><span class="lb" aria-hidden="true">السيرة<br>والتاريخ</span></a>
+    <a class="tile card" href="/ulama/" aria-label="موسوعة العلماء"><img class="ic" src="/cards-img/ulama.webp" width="120" height="134" loading="lazy" decoding="async" alt="موسوعة العلماء"><span class="sr">موسوعةالعلماء</span><span class="lb" aria-hidden="true">موسوعة<br>العلماء</span></a>
+    <a class="tile card" href="/maktaba/" aria-label="المكتبة الإسلامية"><img class="ic" src="/cards-img/maktaba.webp" width="120" height="134" loading="lazy" decoding="async" alt="المكتبة الإسلامية"><span class="sr">المكتبةالإسلامية</span><span class="lb" aria-hidden="true">المكتبة<br>الإسلامية</span></a>
+    <a class="tile card" href="/kids" aria-label="ركن الأطفال"><img class="ic" src="/cards-img/kids.webp" width="120" height="134" loading="lazy" decoding="async" alt="ركن الأطفال"><span class="sr">ركنالأطفال</span><span class="lb" aria-hidden="true">ركن<br>الأطفال</span></a>
+    <a class="tile card" href="/cards/#radio" aria-label="إذاعة القرآن"><img class="ic" src="/cards-img/radio.webp" width="120" height="134" loading="lazy" decoding="async" alt="إذاعة القرآن"><span class="sr">الإذاعةالإسلامية</span><span class="lb" aria-hidden="true">الإذاعة<br>الإسلامية</span></a>
+    <a class="tile card" href="/muraja3a/" aria-label="التسميع الصوتي"><img class="ic" src="/cards-img/tasmi3.webp" width="120" height="134" loading="lazy" decoding="async" alt="التسميع الصوتي"><span class="sr">التسميعوالتلاوات</span><span class="lb" aria-hidden="true">التسميع<br>والتلاوات</span></a>
     <a class="tile" href="/ulum/"><span class="ic"><svg><use href="#i-star8"/></svg></span><span class="lb">العلوم<br>الشرعية</span></a>
     <a class="tile" href="/fatawa/"><span class="ic"><svg><use href="#i-gear"/></svg></span><span class="lb">الفتاوى<br>والإرشادات</span></a>
     <a class="tile" href="/tadabbur/"><span class="ic"><svg><use href="#i-leaf"/></svg></span><span class="lb">مقالات<br>وخواطر</span></a>
@@ -881,6 +945,24 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
 function fit(){if(window.innerWidth>760){s.style.setProperty('--u',(s.clientWidth/1536)+'px');}else{s.style.removeProperty('--u');}}
 fit();window.addEventListener('resize',fit,{passive:true});window.addEventListener('load',fit);})();
 </script>
+<script>
+/* ٢٣ ديسمبر: هل صورة التصميم نزلت فعلًا؟ وهل صور الكروت نزلت؟
+   .img-ok = المشهد بالصورة زي التصميم · .no-img = نعرض النص الحقيقي · .no-ic = الكارت يعرض اسمه نصًا */
+(function(){
+  var st=document.querySelector('.stage'); if(!st) return;
+  var bg=document.querySelector('.stage-bg');
+  function ok(){ st.classList.add('img-ok'); st.classList.remove('no-img'); }
+  function no(){ st.classList.add('no-img'); st.classList.remove('img-ok'); }
+  if(bg){ if(bg.complete){ (bg.naturalWidth>1?ok:no)(); } else { bg.addEventListener('load',ok); bg.addEventListener('error',no); } }
+  var ics=st.querySelectorAll('.tile img.ic');
+  for(var i=0;i<ics.length;i++){(function(im){
+    var t=im.parentNode;
+    function bad(){ t.classList.add('no-ic'); } function good(){ t.classList.remove('no-ic'); }
+    if(im.complete){ im.naturalWidth>0?good():bad(); } else { im.addEventListener('load',good); im.addEventListener('error',bad); }
+  })(ics[i]);}
+})();
+</script>
+
 
 <footer class="foot">
   <div class="wrap">
