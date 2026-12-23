@@ -1658,7 +1658,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 /* ===== v323: كارت «تطبيق القرآن الكريم» في قسم تطبيقات سامي ===== */
 (function () {
   if (window.__jqQApp) return; window.__jqQApp = 1;
-  var URL_APP = 'https://raspy-flower-e4bf.samisaleh875.workers.dev/';
+  var URL_APP = 'https://quran-qibla.pages.dev/';
   function isEN() { try { return typeof LG !== 'undefined' && LG !== 'ar'; } catch (e) { return false; } }
   function T(ar, en) { return isEN() ? en : ar; }
   function build() {
