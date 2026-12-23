@@ -1255,6 +1255,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     paintStops("#gGold stop", ramp); paintStops("#gGold2 stop", [c[1],c[2],c[3]]); paintStops("#goldR stop", [c[4],c[1],c[3],c[4]]);
     document.documentElement.setAttribute("data-jqt", k);
     try { localStorage.setItem("jq_palette", k); } catch (e) {}
+    try { if (window.jqSetTheme) window.jqSetTheme(k); } catch (e) {}
     var opts = document.querySelectorAll(".palOpt");
     for (var i=0;i<opts.length;i++){ opts[i].setAttribute("aria-pressed", opts[i].getAttribute("data-k")===k ? "true":"false"); }
   }
@@ -1474,6 +1475,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
 })();</script>
 <!-- c.js مش مستخدم: بيستولي على عنصر .sami-counts ويخفيه لما شكل الرد مختلف، والأرقام بتتجاب من /n مباشرة فوق -->
-<script src="/js/sw-update.js?v=20261223a" defer></script><script src="/js/palette.js?v=20261221warm" defer></script><link rel="stylesheet" href="/sami-colors.css?v=h2"><script defer src="/js/counter-hit.js?v=20261223"></script>
+<script src="/js/sw-update.js?v=20261223a" defer></script><script src="/js/palette.js?v=20261223pal" defer></script><link rel="stylesheet" href="/sami-colors.css?v=h2"><script defer src="/js/counter-hit.js?v=20261223"></script>
 </body>
 </html>

@@ -6,11 +6,11 @@
   var KEY = 'jq_theme', DEF = 'night';
   /* bg, card, ink, muted, accent, accent2 — كلها درجات غامقة بنفس صبغة الاسم */
   var P = {
-    bronze:   ['#12100c','#1b1710','#f2ece0','#b8ad99','#c9a24e','#8a6a2a'],
-    gold:     ['#12100a','#1c1810','#f5eeda','#bcb094','#e4c778','#a8853c'],
+    bronze:   ['#17120b','#221a10','#f4ece0','#bda88c','#d0a75a','#8f6d2c'],
+    gold:     ['#12100c','#1b1710','#f2ece0','#b8ad99','#c9a24e','#8a6a2a'],
     emerald:  ['#08130f','#0f1d17','#e2f2ea','#9dbfae','#3fbf95','#2a8a6b'],
     sky:      ['#0a1319','#111e26','#e3f1fa','#9db6c6','#57b6d8','#2f7f9e'],
-    sand:     ['#12100b','#1c1811','#f2ebdc','#bdb29c','#c8a86a','#8f7642'],
+    sand:     ['#1b1509','#261d0e','#f2ebdc','#bdb29c','#c8a86a','#8f7642'],
     olive:    ['#101208','#1a1d10','#eef2dc','#b3bb96','#a8bb5c','#75853a'],
     rose:     ['#150b0e','#1f1116','#f7e6ea','#c9a3ac','#d97e95','#9c4a60'],
     amber:    ['#130f07','#1d160c','#f6ecda','#c0ae90','#e0a24a','#a8742a'],
@@ -22,6 +22,8 @@
   };
   var NAMES = {bronze:'برونزي',gold:'ذهبي',emerald:'زمردي',sky:'سماوي',sand:'رملي',olive:'زيتوني',rose:'وردي',amber:'كهرماني',turquoise:'فيروزي',navy:'كحلي',violet:'بنفسجي',charcoal:'فحمي',night:'أسود'};
   var ORDER = ['bg','card','ink','muted','accent','accent2'];
+  /* أسطح الصفحة: [body, hero(.stage), card] — الذهبي = الشكل الحالي بالحرف */
+  var SURF = { gold:['#12100c','#061225','#16202c'] };
   var VAR = {bg:['--jn-bg','--bg','--jq-paper','--t-bg1','--panel2'],card:['--jn-card','--card','--jq-card','--t-card','--panel'],
              ink:['--jn-ink','--ink','--jq-ink','--t-ink'],muted:['--jn-muted','--muted','--jq-muted','--t-muted'],
              accent:['--jn-gold','--brand','--link','--jq-gold','--t-accent','--t-accent2'],accent2:['--jn-gold2','--brand2','--t-accent2']};
@@ -31,7 +33,8 @@
     var s = document.createElement('style'); s.id = 'jn-pal-css';
     s.textContent =
       'html[data-jqt] body{background-color:var(--jn-bg)!important;color:var(--jn-ink)!important}'
-      + 'html[data-jqt]:not([data-jn-warm]) .stage,html[data-jqt]:not([data-jn-warm]) .wrap{background-color:var(--jn-bg)!important}'
+      + 'html[data-jqt] .stage{background-color:var(--jn-stage)!important}'
+      + 'html[data-jqt] .card,html[data-jqt] .tile{background-color:var(--jn-card)!important}'
       + 'html[data-jqt] a{color:var(--jn-gold)}'
       + '#jnPalSheet{position:fixed;inset:0;z-index:2147482000;display:none;background:rgba(3,10,20,.72);backdrop-filter:blur(3px)}'
       + '#jnPalSheet.on{display:flex;align-items:center;justify-content:center}'
@@ -51,23 +54,25 @@
     /* صفحات القراءة (data-rd): الفاتح هو الافتراضي — نطبّق البالِتة الغامقة بس
        لو الزائر اختارها بنفسه (محفوظة في localStorage). */
     if (document.documentElement.hasAttribute('data-rd')) { return ''; }
+    if (document.documentElement.hasAttribute('data-jn-warm')) { return 'gold'; }
     return DEF;
   }
 
   function apply(k){
     if (!k) { return; }
-    /* الرئيسية: البالِتة الدافية (برونزي #12100c) — مش كحلي الموقع */
-    if (document.documentElement.hasAttribute('data-jn-warm')) { k = 'bronze'; }
     if (!P[k]) k = DEF;
     var p = P[k], r = document.documentElement, st = r.style, i, j, list;
     for (i = 0; i < ORDER.length; i++){
       list = VAR[ORDER[i]];
       for (j = 0; j < list.length; j++) st.setProperty(list[j], p[i], 'important');
     }
+    var sf = SURF[k] || [p[0], p[1], p[1]];
+    st.setProperty('--jn-stage', sf[1], 'important');
+    st.setProperty('--jn-card', sf[2], 'important');
+    try{ var cs=document.querySelectorAll('.card,.tile'), ci; for(ci=0;ci<cs.length;ci++) cs[ci].style.setProperty('background-color', sf[2], 'important'); }catch(e){}
     r.setAttribute('data-jqt', k);
     var cls = (' ' + r.className + ' ').replace(/ jn-theme-[a-z]+ /g,' ').replace(/\s+/g,' ').replace(/^ | $/g,'');
     r.className = (cls ? cls + ' ' : '') + 'jn-theme-' + k;
-    if (r.hasAttribute('data-jn-warm')) { return; }   /* الرئيسية: بالِتة دافية متعمدة */
     r.setAttribute('data-jn-dark','1');
     try{ if (document.body){ document.body.style.setProperty('background-color', p[0], 'important'); document.body.style.setProperty('color', p[2], 'important'); document.body.classList.add('dark'); } }catch(e){}
     try{ localStorage.setItem(KEY, k); }catch(e){}
