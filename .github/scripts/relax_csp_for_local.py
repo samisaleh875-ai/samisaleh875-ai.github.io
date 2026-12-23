@@ -51,7 +51,11 @@ for base, _dirs, files in os.walk(ROOT):
                 parts.append(d)
             return m.group(1) + "; ".join(parts) + m.group(3)
 
-        new = re.sub(r'(content=")([^"]*)(\")', patch, src) if 'http-equiv="Content-Security-Policy"' in src else src
+        # نعدّل وسم الـCSP وحده — قبل كده كان بيمسح أي content="..." في الصفحة
+        # (وسم الـreferrer مثلًا)، فيتحوّل لقيمة غير صحيحة والمتصفح يرفضها.
+        new = re.sub(
+            r'(<meta[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*content=")([^"]*)(")',
+            patch, src, count=1, flags=re.I) if 'Content-Security-Policy' in src else src
         if new != src:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(new)

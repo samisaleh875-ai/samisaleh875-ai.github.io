@@ -2,5 +2,5 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-.github/scripts/inject_csp.py
+.github/scripts/relax_csp_for_local.py
 reports/allowlist.txt
