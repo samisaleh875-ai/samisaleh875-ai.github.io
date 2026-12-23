@@ -37,6 +37,10 @@ SAMPLE = [
 ]
 
 WIDTHS = [(1366, 900), (390, 844)]
+# سقف زمني لكل صفحة: أي صفحة تعدّيه تتحسب فشل صريح بدل ما تعلّق البوابة كلها.
+PAGE_TIMEOUT_MS = 30000
+# لو اتخطّى السقف في العدد ده من الصفحات، البوابة تقف وتقول السبب بدل ما تلف على الباقي.
+MAX_TIMEOUT_FAILS = 3
 MIN_HEIGHT = 400
 
 JS = """() => {
@@ -220,6 +224,7 @@ def main() -> int:
     paths = args.paths or SAMPLE
     os.makedirs(args.out, exist_ok=True)
     bad = 0
+    timeouts = 0
     checked = 0
 
     with sync_playwright() as pw:
@@ -262,8 +267,9 @@ def main() -> int:
                 page.on("console", _on_console)
                 page.on("pageerror", lambda e: errors.append("pageerror:" + str(e)[:120]))
                 tag = f"{path} @{w}"
+                print(f"... بفحص {tag}", flush=True)
                 try:
-                    page.goto(f"{url}?cb={os.getpid()}-{w}", wait_until="load", timeout=45000)
+                    page.goto(f"{url}?cb={os.getpid()}-{w}", wait_until="load", timeout=PAGE_TIMEOUT_MS)
                     page.wait_for_timeout(1200)
                     d = page.evaluate(JS)
                     # النزول لآخر الصفحة قبل فحص الفوتر
@@ -271,8 +277,15 @@ def main() -> int:
                     page.wait_for_timeout(700)
                     st = page.evaluate(JS_STRUCT)
                 except Exception as e:
-                    print(f"FAIL {tag}: {str(e)[:110]}")
+                    msg = str(e)[:110]
+                    print(f"FAIL {tag}: {msg}")
                     bad += 1
+                    if ("Timeout" in type(e).__name__) or ("timeout" in msg.lower()):
+                        timeouts += 1
+                        print(f"     ← الصفحة دي عدّت سقف {PAGE_TIMEOUT_MS // 1000} ثانية ({timeouts}/{MAX_TIMEOUT_FAILS})", flush=True)
+                        if timeouts >= MAX_TIMEOUT_FAILS:
+                            print(f"STOP: {timeouts} صفحات عدّت السقف الزمني — البوابة بتقف بدل ما تعلّق. آخرها: {tag}")
+                            raise SystemExit(1)
                     shot = os.path.join(args.out, f"{abs(hash(tag)) % 10**8}.png")
                     try:
                         page.screenshot(path=shot, full_page=False)
