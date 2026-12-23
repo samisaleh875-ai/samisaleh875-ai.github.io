@@ -5630,9 +5630,6 @@ function qrInit() {
     }
     if (sessionStorage.getItem("vc1")) return;
     sessionStorage.setItem("vc1", "1");
-    /* العدّاد بيبعت على دومين الإنتاج — من أصل تاني (اختبار محلي) الطلب بيتحجب بـCORS
-       ويسيب خطأ في الكونسول. مش بنبعته إلا من الدومين الحقيقي. */
-    if (location.hostname !== "samisaleh875-ai.github.io") return;
     var c = new AbortController(),
       i = setTimeout(function () {
         c.abort();
