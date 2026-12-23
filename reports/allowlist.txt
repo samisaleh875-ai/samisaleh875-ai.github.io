@@ -1,8 +1,7 @@
 # قايمة الملفات المسموح تتغير في الباتش الحالي.
 # القاعدة: أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف لأي ملف = فشل دايمًا، حتى لو مكتوب هنا.
-# النمط: مسار كامل، أو glob (مثال: hadith/*.html)، أو مجلد بينتهي بـ/ (مثال: hadith/).
 
-.github/workflows/pages.yml
-.github/scripts/gate_allowlist.py
+index.html
+maktaba/index.html
 reports/allowlist.txt
