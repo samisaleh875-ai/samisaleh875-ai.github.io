@@ -329,7 +329,7 @@ function mkBack() {
             return;
           }
           var n = f.MODELS[t.pick];
-          a.textContent = "تشغيل التسميع — تحميل " + n.size + " ميجا مرة واحدة", a.className = "t3big";
+          a.textContent = "تشغيل التسميع — تحميل " + n.size + " ميجا + ٢٧ ميجا محرك (مرة واحدة)", a.className = "t3big";
         }
       },
       M = function M(a, n) {
@@ -793,7 +793,7 @@ function mkBack() {
             n(new Error("no model"));
             return;
           }
-          t.loading = !0, t.pick = a, M(1, "بنحمّل النموذج (" + i.size + " ميجا)… أول مرة بس، وبعدها بيفضل على جهازك");
+          t.loading = !0, t.pick = a, M(1, "بنحمّل النموذج والمحرك (" + i.size + " ميجا + ٢٧ ميجا)… أول مرة بس، وبعدها بيفضل على جهازك");
           var o = function o(l) {
             l && l.status === "progress" && l.total && h(l.file, l.loaded, l.total);
           };

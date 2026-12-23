@@ -2,8 +2,6 @@
 # أي ملف برّه القايمة اتغيّر → البوابة تفشل والنشر ما بيحصلش.
 # أي حذف = فشل دايمًا، إلا لو المسار معلن صريح بسطر يبدأ بـ "-".
 
-.github/scripts/gate_allowlist.py
+index.html
+js/mawsu3a.js
 reports/allowlist.txt
--index.html.orig
--maktaba/index.html.orig
--maktaba/index.html.rej
