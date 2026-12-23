@@ -24,6 +24,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" as="image" href="/brand/jannat-live/scene-wide.jpg">
 <style>
+:root{--jn-b-hi:var(--jn-b-hi);--jn-b-mid:var(--jn-b-mid);--jn-b-lo:var(--jn-b-lo);--jn-b-2:var(--jn-b-2);--jn-b-3:var(--jn-b-3);--jn-b-4:var(--jn-b-4);}
 /* ===== خطوط ===== */
 @font-face{font-family:'CairoJQ';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/cairo/cairo-arabic-400.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:'CairoJQ';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/cairo/cairo-latin-400.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -125,7 +126,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .orn i.l{background:linear-gradient(270deg,transparent,var(--line-2))}
 .orn span{width:7px;height:7px;flex:none;transform:rotate(45deg);background:linear-gradient(180deg,#f9ecc4,#c9a24d);box-shadow:0 0 8px rgba(226,193,118,.6)}
 .lead{margin:12px auto 0;max-width:46ch;font-size:19px;line-height:1.95;color:#e6eefa;font-weight:400;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;border-radius:999px;background:linear-gradient(180deg,#17385f 0%,#0e2442 48%,#0a1c33 100%);color:#f6e4b0;font-size:20px;font-weight:800;border:2px solid #d9b466;box-shadow:0 0 0 1px rgba(51,34,10,.85),0 0 22px rgba(226,193,118,.28),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 20px rgba(226,193,118,.10)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;border-radius:999px;background:linear-gradient(180deg,var(--jn-b-3) 0%,var(--jn-b-4) 48%,#0a1c33 100%);color:#f6e4b0;font-size:20px;font-weight:800;border:2px solid #d9b466;box-shadow:0 0 0 1px rgba(51,34,10,.85),0 0 22px rgba(226,193,118,.28),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 20px rgba(226,193,118,.10)}
 .cta:hover{background:linear-gradient(180deg,#1e4674 0%,#123055 48%,#0b2140 100%);color:#fff3cf;border-color:#f0d89a}
 .cta svg{width:24px;height:24px;color:#f0d89a}
 .cta .ch{width:15px;height:15px;opacity:.9;color:#e9c883}
@@ -165,7 +166,7 @@ body.light .pt-city{color:#12241f}
 .pt-done .more{opacity:.6}
 /* ===== البلاطات ===== */
 .tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:15px;margin:6px 0 0}
-.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;min-height:118px;padding:15px 8px 12px;text-align:center;border:1px solid transparent;border-radius:14px;background-image:linear-gradient(180deg,#00152a 0%,#062c50 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 9px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .16s ease,box-shadow .16s ease}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;min-height:118px;padding:15px 8px 12px;text-align:center;border:1px solid transparent;border-radius:14px;background-image:linear-gradient(180deg,#00152a 0%,var(--jn-b-2) 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 9px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .16s ease,box-shadow .16s ease}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px);background-image:linear-gradient(180deg,#02203c 0%,#083357 100%),linear-gradient(155deg,#fff2cd 0%,#efd191 30%,#b98f36 58%,#f6e4b0 100%);box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 16px rgba(236,205,128,.30)}
 .tile .ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;color:var(--gold-2)}
 .tile .ic svg{width:46px;height:46px;filter:drop-shadow(0 2px 5px rgba(226,193,118,.38)) brightness(1.06) saturate(1.05)}
@@ -320,7 +321,7 @@ body.light{background:#eef4fb;color:#152238}
 body.light .bg{opacity:.22}
 body.light .bg:after{background:linear-gradient(180deg,rgba(238,244,251,.9),rgba(238,244,251,.96))}
 body.light .topbar{background:linear-gradient(180deg,#f7fbff,#e7eff9);border-bottom-color:#c9d8ea}
-body.light .brand h1{background:linear-gradient(180deg,#123a63 4%,#1d5183 46%,#2a6aa3 80%,#123a63 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none}
+body.light .brand h1{background:linear-gradient(180deg,var(--jn-b-hi) 4%,var(--jn-b-mid) 46%,var(--jn-b-lo) 80%,var(--jn-b-hi) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none}
 body.light .brand .sub{color:#7a5f22}
 body.light .brand .sub i{background:#7a5f22}
 body.light .brand .sub i.r{background:linear-gradient(270deg,transparent,#7a5f22)}
@@ -436,7 +437,7 @@ body.light{background:#eef4fb;color:#152238}
 body.light .bg{opacity:.22}
 body.light .bg:after{background:linear-gradient(180deg,rgba(238,244,251,.9),rgba(238,244,251,.96))}
 body.light .topbar{background:linear-gradient(180deg,#f7fbff,#e7eff9);border-bottom-color:#c9d8ea}
-body.light .brand h1{background:linear-gradient(180deg,#123a63 4%,#1d5183 46%,#2a6aa3 80%,#123a63 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none}
+body.light .brand h1{background:linear-gradient(180deg,var(--jn-b-hi) 4%,var(--jn-b-mid) 46%,var(--jn-b-lo) 80%,var(--jn-b-hi) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none}
 body.light .brand .sub{color:#7a5f22}
 body.light .brand .sub i{background:#7a5f22}
 body.light .brand .sub i.r{background:linear-gradient(270deg,transparent,#7a5f22)}
@@ -647,13 +648,13 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   body.light .stage{background:#eef4fb}
   /* الوضع الفاتح: مشهد الليل مش خلفية فاتحة — نخفيه ونعرض النص والكروت الحقيقية */
   body.light .stage-pic{display:none!important}
-  body.light .stage .stage-txt .hero-title{background-image:linear-gradient(180deg,#123a63 4%,#1d5183 46%,#2a6aa3 80%,#123a63 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+  body.light .stage .stage-txt .hero-title{background-image:linear-gradient(180deg,var(--jn-b-hi) 4%,var(--jn-b-mid) 46%,var(--jn-b-lo) 80%,var(--jn-b-hi) 100%);-webkit-background-clip:text;background-clip:text;filter:none}
   body.light .stage .stage-txt .hello{color:#7a5f22;text-shadow:none}
   body.light .stage .stage-txt .lead{color:#1d3352;text-shadow:none}
   body.light .stage .pt-now .v{color:#6f5518}
   body.light .stage .orn span{box-shadow:none}
   .stage.no-img .tiles .tile,body.light .stage .tiles .tile{
-    background-image:linear-gradient(180deg,#00152a 0%,#062c50 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%)!important;
+    background-image:linear-gradient(180deg,#00152a 0%,var(--jn-b-2) 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%)!important;
     background-origin:border-box!important;background-clip:padding-box,border-box!important;
     border:calc(1.5*var(--u)) solid transparent!important;box-shadow:0 calc(9*var(--u)) calc(24*var(--u)) rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08)!important;
     padding:calc(12*var(--u)) calc(4*var(--u))!important;gap:calc(6*var(--u))!important;
@@ -677,7 +678,7 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   .stage.no-img .tiles .tile.card img.ic,body.light .stage .tiles .tile.card img.ic{display:none!important}
   /* زرار «القرءان الكريم»: كان نص ذهبي باهت طاير في الفراغ */
   .stage.no-img .cta-hit,body.light .stage .cta-hit{
-    background:linear-gradient(180deg,#17385f 0%,#0e2442 48%,#0a1c33 100%);
+    background:linear-gradient(180deg,var(--jn-b-3) 0%,var(--jn-b-4) 48%,#0a1c33 100%);
     border:calc(2*var(--u)) solid #d9b466;border-radius:calc(31*var(--u));
     box-shadow:0 calc(8*var(--u)) calc(22*var(--u)) rgba(0,0,0,.42),0 0 calc(18*var(--u)) rgba(226,193,118,.26);
   }
