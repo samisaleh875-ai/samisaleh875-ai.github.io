@@ -483,7 +483,8 @@ body.light .foot .copy{color:#39485a}body.light .foot .sadaqa{color:#8a5f24}
 @media (min-width:761px){
   .stage{position:relative;--u:calc(100vw / 1536);background:#061225;line-height:0}
   .stage-bg{display:block;width:100%;height:auto}
-   .stage-pic{display:block;width:100%;line-height:0}
+   .stage-pic{display:block;width:100%;line-height:0;background:#061225}
+  .stage,.stage-pic{background-color:#061225}
   .stage .topbar{position:absolute;left:0;top:0;width:100%;height:100%;background:none;border:0;padding:0;z-index:6;pointer-events:none;line-height:1.8}
   body.light .stage .topbar{background:none;border:0}
   .stage .bar{display:block;position:static;width:100%;height:100%;max-width:none;margin:0;padding:0;min-height:0}
@@ -693,11 +694,33 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   .stage .tile.card.no-ic .lb{display:block}
   .stage .tile.card.no-ic img.ic{display:none}
 }
+
+  /* الهيرو غامق دايمًا، مش مستني صورة تنجح */
+  .stage,.stage-pic{background-color:#061225}
+
+  /* زوم سامي: أبعاد جوه كارت المواقيت تتسكّل مع التصميم بدل ما تفضل ثابتة (كانت بتدفع صف الصلوات على الكروت) */
+  @media (min-width:761px){
+    .stage .pt-city{min-height:calc(32*var(--u))}
+    .stage .pt .pt-rem{margin-top:calc(10*var(--u))}
+    .stage .pt .pt-count{margin-top:calc(6*var(--u))}
+    .stage .pt .pt-now + .pt-now{margin-top:calc(12*var(--u));padding-top:calc(10*var(--u))}
+  }
+
+  @media (min-width:761px) and (max-width:1180px){
+    .stage .pt{padding-bottom:calc(8*var(--u))}
+    .stage .pt-row{margin-top:calc(2*var(--u))}
+    .stage .pt-cell{padding-top:calc(5*var(--u));padding-bottom:calc(4*var(--u))}
+    .stage .pt-now .v{font-size:calc(31*var(--u))}
+    .stage .pt-count{font-size:calc(31*var(--u))}
+    .stage .stats{flex-wrap:nowrap}
+    .stage .stats .it{flex:1 1 0}
+    .stage .stats .it+.it{border-right:1px solid var(--line)}
+  }
 </style>
 <link rel="stylesheet" href="/janna-theme.css?v=20261223a"></head>
 <body>
 <div class="stage">
-<picture class="stage-pic"><source media="(min-width:900px)" srcset="/brand/jannat-live/design.webp?v=20261223b" type="image/webp"><img class="stage-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1536" height="1024" alt="جنة القرءان" loading="lazy" decoding="async"></picture>
+<picture class="stage-pic"><source srcset="/brand/jannat-live/design.webp?v=20261223c" type="image/webp"><source srcset="/brand/jannat-live/design.jpg" type="image/jpeg"><img class="stage-bg" src="/brand/jannat-live/design.jpg" width="1536" height="1024" alt="جنة القرءان" loading="eager" fetchpriority="high" decoding="async"></picture>
 <div class="stage-txt"><p class="hello">مرحبًا بك في</p><h2 class="hero-title">جنة القرءان</h2><div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div><p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p></div>
 <div class="mbg" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
