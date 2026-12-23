@@ -647,7 +647,7 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   .stage.no-img,body.light .stage{background:#050f1f}
   body.light .stage{background:#eef4fb}
   /* الوضع الفاتح: مشهد الليل مش خلفية فاتحة — نخفيه ونعرض النص والكروت الحقيقية */
-  body.light .stage-pic{display:none!important}
+  body.light .stage-pic{display:block!important}
   body.light .stage .stage-txt .hero-title{background-image:linear-gradient(180deg,var(--jn-b-hi) 4%,var(--jn-b-mid) 46%,var(--jn-b-lo) 80%,var(--jn-b-hi) 100%);-webkit-background-clip:text;background-clip:text;filter:none}
   body.light .stage .stage-txt .hello{color:#7a5f22;text-shadow:none}
   body.light .stage .stage-txt .lead{color:#1d3352;text-shadow:none}
@@ -675,7 +675,7 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   }
   .stage.no-img .tiles .tile .ic svg,body.light .stage .tiles .tile .ic svg{width:calc(42*var(--u));height:calc(42*var(--u))}
   body.light .stage .tiles .tile .ic{color:#9a7630}
-  .stage.no-img .tiles .tile.card img.ic,body.light .stage .tiles .tile.card img.ic{display:none!important}
+  .stage.no-img .tiles .tile.card img.ic,body.light .stage .tiles .tile.card img.ic{display:block!important}
   /* زرار «القرءان الكريم»: كان نص ذهبي باهت طاير في الفراغ */
   .stage.no-img .cta-hit,body.light .stage .cta-hit{
     background:linear-gradient(180deg,var(--jn-b-3) 0%,var(--jn-b-4) 48%,#0a1c33 100%);
@@ -691,7 +691,7 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   .stage .tile.card.no-ic .lb{display:block}
   .stage .tile.card.no-ic img.ic{display:none}
 }
-</style>
+body.light .stage:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55);pointer-events:none;z-index:0}body.light .stage .stage-txt{position:relative;z-index:2}</style>
 <link rel="stylesheet" href="/janna-theme.css?v=20261223a"></head>
 <body>
 <div class="stage">
