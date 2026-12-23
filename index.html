@@ -646,8 +646,8 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   /* غياب الصورة (أو الوضع الفاتح): كروت حقيقية بأسمائها على خلفية ثابتة */
   .stage.no-img,body.light .stage{background:#050f1f}
   body.light .stage{background:#eef4fb}
-  /* الوضع الفاتح: صورة الجامع موجودة زي الغامق (طلب سامي ٣:٥٥ص) */
-  body.light .stage-pic{display:block!important}
+  /* الوضع الفاتح: مشهد الليل مش خلفية فاتحة — نخفيه ونعرض النص والكروت الحقيقية */
+  body.light .stage-pic{display:none!important}
   body.light .stage .stage-txt .hero-title{background-image:linear-gradient(180deg,var(--jn-b-hi) 4%,var(--jn-b-mid) 46%,var(--jn-b-lo) 80%,var(--jn-b-hi) 100%);-webkit-background-clip:text;background-clip:text;filter:none}
   body.light .stage .stage-txt .hello{color:#7a5f22;text-shadow:none}
   body.light .stage .stage-txt .lead{color:#1d3352;text-shadow:none}
@@ -670,12 +670,12 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
     font-size:calc(17*var(--u))!important;line-height:1.34!important;color:#ffffff!important;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.5)
   }
   body.light .stage .tiles .tile .lb{color:#152238!important;text-shadow:none}
-  .stage.no-img .tiles .tile .ic{
+  .stage.no-img .tiles .tile .ic,body.light .stage .tiles .tile .ic{
     display:flex!important;align-items:center!important;justify-content:center!important;width:calc(42*var(--u))!important;height:calc(42*var(--u))!important;color:var(--gold-2)
   }
   .stage.no-img .tiles .tile .ic svg,body.light .stage .tiles .tile .ic svg{width:calc(42*var(--u));height:calc(42*var(--u))}
   body.light .stage .tiles .tile .ic{color:#9a7630}
-  .stage.no-img .tiles .tile.card img.ic{display:none!important}
+  .stage.no-img .tiles .tile.card img.ic,body.light .stage .tiles .tile.card img.ic{display:none!important}
   /* زرار «القرءان الكريم»: كان نص ذهبي باهت طاير في الفراغ */
   .stage.no-img .cta-hit,body.light .stage .cta-hit{
     background:linear-gradient(180deg,var(--jn-b-3) 0%,var(--jn-b-4) 48%,#0a1c33 100%);
