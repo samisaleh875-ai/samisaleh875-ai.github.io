@@ -873,15 +873,14 @@ body.light .jnd-t .p,body.light .jnd-chip em{color:#5b7391}
 @media (min-width:761px){
   body.light .jnd-head h2{color:#0d2745}
 }
-/* الموبايل: كارت المواقيت اللي جوه البوستر يتخبّى — الجديد هو الوحيد (قرار سامي ٢٤ ديسمبر).
-   مخفي بصريًا وبياخد ١ بكسل بدل display:none، عشان عناصره (pCount) تفضل موجودة
-   وعدادات الفوتر تفضل ظاهرة لبوابة العرض (check-rendered). */
+/* الموبايل */
 @media (max-width:760px){
-  .stage .pt{height:1px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:hidden;opacity:0;pointer-events:none}
   .jnd{order:5;padding-top:14px;padding-bottom:6px}
 }
+
+/* الديسكتوب */
 @media (min-width:761px){
-  .jnd{padding-top:18px;padding-bottom:10px}
+  .jnd{padding-top:22px;padding-bottom:12px}
 }
 body.light .jnd{background:#eef4fb}
 body.light .jnd-city{color:#5b7391}
@@ -1166,18 +1165,6 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
 <section class="jnd" id="jnd" aria-label="لوحة الصلاة اليومية">
 <div class="jnd-wrap">
   <div class="jnd-col">
-    <div class="jnd-hero">
-      <span class="jnd-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.5 8.5 0 1110.2 4.1a6.6 6.6 0 0010.3 10.5z"/></svg> الصلاة القادمة</span>
-      <div class="jnd-name" id="jndName">—</div>
-      <div class="jnd-sub">باقي على الأذان</div>
-      <div class="jnd-count" id="jndCount">—</div>
-      <div class="jnd-bar"><i id="jndFill" style="width:0%"></i><b id="jndDot" style="inset-inline-start:0%"></b></div>
-      <div class="jnd-legend"><b id="jndEnd">—</b><span id="jndStart">—</span></div>
-      <div class="jnd-foot">
-        <div class="jnd-chip"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#e2c176"><path d="M18 8.5a6 6 0 10-12 0c0 6.5-2.5 8-2.5 8h17S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 01-3.4 0"/></svg><span><b id="jndChipName">أذان —</b><em id="jndChipTime">—</em></span></div>
-        <button class="jnd-btn" id="jndAdhan" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.4 8.6a5 5 0 010 6.8"/></svg><span id="jndAdhanTxt">تفعيل الأذان</span></button>
-      </div>
-    </div>
     <div class="jnd-head"><h2>مواقيت الصلاة</h2><a href="/prayer-times/">عرض الكل</a></div>
     <div class="jnd-times" id="jndTimes"></div>
     <div class="jnd-city">بتوقيت <b id="jndCity">القاهرة</b></div>
@@ -1941,38 +1928,10 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
   /* ===== التحديث ===== */
   function render(){
     var times=readRow();
-    var nEl=$("pName2"), tEl=$("pTime"), cEl=$("pCount"), kEl=$("pClock");
+    var nEl=$("pName2");
     var nextKey=nEl?keyOf(nEl.textContent):null;
-    var nextMin=tEl?parseT(tEl.textContent):null;
-    var count=cEl?String(cEl.textContent||"").trim():"";
 
-    if(nextKey){
-      $("jndName").textContent=NAMES[nextKey];
-      $("jndChipName").textContent="أذان "+NAMES[nextKey];
-    }
-    if(count && count!=="—"){ $("jndCount").textContent=count; }
-    if(nextMin!=null){
-      var tx=hh12(nextMin);
-      $("jndChipTime").textContent=tx.h+" "+tx.p;
-      $("jndEnd").textContent=tx.h+" "+tx.p;
-    }
-
-    /* شريط التقدم: من الصلاة اللي فاتت للجاية */
-    var nowS=kEl?parseSecs(kEl.textContent):null;
-    if(times && nextKey && nextMin!=null && nowS!=null){
-      var idx=ORDER.indexOf(nextKey), prevKey, prevMin, nMin=nextMin;
-      if(idx>0){ prevKey=ORDER[idx-1]; prevMin=times[prevKey]; }
-      else { prevKey="Isha"; prevMin=times.Isha-1440; }
-      if(prevMin!=null && prevMin>nMin) nMin=nMin+1440;
-      var nowMin=nowS/60;
-      if(prevMin!=null && nowMin<prevMin) nowMin+=1440;
-      var frac=(prevMin==null)?0:(nowMin-prevMin)/(nMin-prevMin);
-      if(!(frac>=0)) frac=0; if(frac>1) frac=1;
-      var pc=(frac*100).toFixed(1)+"%";
-      $("jndFill").style.width=pc;
-      $("jndDot").style.insetInlineStart=pc;
-      $("jndStart").textContent="بدأت صلاة "+NAMES[prevKey];
-    }
+    /* كارت الصلاة القادمة بقى في البوستر نفسه، فالبلوك بيقرا منه بس ومش بيكرّره */
 
     /* الهجري */
     var cd=cityDate(), hj=hijriOf(cd.y,cd.m,cd.d);
@@ -1992,23 +1951,8 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
     paintStrip(times,nextKey);
   }
 
-  /* الموبايل: البلوك جوه الستيدج فوق الكروت. الديسكتوب: تحته بالظبط، والبوستر مايتغيرش */
-  function place(){
-    var jnd=$("jnd"); if(!jnd) return;
-    var stage=document.querySelector(".stage"), tiles=document.querySelector("nav.tiles");
-    if(!stage) return;
-    if(window.innerWidth<=760){
-      if(tiles && jnd.parentNode!==stage) stage.insertBefore(jnd,tiles);
-    } else if(jnd.parentNode===stage){
-      stage.parentNode.insertBefore(jnd,stage.nextSibling);
-    }
-  }
-
   function boot(){
     if(!$("jnd")) return;
-    place();
-    var rt=null;
-    window.addEventListener("resize",function(){ if(rt) clearTimeout(rt); rt=setTimeout(place,150); });
     buildStrip();
     fetchSunrise();
     try{ render(); }catch(e){}
