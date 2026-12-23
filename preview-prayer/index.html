@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة لوحة المواقيت والقبلة — جَنَّة القرءان</title>
+<meta name="robots" content="noindex,follow">
+<style>
+@font-face{font-family:'CairoP';src:url('/fonts/cairo/cairo-arabic-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'CairoP';src:url('/fonts/cairo/cairo-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--navy:#061225;--navy2:#0a1a30;--card:#0d2138;--gold:#e6c980;--gold2:#b58a1b;--teal:#1595a8;--ink:#eaf2fb;--muted:#9fb3c8;--line:rgba(230,201,128,.22)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:radial-gradient(1200px 600px at 50% -10%,#12314f 0%,var(--navy) 55%,#03080f 100%);color:var(--ink);font-family:'CairoP',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 96px}
+.badge-preview{display:flex;justify-content:center;margin-bottom:10px}
+.badge-preview span{font-size:12px;color:#0b1a2b;background:linear-gradient(180deg,#f0d79a,#d9b463);padding:3px 12px;border-radius:999px;font-weight:700}
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.city{display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px}
+.city svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.tools{display:flex;gap:8px}
+.ibtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;color:var(--gold);cursor:pointer;padding:0}
+.ibtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.dates{color:var(--muted);font-size:13px;text-align:left;direction:rtl;margin:0 0 12px}
+/* next prayer card */
+.big{position:relative;border-radius:22px;padding:18px 16px 14px;border:1px solid var(--line);overflow:hidden;
+ background:linear-gradient(160deg,#0b2740 0%,#0a1d31 55%,#07131f 100%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.big:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(160px 120px at 82% 78%,rgba(230,201,128,.10),transparent 70%),
+ radial-gradient(200px 140px at 15% 20%,rgba(21,149,168,.10),transparent 70%);pointer-events:none}
+.big .top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.pill{font-size:12.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 10px;display:inline-flex;align-items:center;gap:5px}
+.np{font-size:22px;font-weight:700;color:#fff;margin:8px 0 0;position:relative}
+.np small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.count{font-size:clamp(34px,11.5vw,50px);font-weight:700;letter-spacing:2px;color:#fff;margin:8px 0 6px;font-variant-numeric:tabular-nums;position:relative;text-shadow:0 2px 14px rgba(230,201,128,.25)}
+.count i{font-style:normal;color:var(--gold)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px;transition:width .6s linear}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:8px;position:relative}
+.cta{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.cta .time{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.btn{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#0b1a2b;background:linear-gradient(180deg,#f0d79a,#d9b463);display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--gold);border:1px solid var(--line)}
+.btn[disabled]{opacity:.65;cursor:default}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.tag{font-size:10.5px;background:rgba(230,201,128,.15);color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-inline-start:6px}
+/* times row */
+.h2{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}
+.h2 h2{margin:0;font-size:16px;color:#fff}
+.h2 a{color:var(--gold);font-size:12.5px;text-decoration:none}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.t{border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.03)}
+.t .n{font-size:11.5px;color:var(--muted)}
+.t .v{font-size:13.5px;font-weight:700;color:#fff;margin-top:2px;font-variant-numeric:tabular-nums}
+.t.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(230,201,128,.16),rgba(230,201,128,.05));box-shadow:0 0 0 1px rgba(230,201,128,.25) inset}
+.t.on .n,.t.on .v{color:var(--gold)}
+.t .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin:4px auto 0}
+/* two cards */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:12px;background:linear-gradient(160deg,#0b2740,#08182a)}
+.card h3{margin:0 0 6px;font-size:13.5px;color:var(--gold);display:flex;align-items:center;gap:6px}
+.card h3 svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+.hij{font-size:16px;font-weight:700;color:#fff}
+.hij small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.kv{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.kv b{color:var(--ink);font-size:13px}
+.deg{font-size:26px;font-weight:700;color:#fff;line-height:1.2}
+.deg small{font-size:11.5px;color:var(--muted);font-weight:400;display:block}
+.compass{position:relative;width:92px;height:92px;margin:6px auto 0;border-radius:50%;border:1px solid var(--line);
+ background:radial-gradient(circle at 50% 50%,rgba(21,149,168,.12),transparent 70%)}
+.compass span{position:absolute;font-size:9.5px;color:var(--muted)}
+.compass .n{top:3px;left:50%;transform:translateX(-50%)}
+.compass .s{bottom:3px;left:50%;transform:translateX(-50%)}
+.compass .e{right:4px;top:50%;transform:translateY(-50%)}
+.compass .w{left:4px;top:50%;transform:translateY(-50%)}
+.needle{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:50% 100%}
+.needle:before{content:"";position:absolute;left:-4px;bottom:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:34px solid var(--gold)}
+.needle:after{content:"";position:absolute;left:-4px;top:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:34px solid rgba(255,255,255,.18)}
+/* ayah strip */
+.strip{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#0b2740,#08182a)}
+.strip .q{flex:1;font-size:14.5px;color:#fff;line-height:2}
+.strip .q small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.listen{display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--gold);font:inherit;font-size:11.5px;cursor:pointer;padding:0}
+.listen svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6}
+/* bottom nav */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr;gap:8px;
+ background:rgba(6,18,37,.92);border:1px solid var(--line);border-radius:18px;padding:8px;backdrop-filter:blur(8px)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:12px;padding:6px 0;border-radius:12px}
+.nav a.on{background:linear-gradient(180deg,rgba(230,201,128,.18),rgba(230,201,128,.06));color:var(--gold)}
+.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.note{color:var(--muted);font-size:11.5px;text-align:center;margin:10px 0 0}
+@media(max-width:420px){.duo{grid-template-columns:1fr}.times{grid-template-columns:repeat(6,1fr);gap:4px}.t{padding:7px 2px}.t .n{font-size:10px}.t .v{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge-preview"><span>معاينة تصميم — مش صفحة حيّة</span></div>
+
+  <div class="hd">
+    <div class="city">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span id="cityName">القاهرة، مصر</span>
+    </div>
+    <div class="tools">
+      <button class="ibtn" type="button" id="bellBtn" aria-label="تنبيهات" title="تنبيهات"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+      <button class="ibtn" type="button" id="setBtn" aria-label="إعدادات" title="إعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a1.7 1.7 0 0 0-1.6-1H1a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 3 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V4a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15 5.6a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 19.4 9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+    </div>
+  </div>
+  <p class="dates" id="dates">…</p>
+
+  <section class="big">
+    <div class="top">
+      <span class="pill"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg> الصلاة القادمة</span>
+    </div>
+    <h1 class="np"><span id="nextName">…</span><small>باقي على الأذان</small></h1>
+    <div class="count" id="count">--:--:--</div>
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <div class="meta"><span id="started">…</span><span id="nextTime">…</span></div>
+    <div class="cta">
+      <div class="time"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="clock">…</span></div>
+      <button class="btn" type="button" id="adhanBtn" disabled>تفعيل الأذان <span class="tag">للعرض</span></button>
+    </div>
+  </section>
+
+  <div class="h2"><h2>مواقيت الصلاة</h2><a href="/prayer-times/">عرض الكل ‹</a></div>
+  <div class="times" id="times"></div>
+
+  <div class="duo">
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> التقويم الهجري</h3>
+      <div class="hij"><span id="hijri">…</span><small id="hijriW">…</small></div>
+      <div class="kv"><span>الفجر القادم</span><b id="nextFajr">…</b></div>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24"><path d="m12 2 3 6 6 .9-4.5 4.3 1 6.1-5.5-3-5.5 3 1-6.1L3 8.9 9 8Z"/></svg> القبلة</h3>
+      <div class="deg"><span id="qdeg">…</span><small>من الشمال · باتجاه مكة المكرمة</small></div>
+      <div class="compass">
+        <span class="n">ش</span><span class="s">ج</span><span class="e">ق</span><span class="w">غ</span>
+        <div class="needle" id="needle"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <button class="listen" type="button" id="listenBtn" aria-label="استمع للأذان">
+      <svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.6"/><rect x="18" y="14" width="4" height="6" rx="1.6"/></svg>
+      <span id="listenTxt">استمع للأذان</span>
+    </button>
+    <div class="q">﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾<small>سورة النساء — ١٠٣</small></div>
+  </div>
+  <p class="note">زرار «تفعيل الأذان» للعرض بس في المعاينة — الأذان الصوتي شغّال من زرار «استمع للأذان».</p>
+</div>
+
+<nav class="nav">
+  <a href="/radio/"><svg viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>المحطات</a>
+  <a href="/" class="on"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 21v-7h6v7"/></svg>الرئيسية</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(+d);});}
+  function pad(n){return (n<10?'0':'')+n;}
+  var LAT=30.0444,LON=31.2357,CITY='القاهرة، مصر',TZ='Africa/Cairo';
+  var KEYS=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+  var PRAYERS=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  var T={},HIJRI='',HIJRI_W='',GREG='',LAST=null;
+  function qibla(){var R=Math.PI/180,kla=21.4225*R,klo=39.8262*R,la=LAT*R,lo=LON*R,d=klo-lo;
+    var b=Math.atan2(Math.sin(d),Math.cos(la)*Math.tan(kla)-Math.sin(la)*Math.cos(d))/R;return (b+360)%360;}
+  function setText(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  function mins(hhmm){var p=(hhmm||'').split(':');return (+p[0]||0)*60+(+p[1]||0);}
+  function nowMin(){var d=new Date();var s=d.toLocaleTimeString('en-GB',{hour12:false,timeZone:TZ}).split(':');
+    return (+s[0])*60+(+s[1])+(+s[2])/60;}
+  function fmtLeft(ms){var s=Math.max(0,Math.floor(ms/1000));var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return ar(pad(h))+':'+ar(pad(m))+':'+ar(pad(x));}
+  function tick(){
+    if(!LAST) return;
+    var n=new Date();
+    var left=LAST.nextDate-n;
+    setText('count',fmtLeft(left));
+    setText('clock',ar(n.toLocaleTimeString('en-GB',{hour12:false,timeZone:TZ})));
+    var span=LAST.nextDate-LAST.prevDate, done=Math.max(0,Math.min(1,(n-LAST.prevDate)/span));
+    var bar=document.getElementById('prog'); if(bar) bar.style.width=(done*100).toFixed(1)+'%';
+    if(left<=0){ schedule(); }
+  }
+  function render(timings){
+    T=timings;
+    var box=document.getElementById('times'); if(!box) return;
+    var nm=nowMin();
+    var nextKey=null,nextMin=null;
+    for(var i=0;i<PRAYERS.length;i++){var k=PRAYERS[i],v=mins(T[k]);if(v>nm){nextKey=k;nextMin=v;break;}}
+    if(!nextKey){nextKey='Fajr';nextMin=mins(T.Fajr)+1440;}
+    box.innerHTML='';
+    KEYS.forEach(function(pair){
+      var k=pair[0],label=pair[1];
+      var el=document.createElement('div');
+      el.className='t'+(k===nextKey?' on':'');
+      var n=document.createElement('div');n.className='n';n.textContent=label;
+      var v=document.createElement('div');v.className='v';v.textContent=ar(T[k]||'--:--');
+      el.appendChild(n);el.appendChild(v);
+      if(k===nextKey){var d=document.createElement('div');d.className='dot';el.appendChild(d);}
+      box.appendChild(el);
+    });
+    var names={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+    setText('nextName',names[nextKey]);
+    setText('nextTime','الوقت '+ar(T[nextKey]||''));
+    var prevKey=null;
+    for(var j=PRAYERS.length-1;j>=0;j--){if(mins(T[PRAYERS[j]])<=nm){prevKey=PRAYERS[j];break;}}
+    setText('started',prevKey?('بدأت صلاة '+names[prevKey]):'قبل الفجر');
+    setText('nextFajr',ar(T.Fajr||''));
+    LAST={nextKey:nextKey,nextDate:null,prevDate:null};
+    schedule();
+  }
+  function schedule(){
+    var nm=nowMin();
+    var nextKey=LAST.nextKey;
+    var nextMin=mins(T[nextKey]);
+    var prevMin=0;
+    for(var j=PRAYERS.length-1;j>=0;j--){var v=mins(T[PRAYERS[j]]);if(v<nm){prevMin=v;break;}}
+    if(nextMin<=nm){nextMin+=1440;}
+    var now=new Date();
+    var base=new Date(now.toLocaleString('en-US',{timeZone:TZ}));
+    var nextDate=new Date(base.getTime()); nextDate.setHours(0,0,0,0);
+    nextDate.setMinutes(nextMin);
+    var prevDate=new Date(base.getTime()); prevDate.setHours(0,0,0,0);
+    prevDate.setMinutes(prevMin);
+    if(prevDate>nextDate) prevDate.setDate(prevDate.getDate()-1);
+    LAST.nextDate=nextDate; LAST.prevDate=prevDate;
+  }
+  function gregToday(){
+    var MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var d=new Date();
+    var wd=new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:TZ}).format(d);
+    var en=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:TZ}).format(d).split('/');
+    var day=+en[0],mon=+en[1],yr=+en[2];
+    return wd+' '+ar(day)+' '+MN[mon-1]+' '+ar(yr);
+  }
+  function load(){
+    var d=new Date();
+    var ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    var url='https://api.aladhan.com/v1/timings/'+ds+'?latitude='+LAT+'&longitude='+LON+'&method=5';
+    fetch(url).then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.data||!j.data.timings) throw new Error('no timings');
+      var t=j.data.timings;
+      var clean={};KEYS.forEach(function(p){clean[p[0]]=String(t[p[0]]||'').slice(0,5);});
+      render(clean);
+      if(j.data.date&&j.data.date.hijri){HIJRI=j.data.date.hijri.day+' '+j.data.date.hijri.month.ar+' '+j.data.date.hijri.year+' هـ';
+        HIJRI_W=new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:TZ}).format(new Date());setText('hijri',HIJRI);setText('hijriW',HIJRI_W);}
+      GREG=gregToday();
+      setText('dates',(HIJRI?HIJRI+'  ·  ':'')+GREG);
+    }).catch(function(){
+      setText('dates','تعذّر تحميل المواقيت — تأكد من الاتصال');
+      setText('nextName','—');
+    });
+  }
+  var q=qibla();
+  setText('qdeg',ar(Math.round(q))+'°');
+  var needle=document.getElementById('needle');
+  if(needle) needle.style.transform='translate(-50%,-50%) rotate('+Math.round(q)+'deg)';
+  setText('cityName',CITY);
+  load();
+  setInterval(tick,1000);
+  var audio=null;
+  var listenBtn=document.getElementById('listenBtn');
+  listenBtn.addEventListener('click',function(){
+    if(!audio){audio=new Audio('/app/audio/adhan-1.mp3');audio.preload='none';}
+    if(audio.paused){audio.play().then(function(){setText('listenTxt','إيقاف الأذان');}).catch(function(){setText('listenTxt','الأذان مش متاح');});}
+    else{audio.pause();audio.currentTime=0;setText('listenTxt','استمع للأذان');}
+  });
+})();
+</script>
+</body>
+</html>
