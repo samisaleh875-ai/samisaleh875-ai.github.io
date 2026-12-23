@@ -24,7 +24,14 @@ self.addEventListener('activate', e => {
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => KEEP.indexOf(k) < 0).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .then(list => list.forEach(c => { try { c.postMessage({ type: 'sw-activated', v: V }); } catch (err) {} }))
   );
+});
+
+/* الصفحة بتطلب من النسخة الجديدة تاخد المكان فورًا بدل ما تفضل waiting */
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'skip-waiting') { try { self.skipWaiting(); } catch (err) {} }
 });
 
 function isHtml(req, url) {
