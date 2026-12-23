@@ -77,6 +77,7 @@
     + '.jn-bar .jn-kids{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:12px;border:1.6px solid #E2C176;background:rgba(226,193,118,.14);color:#F6E7BE!important;font-weight:700;text-decoration:none}'
     + '.jn-bar .jn-kids:hover{background:rgba(226,193,118,.24)}'
     + '.jn-dr-kids{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:6px 0;border-radius:12px;border:1.5px solid #E2C176;color:#F6E7BE!important;font-weight:700}'
+    + '@media(max-width:430px){.jn-bar .jn-kids span{display:none}.jn-bar .jn-kids{padding:0 9px}}'
     + '@media(max-width:520px){.jn-bar .jn-brand span{display:none}.jn-bar{padding:0 8px;gap:7px}.jn-bar .jn-home,.jn-bar .jn-back{padding:0 9px;font-size:15px}.jn-bar .jn-kids{padding:0 10px;font-size:15px}.jn-bar .jn-kids .jn-ico{width:18px;height:18px}}'
     + '.jn-drawer{position:fixed;top:0;right:0;left:0;bottom:0;z-index:10000;display:none;background:#0a1626!important;direction:rtl}'
     + '.jn-drawer.on{display:block}'
