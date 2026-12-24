@@ -1122,7 +1122,7 @@ body.light .jnd-city b{color:#0d2745}
       <div class="jnd-sub">باقي على الأذان</div>
       <div class="jnd-count" id="jndCount">—</div>
       <div class="jnd-bar"><i id="jndFill" style="width:0%"></i><b id="jndDot" style="inset-inline-start:0%"></b></div>
-      <div class="jnd-legend"><b id="jndEnd">—</b><span id="jndStart">—</span></div>
+      <div class="jnd-legend"><b id="jndEnd">—</b></div>
       <div class="jnd-foot">
         <div class="jnd-chip"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#e2c176"><path d="M18 8.5a6 6 0 10-12 0c0 6.5-2.5 8-2.5 8h17S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 01-3.4 0"/></svg><span><b id="jndChipName">أذان —</b><em id="jndChipTime">—</em></span></div>
         <button class="jnd-btn" id="jndAdhan" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.4 8.6a5 5 0 010 6.8"/></svg><span id="jndAdhanTxt">تفعيل الأذان</span></button>
@@ -2008,7 +2008,6 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
       var pc=(frac*100).toFixed(1)+"%";
       $("jndFill").style.width=pc;
       $("jndDot").style.insetInlineStart=pc;
-      $("jndStart").textContent="الوقت الحالي: "+NAMES[prevKey];
     }
 
     /* الهجري */
