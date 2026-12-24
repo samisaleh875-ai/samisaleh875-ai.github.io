@@ -919,10 +919,14 @@ body.light .jnd-city b{color:#0d2745}
 /* كروت الأقسام اللي ملهاش صورة: النص يبان */
 .stage .tile:not(:has(img)) .lb{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;clip-path:none!important;overflow:visible!important;white-space:normal!important;font-size:14px!important;line-height:1.4!important;text-align:center!important;color:#fff!important}
 
-/* كروت الأقسام اللي من غير صورة: تبقى كروت بصور زي الباقي */
+/* كروت الأقسام اللي من غير صورة: پلاك زي الصور المرسومة */
 .tile.noart{position:relative;overflow:hidden;padding:6px!important;background-image:linear-gradient(180deg,#00152a 0%,var(--jn-b-2) 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;border:1px solid transparent!important;box-shadow:0 9px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08)!important}
 .tile.noart .ic{display:block!important;width:100%!important;height:auto!important;aspect-ratio:120/134;object-fit:cover!important;border-radius:10px!important}
-.tile.noart .lb{display:block!important;position:absolute!important;inset-inline:6px!important;bottom:6px!important;width:auto!important;height:auto!important;margin:0!important;padding:40px 6px 8px!important;clip-path:none!important;overflow:visible!important;white-space:normal!important;text-align:center!important;color:#fff!important;font-weight:800!important;line-height:1.25!important;font-size:14px!important;z-index:3!important;border-radius:0 0 10px 10px;background:linear-gradient(180deg,rgba(3,10,20,0) 0%,rgba(3,10,20,.88) 42%,rgba(3,10,20,.98) 100%);text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.tile.noart .lb{display:flex!important;align-items:center!important;justify-content:center!important;position:absolute!important;inset-inline:6.5%!important;bottom:7.5%!important;width:auto!important;height:auto!important;min-height:26%!important;margin:0!important;padding:2px 6px!important;clip-path:none!important;overflow:visible!important;white-space:normal!important;text-align:center!important;color:#fff!important;font-weight:800!important;font-size:14px!important;line-height:1.14!important;z-index:3!important;background:#0e1e38!important;border:1.5px solid #e6c980!important;border-radius:7px!important;box-shadow:inset 0 0 0 2px #0e1e38,inset 0 0 0 3px rgba(230,201,128,.6),0 3px 10px rgba(0,0,0,.55)!important;text-shadow:0 1px 3px rgba(0,0,0,.75)!important}
+@media (min-width:761px){
+  .stage .tile.noart .ic{width:100%!important;height:auto!important}
+  .stage .tile.noart .lb{display:flex!important;position:absolute!important;inset-inline:6.5%!important;bottom:7.5%!important;width:auto!important;height:auto!important;min-height:26%!important;margin:0!important;clip-path:none!important;font-size:12.5px!important}
+}
 </style>
 </head>
 <body>
