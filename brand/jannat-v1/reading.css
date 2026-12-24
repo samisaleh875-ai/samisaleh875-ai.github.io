@@ -385,3 +385,25 @@ header a.brand, header .brand, header h1, header .site-name,
   color:#FFFFFF !important;
 }
 .phead .crumb, .phead .crumb a, .jn-drawer small{ color:#D6E4F2 !important; }
+
+/* ===== توحيد التباين: أسطح غامقة بنص فاتح، وأسطح فاتحة بنص غامق ===== */
+/* شريط التنقل العلوي (كحلي) */
+header.topbar a, .topbar a, .topbar .nav a, .topbar nav a{ color:#FFFFFF !important; }
+/* وضع القراءة: الكروت كانت كحلي والنص كحلي */
+html[data-rd="1"]:not([data-jn-dark="1"]) .card,
+html[data-rd="1"]:not([data-jn-dark="1"]) section.card,
+html[data-rd="1"]:not([data-jn-dark="1"]) .panel{ background:#FFFFFF !important; color:#0b2035 !important; }
+html[data-rd="1"]:not([data-jn-dark="1"]) .card h1,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card h2,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card h3,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card p,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card li,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card span,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card b,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card strong,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card td,
+html[data-rd="1"]:not([data-jn-dark="1"]) .card th{ color:#0b2035 !important; }
+/* أزرار بخلفية كريمية/فاتحة كانت بنص أبيض */
+.btn.pri, button.btn.pri, .btn.pri:not([disabled]), #share.btn.pri{ color:#0b2035 !important; }
+/* أزرار بخلفية غامقة كانت بنص غامق */
+.bprimary, .ctawrap .bprimary, a.bprimary{ color:#FFFFFF !important; }

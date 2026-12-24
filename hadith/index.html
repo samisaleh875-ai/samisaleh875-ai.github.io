@@ -46,7 +46,7 @@ html.jn-theme-night[data-jqt] body select,
 html.jn-theme-night[data-jqt] body textarea{background:#16202c!important;color:#e8eef4!important;border-color:#3a4b5c!important}
 
 </style><style id="jn-bar-offset">body{padding-top:56px!important}@media (max-width:760px){body{padding-top:52px!important}}</style>
-<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
+<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224c">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://samisaleh875-ai.github.io/hadith/index.html#webpage","url":"https://samisaleh875-ai.github.io/hadith/index.html","name":"الحديث الشريف","inLanguage":"ar","isPartOf":{"@id":"https://samisaleh875-ai.github.io/#website"},"about":{"@id":"https://samisaleh875-ai.github.io/#app"}}</script>
 </head><body><div class="wrap">
 <nav><a href="https://samisaleh875-ai.github.io/">جنة القرءان</a> › الحديث الشريف</nav>
@@ -58,72 +58,15 @@ html.jn-theme-night[data-jqt] body textarea{background:#16202c!important;color:#
 <footer>المصدر: صحيح البخاري · صحيح مسلم · سنن أبي داود · جامع الترمذي · سنن النسائي · سنن ابن ماجه · موطأ مالك · الأربعين النووية · الأحاديث القدسية — النصوص كما هي في المجموعة المستخدمة · جنة القرءان</footer>
 </div>
 <script>
-(function(){
-var idx=null,loading=false,q=document.getElementById('q'),res=document.getElementById('res'),books=document.getElementById('books');
-function normalize(value){
-  return String(value||'').toLowerCase()
-    .replace(/[ً-ٰٟۖ-ۭ]/g,'')
-    .replace(/ـ/g,'')
-    .replace(/[أإآٱ]/g,'ا')
-    .replace(/ى/g,'ي')
-    .replace(/[‎‏]/g,'')
-    .trim()
-}
-function message(text){
-  var p=document.createElement('p');
-  p.className='meta';p.textContent=text;res.replaceChildren(p)
-}
-function showSearch(){
-  var v=q.value.trim();
-  if(v.length<2){res.replaceChildren();books.style.display='';return}
-  books.style.display='none';
-  if(!Array.isArray(idx)){message('تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.');return}
-  var terms=normalize(v).split(/\s+/).filter(Boolean),out=[],i,h,haystack;
-  if(!terms.length){res.replaceChildren();return}
-  for(i=0;i<idx.length&&out.length<40;i++){
-    h=idx[i];haystack=normalize(h&&h.s);
-    if(terms.every(function(term){return haystack.indexOf(term)!==-1}))out.push(h)
-  }
-  if(!out.length){message('مفيش نتيجة للكلمات دي.');return}
-  var fragment=document.createDocumentFragment();
-  for(i=0;i<out.length;i++){
-    h=out[i];
-    if(typeof h.u!=='string'||h.u.indexOf('/hadith/')!==0||h.u.indexOf('..')!==-1||h.u.indexOf(String.fromCharCode(92))!==-1)continue;
-    var div=document.createElement('div'),a=document.createElement('a');
-    div.className='a';a.href=h.u;a.style.color='#0b5f7a';a.style.textDecoration='none';
-    a.textContent=(typeof h.s==='string'?h.s:'')+'…';
-    div.appendChild(a);fragment.appendChild(div)
-  }
-  if(!fragment.childNodes.length){message('تعذر عرض نتائج البحث بسبب رابط غير صالح.');return}
-  res.replaceChildren(fragment)
-}
-function load(){
-  if(Array.isArray(idx)){showSearch();return}
-  if(loading)return;
-  loading=true;message('بنبحث…');
-  var x=new XMLHttpRequest();x.open('GET','/hadith/index.json',true);
-  x.onload=function(){
-    loading=false;
-    if(x.status>=200&&x.status<300){
-      try{
-        var parsed=JSON.parse(x.responseText);
-        if(!Array.isArray(parsed))throw new Error('Invalid hadith index');
-        idx=parsed;showSearch();return
-      }catch(e){}
-    }
-    message('تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.')
-  };
-  x.onerror=x.ontimeout=function(){
-    loading=false;message('تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.')
-  };
-  x.timeout=20000;x.send()
-}
-q.addEventListener('input',function(){
-  var v=q.value.trim();
-  if(v.length<2){res.replaceChildren();books.style.display='';return}
-  books.style.display='none';
-  if(Array.isArray(idx))showSearch();else load()
-});
+(function(){var idx=null,loading=false,q=document.getElementById('q'),res=document.getElementById('res'),books=document.getElementById('books');
+function load(cb){if(idx){cb();return}if(loading){return}loading=true;
+var x=new XMLHttpRequest();x.open('GET','/hadith/index.json');x.onload=function(){try{idx=JSON.parse(x.responseText)}catch(e){idx=[]}loading=false;cb()};x.send()}
+q.addEventListener('input',function(){var v=q.value.trim();if(v.length<2){res.innerHTML='';books.style.display='';return}
+books.style.display='none';res.innerHTML='<p class="meta">بنبحث…</p>';
+load(function(){var out=[],i,h,s;for(i=0;i<idx.length&&out.length<40;i++){h=idx[i];s=h.s;if(s.indexOf(v)>-1)out.push(h)}
+if(!out.length){res.innerHTML='<p class="meta">مفيش نتيجة للكلمتين دول.</p>';return}
+var html='';for(i=0;i<out.length;i++){h=out[i];html+='<div class="a"><a href="'+h.u+'" style="color:#0b5f7a;text-decoration:none">'+h.s+'…</a></div>'}
+res.innerHTML=html})});
 })();
 </script><script src="/js/site-nav.js" defer></script>
 <script src="/js/jn-bar.js?v=20261222t" defer></script>
