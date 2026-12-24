@@ -6,3 +6,4 @@ reports/last-run.json
 reports/allowlist.txt
 js/jn-bar.js
 app/download/
+.github/workflows/pages.yml
