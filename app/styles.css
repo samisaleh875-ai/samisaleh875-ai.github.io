@@ -800,8 +800,10 @@ html[data-jn-dark="1"] .frcard .frt, html[data-jn-theme="dark"] .frcard .frt{col
 html[data-jn-dark="1"] .frcard .frrow p, html[data-jn-theme="dark"] .frcard .frrow p{color:#1d2a24 !important;}
 
 /* أسطح التطبيق الغامقة: الحبر والثانوي والذهبي كانوا من البالِت الفاتح فوق خلفية كحلية */
-section#home.home, section#installSec.installsec, footer.foot,
-.aCard, .aResume, .aComp, .aIn, .kidscard, .aSecHead, .aCard *{
+/* ٢٥ ديسمبر ٢٠٢٦: كانت مكتوبة على الإطلاق أيام الوضع الليلي المفروض — بقت على الوضع الليلي بس */
+html[data-night="1"] section#home.home, html[data-night="1"] section#installSec.installsec, html[data-night="1"] footer.foot,
+html[data-night="1"] .aCard, html[data-night="1"] .aResume, html[data-night="1"] .aComp, html[data-night="1"] .aIn,
+html[data-night="1"] .kidscard, html[data-night="1"] .aSecHead, html[data-night="1"] .aCard *{
   --ink:#E8F0F8; --muted:#C8D6E4; --gold:#E4C778;
 }
 /* العناصر اللي بتورّث لون body (مفيش قاعدة لون عليها) */
