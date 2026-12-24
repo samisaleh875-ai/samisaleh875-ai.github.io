@@ -335,7 +335,7 @@ body.light .nav a+a:before{background:rgba(120,150,185,.35)}
 body.light .mhero .hello{color:#f6e2b4}
 body.light .mhero .lead{color:#f2f7ff;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.70),0 2px 10px rgba(0,0,0,.55)}
 body.light .nav a{color:#28405c}
-body.light .nav a.on{color:#2a1d05}
+body.light .nav a.on{color:#2a1d05!important}
 body.light .tools a,body.light .tools button{color:#8a6a2a;border-color:#d6e2f0;background:#fff}
 body.light .tile{background-image:linear-gradient(#fff,#fff),linear-gradient(155deg,#e9dcbe,#c9a24d 60%,#e9dcbe);box-shadow:0 8px 20px rgba(18,40,70,.08)}
 body.light .tile .lb{color:#152238}
@@ -451,7 +451,7 @@ body.light .nav a+a:before{background:rgba(120,150,185,.35)}
 body.light .mhero .hello{color:#f6e2b4}
 body.light .mhero .lead{color:#f2f7ff;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.85),0 0 22px rgba(0,0,0,.70),0 2px 10px rgba(0,0,0,.55)}
 body.light .nav a{color:#28405c}
-body.light .nav a.on{color:#2a1d05}
+body.light .nav a.on{color:#2a1d05!important}
 body.light .tools a,body.light .tools button{color:#8a6a2a;border-color:#d6e2f0;background:#fff}
 body.light .tile{background-image:linear-gradient(#fff,#fff),linear-gradient(155deg,#e9dcbe,#c9a24d 60%,#e9dcbe);box-shadow:0 8px 20px rgba(18,40,70,.08)}
 body.light .tile .lb{color:#152238}
@@ -939,6 +939,31 @@ body.light .jnd-city b{color:#0d2745}
 .jn-clock-d{margin-top:4px;font-size:13px;font-weight:600;color:rgba(232,240,248,.82);display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .jn-clock-d i{opacity:.5;font-style:normal}
 @media(max-width:430px){.jn-clock-v{font-size:clamp(30px,10vw,44px)}.jn-clock-d{font-size:12px}}
+
+/* ===== إصلاح تباين الوضع الفاتح + أزرار ذهبية (٢٤ ديسمبر ٢٠٢٦) ===== */
+/* الشريط العلوي */
+body.light .nav a{color:#0d2745!important}
+body.light .nav a.on{color:#2a1d05!important}
+body.light .nav a:hover{color:#0b2035!important;background:rgba(13,39,69,.06)}
+/* مربعات الأقسام اللي فاضية من صورة (خلفيتها غامقة في الوضعين) */
+/* مربعات الأقسام اللي من غير صورة: خلفيتها غامقة في الوضعين فالنص لازم يفضل أبيض */
+@media(max-width:760px){body.light .stage .tiles .tile .lb{color:#ffffff!important;text-shadow:0 1px 3px rgba(0,0,0,.7)}}
+/* أدوات الشريط: أيقونات كانت أبيض على أبيض */
+body.light .tools a,body.light .tools a svg{color:#8a6a2a!important}
+body.light .tools a{background:#fff!important;border-color:#d6e2f0!important}
+/* زر حجم الخط */
+body.light .tools button,body.light .tools a,body.light .tools b,body.light .tools button svg,body.light .tools a svg{color:#8a6a2a!important}
+/* كارت الصلاة */
+body.light .jnd-head h2{color:#0d2745}
+body.light .jnd-head a{color:#7a5a1f}
+body.light #jndHijri small{color:#7a5a1f}
+body.light .jnd-deg small{color:#7a5a1f}
+body.light .jnd-dial text{fill:#F7E3B0;color:#F7E3B0}
+body.light .jnd-city{color:#46607f}
+body.light .jnd-t .p{color:#46607f}
+body.light .jnd-t.now .h{color:#5a3f0e}
+body.light /* زر الأذان الذهبي — في الوضعين */
+.jnd-btn:not(.on),.jnd-btn:not(.on) span{color:#2a1c05}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://samisaleh875-ai.github.io/#website","url":"https://samisaleh875-ai.github.io/","name":"جَنَّةُ القُرءَانِ","alternateName":"جنة القرءان","inLanguage":"ar","description":"موسوعة إسلامية رقمية شاملة: القرآن الكريم وعلومه والتفسير والحديث والأذكار والمواقيت والعلوم الشرعية.","publisher":{"@id":"https://samisaleh875-ai.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://samisaleh875-ai.github.io/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebApplication","@id":"https://samisaleh875-ai.github.io/#app","name":"جَنَّةُ القُرءَانِ","url":"https://samisaleh875-ai.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"تطبيق ويب مجاني بلا إعلانات للقرآن الكريم وعلومه والأذكار والمواقيت.","publisher":{"@id":"https://samisaleh875-ai.github.io/#organization"},"isPartOf":{"@id":"https://samisaleh875-ai.github.io/#website"}},{"@type":"Organization","@id":"https://samisaleh875-ai.github.io/#organization","name":"جَنَّةُ القُرءَانِ","url":"https://samisaleh875-ai.github.io/","logo":{"@type":"ImageObject","url":"https://samisaleh875-ai.github.io/brand/jannat-v1/icon-192.png","width":192,"height":192}}]}</script>
 </head>

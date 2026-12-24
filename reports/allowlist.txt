@@ -18,3 +18,6 @@ app/js/
 sami-colors.js
 janna-theme.css
 apk/
+js/word-highlight.js
+data/wordtime/
+tools/build_wordtime.py

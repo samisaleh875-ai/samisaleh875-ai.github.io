@@ -486,6 +486,15 @@
   setTimeout(deep, 300);
   window.addEventListener('hashchange', deep);
 
+  // تظليل الكلمة أثناء التلاوة: وحدة مستقلة تتحمّل عند فتح الصفحة،
+  // ولو بيانات القارئ مش متاحة بتسكت ويفضل تظليل الآية زي ما هو.
+  try {
+    var wh = document.createElement('script');
+    wh.src = '/js/word-highlight.js?v=20261224a';
+    wh.async = true;
+    document.head.appendChild(wh);
+  } catch (e) {}
+
   // أدوات للصفحات التانية (المفضلة) تستخدم نفس المفاتيح
   window.JQAyah = { favKey: FAV_K, noteKey: NOTE_K, surahs: SURAHS };
 })();
