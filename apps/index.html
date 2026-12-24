@@ -20,6 +20,10 @@ a.app:hover{border-color:var(--accent);transform:translateY(-1px)}
 .mark{flex:0 0 42px;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:var(--accent)}
 .app .txt b{display:block;font-size:18px;margin-bottom:2px}
 .app .txt span{display:block;font-size:14px;color:var(--muted);line-height:1.55}
+header{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px 6px}
+header>a:first-child{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+header a[aria-label],header button{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin:0 3px;cursor:pointer}
+header a[aria-label] svg,header button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}
 footer a{color:var(--accent)}
 </style>
