@@ -635,3 +635,9 @@ html[data-jn-ds] .jn-card-nav svg{width:26px;height:26px;color:#e9c98a;flex:0 0 
   html[data-jn-ds] .jn-card-logo{width:52px;height:52px}
   html[data-jn-ds] .jn-card-nav{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:var(--jn-s3)}
 }
+
+/* الحيّ: على الموبايل الصغير صورة كارت الموقع مكرّرة مع الجامع الكبير — تتشال */
+@media (max-width:600px){
+  html[data-jn-ds] .jn-card-art{display:none!important}
+  html[data-jn-ds] .jn-card{background:#061225!important;border-color:var(--gold)}
+}
