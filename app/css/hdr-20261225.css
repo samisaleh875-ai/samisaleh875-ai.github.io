@@ -11,7 +11,7 @@ header.hdr{
   color:#fdf9ee!important;border-bottom:1px solid rgba(255,255,255,.16);
 }
 html[data-night="1"] header.hdr{
-  background:#0d2733!important;
+  background:linear-gradient(165deg,#0d2733,#0a1f2a)!important;
 }
 header.hdr .hdrh1{order:0;flex:0 1 auto;min-width:0;max-width:none;margin:0;justify-content:flex-start;text-align:right}
 header.hdr .hdrh1>span{font-size:17px;font-weight:800;color:#fdf9ee}
@@ -108,7 +108,7 @@ html[data-night="1"] header.hdr #nightBtn .ico-sun{display:block}
 
 /* الوضع الليلي لهيدر الإذاعة */
 html[data-night="1"] .rsheet .rhead{
-  background:#0d2733!important;
+  background:linear-gradient(165deg,#0d2733,#0a1f2a)!important;
 }
 
 /* ---------- شيت الإذاعة كان بألوان ثابتة (كريمي/بنّي) — بقى على بالِتة التطبيق ---------- */
