@@ -40,6 +40,7 @@ html[data-night="1"] .aBtn.on{color:#04191f}
 .aHeroTime{font-size:19px;font-weight:700;color:var(--aInk2);margin-top:2px}
 .aHeroCount{font-size:42px;font-weight:700;line-height:1.15;margin:6px 0 2px;color:var(--aInk);
   font-variant-numeric:tabular-nums;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.aCountLbl{font-size:12.5px;font-weight:700;opacity:.65;margin:-4px 0 6px;letter-spacing:.2px}
 .aHeroBar{position:relative;height:10px;border-radius:999px;background:rgba(255,255,255,.20);overflow:hidden;margin:10px 2px 6px}
 .aHeroBar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--aGold),#ffe9bd);
   transition:width .6s linear}
