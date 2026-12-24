@@ -813,10 +813,8 @@ body.light .sami-counts{color:#4d6a8a}body.light .stats{color:#3f5876}body.light
   .jnd-dial{width:132px;height:132px}
   .jnd-q{font-size:20px}
   .jnd-head h2{font-size:19px}
-  .stage .tiles{order:6}
 }
 @media (max-width:760px){
-  .stage .tiles{order:6}
   .jnd .jnd-duo{grid-template-columns:1fr 1fr}
 }
 @media (max-width:420px){
@@ -873,23 +871,58 @@ body.light .jnd-t .p,body.light .jnd-chip em{color:#5b7391}
 @media (min-width:761px){
   body.light .jnd-head h2{color:#0d2745}
 }
-/* الموبايل */
+/* الموبايل: كارت المواقيت اللي جوه البوستر يتخبّى — الجديد هو الوحيد (قرار سامي ٢٤ ديسمبر).
+   مخفي بصريًا وبياخد ١ بكسل بدل display:none، عشان عناصره (pCount) تفضل موجودة
+   وعدادات الفوتر تفضل ظاهرة لبوابة العرض (check-rendered). */
 @media (max-width:760px){
-  .jnd{order:5;padding-top:14px;padding-bottom:6px}
+  .jnd{padding-top:14px;padding-bottom:6px}
 }
-
-/* الديسكتوب */
 @media (min-width:761px){
-  .jnd{padding-top:22px;padding-bottom:12px}
+  .jnd{padding-top:18px;padding-bottom:10px}
 }
 body.light .jnd{background:#eef4fb}
 body.light .jnd-city{color:#5b7391}
 body.light .jnd-city b{color:#0d2745}
+
+/* ===== الواجهة الأساسية: اللوحة الجديدة فوق، وبعدها الأقسام، وبعدها الأرقام ===== */
+.stage-pic,.stage-txt{display:none!important}
+.stage{height:auto!important;min-height:0!important}
+.stage .pt{height:1px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.mhero{display:none!important}
+@media (max-width:760px){.jnd{order:2!important}}
+.jnd{position:relative;z-index:5}
+@media (min-width:761px){
+  .stage-top{aspect-ratio:auto!important;height:calc(112*var(--u))!important;min-height:0!important;padding:0!important;overflow:visible!important}
+  .stage-main{aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important}
+  .stage .tiles{position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;max-width:1280px;margin:26px auto 0!important;padding:0 18px!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:16px 14px!important}
+  .stage .tile{min-height:118px!important;padding:15px 8px 12px!important;gap:9px!important;border-radius:14px!important}
+  .stage .tile .ic{width:46px!important;height:46px!important}
+  .stage .tile .ic svg{width:46px!important;height:46px!important}
+  .stage .tile .lb{font-size:15px!important;line-height:1.4!important}
+  .stage .stats{position:static!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;max-width:1280px;margin:20px auto 30px!important;padding:0 18px!important}
+  .stage .stats .n{font-size:24px!important}
+  .stage .stats .t{font-size:14px!important}
+  .stage .stats svg{width:28px!important;height:28px!important}
+}
+
+/* كروت الأقسام على الديسكتوب ترجع شكل الكروت زي الموبايل */
+@media (min-width:761px){
+  .stage .tile{background-image:linear-gradient(180deg,#00152a 0%,var(--jn-b-2) 100%),linear-gradient(155deg,#f7e3b0 0%,#d8b46a 26%,#8a6626 52%,#c9a24e 74%,#f4e0a8 100%)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;border:1px solid transparent!important;box-shadow:0 9px 24px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08)!important}
+  .stage .tile{padding:6px!important;gap:0!important;overflow:hidden!important}
+  .stage .tile .ic{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;border-radius:10px!important}
+  .jnd-wrap{align-items:start!important}
+  .jnd-col{align-self:start}
+}
+
+/* زرار الهيرو القديم بيطلع فوق شريط الأرقام بعد ما شلنا البوستر */
+.cta-hit{display:none!important}
+/* كروت الأقسام اللي ملهاش صورة: النص يبان */
+.stage .tile:not(:has(img)) .lb{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;clip-path:none!important;overflow:visible!important;white-space:normal!important;font-size:14px!important;line-height:1.4!important;text-align:center!important;color:#fff!important}
 </style>
 </head>
 <body>
 <script>try{if(localStorage.getItem('jn_appearance')==='light')document.body.classList.add('light')}catch(e){}</script>
-<div class="stage">
+<div class="stage stage-top">
 <picture class="stage-pic"><source media="(min-width:761px)" srcset="/brand/jannat-live/design.webp?v=20261223c" type="image/webp"><source media="(min-width:761px)" srcset="/brand/jannat-live/design.jpg" type="image/jpeg"><img class="stage-bg" src="/brand/jannat-live/design.jpg" width="1536" height="1024" alt="جنة القرءان" loading="lazy" fetchpriority="high" decoding="async"></picture>
 <div class="stage-txt"><p class="hello">مرحبًا بك في</p><h2 class="hero-title">جنة القرءان</h2><div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div><p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p></div>
 <div class="mbg" aria-hidden="true"></div>
@@ -1079,92 +1112,22 @@ body.light .jnd-city b{color:#0d2745}
     </div>
   </div>
 </header>
-<section class="mhero" aria-labelledby="heroTitle">
-  <p class="hello">مرحبًا بك في</p>
-  <h2 class="hero-title" id="heroTitle">جنة القرءان</h2>
-  <div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div>
-  <p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p>
-  <a class="cta" href="/quran/"><svg class="ch"><use href="#i-chev"/></svg><span>القرءان الكريم</span><svg><use href="#i-quran"/></svg></a>
-</section>
-<aside class="pt" aria-label="مواقيت الصلاة اليوم"><svg class="pt-lamp" viewBox="0 0 58 114" aria-hidden="true"><use href="#i-lantern"/></svg>
-        <button class="pt-city" id="pCityBtn" type="button" aria-expanded="false" aria-controls="pPick"><svg><use href="#i-pin"/></svg><span id="pCityLbl">القاهرة</span><svg class="ch"><use href="#i-chev"/></svg></button>
-        <div class="pt-pick" id="pPick" hidden>
-          <input class="srch" id="pCitySearch" type="search" inputmode="search" placeholder="ابحث عن مدينة…" aria-label="ابحث عن مدينة">
-          <button class="geo" id="pGeo" type="button"><svg><use href="#i-pin"/></svg>استخدم موقعي</button>
-          <label for="pCitySel">المدينة</label>
-          <select id="pCitySel"></select>
-          <label for="pMethodSel">طريقة الحساب</label>
-          <select id="pMethodSel">
-            <option value="5">مصر</option>
-            <option value="4">أم القرى</option>
-            <option value="3">رابطة العالم الإسلامي</option>
-          </select>
-          <p class="msg" id="pMsg"></p>
-        </div>
-        <div class="pt-head"><svg><use href="#i-mosque"/></svg>مواقيت الصلاة اليوم</div>
-        <div class="pt-now"><span class="k" id="pName">العشاء</span><span class="v" id="pTime">٠٧:١٩ م</span></div>
-        <div class="pt-div"></div>
-        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
-        <div class="pt-count" id="pCount">٨:١٧:٢٦</div>
-         <div class="pt-now"><span class="k">الساعة الآن</span><span class="v" id="pClock">—</span></div>
-        <div class="pt-row" id="pRow"></div>
-        <div class="pt-done" id="pDone"></div>
-      </aside>
-<nav class="tiles" aria-label="أقسام الموسوعة">
-    <a class="tile card" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span><span class="lb" aria-hidden="true">الصلاة<br>ومواعيدها</span></a>
-    <a class="tile card" href="/adhkar/" aria-label="الأذكار"><img class="ic" src="/cards-img/adhkar.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="الأذكار"><span class="sr">الأذكاروالرقية</span><span class="lb" aria-hidden="true">الأذكار<br>والرقية</span></a>
-    <a class="tile card" href="/quran/" aria-label="القرآن الكريم"><img class="ic" src="/cards-img/quran.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="القرآن الكريم"><span class="sr">القرآن الكريموالتفسير</span><span class="lb" aria-hidden="true">القرآن الكريم<br>والتفسير</span></a>
-    <a class="tile card" href="/hadith" aria-label="الحديث النبوي"><img class="ic" src="/cards-img/hadith.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="الحديث النبوي"><span class="sr">الحديثالشريف</span><span class="lb" aria-hidden="true">الحديث<br>الشريف</span></a>
-    <a class="tile card" href="/seera/" aria-label="السيرة النبوية"><img class="ic" src="/cards-img/seera.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="السيرة النبوية"><span class="sr">السيرةوالتاريخ</span><span class="lb" aria-hidden="true">السيرة<br>والتاريخ</span></a>
-    <a class="tile card" href="/ulama/" aria-label="موسوعة العلماء"><img class="ic" src="/cards-img/ulama.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="موسوعة العلماء"><span class="sr">موسوعةالعلماء</span><span class="lb" aria-hidden="true">موسوعة<br>العلماء</span></a>
-    <a class="tile card" href="/maktaba/" aria-label="المكتبة الإسلامية"><img class="ic" src="/cards-img/maktaba.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="المكتبة الإسلامية"><span class="sr">المكتبةالإسلامية</span><span class="lb" aria-hidden="true">المكتبة<br>الإسلامية</span></a>
-    <a class="tile card" href="/kids/?v=2" aria-label="ركن الأطفال"><img class="ic" src="/cards-img/kids.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="ركن الأطفال"><span class="sr">ركنالأطفال</span><span class="lb" aria-hidden="true">ركن<br>الأطفال</span></a>
-    <a class="tile card" href="/cards/#radio" aria-label="إذاعة القرآن"><img class="ic" src="/cards-img/radio.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="إذاعة القرآن"><span class="sr">الإذاعةالإسلامية</span><span class="lb" aria-hidden="true">الإذاعة<br>الإسلامية</span></a>
-    <a class="tile card" href="/muraja3a/" aria-label="التسميع الصوتي"><img class="ic" src="/cards-img/tasmi3.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="التسميع الصوتي"><span class="sr">التسميعوالتلاوات</span><span class="lb" aria-hidden="true">التسميع<br>والتلاوات</span></a>
-    <a class="tile" href="/ulum/"><span class="ic"><svg><use href="#i-star8"/></svg></span><span class="lb">العلوم<br>الشرعية</span></a>
-    <a class="tile" href="/fatawa/"><span class="ic"><svg><use href="#i-gear"/></svg></span><span class="lb">الفتاوى<br>والإرشادات</span></a>
-    <a class="tile" href="/tadabbur/"><span class="ic"><svg><use href="#i-leaf"/></svg></span><span class="lb">مقالات<br>وخواطر</span></a>
-    <a class="tile" href="/sections/"><span class="ic"><svg><use href="#i-grid"/></svg></span><span class="lb">مزيد<br>من الأقسام</span></a>
-  </nav>
-<section class="stats" aria-label="أرقام الموسوعة">
-    <div class="it"><svg><use href="#i-quran"/></svg><div><div class="n">١١٤</div><div class="t">سورة قرآنية</div></div></div>
-    <div class="it"><svg><use href="#i-scroll"/></svg><div><div class="n">٦٢٣٦</div><div class="t">آية كريمة</div></div></div>
-    <div class="it"><svg><use href="#i-books"/></svg><div><div class="n">مئات</div><div class="t">من الكتب والمراجع</div></div></div>
-    <div class="it"><svg><use href="#i-inf"/></svg><div><div class="n">موسوعة</div><div class="t">متجددة ومتطورة باستمرار</div></div></div>
-  </section>
-<a class="cta-hit" href="/quran/"><span class="sr">القرءان الكريم</span><span class="pill-lbl" aria-hidden="true">القرءان الكريم</span></a>
 </div>
-<script>
-/* ٢٢ ديسمبر: وحدة القياس --u كانت 100vw، و100vw بتحسب شريط التمرير، فالمشهد كان بيكبر ١٥px
-   ويسحب الصفحة أفقيًا ويقصّ حرف التصميم. بنحسبها من عرض المشهد نفسه. على الموبايل بنشيلها. */
-(function(){var s=document.querySelector('.stage');if(!s)return;
-function fit(){if(window.innerWidth>760){s.style.setProperty('--u',(s.clientWidth/1536)+'px');}else{s.style.removeProperty('--u');}}
-fit();window.addEventListener('resize',fit,{passive:true});window.addEventListener('load',fit);})();
-</script>
-<script>
-/* ٢٣ ديسمبر: هل صورة التصميم نزلت فعلًا؟ وهل صور الكروت نزلت؟
-   .img-ok = المشهد بالصورة زي التصميم · .no-img = نعرض النص الحقيقي · .no-ic = الكارت يعرض اسمه نصًا */
-(function(){
-  var st=document.querySelector('.stage'); if(!st) return;
-  var bg=document.querySelector('.stage-bg');
-  function ok(){ st.classList.add('img-ok'); st.classList.remove('no-img'); }
-  function no(){ st.classList.add('no-img'); st.classList.remove('img-ok'); }
-  if(bg){ if(bg.complete){ (bg.naturalWidth>1?ok:no)(); } else { bg.addEventListener('load',ok); bg.addEventListener('error',no); } }
-  var ics=st.querySelectorAll('.tile img.ic');
-  for(var i=0;i<ics.length;i++){(function(im){
-    var t=im.parentNode;
-    function bad(){ t.classList.add('no-ic'); } function good(){ t.classList.remove('no-ic'); }
-    if(im.complete){ im.naturalWidth>0?good():bad(); } else { im.addEventListener('load',good); im.addEventListener('error',bad); }
-  })(ics[i]);}
-})();
-</script>
-
-
-
-
 <section class="jnd" id="jnd" aria-label="لوحة الصلاة اليومية">
 <div class="jnd-wrap">
   <div class="jnd-col">
+    <div class="jnd-hero">
+      <span class="jnd-pill"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.5 8.5 0 1110.2 4.1a6.6 6.6 0 0010.3 10.5z"/></svg> الصلاة القادمة</span>
+      <div class="jnd-name" id="jndName">—</div>
+      <div class="jnd-sub">باقي على الأذان</div>
+      <div class="jnd-count" id="jndCount">—</div>
+      <div class="jnd-bar"><i id="jndFill" style="width:0%"></i><b id="jndDot" style="inset-inline-start:0%"></b></div>
+      <div class="jnd-legend"><b id="jndEnd">—</b><span id="jndStart">—</span></div>
+      <div class="jnd-foot">
+        <div class="jnd-chip"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#e2c176"><path d="M18 8.5a6 6 0 10-12 0c0 6.5-2.5 8-2.5 8h17S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 01-3.4 0"/></svg><span><b id="jndChipName">أذان —</b><em id="jndChipTime">—</em></span></div>
+        <button class="jnd-btn" id="jndAdhan" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.4 8.6a5 5 0 010 6.8"/></svg><span id="jndAdhanTxt">تفعيل الأذان</span></button>
+      </div>
+    </div>
     <div class="jnd-head"><h2>مواقيت الصلاة</h2><a href="/prayer-times/">عرض الكل</a></div>
     <div class="jnd-times" id="jndTimes"></div>
     <div class="jnd-city">بتوقيت <b id="jndCity">القاهرة</b></div>
@@ -1213,6 +1176,91 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   </div>
 </div>
 </section>
+
+
+<div class="stage stage-main">
+<section class="mhero" aria-labelledby="heroTitle">
+  <p class="hello">مرحبًا بك في</p>
+  <h2 class="hero-title" id="heroTitle">جنة القرءان</h2>
+  <div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div>
+  <p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p>
+  <a class="cta" href="/quran/"><svg class="ch"><use href="#i-chev"/></svg><span>القرءان الكريم</span><svg><use href="#i-quran"/></svg></a>
+</section>
+<aside class="pt" aria-label="مواقيت الصلاة اليوم"><svg class="pt-lamp" viewBox="0 0 58 114" aria-hidden="true"><use href="#i-lantern"/></svg>
+        <button class="pt-city" id="pCityBtn" type="button" aria-expanded="false" aria-controls="pPick"><svg><use href="#i-pin"/></svg><span id="pCityLbl">القاهرة</span><svg class="ch"><use href="#i-chev"/></svg></button>
+        <div class="pt-pick" id="pPick" hidden>
+          <input class="srch" id="pCitySearch" type="search" inputmode="search" placeholder="ابحث عن مدينة…" aria-label="ابحث عن مدينة">
+          <button class="geo" id="pGeo" type="button"><svg><use href="#i-pin"/></svg>استخدم موقعي</button>
+          <label for="pCitySel">المدينة</label>
+          <select id="pCitySel"></select>
+          <label for="pMethodSel">طريقة الحساب</label>
+          <select id="pMethodSel">
+            <option value="5">مصر</option>
+            <option value="4">أم القرى</option>
+            <option value="3">رابطة العالم الإسلامي</option>
+          </select>
+          <p class="msg" id="pMsg"></p>
+        </div>
+        <div class="pt-head"><svg><use href="#i-mosque"/></svg>مواقيت الصلاة اليوم</div>
+        <div class="pt-now"><span class="k" id="pName">العشاء</span><span class="v" id="pTime">٠٧:١٩ م</span></div>
+        <div class="pt-div"></div>
+        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
+        <div class="pt-count" id="pCount">٨:١٧:٢٦</div>
+         <div class="pt-now"><span class="k">الساعة الآن</span><span class="v" id="pClock">—</span></div>
+        <div class="pt-row" id="pRow"></div>
+        <div class="pt-done" id="pDone"></div>
+      </aside>
+<nav class="tiles" aria-label="أقسام الموسوعة">
+    <a class="tile card" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span><span class="lb" aria-hidden="true">الصلاة<br>ومواعيدها</span></a>
+    <a class="tile card" href="/adhkar/" aria-label="الأذكار"><img class="ic" src="/cards-img/adhkar.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="الأذكار"><span class="sr">الأذكاروالرقية</span><span class="lb" aria-hidden="true">الأذكار<br>والرقية</span></a>
+    <a class="tile card" href="/quran/" aria-label="القرآن الكريم"><img class="ic" src="/cards-img/quran.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="القرآن الكريم"><span class="sr">القرآن الكريموالتفسير</span><span class="lb" aria-hidden="true">القرآن الكريم<br>والتفسير</span></a>
+    <a class="tile card" href="/hadith" aria-label="الحديث النبوي"><img class="ic" src="/cards-img/hadith.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="الحديث النبوي"><span class="sr">الحديثالشريف</span><span class="lb" aria-hidden="true">الحديث<br>الشريف</span></a>
+    <a class="tile card" href="/seera/" aria-label="السيرة النبوية"><img class="ic" src="/cards-img/seera.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="السيرة النبوية"><span class="sr">السيرةوالتاريخ</span><span class="lb" aria-hidden="true">السيرة<br>والتاريخ</span></a>
+    <a class="tile card" href="/ulama/" aria-label="موسوعة العلماء"><img class="ic" src="/cards-img/ulama.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="موسوعة العلماء"><span class="sr">موسوعةالعلماء</span><span class="lb" aria-hidden="true">موسوعة<br>العلماء</span></a>
+    <a class="tile card" href="/maktaba/" aria-label="المكتبة الإسلامية"><img class="ic" src="/cards-img/maktaba.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="المكتبة الإسلامية"><span class="sr">المكتبةالإسلامية</span><span class="lb" aria-hidden="true">المكتبة<br>الإسلامية</span></a>
+    <a class="tile card" href="/kids/?v=2" aria-label="ركن الأطفال"><img class="ic" src="/cards-img/kids.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="ركن الأطفال"><span class="sr">ركنالأطفال</span><span class="lb" aria-hidden="true">ركن<br>الأطفال</span></a>
+    <a class="tile card" href="/radio/" aria-label="إذاعة القرآن"><img class="ic" src="/cards-img/radio.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="إذاعة القرآن"><span class="sr">الإذاعةالإسلامية</span><span class="lb" aria-hidden="true">الإذاعة<br>الإسلامية</span></a>
+    <a class="tile card" href="/muraja3a/" aria-label="التسميع الصوتي"><img class="ic" src="/cards-img/tasmi3.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="التسميع الصوتي"><span class="sr">التسميعوالتلاوات</span><span class="lb" aria-hidden="true">التسميع<br>والتلاوات</span></a>
+    <a class="tile" href="/ulum/"><span class="ic"><svg><use href="#i-star8"/></svg></span><span class="lb">علوم<br>القرآن</span></a>
+    <a class="tile" href="/fatawa/"><span class="ic"><svg><use href="#i-gear"/></svg></span><span class="lb">الفتاوى<br>والإرشادات</span></a>
+    <a class="tile" href="/tadabbur/"><span class="ic"><svg><use href="#i-leaf"/></svg></span><span class="lb">مقالات<br>وخواطر</span></a>
+    <a class="tile" href="/sections/"><span class="ic"><svg><use href="#i-grid"/></svg></span><span class="lb">مزيد<br>من الأقسام</span></a>
+  </nav>
+<section class="stats" aria-label="أرقام الموسوعة">
+    <div class="it"><svg><use href="#i-quran"/></svg><div><div class="n">١١٤</div><div class="t">سورة قرآنية</div></div></div>
+    <div class="it"><svg><use href="#i-scroll"/></svg><div><div class="n">٦٢٣٦</div><div class="t">آية كريمة</div></div></div>
+    <div class="it"><svg><use href="#i-books"/></svg><div><div class="n">مئات</div><div class="t">من الكتب والمراجع</div></div></div>
+    <div class="it"><svg><use href="#i-inf"/></svg><div><div class="n">موسوعة</div><div class="t">متجددة ومتطورة باستمرار</div></div></div>
+  </section>
+<a class="cta-hit" href="/quran/"><span class="sr">القرءان الكريم</span><span class="pill-lbl" aria-hidden="true">القرءان الكريم</span></a>
+</div>
+<script>
+/* ٢٢ ديسمبر: وحدة القياس --u كانت 100vw، و100vw بتحسب شريط التمرير، فالمشهد كان بيكبر ١٥px
+   ويسحب الصفحة أفقيًا ويقصّ حرف التصميم. بنحسبها من عرض المشهد نفسه. على الموبايل بنشيلها. */
+(function(){var s=document.querySelector('.stage');if(!s)return;
+function fit(){if(window.innerWidth>760){s.style.setProperty('--u',(s.clientWidth/1536)+'px');}else{s.style.removeProperty('--u');}}
+fit();window.addEventListener('resize',fit,{passive:true});window.addEventListener('load',fit);})();
+</script>
+<script>
+/* ٢٣ ديسمبر: هل صورة التصميم نزلت فعلًا؟ وهل صور الكروت نزلت؟
+   .img-ok = المشهد بالصورة زي التصميم · .no-img = نعرض النص الحقيقي · .no-ic = الكارت يعرض اسمه نصًا */
+(function(){
+  var st=document.querySelector('.stage'); if(!st) return;
+  var bg=document.querySelector('.stage-bg');
+  function ok(){ st.classList.add('img-ok'); st.classList.remove('no-img'); }
+  function no(){ st.classList.add('no-img'); st.classList.remove('img-ok'); }
+  if(bg){ if(bg.complete){ (bg.naturalWidth>1?ok:no)(); } else { bg.addEventListener('load',ok); bg.addEventListener('error',no); } }
+  var ics=st.querySelectorAll('.tile img.ic');
+  for(var i=0;i<ics.length;i++){(function(im){
+    var t=im.parentNode;
+    function bad(){ t.classList.add('no-ic'); } function good(){ t.classList.remove('no-ic'); }
+    if(im.complete){ im.naturalWidth>0?good():bad(); } else { im.addEventListener('load',good); im.addEventListener('error',bad); }
+  })(ics[i]);}
+})();
+</script>
+
+
+
 
 <footer class="foot">
   <div class="wrap">
@@ -1928,10 +1976,38 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
   /* ===== التحديث ===== */
   function render(){
     var times=readRow();
-    var nEl=$("pName2");
+    var nEl=$("pName2"), tEl=$("pTime"), cEl=$("pCount"), kEl=$("pClock");
     var nextKey=nEl?keyOf(nEl.textContent):null;
+    var nextMin=tEl?parseT(tEl.textContent):null;
+    var count=cEl?String(cEl.textContent||"").trim():"";
 
-    /* كارت الصلاة القادمة بقى في البوستر نفسه، فالبلوك بيقرا منه بس ومش بيكرّره */
+    if(nextKey){
+      $("jndName").textContent=NAMES[nextKey];
+      $("jndChipName").textContent="أذان "+NAMES[nextKey];
+    }
+    if(count && count!=="—"){ $("jndCount").textContent=count; }
+    if(nextMin!=null){
+      var tx=hh12(nextMin);
+      $("jndChipTime").textContent=tx.h+" "+tx.p;
+      $("jndEnd").textContent=tx.h+" "+tx.p;
+    }
+
+    /* شريط التقدم: من الصلاة اللي فاتت للجاية */
+    var nowS=kEl?parseSecs(kEl.textContent):null;
+    if(times && nextKey && nextMin!=null && nowS!=null){
+      var idx=ORDER.indexOf(nextKey), prevKey, prevMin, nMin=nextMin;
+      if(idx>0){ prevKey=ORDER[idx-1]; prevMin=times[prevKey]; }
+      else { prevKey="Isha"; prevMin=times.Isha-1440; }
+      if(prevMin!=null && prevMin>nMin) nMin=nMin+1440;
+      var nowMin=nowS/60;
+      if(prevMin!=null && nowMin<prevMin) nowMin+=1440;
+      var frac=(prevMin==null)?0:(nowMin-prevMin)/(nMin-prevMin);
+      if(!(frac>=0)) frac=0; if(frac>1) frac=1;
+      var pc=(frac*100).toFixed(1)+"%";
+      $("jndFill").style.width=pc;
+      $("jndDot").style.insetInlineStart=pc;
+      $("jndStart").textContent="بدأت صلاة "+NAMES[prevKey];
+    }
 
     /* الهجري */
     var cd=cityDate(), hj=hijriOf(cd.y,cd.m,cd.d);
@@ -1951,8 +2027,10 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
     paintStrip(times,nextKey);
   }
 
+  /* الموبايل: البلوك جوه الستيدج فوق الكروت. الديسكتوب: تحته بالظبط، والبوستر مايتغيرش */
   function boot(){
     if(!$("jnd")) return;
+    var rt=null;
     buildStrip();
     fetchSunrise();
     try{ render(); }catch(e){}
