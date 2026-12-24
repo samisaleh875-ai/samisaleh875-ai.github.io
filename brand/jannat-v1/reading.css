@@ -465,3 +465,12 @@ html body section.intro a, html body section.intro p.hint a{ color:#9CD0FF !impo
 p.intro a[style], .intro a[style]{ color:#0b5f68 !important; }
 /* زر تحميل التطبيق في الفوتر على خلفية تيل */
 .fapp a.fdl, a.fdl{ color:#FFFFFF !important; }
+
+/* جولة ٦: القاعدة العامة body > .wrap a (0,4,2) كانت بتغلب قواعدنا — رفعنا الأولوية فوقها */
+html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary),
+html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary):link,
+html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary):visited{ color:#9CD0FF !important; }
+html body .wrap .dl a:not(.btn):not(.btn2):not(.bprimary),
+html body .wrap .dl a[href$=".apk"]:not(.btn):not(.btn2):not(.bprimary),
+html body .fapp .dl a:not(.btn):not(.btn2):not(.bprimary),
+html body a.fdl:not(.btn):not(.btn2):not(.bprimary){ color:#FFFFFF !important; }
