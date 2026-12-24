@@ -46,6 +46,9 @@ footer{text-align:center;font-size:14px;color:var(--t-muted,#4d6b78);padding:10p
 .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 10px}
 .links a{font-size:16px;font-weight:700;padding:8px 14px;border-radius:12px;border:1.5px solid var(--t-accent,#0c7f8a);background:transparent;color:var(--t-accent,#075e66);text-decoration:none}
 @media(min-width:600px){h1{font-size:29px}.at{font-size:25px}.tt{font-size:18px}}
+.staticsrc table{width:100%;border-collapse:collapse;font-size:16px}
+.staticsrc td,.staticsrc th{border-bottom:1px solid #dde7ea;padding:6px 8px;text-align:right}
+a.chip{text-decoration:none}
 </style>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221a">
 <link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261222n">
@@ -59,7 +62,7 @@ footer{text-align:center;font-size:14px;color:var(--t-muted,#4d6b78);padding:10p
 
 <section class="card" aria-labelledby="lblLang">
   <p class="lbl" id="lblLang">اللغة</p>
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips"><a class="chip" href="/langs/#1-en">الإنجليزية<span class="c">en</span></a><a class="chip" href="/langs/#1-fr">الفرنسية<span class="c">fr</span></a><a class="chip" href="/langs/#1-es">الإسبانية<span class="c">es</span></a><a class="chip" href="/langs/#1-de">الألمانية<span class="c">de</span></a><a class="chip" href="/langs/#1-ru">الروسية<span class="c">ru</span></a><a class="chip" href="/langs/#1-tr">التركية<span class="c">tr</span></a><a class="chip" href="/langs/#1-ur">الأردية<span class="c">ur</span></a><a class="chip" href="/langs/#1-id">الإندونيسية<span class="c">id</span></a><a class="chip" href="/langs/#1-fa">الفارسية<span class="c">fa</span></a><a class="chip" href="/langs/#1-zh">الصينية<span class="c">zh</span></a><a class="chip" href="/langs/#1-pt">البرتغالية<span class="c">pt</span></a><a class="chip" href="/langs/#1-bn">البنغالية<span class="c">bn</span></a><a class="chip" href="/langs/#1-hi">الهندية<span class="c">hi</span></a><a class="chip" href="/langs/#1-ms">الملايوية<span class="c">ms</span></a></div>
 </section>
 
 <section class="card">
@@ -72,7 +75,7 @@ footer{text-align:center;font-size:14px;color:var(--t-muted,#4d6b78);padding:10p
 </section>
 
 <section class="card" id="body" aria-live="polite">
-  <p class="status" id="status">جارٍ التحميل…</p>
+  <p class="status" id="status">جارٍ التحميل…</p><div class="staticsrc"><h2>الترجمات المنشورة في القسم</h2><p>كل لغة من اللغات الأربع عشرة لها ملف ترجمة كامل للمصحف، يُعرض مع كل آية بجوار النص العربي. الترجمات تُنشر بأسماء مترجميها وناشريها كما وصلت إلينا، والنص العربي هو القرآن والترجمة بيان لمعانيه.</p><table><thead><tr><th>اللغة</th><th>المترجم</th><th>الناشر</th></tr></thead><tbody><tr><td><a href="/langs/#1-en">الإنجليزية</a></td><td>Saheeh International (Umm Muhammad et al.)</td><td>دار القاسم للنشر — جدة (Dar Abul Qasim Publishing House)</td></tr><tr><td><a href="/langs/#1-fr">الفرنسية</a></td><td>محمد حميد الله (Muhammad Hamidullah)</td><td></td></tr><tr><td><a href="/langs/#1-es">الإسبانية</a></td><td>خوليو كورتيس (Julio Cortés)</td><td>Editorial Herder — برشلونة</td></tr><tr><td><a href="/langs/#1-de">الألمانية</a></td><td>أبو رضا محمد أحمد بن رسول (Abu Rida)</td><td>IB Verlag Islamische Bibliothek — كولونيا</td></tr><tr><td><a href="/langs/#1-ru">الروسية</a></td><td>إلمير كوليف (Elmir Kuliev)</td><td></td></tr><tr><td><a href="/langs/#1-tr">التركية</a></td><td>رئاسة الشؤون الدينية التركية (Diyanet İşleri Başkanlığı)</td><td>Diyanet — أنقرة</td></tr><tr><td><a href="/langs/#1-ur">الأردية</a></td><td>فتح محمد جالندري (Fateh Muhammad Jalandhry)</td><td></td></tr><tr><td><a href="/langs/#1-id">الإندونيسية</a></td><td>وزارة الشؤون الدينية الإندونيسية (Kemenag)</td><td>وزارة الشؤون الدينية — جاكرتا</td></tr><tr><td><a href="/langs/#1-fa">الفارسية</a></td><td>حسين أنصاريان (Hussain Ansarian)</td><td>دار العرفان — قم</td></tr><tr><td><a href="/langs/#1-zh">الصينية</a></td><td>ما جيان (Ma Jian 马坚)</td><td></td></tr><tr><td><a href="/langs/#1-pt">البرتغالية</a></td><td>سمير الحايك (Samir El-Hayek)</td><td></td></tr><tr><td><a href="/langs/#1-bn">البنغالية</a></td><td>محمد محيي الدين خان (Muhiuddin Khan)</td><td>مكتبة المدينة (Medina Publications) — دكا</td></tr><tr><td><a href="/langs/#1-hi">الهندية</a></td><td>محمد فاروق خان ومحمد أحمد (Muhammad Farooq Khan & Muhammad Ahmed)</td><td></td></tr><tr><td><a href="/langs/#1-ms">الملايوية</a></td><td>عبد الله محمد بسميه (Abdullah Muhammad Basmeih)</td><td>«تفسير قادة الرحمن» — جاكيم (JAKIM)، ماليزيا</td></tr></tbody></table><p>اضغط على اسم اللغة لفتح المصحف بالترجمة من أول سورة الفاتحة. ولكل سورة عنوان خاص بها في الموقع: <a href="/quran/">المصحف كاملًا بالرسم العثماني</a>، و<a href="/qiraat/">القراءات والروايات</a>، و<a href="/tafsir/">التفسير</a>.</p></div>
 </section>
 
 <div class="links">
