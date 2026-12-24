@@ -927,6 +927,18 @@ body.light .jnd-city b{color:#0d2745}
   .stage .tile.noart .ic{width:100%!important;height:auto!important}
   .stage .tile.noart .lb{display:flex!important;position:absolute!important;inset-inline:6.5%!important;bottom:7.5%!important;width:auto!important;height:auto!important;min-height:27%!important;margin:0!important;clip-path:none!important;font-size:13.5px!important}
 }
+
+/* ===== ساعة جَنَّة: وقت كبير واضح + التاريخ الهجري والميلادي ===== */
+.jn-clock{margin:12px 0 4px;text-align:center;line-height:1.1;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px solid rgba(247,227,176,.20);border-radius:18px;padding:14px 14px 12px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.jn-clock-hd{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:rgba(247,227,176,.72);margin-bottom:2px}
+.jn-clock-t{display:flex;align-items:baseline;justify-content:center;gap:2px}
+.jn-clock-v{font-family:var(--ui-font,inherit);font-size:clamp(32px,8.4vw,52px);font-weight:800;
+  color:#F7E3B0;font-variant-numeric:tabular-nums;letter-spacing:.5px;direction:ltr;unicode-bidi:isolate;
+  text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.jn-clock-d{margin-top:4px;font-size:13px;font-weight:600;color:rgba(232,240,248,.82);display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.jn-clock-d i{opacity:.5;font-style:normal}
+@media(max-width:430px){.jn-clock-v{font-size:clamp(30px,10vw,44px)}.jn-clock-d{font-size:12px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://samisaleh875-ai.github.io/#website","url":"https://samisaleh875-ai.github.io/","name":"جَنَّةُ القُرءَانِ","alternateName":"جنة القرءان","inLanguage":"ar","description":"موسوعة إسلامية رقمية شاملة: القرآن الكريم وعلومه والتفسير والحديث والأذكار والمواقيت والعلوم الشرعية.","publisher":{"@id":"https://samisaleh875-ai.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://samisaleh875-ai.github.io/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebApplication","@id":"https://samisaleh875-ai.github.io/#app","name":"جَنَّةُ القُرءَانِ","url":"https://samisaleh875-ai.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"تطبيق ويب مجاني بلا إعلانات للقرآن الكريم وعلومه والأذكار والمواقيت.","publisher":{"@id":"https://samisaleh875-ai.github.io/#organization"},"isPartOf":{"@id":"https://samisaleh875-ai.github.io/#website"}},{"@type":"Organization","@id":"https://samisaleh875-ai.github.io/#organization","name":"جَنَّةُ القُرءَانِ","url":"https://samisaleh875-ai.github.io/","logo":{"@type":"ImageObject","url":"https://samisaleh875-ai.github.io/brand/jannat-v1/icon-192.png","width":192,"height":192}}]}</script>
 </head>
@@ -1217,10 +1229,11 @@ body.light .jnd-city b{color:#0d2745}
         <div class="pt-div"></div>
         <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
         <div class="pt-count" id="pCount">٨:١٧:٢٦</div>
-         <div class="pt-now"><span class="k">الساعة الآن</span><span class="v" id="pClock">—</span></div>
+         
         <div class="pt-row" id="pRow"></div>
         <div class="pt-done" id="pDone"></div>
       </aside>
+      <div class="jn-clock"><div class="jn-clock-hd">الساعة الآن</div><div class="jn-clock-t"><span class="jn-clock-v" id="pClock">—</span></div><div class="jn-clock-d"><span id="jnHij">—</span><i>·</i><span id="jnGreg">—</span></div></div>
 <nav class="tiles" aria-label="أقسام الموسوعة">
     <a class="tile card" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span><span class="lb" aria-hidden="true">الصلاة<br>ومواعيدها</span></a>
     <a class="tile card" href="/adhkar/" aria-label="الأذكار"><img class="ic" src="/cards-img/adhkar.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="الأذكار"><span class="sr">الأذكاروالرقية</span><span class="lb" aria-hidden="true">الأذكار<br>والرقية</span></a>
@@ -1479,6 +1492,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   /* ساعة حيّة بوقت المدينة المختارة (أو وقت الجهاز) */
   function jnClock(){
     var el=document.getElementById("pClock"); if(!el) return;
+    var _h=document.getElementById("jnHij"), _g=document.getElementById("jnGreg");
     var d=new Date(), txt;
     try{
       var tz=window.__prayerTz||"";
@@ -1487,6 +1501,15 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     /* مفيش صفر زيادة في الأول: ٨:١٧:٢٦ مش ٠٨:١٧:٢٦ */
     txt = String(txt).replace(/^[٠0](?=[٠-٩0-9])/, "");
     el.textContent=txt;
+    /* التاريخ الهجري والميلادي — بيتحدّث مرة كل دقيقة بس */
+    try{
+      var dk = d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()+"-"+d.getHours()+"-"+d.getMinutes();
+      if(window.__jnDk !== dk){
+        window.__jnDk = dk;
+        if(_h){ try{ _h.textContent = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric",timeZone:window.__prayerTz||undefined}).format(d); }catch(e){ _h.textContent=""; } }
+        if(_g){ try{ _g.textContent = new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:window.__prayerTz||undefined}).format(d); }catch(e){ _g.textContent=""; } }
+      }
+    }catch(e){}
   }
   jnClock(); setInterval(jnClock,1000);
 
