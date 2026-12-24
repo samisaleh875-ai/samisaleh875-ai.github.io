@@ -15,3 +15,5 @@ tafsir-data/
 qurra/
 app/app.js
 app/js/
+sami-colors.js
+janna-theme.css

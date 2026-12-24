@@ -798,3 +798,21 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 html .frcard .frmore, html[data-jn-dark="1"] .frcard .frmore, html[data-jn-theme="dark"] .frcard .frmore{color:#0a4f5c !important;}
 html[data-jn-dark="1"] .frcard .frt, html[data-jn-theme="dark"] .frcard .frt{color:#0b4a5a !important;}
 html[data-jn-dark="1"] .frcard .frrow p, html[data-jn-theme="dark"] .frcard .frrow p{color:#1d2a24 !important;}
+
+/* أسطح التطبيق الغامقة: الحبر والثانوي والذهبي كانوا من البالِت الفاتح فوق خلفية كحلية */
+section#home.home, section#installSec.installsec, footer.foot,
+.aCard, .aResume, .aComp, .aIn, .kidscard, .aSecHead, .aCard *{
+  --ink:#E8F0F8; --muted:#C8D6E4; --gold:#E4C778;
+}
+/* العناصر اللي بتورّث لون body (مفيش قاعدة لون عليها) */
+#hResume{ color:var(--ink); }
+/* شريحة العدّاد على الهيرو الذهبي: خلفية غامقة بدل النص الأبيض على ذهبي */
+span.ht{ background:rgba(11,21,36,.42); }
+/* شريحة العدّاد على الشريط الذهبي */
+.ht .tm{ color:#0B1524; }
+/* تفاصيل داخل كارت المتابعة والهيرو */
+.aResume .tm, .aResume .num, .aComp .tm, .aComp .num{ color:var(--ink); }
+.aKicker, .aCard .aKicker{ color:var(--gold); }
+#aHero .ht, #aHero .htimes .ht, .htimes .ht{ background:rgba(11,21,36,.5); }
+/* صف المتابعة في الرئيسية: بيورّث لون body الغامق فوق سطح كحلي */
+section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }

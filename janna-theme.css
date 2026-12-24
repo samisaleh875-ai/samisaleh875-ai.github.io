@@ -243,3 +243,21 @@ html[data-jn-dark="1"] .kidsstar, html[data-jn-theme="dark"] .kidsstar{
    القاعدة دي أعلى تخصيصًا فبتخلي الفاتح فاتح فعلاً. */
 html[data-jqt] body.light{ background-color:#eef4fb !important; color:#152238 !important; }
 html[data-jqt] body.light .bg{ background-color:#eef4fb; }
+
+/* أسطح الكروت الغامقة: الذهبي والحبر والثانوي من البالِت الفاتح كانوا غير مقروءين */
+html[data-jn-dark="1"] .aCard, html[data-jn-theme="dark"] .aCard,
+html[data-jn-dark="1"] .aResume, html[data-jn-theme="dark"] .aResume,
+html[data-jn-dark="1"] .aComp, html[data-jn-theme="dark"] .aComp,
+html[data-jn-dark="1"] .aIn, html[data-jn-theme="dark"] .aIn,
+html[data-jn-dark="1"] .kidscard, html[data-jn-theme="dark"] .kidscard,
+html[data-jn-dark="1"] #installSec, html[data-jn-theme="dark"] #installSec{
+  --ink:#E8F0F8; --muted:#C8D6E4; --gold:#E4C778; color:#E8F0F8 !important;
+}
+html[data-jn-dark="1"] .aKicker, html[data-jn-theme="dark"] .aKicker,
+html[data-jn-dark="1"] #installSec .insh, html[data-jn-theme="dark"] #installSec .insh{ color:#E4C778 !important; }
+html[data-jn-dark="1"] .aResume .tm, html[data-jn-theme="dark"] .aResume .tm,
+html[data-jn-dark="1"] .aResume .num, html[data-jn-theme="dark"] .aResume .num,
+html[data-jn-dark="1"] .aComp .tm, html[data-jn-theme="dark"] .aComp .tm,
+html[data-jn-dark="1"] .aComp .num, html[data-jn-theme="dark"] .aComp .num{ color:#E8F0F8 !important; }
+html[data-jn-dark="1"] .foot a, html[data-jn-theme="dark"] .foot a,
+html[data-jn-dark="1"] footer a, html[data-jn-theme="dark"] footer a{ color:#C8D6E4 !important; }
