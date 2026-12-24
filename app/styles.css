@@ -784,3 +784,14 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 .mtdiff{background:rgba(198,40,40,.14);color:#8a1c1c;border-radius:5px;padding:0 3px;font-weight:800}
 .mtback{width:100%;min-height:44px;margin:0 0 10px;border-radius:12px;border:1px solid var(--line,#d9e2dc);background:var(--card,#fff);color:var(--brand,#0f766e);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .tafmut{width:100%;min-height:44px;margin:4px 0 10px;border-radius:12px;border:1px solid var(--line,#d9e2dc);background:var(--card,#fff);color:var(--brand,#0f766e);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+
+/* ===== نافذة الأذونات: زوج ألوان ثابت مقروء في الوضعين =====
+   الثيم الغامق (janna-theme.css) بيعرّف --ink و--link بألوان فاتحة،
+   بينما --card بيفضل أبيض — فالعنوان واللينك كانوا ١.١٣:١ على كارت أبيض.
+   الحل: الكارت والمحتوى بياخدوا ألوانهم الصريحة، مش متغيّرات الثيم. */
+.frcard{background:#FFFDF8 !important; color:#1d2a24 !important;}
+.frcard .frt, .frcard h2.frt{color:#0b4a5a !important;}
+.frcard .frrow p, .frcard p{color:#1d2a24 !important;}
+.frcard .fric{color:#0e7490 !important; background:rgba(14,116,144,.10) !important;}
+.frcard .frb{background:#0e7490 !important; color:#FFFFFF !important;}
+.frcard .frmore{color:#0a4f5c !important;}
