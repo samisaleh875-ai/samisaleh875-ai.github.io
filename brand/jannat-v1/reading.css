@@ -431,3 +431,13 @@ html:not([data-jn-dark="1"]) button.chip, html:not([data-jn-dark="1"]) .chip{ co
 
 /* جولة ٣: /fatawa/ — عناوين "السؤال/الجواب" كانت ٤.١٨:١ */
 .lbl, div.lbl, .qa .lbl{ color:#4A5C69 !important; }
+
+/* جولة ٤: رفع الأولوية فوق html[data-rd="1"] h1/p (0,1,2) */
+html[data-rd="1"] .phead, html[data-rd="1"] .phead h1, html[data-rd="1"] .phead h2,
+html[data-rd="1"] .phead h3, html[data-rd="1"] .phead p, html[data-rd="1"] .phead .sub,
+html[data-rd="1"] .phead a, html[data-rd="1"] .phead span, html[data-rd="1"] .phead div{ color:#FFFFFF !important; }
+html[data-rd="1"] section.intro, html[data-rd="1"] section.intro h1, html[data-rd="1"] section.intro h2,
+html[data-rd="1"] section.intro p, html[data-rd="1"] section.intro span, html[data-rd="1"] section.intro div,
+html[data-rd="1"] section.intro *{ color:#EAF2FB !important; }
+html[data-rd="1"] section.intro a{ color:#9CD0FF !important; }
+html[data-rd="1"] .fbar, html[data-rd="1"] .fbar a, html[data-rd="1"] .fbar span, html[data-rd="1"] .fbar div{ color:#FFFFFF !important; }
