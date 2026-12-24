@@ -441,3 +441,27 @@ html[data-rd="1"] section.intro p, html[data-rd="1"] section.intro span, html[da
 html[data-rd="1"] section.intro *{ color:#EAF2FB !important; }
 html[data-rd="1"] section.intro a{ color:#9CD0FF !important; }
 html[data-rd="1"] .fbar, html[data-rd="1"] .fbar a, html[data-rd="1"] .fbar span, html[data-rd="1"] .fbar div{ color:#FFFFFF !important; }
+
+/* جولة ٥: هيرو فاتح في وضع القراءة (masader) مقابل هيرو كحلي (quran.phead-dark) */
+html[data-rd="1"] .phead:not(.phead-dark),
+html[data-rd="1"] .phead:not(.phead-dark) h1,
+html[data-rd="1"] .phead:not(.phead-dark) h2,
+html[data-rd="1"] .phead:not(.phead-dark) h3,
+html[data-rd="1"] .phead:not(.phead-dark) p,
+html[data-rd="1"] .phead:not(.phead-dark) .sub,
+html[data-rd="1"] .phead:not(.phead-dark) span,
+html[data-rd="1"] .phead:not(.phead-dark) div{ color:#0b2035 !important; }
+html[data-rd="1"] .phead.phead-dark,
+html[data-rd="1"] .phead.phead-dark h1,
+html[data-rd="1"] .phead.phead-dark h2,
+html[data-rd="1"] .phead.phead-dark h3,
+html[data-rd="1"] .phead.phead-dark p,
+html[data-rd="1"] .phead.phead-dark span,
+html[data-rd="1"] .phead.phead-dark div,
+html[data-rd="1"] .phead.phead-dark a{ color:#FFFFFF !important; }
+/* لينكات داخل section.intro الغامق */
+html body section.intro a, html body section.intro p.hint a{ color:#9CD0FF !important; }
+/* روابط تيل مكتوبة inline جوه .intro على خلفية فاتحة */
+p.intro a[style], .intro a[style]{ color:#0b5f68 !important; }
+/* زر تحميل التطبيق في الفوتر على خلفية تيل */
+.fapp a.fdl, a.fdl{ color:#FFFFFF !important; }
