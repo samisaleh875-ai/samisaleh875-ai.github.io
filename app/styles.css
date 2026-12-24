@@ -814,3 +814,5 @@ span.ht{ background:rgba(11,21,36,.42); }
 .aResume .tm, .aResume .num, .aComp .tm, .aComp .num{ color:var(--ink); }
 .aKicker, .aCard .aKicker{ color:var(--gold); }
 #aHero .ht, #aHero .htimes .ht, .htimes .ht{ background:rgba(11,21,36,.5); }
+/* صف المتابعة في الرئيسية: بيورّث لون body الغامق فوق سطح كحلي */
+section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }

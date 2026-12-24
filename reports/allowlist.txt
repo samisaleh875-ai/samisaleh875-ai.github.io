@@ -10,3 +10,10 @@ app/download/
 brand/jannat-v1/reading.css
 sami-colors.css
 app/styles.css
+js/ayah-tools.js
+tafsir-data/
+qurra/
+app/app.js
+app/js/
+sami-colors.js
+janna-theme.css
