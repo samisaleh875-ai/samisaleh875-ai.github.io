@@ -60,29 +60,48 @@ html.jn-theme-night[data-jqt] body textarea{background:#16202c!important;color:#
 <script>
 (function(){
 var idx=null,loading=false,q=document.getElementById('q'),res=document.getElementById('res'),books=document.getElementById('books');
+function normalize(value){
+  return String(value||'').toLowerCase()
+    .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,'')
+    .replace(/\\u0640/g,'')
+    .replace(/[أإآٱ]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/[\\u200E\\u200F]/g,'')
+    .trim()
+}
+function message(text){
+  var p=document.createElement('p');
+  p.className='meta';p.textContent=text;res.replaceChildren(p)
+}
 function showSearch(){
   var v=q.value.trim();
-  if(v.length<2){res.innerHTML='';books.style.display='';return}
+  if(v.length<2){res.replaceChildren();books.style.display='';return}
   books.style.display='none';
-  if(!Array.isArray(idx)){res.innerHTML='<p class="meta">تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.</p>';return}
-  var out=[],i,h,s;
+  if(!Array.isArray(idx)){message('تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.');return}
+  var terms=normalize(v).split(/\\s+/).filter(Boolean),out=[],i,h,haystack;
+  if(!terms.length){res.replaceChildren();return}
   for(i=0;i<idx.length&&out.length<40;i++){
-    h=idx[i];s=h&&typeof h.s==='string'?h.s:'';
-    if(s.indexOf(v)>-1)out.push(h)
+    h=idx[i];
+    haystack=normalize(h&&h.s);
+    if(terms.every(function(term){return haystack.indexOf(term)!==-1}))out.push(h)
   }
-  if(!out.length){res.innerHTML='<p class="meta">مفيش نتيجة للكلمتين دول.</p>';return}
-  var html='';
+  if(!out.length){message('مفيش نتيجة للكلمات دي.');return}
+  var fragment=document.createDocumentFragment();
   for(i=0;i<out.length;i++){
     h=out[i];
-    html+='<div class="a"><a href="'+h.u+'" style="color:#0b5f7a;text-decoration:none">'+h.s+'…</a></div>'
+    if(typeof h.u!=='string'||!/^\\/hadith\\/[a-z0-9_/-]+$/i.test(h.u))continue;
+    var div=document.createElement('div'),a=document.createElement('a');
+    div.className='a';a.href=h.u;a.style.color='#0b5f7a';a.style.textDecoration='none';
+    a.textContent=(typeof h.s==='string'?h.s:'')+'…';
+    div.appendChild(a);fragment.appendChild(div)
   }
-  res.innerHTML=html
+  if(!fragment.childNodes.length){message('تعذر عرض نتائج البحث بسبب رابط غير صالح.');return}
+  res.replaceChildren(fragment)
 }
 function load(){
   if(Array.isArray(idx)){showSearch();return}
   if(loading)return;
-  loading=true;
-  res.innerHTML='<p class="meta">بنبحث…</p>';
+  loading=true;message('بنبحث…');
   var x=new XMLHttpRequest();
   x.open('GET','/hadith/index.json',true);
   x.onload=function(){
@@ -91,26 +110,21 @@ function load(){
       try{
         var parsed=JSON.parse(x.responseText);
         if(!Array.isArray(parsed))throw new Error('Invalid hadith index');
-        idx=parsed;
-        showSearch();
-        return
+        idx=parsed;showSearch();return
       }catch(e){}
     }
-    res.innerHTML='<p class="meta">تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.</p>'
+    message('تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.')
   };
   x.onerror=x.ontimeout=function(){
-    loading=false;
-    res.innerHTML='<p class="meta">تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.</p>'
+    loading=false;message('تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.')
   };
-  x.timeout=20000;
-  x.send()
+  x.timeout=20000;x.send()
 }
 q.addEventListener('input',function(){
   var v=q.value.trim();
-  if(v.length<2){res.innerHTML='';books.style.display='';return}
+  if(v.length<2){res.replaceChildren();books.style.display='';return}
   books.style.display='none';
-  if(Array.isArray(idx))showSearch();
-  else load()
+  if(Array.isArray(idx))showSearch();else load()
 });
 })();
 </script><script src="/js/site-nav.js" defer></script>
