@@ -885,7 +885,8 @@ body.light .jnd-city{color:#5b7391}
 body.light .jnd-city b{color:#0d2745}
 
 /* ===== الواجهة الأساسية: اللوحة الجديدة فوق، وبعدها الأقسام، وبعدها الأرقام ===== */
-.mhero{display:none!important}
+@media (min-width:761px){.mhero{display:none!important}}
+@media (max-width:760px){.mhero{order:1!important;display:block!important}}
 @media (max-width:760px){.jnd{order:2!important}}
 .jnd{position:relative;z-index:5}
 @media (min-width:761px){
@@ -1174,6 +1175,14 @@ body.light /* زر الأذان الذهبي — في الوضعين */
   </div>
 </header>
 </div>
+<section class="mhero" aria-labelledby="heroTitle">
+  <p class="hello">مرحبًا بك في</p>
+  <h2 class="hero-title" id="heroTitle">جنة القرءان</h2>
+  <div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div>
+  <p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p>
+  <a class="cta" href="/quran/"><svg class="ch"><use href="#i-chev"/></svg><span>القرءان الكريم</span><svg><use href="#i-quran"/></svg></a>
+</section>
+
 <section class="jnd" id="jnd" aria-label="لوحة الصلاة اليومية">
 <div class="jnd-wrap">
   <div class="jnd-col">
@@ -1240,13 +1249,7 @@ body.light /* زر الأذان الذهبي — في الوضعين */
 
 
 <div class="stage stage-main">
-<section class="mhero" aria-labelledby="heroTitle">
-  <p class="hello">مرحبًا بك في</p>
-  <h2 class="hero-title" id="heroTitle">جنة القرءان</h2>
-  <div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div>
-  <p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p>
-  <a class="cta" href="/quran/"><svg class="ch"><use href="#i-chev"/></svg><span>القرءان الكريم</span><svg><use href="#i-quran"/></svg></a>
-</section>
+
 
       <span id="pClock" hidden>—</span>
 <nav class="tiles" aria-label="أقسام الموسوعة">
