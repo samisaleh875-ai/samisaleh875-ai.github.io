@@ -1,9 +1,9 @@
-/* نافذة الأذونات: زوج ألوان ثابت مقروء في الوضعين (الثيم الغامق بيقلب --ink و--link لكن --card بيفضل أبيض) */
 @font-face{font-family:'Tajawal';src:url('fonts/tajawal-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-065F,U+066A-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Tajawal';src:url('fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-065F,U+066A-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Noto Naskh Arabic';src:url('fonts/noto-naskh-400.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'Scheherazade New';src:url('fonts/scheherazade-new-ar.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'Amiri Quran';src:url('fonts/amiri-quran-ar.woff2') format('woff2');font-display:swap}
+
 :root{
   --bg:#f6f2e8; --card:#fffdf8; --ink:#1d2a24; --muted:#4c5b53; --brand:#0e7490; --brand2:#1595a8; --gold:#a9824c;
   --line:#e2dccb; --soft:#fbf7ee; --on-brand:#ffffff; --link:#0e7490;
@@ -12,6 +12,7 @@
 }
 html[data-uifont="naskh"]{--ui-font:'Noto Naskh Arabic',"Segoe UI",system-ui,-apple-system,serif}
 html[data-uifont="system"]{--ui-font:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,sans-serif}
+/* أربع لوحات ألوان للموقع — ذهبي / زمردي / برونزي (الافتراضي) / سماوي */
 html[data-jqt="gold"]{--bg:#f7f2e6;--card:#fffdf7;--ink:#2a2214;--muted:#6b5a41;--brand:#7d5430;--brand2:#b3893f;--gold:#b3893f;--line:#e7dcc2;--soft:#fbf6e9;--link:#7d5430}
 html[data-jqt="emerald"]{--bg:#f2f6f2;--card:#ffffff;--ink:#16241e;--muted:#54655c;--brand:#0b5a46;--brand2:#0d6b52;--gold:#a9824c;--line:#d9e5dc;--soft:#eef5f0;--link:#0b5a46}
 html[data-jqt="bronze"]{--bg:#f6f2e8;--card:#fffdf8;--ink:#1d2a24;--muted:#4c5b53;--brand:#0e7490;--brand2:#1595a8;--gold:#a9824c;--line:#e2dccb;--soft:#fbf7ee;--link:#0e7490}
@@ -28,6 +29,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
 .hdr .hdrh1>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .hlogo{width:26px;height:26px;border-radius:8px;flex:0 0 auto;display:block}
 @media (max-width:430px){.hlogo{width:26px;height:26px;border-radius:8px}.hdr .hdrh1{gap:6px}
+  /* الشعار + الاسم في صفّ كامل تحت الأزرار حتى لا يُقصّ الاسم على ٣٦٠ */
   .hdr{flex-wrap:wrap;gap:6px}
   .hdr .hdrh1{order:3;flex:1 0 100%;margin-top:2px;overflow:visible;text-overflow:clip}
   .hdr .hdrh1>span{font-size:16px}}
@@ -110,7 +112,9 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .suralist .si{color:var(--muted);font-size:15px}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
+/* على الشاشات الضيقة: عمودان لاختيار حجم الخط حتى لا يتجاوز العرض */
 @media (max-width:400px){#sizeSeg{grid-template-columns:repeat(2,minmax(0,1fr))}.setrow{flex-wrap:wrap}.setrow>.seg{flex:1 1 auto;justify-content:flex-end}}
+
 .seg button{min-height:42px;min-width:46px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
   background:var(--card);color:var(--ink);font-weight:700;font-size:15px;line-height:1;font-family:inherit}
 .seg button.on{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 2px rgba(14,116,144,.14)}
@@ -119,6 +123,7 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .note{font-size:15px;color:var(--muted);line-height:1.7;margin:12px 2px 0}
 .foot{padding:0 16px 90px;text-align:center;font-size:15px;color:var(--muted)}
 .foot a{color:var(--brand);font-weight:700}
+
 .links{margin:20px auto 6px;padding:0 14px;background:none;border:0;max-width:520px}
 .links h2{margin:0 0 10px;font-size:15px;color:var(--brand)}
 .lnk{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 10px;
@@ -144,6 +149,8 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .rpanel audio{width:100%;margin:6px 0 10px}
 .rnote{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
 .rnote a{color:var(--brand);font-weight:700}
+
+/* --- المرحلة ٥: تنسيق اختيار اللغة + شبكة أحجام الخط + كارت الورد سطرين --- */
 #langSel{min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);
   background:var(--card);color:inherit;font:inherit;font-size:15px;min-width:140px}
 #sizeSeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:0 0 auto}
@@ -152,15 +159,20 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .wtxt .wl + .wl{margin-top:2px;color:var(--brand);font-weight:700}
 .toggle[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 2px rgba(14,116,144,.14)}
 .recaudio{width:100%;margin:10px 0}
+
 #recSel,#recSura{min-height:42px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
   background:var(--card);color:inherit;font:inherit;font-size:15px;max-width:62%}
+
 .toast{position:fixed;inset-inline:0;bottom:74px;margin:0 auto;max-width:88%;width:max-content;background:#0e7490;color:#fff;
   padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.6;z-index:200;opacity:0;transform:translateY(8px);transition:.25s}
 .toast.on{opacity:1;transform:none}
+
 .dateline{margin:-4px 2px 10px;font-size:15px;color:#6b7a76;text-align:center}
+
 .plist li b .mk,.nextpray .mk{font-size:max(15px,.74em);font-weight:700;color:inherit;opacity:.8;white-space:nowrap}
 .plist li b .tm,.nextpray .tm,.nextpray .nm{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .nextpray .nm{font-weight:800}
+
 .hgrid{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
 .hcell{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
 .hcell b{font-size:15px;font-weight:800;color:var(--brand);display:inline-flex;gap:6px}
@@ -172,6 +184,7 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .hbtns button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:15px}
 .hbtns button.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
 .anote{font-size:15px;line-height:1.95;margin:4px 2px 12px}
+
 .langbtn{font-size:15px;font-weight:800;min-width:38px;padding:0 6px}
 .langlist{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
 .langlist button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;
@@ -181,6 +194,8 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .suralist .sa{font-weight:500;font-size:15px;opacity:.65;margin-inline-start:6px}
 .suraHead .sa{font-size:15px;font-weight:600;opacity:.7;margin-inline-start:6px}
 #pinfo .sa{font-size:15px;opacity:.7}
+
+/* --- الشاشة الرئيسية + التنقل السفلي (المرحلة الجديدة) --- */
 .home{padding:10px 14px calc(150px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 .hcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
 .hrow2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin-bottom:6px}
@@ -215,6 +230,7 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .tabs .tab.on{color:var(--brand)}
 .tabs .tab .ic{display:block;font-size:19px;line-height:1.1;margin-bottom:2px}
 @media (max-width:460px){.tabs .tab{flex-direction:column;gap:2px;padding:6px 2px;line-height:1.2}.tabs .tab .ic{margin-inline-end:0}.tabs .tab .ic svg{width:20px;height:20px}}
+
 .bar{bottom:calc(60px + env(safe-area-inset-bottom))}
 .bar[hidden]{display:none}
 .foot[hidden]{display:none}
@@ -223,20 +239,31 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .morelist{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
 .morelist button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;text-align:start;padding:0 14px;cursor:pointer}
 .home[hidden]{display:none}
+
 .links[hidden]{display:none}
 .home{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* أيقونات شيت «المزيد» */
 .morelist button{display:flex;align-items:center;gap:10px;padding:0 12px}
 .morelist button svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--brand);opacity:.9}
+/* مساحة سفلية كافية لآخر آية فوق شريط التقليب وشريط التنقل */
 .reader{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
+
 .htimes .ht b .mk{font-size:15px;font-weight:700;color:var(--ink);opacity:.75;line-height:1}
 .htimes .ht.on b .mk{color:var(--brand)}
+
 .hwardtxt .wnum{font-size:21px;font-weight:800;color:var(--brand);vertical-align:-1px}
 .hbtns2 button[hidden]{display:none}
+
 .methline{font-size:15px;line-height:1.8;color:#4a5a55;margin:10px 2px 0}
+
 .asb-h{margin:18px 0 8px;font-size:18px;font-weight:800;color:var(--brand);border-top:1px solid var(--line);padding-top:14px}
+
 .asb-more{margin:10px 0 0;padding:11px 18px;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--brand);font-weight:700;font-size:15px;line-height:1.3;font-family:inherit;cursor:pointer}
 #asbabText.clamped{max-height:11em;overflow:hidden;position:relative}
 #asbabText.clamped::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3em;background:linear-gradient(to bottom,transparent,var(--bg))}
+
+/* كبسولات الفوتر: إذاعة القرآن الكريم + كل روابطي (مفيش بلوك روابط) */
 .pills{margin:20px auto 6px;padding:0 14px;max-width:520px;box-sizing:border-box}
 .radio-pill{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;
   margin:0 0 10px;padding:14px 18px;border:1px solid var(--brand);border-radius:999px;background:var(--card);
@@ -244,17 +271,26 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .radio-pill .play{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
   border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:15px;line-height:1}
 .pills .lnk{margin:0}
+
+/* الفوتر: الوصف ثم العدّاد آخر عنصر، والاتنين فوق شريط التبويبات */
 .foot{padding-bottom:14px}
+/* أزرار التنقل الثابتة على الشمال — نرفع الفوتر فوقها على الموبايل */
 .st{margin:10px 14px 86px}
 .owner-line{margin:6px 14px 10px;text-align:center;font-size:15px;font-weight:700;color:#39485a}
 .ded-line{margin:0 14px 10px;text-align:center;font-size:15px;font-weight:800;color:#8a5f24;line-height:1.7}
+
+/* التاريخ الهجري في كارت الرئيسية */
 .hhij{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--brand);line-height:1.5}
 .hhij[hidden]{display:none!important}
+
+/* شريط تنبيه الصلاة */
 .alertbar{position:fixed;inset-inline:0;top:0;z-index:90;display:flex;align-items:center;gap:10px;
   padding:14px;background:var(--brand);color:var(--on-brand);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .alertbar[hidden]{display:none!important}
 .alertbar .abtxt{flex:1;font-size:17px;font-weight:800;line-height:1.5}
 .alertbar .abx{background:none;border:0;color:#fff;font-size:20px;padding:6px 8px;cursor:pointer}
+
+/* المسبحة */
 .tseg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
 .tseg button{flex:1 1 auto;min-height:50px;padding:0 8px;border-radius:12px;border:1px solid var(--line);
   background:var(--card);color:var(--ink);font:700 18px/1.25 var(--mushaf-font);cursor:pointer}
@@ -270,10 +306,15 @@ select#citySel,#methSel{min-height:44px;border-radius:10px;border:1px solid var(
 .tbtns{display:flex;gap:8px;margin-top:12px}
 .tbtns button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
   color:var(--ink);font-weight:700;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
+
 .hquick button:last-child:nth-child(odd){grid-column:1/-1}
+
+/* صف الإعدادات اللي بيتحول لعمود: العنوان فوق والاختيارات تحته بخانتين كبيرتين */
 .setrow.setcol{flex-direction:column;align-items:stretch;gap:10px}
 .setrow.setcol .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .setrow.setcol .seg button{min-width:0;min-height:48px;padding:0 6px;font-size:16px}
+
+/* أسماء الله الحسنى */
 .asub{margin:0 2px 10px;font-size:15px;line-height:1.7;color:var(--muted)}
 .hbtn.hicon{display:flex;align-items:center;justify-content:center;padding:0;width:44px;min-width:44px}
 .hbtn.hicon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -318,6 +359,8 @@ html[data-night="1"] .hbtn.hicon .ico-moon{display:none}
 .asmalist li.aserr{grid-column:1/-1;color:var(--muted);font-size:16px;text-align:center}
 .asmalist li.wide{grid-column:1/-1}
 .asmalist li.wide .asnm{font-size:24px}
+
+/* تحميل التلاوات على الجهاز */
 .dlwrap{margin:12px 0 0}
 .dlbtn{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--brand);background:var(--card);
   color:var(--brand);font-weight:700;font-size:16px;line-height:1.25;font-family:inherit;cursor:pointer}
@@ -330,9 +373,13 @@ html[data-night="1"] .hbtn.hicon .ico-moon{display:none}
 .dlclear{margin:10px 0 0;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);
   background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
 .dlclear[hidden]{display:none!important}
+
+/* النسخة الاحتياطية */
 .bkbtns{display:flex;gap:8px}
 .bkbtns button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);
   color:var(--brand);font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
+
+/* ===== شريط التابات فوق في كل المقاسات ===== */
 .hdr{position:sticky;top:0;z-index:26}
 .tabs{position:sticky;top:var(--hdrH,64px);bottom:auto;inset-inline:auto;z-index:24;background:var(--bg);
   border-top:0;border-bottom:1px solid var(--line);padding:6px 8px;gap:6px}
@@ -345,6 +392,8 @@ html[data-night="1"] .tabs .tab.on{background:rgba(224,184,74,.14)}
 .reader{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .home{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
 .foot{padding-bottom:20px}
+
+/* ===== شاشات كبيرة: التابات فوق + عمود متمركز ===== */
 @media (min-width:900px){
   body{--col:860px}
   .hdr{max-width:var(--col);margin-inline:auto;border-radius:0 0 14px 14px}
@@ -372,6 +421,8 @@ html[data-night="1"] .tabs .tab.on{background:rgba(224,184,74,.14)}
 .suralist li.on{background:rgba(15,107,95,.08)}
 .suralist li.on .snum{background:var(--brand);color:var(--on-brand);border-color:transparent}
 html[data-night="1"] .suralist li.on{background:rgba(127,199,182,.12)}
+
+/* ===== مشغّل التلاوة الثابت ===== */
 .miniPl{position:fixed;inset-inline:0;bottom:0;z-index:34;display:flex;align-items:center;gap:8px;
   padding:8px 10px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.10)}
 .miniPl[hidden]{display:none!important}
@@ -384,8 +435,12 @@ html[data-night="1"] .suralist li.on{background:rgba(127,199,182,.12)}
 .mpbar i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s linear}
 html.mpOn .bar{bottom:60px}
 html.mpOn .reader{padding-bottom:160px}
+
+/* ===== آية اليوم ===== */
 .hayatxt .hayahline{font-family:var(--mushaf-font);font-size:calc(var(--mushaf-size) * .72);line-height:2;margin:6px 0 4px;text-align:center}
 .hayatxt i{font-style:normal;display:block;text-align:center;color:var(--muted);font-size:15px}
+
+/* ===== شاشة التحفيظ بالمدى ===== */
 .hzsec{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .hzh{margin:0 0 10px;font-size:15px;color:var(--brand)}
 .hzrow{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px;flex-wrap:wrap}
@@ -410,12 +465,16 @@ html.mpOn .reader{padding-bottom:160px}
 .hzctrl button.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 .hzctrl button:disabled{opacity:.45}
 .hzprog{margin:8px 0 0;font-size:15px;color:var(--muted);text-align:center;min-height:18px}
+
+/* ===== صفحة النص والمصادر ===== */
 .srclist{display:flex;flex-direction:column;gap:12px;max-height:64vh;overflow:auto;padding-inline-end:4px}
 .srcitem{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px}
 .srcitem b{display:block;font-size:15px;color:var(--brand);margin-bottom:4px}
 .srcitem p{margin:0;font-size:15px;line-height:1.8;color:var(--ink)}
 .srcitem a{color:var(--brand);text-decoration:underline;word-break:break-word}
 .srcitem code{font-family:ui-monospace,monospace;font-size:15px;background:var(--bg);padding:1px 4px;border-radius:4px}
+
+/* ===== اختبار الحفظ ===== */
 .qzbody{margin:6px 0 0}
 .qzq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .qzk{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
@@ -431,6 +490,8 @@ html.mpOn .reader{padding-bottom:160px}
 .qzend b{display:block;font-size:18px;color:var(--brand);margin-bottom:6px}
 .qzend p{font-size:15px;color:var(--muted);margin:0 0 12px}
 .qzend button{min-height:46px;padding:0 22px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:var(--on-brand);font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
+
+/* ===== متشابهات ===== */
 .mutlist{max-height:56vh;overflow:auto;margin-top:8px}
 .mtq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .mtq b{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
@@ -440,6 +501,8 @@ html.mpOn .reader{padding-bottom:160px}
   border-radius:12px;padding:8px 12px;margin-bottom:8px;cursor:pointer}
 .mtitem .mts{display:block;font-size:15px;color:var(--brand);font-weight:700;margin-bottom:4px}
 .mtitem .mtt{display:block;font-family:var(--mushaf-font);font-size:calc(var(--mushaf-size) * .72);line-height:1.9}
+
+/* ===== خريطة المحفوظ ===== */
 .memstat{font-size:15px;color:var(--muted);margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
 .lg.fresh{background:var(--brand)}
@@ -455,6 +518,8 @@ html.mpOn .reader{padding-bottom:160px}
 .memrow b{font-size:15px;font-weight:700}
 .memrow i{font-style:normal;font-size:15px;color:var(--muted);white-space:nowrap}
 .memrow.err b{color:#be3c32}
+
+/* ===== التسميع ===== */
 .tsmintro{font-size:18px;font-weight:800;line-height:1.65;margin:0 0 10px}
 .tsmchoice{padding:11px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .tsmchoice p,.tsmextra{font-size:16px;line-height:1.6;font-weight:650;color:var(--ink);margin:0 0 8px}
@@ -475,6 +540,8 @@ html.mpOn .reader{padding-bottom:160px}
 .tsmnotice{font-size:17px;font-weight:650;line-height:1.65;margin:10px 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px}
 .tsmnotice strong{font-weight:850}
 .tsmscore span{font-size:16px;font-weight:750;color:var(--ink)}
+
+/* ===== ركن الأطفال ===== */
 .kidscard .kidsrow{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
 .kidsstar{flex:none;white-space:nowrap;font-size:20px;font-weight:800;color:#c98a12;background:#fdf3d8;border:1px solid #f0dcae;border-radius:999px;padding:4px 12px}
 .kidscard .hwide{font-size:17px;font-weight:800}
@@ -545,13 +612,17 @@ html.mpOn .reader{padding-bottom:160px}
 .kwinbig{font-size:56px;line-height:1.2;color:#c98a12;text-shadow:0 2px 0 rgba(201,138,18,.18)}
 .kwintxt{font-size:18px;font-weight:800;margin:6px 0}
 .kwinstars{font-size:26px;color:#e2a12c;letter-spacing:3px;margin:0 0 12px}
+
+/* ===== تنزيل الصوت ===== */
 .dlbtns{display:flex;gap:8px;margin:12px 0 8px}
 .dlbtns button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
 .dlbtns button.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .dlbtns button:disabled{opacity:.5}
+/* صفحة أكبر وواضحة */
 .pinfo .pno{font-size:15px;color:var(--ink);font-weight:600}
 .pinfo .pno b{font-size:20px;color:var(--brand);font-weight:800;padding:0 2px}
 .pinfo .pjz{font-size:15px;color:var(--muted)}
+/* العدّاد آخر الفوتر تحت خالص — قرار سامي ٨ ديسمبر: مش في وسط الواجهة ولا فوق */
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 #home:not([hidden]),#reader:not([hidden]){flex:1 0 auto}
 .foot{order:9}
@@ -559,6 +630,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .st b{font-weight:700;color:var(--muted)}
 .st .note{font-size:15px;opacity:.75}
 #dlEdRow[hidden],#dlRecRow[hidden]{display:none!important}
+/* قسم التثبيت آخر حاجة قبل الفوتر + ترتيب الفوتر: العدادات ثم الروابط ثم الحقوق */
 .installsec{max-width:520px;margin:18px auto 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
 .installsec .insh{font-size:17px;font-weight:800;color:var(--brand);margin:0 0 6px}
 .installsec .instxt{font-size:15px;color:var(--muted);line-height:1.8;margin:0 0 12px}
@@ -569,6 +641,9 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .foot .owner-line{margin:6px 0 0}
 .foot .ded-line{margin:3px 0 0}
 .foot .stslot{margin:8px 0 0}
+
+/* ===== إضافات: محفوظاتي + ختمة + فهرس الأذكار ===== */
+/* التوست: فوق الشريط السفلي بمسافة أمان، وبيختفي لوحده — مش بيغطي أي كارت */
 .qtoast{position:fixed;left:50%;transform:translate(-50%,10px);bottom:calc(96px + env(safe-area-inset-bottom,0px));
   max-width:min(88%,420px);width:max-content;background:#0e7490;color:#fff;padding:11px 16px;border-radius:12px;
   font-size:15px;line-height:1.6;box-shadow:0 12px 28px rgba(0,0,0,.28);z-index:300;opacity:0;pointer-events:none;transition:.22s}
@@ -618,6 +693,8 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .empty{color:var(--muted);font-size:15px;text-align:center;padding:18px 6px}
 #hKhTxt .wl{display:block;line-height:1.75}
 #hKhTxt .wl + .wl{margin-top:2px;color:var(--muted);font-size:15px}
+
+/* دليل البدء */
 .guide{position:fixed;inset:0;margin:auto;z-index:19;height:fit-content;width:min(calc(100% - 28px), 460px);max-height:calc(100% - 28px);padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax rgba(11,25,23,.55),0 16px 55px rgba(0,0,0,.25)}
 .guide::backdrop{background:rgba(11,25,23,.64)}
 .guideinner{padding:clamp(16px,5vw,26px)}
@@ -631,25 +708,31 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .guideactions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:8px}
 .guideactions button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .lab,.sep{font-size:15px}
+/* شاشات ٣٦٠: تصغير هوامش الترويسة حتى لا يُقصّ عنوان «القرآن الكريم» */
 @media(max-width:380px){
   .hdr{gap:6px;padding:10px 8px}
   .hbtn{padding:0 6px}
   .hdr h1{font-size:15px}
 }
+/* ٣٢٠px: صف مواقيت الصلاة يلتف بدل ما يفيض أفقياً */
 @media(max-width:340px){
   .htimes{flex-wrap:wrap;gap:6px 4px}
   .htimes .ht{flex:0 0 calc(33.333% - 4px)}
   .htimes .ht i,.htimes .ht b{font-size:15px}
 }
+/* ٣٤٠px: ترويسة أضيق حتى لا يُقصّ العنوان */
 @media(max-width:340px){
   .hdr{gap:4px;padding:8px 6px;flex-wrap:wrap}
   .hbtn{padding:0 5px}
   .hdr h1{order:3;flex:1 0 100%;margin-top:2px;overflow:visible;text-overflow:clip}
 }
+/* تنبيه شرعي موحّد: منقول من مصادره، والموقع لا يُفتي — بخط كبير وواضح، في أعلى كل قسم فيه أحاديث أو فتاوى */
 .shnote{font-size:17px;line-height:1.9;color:var(--ink);background:var(--soft);
   border:2px solid var(--brand);border-inline-start:7px solid var(--brand);border-radius:12px;
   padding:12px 14px;margin:14px 0 6px;font-weight:700;text-align:center}
 html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
+
+/* ===== آيات مؤثرة ===== */
 .impChips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .impChips::-webkit-scrollbar{display:none}
 .impChips button{flex:0 0 auto;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
@@ -665,12 +748,18 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 .impRow.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
 .impBar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
 .impBar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+
+/* أزرار التنقل الثابتة (آخر القواعد عشان تكسب أي padding تاني للفوتر) */
 @media(max-width:430px){.foot{padding-bottom:calc(212px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== العرض الإنجليزي: آية عربية + ترجمة بيكثال تحتها ===== */
 .enAyah{margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid var(--line)}
 .enAyah .enAr{font-family:var(--mushaf-font);font-size:var(--mushaf-size);line-height:2.1;margin:0;color:var(--ink);text-align:right}
 .enAyah .enTr{font-size:15px;line-height:1.65;margin:6px 0 0;color:var(--muted);text-align:left;direction:ltr}
 .enAyah.hl{background:rgba(15,107,95,.10);border-radius:10px;padding:8px 10px}
 .enSrc{display:block;margin-top:8px;font-size:12px;color:var(--muted);direction:ltr;text-align:center}
+
+/* ===== كارت أول تشغيل + تنبيه لغة التفسير ===== */
 .frwrap{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,20,18,.42);opacity:0;transition:opacity .2s}
 .frwrap.on{opacity:1}
 .frcard{width:100%;max-width:360px;background:var(--card,#fffdf8);color:var(--ink,#1d2a24);border-radius:18px;padding:16px 16px 14px;box-shadow:0 12px 34px rgba(0,0,0,.28)}
@@ -681,15 +770,25 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 .frrow p{margin:0;font-size:15px;line-height:1.65;font-weight:600}
 .frb{width:100%;min-height:48px;margin-top:4px;border:0;border-radius:13px;background:var(--brand,#0f766e);color:var(--on-brand,#ffffff);font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .frmore{display:block;width:100%;margin:8px 0 0;padding:8px;border:0;background:transparent;color:var(--link,#0a4f5c);font:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
+
 .tafLang{margin:0 0 10px;padding:9px 12px;border-radius:11px;background:rgba(15,118,110,.10);border:1px solid rgba(15,118,110,.22);color:var(--brand,#0f766e);font-size:14px;font-weight:700;line-height:1.6}
+
+/* دبوس المدينة في كارت الصلاة — يمنع الخلط بين اسم المدينة والتاريخ الهجري */
 .aHeroTop b#hCity{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:64%}
 .aHeroTop .cityPin{width:13px;height:13px;flex:0 0 13px;opacity:.85}
 .aHeroTop .cityLbl{font-size:11.5px;font-weight:700;opacity:.72;flex:0 0 auto}
 .aHeroTop #hCityName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:360px){.aHeroTop{font-size:14px}.aHeroTop b#hCity{max-width:70%}.aHeroTop .cityLbl{font-size:11px}.aHeroTop .cityPin{width:12px;height:12px;flex-basis:12px}}
+
+/* المتشابهات: الفرق الآلي + زرار الرجوع + زرار من التفسير */
 .mtdiff{background:rgba(198,40,40,.14);color:#8a1c1c;border-radius:5px;padding:0 3px;font-weight:800}
 .mtback{width:100%;min-height:44px;margin:0 0 10px;border-radius:12px;border:1px solid var(--line,#d9e2dc);background:var(--card,#fff);color:var(--brand,#0f766e);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .tafmut{width:100%;min-height:44px;margin:4px 0 10px;border-radius:12px;border:1px solid var(--line,#d9e2dc);background:var(--card,#fff);color:var(--brand,#0f766e);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+
+/* ===== نافذة الأذونات: زوج ألوان ثابت مقروء في الوضعين =====
+   الثيم الغامق (janna-theme.css) بيعرّف --ink و--link بألوان فاتحة،
+   بينما --card بيفضل أبيض — فالعنوان واللينك كانوا ١.١٣:١ على كارت أبيض.
+   الحل: الكارت والمحتوى بياخدوا ألوانهم الصريحة، مش متغيّرات الثيم. */
 .frcard{background:#FFFDF8 !important; color:#1d2a24 !important;}
 .frcard .frt, .frcard h2.frt{color:#0b4a5a !important;}
 .frcard .frrow p, .frcard p{color:#1d2a24 !important;}
