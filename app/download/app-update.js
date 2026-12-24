@@ -1,12 +1,12 @@
 /* إشارة «فيه نسخة جديدة» لتطبيق القرءان والقبلة.
    المبدأ: الموقع بينشر /app/download/version.json. أول زيارة بتحفظ رقم النسخة،
    وأي مرة الرقم المنشور يتغيّر بيظهر شريط تحديث جوّه التطبيق (WebView) أو في المتصفح،
-   ولينكه ثابت: /app/download/latest.apk — نفس اللينك دايمًا وبيخدم أحدث ملف. */
+   ولينكه ثابت: /app/quran-qibla.apk — نفس اللينك دايمًا وبيخدم أحدث ملف. */
 (function () {
   "use strict";
   var KEY = "sami_app_ver_quran";
   var MANIFEST = "/app/download/version.json";
-  var APK = "/app/download/latest.apk";
+  var APK = "/app/quran-qibla.apk";
 
   function show(v) {
     if (document.getElementById("samiUpdBar")) return;
