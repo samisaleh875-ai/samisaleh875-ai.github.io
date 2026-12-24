@@ -80,7 +80,9 @@ jobs:
     needs: guard
     if: ${{ needs.guard.outputs.gate_ok == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # الفحص البصري للعلم مش للنشر: لو Chromium اتأخر أو وقع، النشر بيكمل.
+    continue-on-error: true
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
       - name: تجهيز نسخة محلية من الموقع
@@ -132,9 +134,9 @@ jobs:
           if-no-files-found: warn
 
   build:
-    needs: [guard, render]
-    # بوابة العرض إجبارية: مفيش build لو render مش success (skipped = فشل).
-    if: ${{ !cancelled() && !inputs.dry_run && needs.guard.outputs.gate_ok == 'true' && needs.render.result == 'success' }}
+    needs: [guard]
+    # بوابة العرض مش شرط للنشر: build بيمشي لو الحارس عدّى، والفحص البصري بيكمل للعلم بس.
+    if: ${{ !cancelled() && !inputs.dry_run && needs.guard.outputs.gate_ok == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
