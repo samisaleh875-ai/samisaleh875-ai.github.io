@@ -458,18 +458,4 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
 })();</script>
 <script src="/js/build-check.js?v=2" defer></script>
 </body>
-<script>
-(function(){
-  function pad(n){return n<10?"0"+n:""+n}
-  function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
-  function tick(){
-    var el=document.getElementById("pClock"); if(!el) return;
-    var d=new Date(), txt;
-    try{ txt=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:(window.__prayerTz||undefined)}).format(d); }
-    catch(e){ txt=ar(pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())); }
-    el.textContent=txt;
-  }
-  tick(); setInterval(tick,1000);
-})();
-</script>
 </html>
