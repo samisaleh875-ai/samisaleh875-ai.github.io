@@ -179,6 +179,28 @@ jobs:
               else:
                   print("WARN: jnBake7 placeholder missing")
 
+              # ٥) الوقت الكبير «الصلاة القادمة» — يُخبز وقت البناء (العدّاد يفضل للجافاسكريبت)
+              try:
+                  now = datetime.datetime.now(TZ)
+                  order = [("Fajr", "الفجر"), ("Dhuhr", "الظهر"), ("Asr", "العصر"), ("Maghrib", "المغرب"), ("Isha", "العشاء")]
+                  nxt = None
+                  for k, nm in order:
+                      hh, mm = [int(x) for x in d0[k].split(":")[:2]]
+                      if (hh, mm) > (now.hour, now.minute):
+                          nxt = (k, nm); break
+                  if nxt is None:
+                      nxt = ("Fajr", "الفجر")
+                  h, sfx = hh12(d0[nxt[0]])
+                  s, n1 = re.subn(r'(<span class="v" id="pTime">)[^<]*(</span>)',
+                                  lambda m: m.group(1) + h + " " + sfx + m.group(2), s, count=1)
+                  s, n2 = re.subn(r'(<span class="k" id="pName">)[^<]*(</span>)',
+                                  lambda m: m.group(1) + nxt[1] + m.group(2), s, count=1)
+                  hits += n1 + n2
+                  if not (n1 and n2):
+                      print("WARN: pTime/pName anchors missing", n1, n2)
+              except Exception as e:
+                  print("WARN: pTime bake skipped:", e)
+
               io.open(path, "w", encoding="utf-8").write(s)
               print("baked %d anchors — %s .. %s (%d days)" % (hits, days[0]["key"], days[-1]["key"], len(days)))
 
@@ -332,6 +354,28 @@ jobs:
                   s = s[:m.start(2)] + payload + s[m.end(2):]; hits += 1
               else:
                   print("WARN: jnBake7 placeholder missing")
+
+              # ٥) الوقت الكبير «الصلاة القادمة» — يُخبز وقت البناء (العدّاد يفضل للجافاسكريبت)
+              try:
+                  now = datetime.datetime.now(TZ)
+                  order = [("Fajr", "الفجر"), ("Dhuhr", "الظهر"), ("Asr", "العصر"), ("Maghrib", "المغرب"), ("Isha", "العشاء")]
+                  nxt = None
+                  for k, nm in order:
+                      hh, mm = [int(x) for x in d0[k].split(":")[:2]]
+                      if (hh, mm) > (now.hour, now.minute):
+                          nxt = (k, nm); break
+                  if nxt is None:
+                      nxt = ("Fajr", "الفجر")
+                  h, sfx = hh12(d0[nxt[0]])
+                  s, n1 = re.subn(r'(<span class="v" id="pTime">)[^<]*(</span>)',
+                                  lambda m: m.group(1) + h + " " + sfx + m.group(2), s, count=1)
+                  s, n2 = re.subn(r'(<span class="k" id="pName">)[^<]*(</span>)',
+                                  lambda m: m.group(1) + nxt[1] + m.group(2), s, count=1)
+                  hits += n1 + n2
+                  if not (n1 and n2):
+                      print("WARN: pTime/pName anchors missing", n1, n2)
+              except Exception as e:
+                  print("WARN: pTime bake skipped:", e)
 
               io.open(path, "w", encoding="utf-8").write(s)
               print("baked %d anchors — %s .. %s (%d days)" % (hits, days[0]["key"], days[-1]["key"], len(days)))
