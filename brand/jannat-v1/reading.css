@@ -385,3 +385,6 @@ header a.brand, header .brand, header h1, header .site-name,
   color:#FFFFFF !important;
 }
 .phead .crumb, .phead .crumb a, .jn-drawer small{ color:#D6E4F2 !important; }
+/* اسم الموقع في الشريط العلوي المحقون (#jnBar): كان #12241f على شريط كحلي */
+#jnBar .jn-brand, #jnBar .jn-brand span, #jnBar .jn-brand b{ color:#FFFFFF !important; }
+#jnBar .jn-brand svg, #jnBar .jn-brand i{ fill:#FFFFFF !important; }
