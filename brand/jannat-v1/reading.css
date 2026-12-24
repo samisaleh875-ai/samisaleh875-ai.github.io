@@ -428,3 +428,6 @@ section.intro a{ color:#9CD0FF !important; }
 html:not([data-jn-dark="1"]) button.chip, html:not([data-jn-dark="1"]) .chip{ color:#0b2035 !important; background:#E9F1F8 !important; border-color:#C3D3E3 !important; }
 /* عدّاد على خلفية فاتحة */
 #cnt, .cnt{ color:#3A4C60 !important; }
+
+/* جولة ٣: /fatawa/ — عناوين "السؤال/الجواب" كانت ٤.١٨:١ */
+.lbl, div.lbl, .qa .lbl{ color:#4A5C69 !important; }
