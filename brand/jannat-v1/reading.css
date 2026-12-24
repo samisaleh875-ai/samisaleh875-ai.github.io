@@ -415,3 +415,16 @@ html:not([data-jn-dark="1"]) .src-card *,
 html:not([data-jn-dark="1"]) article.src-card *{ color:#0b2035 !important; }
 /* /quran/ — لينكات الهيرو على الشريط الكحلي */
 nav.fl a, .phead nav.fl a, header nav.fl a{ color:#FFFFFF !important; }
+
+/* ===== جولة ٢: أسطح غامقة متبقية ===== */
+/* /masader/ — قسم المقدمة على سطح غامق #16202C */
+section.intro, section.intro *, section.intro p, section.intro h1, section.intro h2{ color:#EAF2FB !important; }
+section.intro a{ color:#9CD0FF !important; }
+/* /quran/ — هيرو الصفحة وشريط الفلاتر على كحلي غامق */
+.fbar, .fbar *, .fbar a, .fbar span{ color:#FFFFFF !important; }
+/* أزرار بخلفية زرقاء غامقة */
+.btnp, a.btnp, .ctaw a.btnp{ color:#FFFFFF !important; }
+/* فلاتر فاتحة كان نصها فاتح */
+html:not([data-jn-dark="1"]) button.chip, html:not([data-jn-dark="1"]) .chip{ color:#0b2035 !important; background:#E9F1F8 !important; border-color:#C3D3E3 !important; }
+/* عدّاد على خلفية فاتحة */
+#cnt, .cnt{ color:#3A4C60 !important; }
