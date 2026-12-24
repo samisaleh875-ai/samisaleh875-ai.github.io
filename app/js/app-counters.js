@@ -37,17 +37,17 @@
     var c = cached();
     if (c) { paint(c.v, c.d); return; }
     var out = { v: null, d: null };
-    get(V + "&hit=1&vid=" + encodeURIComponent(vid())).then(function () {
+    var pv = get(V + "&hit=1&vid=" + encodeURIComponent(vid())).then(function () {
       /* نبضة الزيارة بترجع القيمة قبل الزيادة، فبنقرأ الرقم الحقيقي بعدها */
       return get(V);
     }).then(function (o) { var n = num(o, ["real", "views", "total"]); if (n !== null) out.v = n; });
-    get(D).then(function (o) { var n = num(o, ["downloads", "dlTotal", "total"]); if (n !== null) out.d = n; })
-      .then(function () {
-        /* مفيش رقم حقيقي؟ ما نعرضش صفر كدّاب — السطر يفضل مخفي */
-        if (out.v === null && out.d === null) { var bx = el("aCounts"); if (bx) bx.hidden = true; return; }
-        var v = out.v === null ? 0 : out.v, d = out.d === null ? 0 : out.d;
-        paint(v, d); save(v, d);
-      });
+    var pd = get(D).then(function (o) { var n = num(o, ["downloads", "dlTotal", "total"]); if (n !== null) out.d = n; });
+    Promise.all([pv, pd]).then(function () {
+      /* مفيش رقم حقيقي؟ ما نعرضش صفر كدّاب — السطر يفضل مخفي */
+      if (out.v === null && out.d === null) { var bx = el("aCounts"); if (bx) bx.hidden = true; return; }
+      var v = out.v === null ? 0 : out.v, d = out.d === null ? 0 : out.d;
+      paint(v, d); save(v, d);
+    });
   }
 
   /* تنزيل الـAPK: زيادة واحدة لكل جلسة */
