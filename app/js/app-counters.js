@@ -1,0 +1,54 @@
+/* عدّادا التطبيق: زيارات + تنزيلات — من عدّادنا (sami-counters)، مفيش أي خدمة خارجية.
+   الزيارات: نبضة واحدة في اليوم لكل زائر. التنزيلات: عند الضغط على لينك الـAPK فقط. */
+(function () {
+  "use strict";
+  var BASE = "https://sami-counters.samisaleh875.workers.dev/api/count";
+  var V = BASE + "?site=app";
+  var D = BASE + "?site=app-dl";
+  var LS = "qapp.counters.v1";
+  var APK = "/app/quran-qibla.apk";
+
+  function day() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function fmt(n) { try { return Number(n).toLocaleString("ar-EG"); } catch (e) { return String(n); } }
+  function el(id) { return document.getElementById(id); }
+  function paint(v, d) {
+    var a = el("aCntVisits"), b = el("aCntDl");
+    if (a) a.textContent = "الزيارات " + fmt(v || 0);
+    if (b) b.textContent = "التنزيلات " + fmt(d || 0);
+    var box = el("aCounts"); if (box) box.hidden = false;
+  }
+  function cached() { try { var o = JSON.parse(localStorage.getItem(LS) || "null"); if (o && o.day === day()) return o; } catch (e) {} return null; }
+  function save(v, d) { try { localStorage.setItem(LS, JSON.stringify({ day: day(), v: v, d: d })); } catch (e) {} }
+  function get(url) {
+    return fetch(url, { mode: "cors", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function num(o, keys) { if (!o) return null; for (var i = 0; i < keys.length; i++) if (typeof o[keys[i]] === "number") return o[keys[i]]; return null; }
+
+  function run() {
+    var c = cached();
+    if (c) { paint(c.v, c.d); return; }
+    var out = { v: 0, d: 0 };
+    get(V + "&hit=1").then(function (o) { var n = num(o, ["real", "views", "total"]); if (n !== null) out.v = n; });
+    get(D).then(function (o) { var n = num(o, ["downloads", "dlTotal", "total"]); if (n !== null) out.d = n; })
+      .then(function () { paint(out.v, out.d); save(out.v, out.d); });
+  }
+
+  /* تنزيل الـAPK: زيادة واحدة لكل جلسة */
+  function countApk(a) {
+    var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
+    if (u.pathname !== APK) return;
+    var K = "qapp.dl.counted";
+    try { if (sessionStorage.getItem(K) === "1") return; sessionStorage.setItem(K, "1"); } catch (e) {}
+    var box = el("aCntDl");
+    var cur = box ? Number(String(box.textContent).replace(/[^\d]/g, "")) || 0 : 0;
+    if (box) box.textContent = "التنزيلات " + fmt(cur + 1);
+    var q = D + "&hit=1&type=download&f=quran-qibla.apk";
+    try { if (!navigator.sendBeacon || !navigator.sendBeacon(q)) fetch(q, { mode: "cors", cache: "no-store", keepalive: true }); } catch (e) {}
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a) countApk(a);
+  }, true);
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
