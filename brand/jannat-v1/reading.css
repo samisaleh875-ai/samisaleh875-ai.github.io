@@ -474,3 +474,7 @@ html body .wrap .dl a:not(.btn):not(.btn2):not(.bprimary),
 html body .wrap .dl a[href$=".apk"]:not(.btn):not(.btn2):not(.bprimary),
 html body .fapp .dl a:not(.btn):not(.btn2):not(.bprimary),
 html body a.fdl:not(.btn):not(.btn2):not(.bprimary){ color:#FFFFFF !important; }
+
+/* جولة ٧: القاعدة العامة بتلوّن اللينكات بـvar(--rd-link) — فنعرّف المتغيّر جوه السطح الغامق نفسه */
+section.intro, .intro{ --rd-link:#9CD0FF; }
+.dl, .fapp, .fapp .dl{ --rd-link:#FFFFFF; }
