@@ -26,3 +26,5 @@ app/sw.js
 design/
 js/build-check.js
 og.png
+nav.js
+network-bar.js
