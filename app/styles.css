@@ -816,3 +816,9 @@ span.ht{ background:rgba(11,21,36,.42); }
 #aHero .ht, #aHero .htimes .ht, .htimes .ht{ background:rgba(11,21,36,.5); }
 /* صف المتابعة في الرئيسية: بيورّث لون body الغامق فوق سطح كحلي */
 section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }
+
+/* ===== ٢٤ ديسمبر ٢٠٢٦: ساعة رقمية حيّة داخل كارت الصلاة (وقت الجهاز، كل ثانية، بدون إنترنت) ===== */
+.aClockRow{display:flex;align-items:baseline;gap:10px;justify-content:flex-start;margin:2px 0 8px;padding:7px 2px 0;border-top:1px solid rgba(255,255,255,.10)}
+.aClockRow .aClockLbl{font-size:12px;font-weight:700;opacity:.6}
+.aClock{font:800 28px/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.6px;direction:ltr;unicode-bidi:isolate;color:inherit}
+@media(max-width:360px){.aClock{font-size:25px}.aClockRow .aClockLbl{font-size:11px}}

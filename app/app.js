@@ -1630,4 +1630,21 @@
   })();
   window.qSuras = SURAS.map(function (x) { return x.name; });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindHifz); else bindHifz();
+
+  /* ===== ٢٤ ديسمبر ٢٠٢٦: ساعة رقمية حيّة في كارت الصلاة =====
+     وقت الجهاز نفسه، بتتحدّث كل ثانية، من غير أي اتصال بالإنترنت.
+     العدّاد التنازلي للمواقيت زي ما هو — الساعة مش بديل عنه. */
+  (function clockTick() {
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var el = document.getElementById('hClock');
+      if (!el) return;
+      var d = new Date();
+      el.textContent = ar(p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()));
+    }
+    tick();
+    setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
+  })();
+
 })();
