@@ -16,7 +16,7 @@
     if (offerGuide) localStorage.setItem(GUIDE_KEY, 'pending');
   } catch (e) {}
   var SIZES = [34, 40, 46, 54, 64];
-  var st = { page: 1, size: 34, font: 'Scheherazade New', uiFont: 'tajawal', night: false, hl: null, digits: 'ar', clock: '24', hifz: { per: 5, pos: null }, alert: { on: false, adv: 0, adhan: false, adhanId: 4 }, tasbih: { dk: 0, count: 0, round: 0, total: 0 },
+  var st = { page: 1, size: 34, font: 'Scheherazade New', uiFont: 'tajawal', night: true, nightSet: false, hl: null, digits: 'ar', clock: '24', hifz: { per: 5, pos: null }, alert: { on: false, adv: 0, adhan: false, adhanId: 4 }, tasbih: { dk: 0, count: 0, round: 0, total: 0 },
     ward: { start: 0, size: 5, last: '', streak: 0, started: false } };
   var AY = [], SURAS = [], PAGES = [], PSTART = [];
 
@@ -32,7 +32,7 @@
   function save() {
     try {
       localStorage.setItem(KEY_POS, JSON.stringify({ page: st.page }));
-      localStorage.setItem(KEY_SET, JSON.stringify({ size: st.size, font: st.font, uiFont: st.uiFont, night: st.night, digits: st.digits, clock: st.clock }));
+      localStorage.setItem(KEY_SET, JSON.stringify({ size: st.size, font: st.font, uiFont: st.uiFont, night: st.night, nightSet: st.nightSet, digits: st.digits, clock: st.clock }));
       localStorage.setItem('qapp2.ward', JSON.stringify(st.ward));
     } catch (e) {}
   }
@@ -44,7 +44,8 @@
       if (SIZES.indexOf(s.size) >= 0) st.size = s.size;
       if (s.font === 'Amiri Quran' || s.font === 'Scheherazade New') st.font = s.font;
       if (['system', 'tajawal', 'naskh'].indexOf(s.uiFont) >= 0) st.uiFont = s.uiFont;
-      st.night = !!s.night;
+      /* الافتراضي غامق (قرار سامي ٢٥ ديسمبر) — بنحترم اختيار المستخدم بس لو بدّل بنفسه */
+      if (s.nightSet) st.night = !!s.night; else st.night = true;
       if (s.digits === 'lat' || s.digits === 'ar') st.digits = s.digits;
       else st.digits = null;
       if (s.clock === '12' || s.clock === '24') st.clock = s.clock;
@@ -259,9 +260,9 @@
         save(); renderPray(); if ($('#home') && !$('#home').hidden) renderHome();
       });
     }
-    $('#nightToggle').addEventListener('click', function () { st.night = !st.night; applyLook(); save(); });
+    $('#nightToggle').addEventListener('click', function () { st.night = !st.night; st.nightSet = true; applyLook(); save(); });
     var nb = $('#nightBtn');
-    if (nb) nb.addEventListener('click', function () { st.night = !st.night; applyLook(); save(); });
+    if (nb) nb.addEventListener('click', function () { st.night = !st.night; st.nightSet = true; applyLook(); save(); });
   }
 
 

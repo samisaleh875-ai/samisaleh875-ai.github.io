@@ -88,3 +88,51 @@ html[data-night="1"] header.hdr #nightBtn .ico-sun{display:block}
   header.hdr .sh-brand b{font-size:21px!important}
   header.hdr .sh-brand img{width:42px!important;height:42px!important;min-width:42px!important}
 }
+
+/* ---------- هيدر شيت الإذاعة: كان لونه بنّي ثابت (#85572e) — بقى بتدرّج التطبيق ---------- */
+.rsheet .rhead{
+  background:linear-gradient(165deg,var(--brand),var(--brand2))!important;
+  color:#fff!important;border-bottom:0;
+}
+.rsheet .rhead .rTitles b{color:#fff!important}
+.rsheet .rhead .rTitles i{color:rgba(255,255,255,.82)!important}
+.rsheet .rhead .rIcon{
+  background:rgba(255,255,255,.18)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.42);border-radius:12px;
+}
+.rsheet .rhead .rIcon svg{stroke:#fff!important;fill:none!important}
+.rsheet .rhead .rx{
+  background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.42)!important;color:#fff!important;
+}
+.rsheet .rhead .rx:active{background:rgba(255,255,255,.3)!important}
+
+/* الوضع الليلي لهيدر الإذاعة */
+html[data-night="1"] .rsheet .rhead{
+  background:linear-gradient(165deg,#0d2733,#10333f)!important;
+}
+
+/* ---------- شيت الإذاعة كان بألوان ثابتة (كريمي/بنّي) — بقى على بالِتة التطبيق ---------- */
+.rsheet{background:var(--bg)!important}
+.rsheet .rrow{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.rsheet .rrow .rgo{background:var(--brand)!important;color:var(--on-brand,#fff)!important}
+html[data-night="1"] .rsheet .rrow .rgo{background:rgba(127,223,224,.18)!important;color:var(--brand)!important}
+.rsheet .rrow.on{background:var(--soft)!important;border-color:var(--brand)!important;color:var(--brand)!important}
+html[data-night="1"] .rsheet .rrow.on{background:rgba(127,223,224,.12)!important}
+.rsearch{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.rmore{background:var(--card)!important;border-color:var(--line)!important;color:var(--brand)!important}
+.rstat,.rnote{color:var(--muted)!important}
+html[data-night="1"] .rsheet .rrow.pin,
+html[data-night="1"] .rsheet .rrow.pin.on{
+  background:rgba(127,223,224,.14)!important;border-color:var(--brand)!important;color:var(--brand)!important;
+}
+html[data-night="1"] .rsheet .rrow.pin .rb,
+html[data-night="1"] .rsheet .rrow.pin .rgo{
+  background:var(--brand)!important;color:#06232a!important;
+}
+/* ضمان خلفية الشيت في الوضعين */
+html[data-night="1"] body .rsheet,
+html[data-night="1"] body .rsheet .rpanel,
+html[data-night="1"] body .rsheet .rbody{background:#081a23!important}
+html:not([data-night="1"]) body .rsheet,
+html:not([data-night="1"]) body .rsheet .rpanel,
+html:not([data-night="1"]) body .rsheet .rbody{background:var(--bg)!important}
