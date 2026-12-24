@@ -1,0 +1,97 @@
+/* ==========================================================================
+   جَنَّةُ القُرءَان — أساس التصميم v2 (شكل «شات» المعتمد ٢٤ ديسمبر ١١:١٤)
+   design/tokens.css — الخطوط والقياسات والألوان. مفيش مكتبة خارجية ولا CDN.
+   أربع ثيمات على html[data-theme]: royal (الافتراضي) · emerald · sand · midnight
+   ========================================================================== */
+
+@font-face{
+  font-family:'PlexArabic';font-style:normal;font-weight:400;font-display:swap;
+  src:url('fonts/plex-arabic-400.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+1EE00-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face{
+  font-family:'PlexArabic';font-style:normal;font-weight:400;font-display:swap;
+  src:url('fonts/plex-latin-400.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'PlexArabic';font-style:normal;font-weight:600;font-display:swap;
+  src:url('fonts/plex-arabic-600.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+1EE00-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face{
+  font-family:'PlexArabic';font-style:normal;font-weight:600;font-display:swap;
+  src:url('fonts/plex-latin-600.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ---------- الثيمات ---------- */
+html[data-theme="royal"],html[data-jn-ds]{
+  color-scheme:light;
+  --bg:#f4f6f8; --paper:#ffffff; --paper2:#edf1f5;
+  --ink:#17283b; --muted:#586a7c;
+  --navy:#102744; --navy2:#193a5e;
+  --gold:#c6a15b; --gold2:#ead9b5; --gold-ink:#8a6a2a;
+  --line:#d7dee6; --soft:#e6edf4;
+  --shadow:0 18px 48px rgba(20,44,70,.07);
+  --focus:#e0a72f;
+  --on-navy:#ffffff; --on-navy-2:#e1e8ef; --on-navy-muted:#cbd6e1;
+}
+html[data-theme="emerald"]{
+  color-scheme:light;
+  --bg:#f2f6f2; --paper:#ffffff; --paper2:#eaf1eb;
+  --ink:#1b3027; --muted:#536b5d;
+  --navy:#173d30; --navy2:#245844;
+  --gold:#b99a58; --gold2:#e9dec2; --gold-ink:#6f5a28;
+  --line:#d5e0d7; --soft:#e6efe8;
+  --shadow:0 18px 48px rgba(23,61,48,.07);
+  --on-navy:#ffffff; --on-navy-2:#e2ebe6; --on-navy-muted:#c8d8d0;
+}
+html[data-theme="sand"]{
+  color-scheme:light;
+  --bg:#f8f5ef; --paper:#fffefa; --paper2:#f1eadf;
+  --ink:#352b20; --muted:#71614d;
+  --navy:#4a3828; --navy2:#6a5037;
+  --gold:#b68a48; --gold2:#ead9bd; --gold-ink:#7a5c2e;
+  --line:#e2d8c8; --soft:#f0e8dc;
+  --shadow:0 18px 48px rgba(74,56,40,.07);
+  --on-navy:#ffffff; --on-navy-2:#eee7dd; --on-navy-muted:#d8cec1;
+}
+html[data-theme="midnight"]{
+  color-scheme:dark;
+  --bg:#101a27; --paper:#172538; --paper2:#203149;
+  --ink:#f0f3f7; --muted:#b9c5d2;
+  --navy:#0b1726; --navy2:#1a304a;
+  --gold:#d3b16c; --gold2:#5b4b2d; --gold-ink:#e0c383;
+  --line:#35465a; --soft:#26394f;
+  --shadow:0 18px 48px rgba(0,0,0,.33);
+  --on-navy:#ffffff; --on-navy-2:#dfe7ef; --on-navy-muted:#b9c5d2;
+}
+
+/* ---------- أسماء مختصرة للمكوّنات ---------- */
+html[data-jn-ds]{
+  --jn-ff:'PlexArabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  --jn-ff-quran:'KFGQPC Hafs','AmiriJQ',serif;
+
+  --jn-t1:14px; --jn-t2:16px; --jn-t3:18px; --jn-t4:21px;
+  --jn-t5:25px; --jn-t6:30px;
+  --jn-t7:clamp(28px,4vw,44px);
+  --jn-t8:clamp(38px,7vw,60px);
+
+  --jn-lh:1.8; --jn-lh-tight:1.35; --jn-lh-num:1.2;
+
+  --jn-s1:4px; --jn-s2:8px; --jn-s3:12px; --jn-s4:16px;
+  --jn-s5:22px; --jn-s6:30px; --jn-s7:44px; --jn-s8:60px;
+
+  --jn-r1:13px; --jn-r2:20px; --jn-r3:26px; --jn-rp:999px;
+  --jn-wrap:1180px; --jn-pad:18px; --jn-tap:48px;
+
+  --jn-bg:var(--bg); --jn-surface:var(--paper); --jn-surface-2:var(--paper2);
+  --jn-ink:var(--ink); --jn-ink-2:var(--muted); --jn-muted:var(--muted);
+  --jn-line:var(--line); --jn-line-2:var(--line);
+  --jn-accent:var(--gold); --jn-accent-text:var(--gold-ink);
+  --jn-accent-soft:var(--soft); --jn-on-accent:var(--navy);
+  --jn-shadow:var(--shadow);
+}
+@media (max-width:650px){ html[data-jn-ds]{ --jn-pad:12px } }
+@media (min-width:900px){ html[data-jn-ds]{ --jn-pad:24px } }
