@@ -5,7 +5,7 @@
   var BASE = "https://sami-counters.samisaleh875.workers.dev/api/count";
   var V = BASE + "?site=app";
   var D = BASE + "?site=app-dl";
-  var LS = "qapp.counters.v1";
+  var LS = "qapp.counters.v2";
   var APK = "/app/quran-qibla.apk";
 
   function vid() {
