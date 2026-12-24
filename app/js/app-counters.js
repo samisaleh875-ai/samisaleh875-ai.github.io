@@ -8,6 +8,15 @@
   var LS = "qapp.counters.v1";
   var APK = "/app/quran-qibla.apk";
 
+  function vid() {
+    var K = "qapp.vid", v = "";
+    try { v = localStorage.getItem(K) || ""; } catch (e) {}
+    if (!v) {
+      v = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(K, v); } catch (e) {}
+    }
+    return v;
+  }
   function day() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function fmt(n) { try { return Number(n).toLocaleString("ar-EG"); } catch (e) { return String(n); } }
   function el(id) { return document.getElementById(id); }
@@ -28,7 +37,7 @@
     var c = cached();
     if (c) { paint(c.v, c.d); return; }
     var out = { v: 0, d: 0 };
-    get(V + "&hit=1").then(function (o) { var n = num(o, ["real", "views", "total"]); if (n !== null) out.v = n; });
+    get(V + "&hit=1&vid=" + encodeURIComponent(vid())).then(function (o) { var n = num(o, ["real", "views", "total"]); if (n !== null) out.v = n; });
     get(D).then(function (o) { var n = num(o, ["downloads", "dlTotal", "total"]); if (n !== null) out.d = n; })
       .then(function () { paint(out.v, out.d); save(out.v, out.d); });
   }
@@ -42,7 +51,7 @@
     var box = el("aCntDl");
     var cur = box ? Number(String(box.textContent).replace(/[^\d]/g, "")) || 0 : 0;
     if (box) box.textContent = "التنزيلات " + fmt(cur + 1);
-    var q = D + "&hit=1&type=download&f=quran-qibla.apk";
+    var q = D + "&hit=1&vid=" + encodeURIComponent(vid()) + "&type=download&f=quran-qibla.apk";
     try { if (!navigator.sendBeacon || !navigator.sendBeacon(q)) fetch(q, { mode: "cors", cache: "no-store", keepalive: true }); } catch (e) {}
   }
   document.addEventListener("click", function (ev) {
