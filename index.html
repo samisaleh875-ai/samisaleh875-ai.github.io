@@ -885,7 +885,6 @@ body.light .jnd-city{color:#5b7391}
 body.light .jnd-city b{color:#0d2745}
 
 /* ===== الواجهة الأساسية: اللوحة الجديدة فوق، وبعدها الأقسام، وبعدها الأرقام ===== */
-.stage .pt{height:1px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
 .mhero{display:none!important}
 @media (max-width:760px){.jnd{order:2!important}}
 .jnd{position:relative;z-index:5}
@@ -959,6 +958,31 @@ body.light /* زر الأذان الذهبي — في الوضعين */
 <picture class="stage-pic"><source media="(min-width:761px)" srcset="/brand/jannat-live/design.webp?v=20261223c" type="image/webp"><source media="(min-width:761px)" srcset="/brand/jannat-live/design.jpg" type="image/jpeg"><img class="stage-bg" src="/brand/jannat-live/design.jpg" width="1536" height="1024" alt="جنة القرءان" loading="lazy" fetchpriority="high" decoding="async"></picture>
 <div class="stage-txt"><p class="hello">مرحبًا بك في</p><h2 class="hero-title">جنة القرءان</h2><div class="orn" aria-hidden="true"><i></i><span></span><i class="l"></i></div><p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p></div>
 <div class="mbg" aria-hidden="true"></div>
+<aside class="pt" aria-label="مواقيت الصلاة اليوم"><svg class="pt-lamp" viewBox="0 0 58 114" aria-hidden="true"><use href="#i-lantern"/></svg>
+        <button class="pt-city" id="pCityBtn" type="button" aria-expanded="false" aria-controls="pPick"><svg><use href="#i-pin"/></svg><span id="pCityLbl">القاهرة</span><svg class="ch"><use href="#i-chev"/></svg></button>
+        <div class="pt-pick" id="pPick" hidden>
+          <input class="srch" id="pCitySearch" type="search" inputmode="search" placeholder="ابحث عن مدينة…" aria-label="ابحث عن مدينة">
+          <button class="geo" id="pGeo" type="button"><svg><use href="#i-pin"/></svg>استخدم موقعي</button>
+          <label for="pCitySel">المدينة</label>
+          <select id="pCitySel"></select>
+          <label for="pMethodSel">طريقة الحساب</label>
+          <select id="pMethodSel">
+            <option value="5">مصر</option>
+            <option value="4">أم القرى</option>
+            <option value="3">رابطة العالم الإسلامي</option>
+          </select>
+          <p class="msg" id="pMsg"></p>
+        </div>
+        <div class="pt-head"><svg><use href="#i-mosque"/></svg>مواقيت الصلاة اليوم</div>
+        <div class="pt-now"><span class="k" id="pName">العشاء</span><span class="v" id="pTime">٠٧:١٩ م</span></div>
+        <div class="pt-div"></div>
+        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
+        <div class="pt-count" id="pCount">٨:١٧:٢٦</div>
+         
+        <div class="pt-row" id="pRow"></div>
+        <div class="pt-done" id="pDone"></div>
+      </aside>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E3B0"/><stop offset=".45" stop-color="#E2C176"/><stop offset=".78" stop-color="#C9A24E"/><stop offset="1" stop-color="#8E6A2A"/></linearGradient><linearGradient id="gGold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD19A"/><stop offset=".6" stop-color="#C9A24E"/><stop offset="1" stop-color="#9A7630"/></linearGradient>
     <linearGradient id="goldR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".35" stop-color="#e8cd8c"/><stop offset=".62" stop-color="#c9a24d"/><stop offset="1" stop-color="#7a5c22"/></linearGradient>
@@ -1221,30 +1245,7 @@ body.light /* زر الأذان الذهبي — في الوضعين */
   <p class="lead">موسوعة إسلامية رقمية شاملة .. للقرآن الكريم وعلومه .. والتفسير .. والحديث .. والعلوم الشرعية والمعرفة الإسلامية في مكان واحد</p>
   <a class="cta" href="/quran/"><svg class="ch"><use href="#i-chev"/></svg><span>القرءان الكريم</span><svg><use href="#i-quran"/></svg></a>
 </section>
-<aside class="pt" aria-label="مواقيت الصلاة اليوم"><svg class="pt-lamp" viewBox="0 0 58 114" aria-hidden="true"><use href="#i-lantern"/></svg>
-        <button class="pt-city" id="pCityBtn" type="button" aria-expanded="false" aria-controls="pPick"><svg><use href="#i-pin"/></svg><span id="pCityLbl">القاهرة</span><svg class="ch"><use href="#i-chev"/></svg></button>
-        <div class="pt-pick" id="pPick" hidden>
-          <input class="srch" id="pCitySearch" type="search" inputmode="search" placeholder="ابحث عن مدينة…" aria-label="ابحث عن مدينة">
-          <button class="geo" id="pGeo" type="button"><svg><use href="#i-pin"/></svg>استخدم موقعي</button>
-          <label for="pCitySel">المدينة</label>
-          <select id="pCitySel"></select>
-          <label for="pMethodSel">طريقة الحساب</label>
-          <select id="pMethodSel">
-            <option value="5">مصر</option>
-            <option value="4">أم القرى</option>
-            <option value="3">رابطة العالم الإسلامي</option>
-          </select>
-          <p class="msg" id="pMsg"></p>
-        </div>
-        <div class="pt-head"><svg><use href="#i-mosque"/></svg>مواقيت الصلاة اليوم</div>
-        <div class="pt-now"><span class="k" id="pName">العشاء</span><span class="v" id="pTime">٠٧:١٩ م</span></div>
-        <div class="pt-div"></div>
-        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
-        <div class="pt-count" id="pCount">٨:١٧:٢٦</div>
-         
-        <div class="pt-row" id="pRow"></div>
-        <div class="pt-done" id="pDone"></div>
-      </aside>
+
       <span id="pClock" hidden>—</span>
 <nav class="tiles" aria-label="أقسام الموسوعة">
     <a class="tile card" href="/prayer-times/" aria-label="مواقيت الصلاة"><img class="ic" src="/cards-img/prayer.webp?v=20261223b" width="120" height="134" loading="lazy" decoding="async" alt="مواقيت الصلاة"><span class="sr">الصلاةومواعيدها</span><span class="lb" aria-hidden="true">الصلاة<br>ومواعيدها</span></a>
