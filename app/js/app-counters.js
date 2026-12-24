@@ -37,7 +37,10 @@
     var c = cached();
     if (c) { paint(c.v, c.d); return; }
     var out = { v: 0, d: 0 };
-    get(V + "&hit=1&vid=" + encodeURIComponent(vid())).then(function (o) { var n = num(o, ["real", "views", "total"]); if (n !== null) out.v = n; });
+    get(V + "&hit=1&vid=" + encodeURIComponent(vid())).then(function () {
+      /* نبضة الزيارة بترجع القيمة قبل الزيادة، فبنقرأ الرقم الحقيقي بعدها */
+      return get(V);
+    }).then(function (o) { var n = num(o, ["real", "views", "total"]); if (n !== null) out.v = n; });
     get(D).then(function (o) { var n = num(o, ["downloads", "dlTotal", "total"]); if (n !== null) out.d = n; })
       .then(function () { paint(out.v, out.d); save(out.v, out.d); });
   }
