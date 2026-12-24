@@ -338,7 +338,7 @@
   /* اسم الصلاة بالعربية افتراضيًا، وبترجمة الواجهة لو اللغة ليست عربية */
   function pName(key) { var l = (window.QI ? QI.lang : 'ar'); return l === 'ar' ? pn(ALERT_AR[key] || key) : T(key); }
   /* مدينة افتراضية معروفة تُعرض باسمها صراحةً (لا تخمين مخفي)، لحد ما نعرف مكان الزائر */
-  var DEFAULT_CITY = 'القاهرة';
+  var DEFAULT_CITY = 'دسوق';
   function defaultCityIx() {
     for (var di = 0; di < CITIES.length; di++) if (CITIES[di][0] === DEFAULT_CITY) return di;
     return 0;
@@ -348,7 +348,7 @@
   var cityAuto = false;   /* true = المدينة جاية من تحديد الموقع أو من الافتراضي، مش اختيار يدوي */
 
   function cityLoad() {
-    /* البداية: القاهرة بالاسم الظاهر — العدّاد بيشتغل من أول ثانية بدل ما يفضل فاضي */
+    /* البداية: المدينة الافتراضية (دسوق) بالاسم الظاهر — العدّاد بيشتغل من أول ثانية بدل ما يفضل فاضي */
     cityIx = defaultCityIx(); cityChosen = true; cityAuto = true;
     try {
       var raw = localStorage.getItem('qapp2.city');
@@ -367,7 +367,7 @@
     var tz = '';
     try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
     var MAP = {
-      'Africa/Cairo': 'القاهرة', 'Africa/Alexandria': 'الإسكندرية',
+      'Africa/Cairo': DEFAULT_CITY, 'Africa/Alexandria': 'الإسكندرية',
       'Asia/Riyadh': 'الرياض', 'Asia/Dubai': 'دبي', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'الدوحة',
       'Asia/Amman': 'عمّان', 'Asia/Jerusalem': 'القدس', 'Asia/Gaza': 'القدس', 'Asia/Hebron': 'القدس',
       'Asia/Baghdad': 'بغداد', 'Asia/Beirut': 'بيروت', 'Europe/Istanbul': 'إسطنبول',
