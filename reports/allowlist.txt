@@ -9,3 +9,4 @@ app/download/
 .github/workflows/pages.yml
 brand/jannat-v1/reading.css
 sami-colors.css
+app/styles.css
