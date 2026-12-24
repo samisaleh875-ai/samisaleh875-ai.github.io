@@ -62,11 +62,11 @@ html.jn-theme-night[data-jqt] body textarea{background:#16202c!important;color:#
 var idx=null,loading=false,q=document.getElementById('q'),res=document.getElementById('res'),books=document.getElementById('books');
 function normalize(value){
   return String(value||'').toLowerCase()
-    .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,'')
-    .replace(/\\u0640/g,'')
+    .replace(/[ً-ٰٟۖ-ۭ]/g,'')
+    .replace(/ـ/g,'')
     .replace(/[أإآٱ]/g,'ا')
     .replace(/ى/g,'ي')
-    .replace(/[\\u200E\\u200F]/g,'')
+    .replace(/[‎‏]/g,'')
     .trim()
 }
 function message(text){
@@ -78,18 +78,17 @@ function showSearch(){
   if(v.length<2){res.replaceChildren();books.style.display='';return}
   books.style.display='none';
   if(!Array.isArray(idx)){message('تعذر تحميل فهرس الأحاديث. تحقق من الاتصال ثم حاول مرة أخرى.');return}
-  var terms=normalize(v).split(/\\s+/).filter(Boolean),out=[],i,h,haystack;
+  var terms=normalize(v).split(/\s+/).filter(Boolean),out=[],i,h,haystack;
   if(!terms.length){res.replaceChildren();return}
   for(i=0;i<idx.length&&out.length<40;i++){
-    h=idx[i];
-    haystack=normalize(h&&h.s);
+    h=idx[i];haystack=normalize(h&&h.s);
     if(terms.every(function(term){return haystack.indexOf(term)!==-1}))out.push(h)
   }
   if(!out.length){message('مفيش نتيجة للكلمات دي.');return}
   var fragment=document.createDocumentFragment();
   for(i=0;i<out.length;i++){
     h=out[i];
-    if(typeof h.u!=='string'||!/^\\/hadith\\/[a-z0-9_/-]+$/i.test(h.u))continue;
+    if(typeof h.u!=='string'||h.u.indexOf('/hadith/')!==0||h.u.indexOf('..')!==-1||h.u.indexOf(String.fromCharCode(92))!==-1)continue;
     var div=document.createElement('div'),a=document.createElement('a');
     div.className='a';a.href=h.u;a.style.color='#0b5f7a';a.style.textDecoration='none';
     a.textContent=(typeof h.s==='string'?h.s:'')+'…';
@@ -102,8 +101,7 @@ function load(){
   if(Array.isArray(idx)){showSearch();return}
   if(loading)return;
   loading=true;message('بنبحث…');
-  var x=new XMLHttpRequest();
-  x.open('GET','/hadith/index.json',true);
+  var x=new XMLHttpRequest();x.open('GET','/hadith/index.json',true);
   x.onload=function(){
     loading=false;
     if(x.status>=200&&x.status<300){
