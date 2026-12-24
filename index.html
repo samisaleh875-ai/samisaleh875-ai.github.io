@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-jn-warm="1">
-<head><meta name="jn-build" content="20261224-0055">
+<head><meta name="jn-build" content="20261224-0035">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>جنة القرءان — الموسوعة الإسلامية الشاملة</title>
@@ -1997,16 +1997,18 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
     if(times && nextKey && nextMin!=null && nowS!=null){
       var idx=ORDER.indexOf(nextKey), prevKey, prevMin, nMin=nextMin;
       if(idx>0){ prevKey=ORDER[idx-1]; prevMin=times[prevKey]; }
-      else { prevKey="Isha"; prevMin=times.Isha-1440; }
-      if(prevMin!=null && prevMin>nMin) nMin=nMin+1440;
+      else { prevKey="Isha"; prevMin=times.Isha; }
       var nowMin=nowS/60;
-      if(prevMin!=null && nowMin<prevMin) nowMin+=1440;
+      if(prevMin!=null){
+        if(nMin<=prevMin) nMin=nMin+1440;
+        if(nowMin<prevMin){ prevMin=prevMin-1440; nMin=nMin-1440; }
+      }
       var frac=(prevMin==null)?0:(nowMin-prevMin)/(nMin-prevMin);
       if(!(frac>=0)) frac=0; if(frac>1) frac=1;
       var pc=(frac*100).toFixed(1)+"%";
       $("jndFill").style.width=pc;
       $("jndDot").style.insetInlineStart=pc;
-      $("jndStart").textContent="بدأت صلاة "+NAMES[prevKey];
+      $("jndStart").textContent="الوقت الحالي: "+NAMES[prevKey];
     }
 
     /* الهجري */
