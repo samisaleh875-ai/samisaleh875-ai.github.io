@@ -205,8 +205,8 @@ body > .wrap main > a.a:hover{border-color:var(--rd-gold)!important}
 h2, h3, h4{font-family:var(--rd-sans)!important;color:var(--rd-ink)!important;font-weight:700!important;line-height:1.6}
 
 /* ---------- ٧) اللينكات ---------- */
-body > .wrap a{color:var(--rd-link)!important;text-decoration:none}
-body > .wrap a:hover{text-decoration:underline;text-underline-offset:3px}
+body > .wrap a:not(.bprimary):not(.btn):not(.btn2):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):not(.card){color:var(--rd-link)!important;text-decoration:none}
+body > .wrap a:not(.bprimary):not(.btn):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):hover{text-decoration:underline;text-underline-offset:3px}
 body a:focus-visible, body button:focus-visible{outline:3px solid var(--rd-gold)!important;outline-offset:2px}
 
 /* ---------- ٨) الحقول والأزرار ---------- */
