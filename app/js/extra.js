@@ -492,7 +492,8 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-id');
         var url = 'https://www.hisnmuslim.com/i/ar/' + id;
-        window.open(url, '_blank', 'noopener');
+        var w = null; try { w = window.open(url, '_blank', 'noopener'); } catch (e) {}
+        if (!w) { try { window.location.href = url; } catch (e2) { toast(L('تعذّر فتح الباب','Could not open the chapter')); } }
       });
     });
   }
@@ -583,6 +584,25 @@
         });
       });
     });
+    /* من شيت «الأذكار» إلى فهرس الأذكار — الرابط كان ناقص */
+    var adh = document.getElementById('adhSheet');
+    if (adh && !document.getElementById('adhToIdx')) {
+      var pb = adh.querySelector('.panel');
+      if (pb) {
+        var bi = document.createElement('button');
+        bi.type = 'button'; bi.id = 'adhToIdx'; bi.className = 'qbtn';
+        bi.textContent = L('فهرس الأذكار (١٣٣ باب)', 'Adhkar index (133 chapters)');
+        bi.style.marginTop = '10px';
+        bi.addEventListener('click', function () {
+          document.querySelectorAll('.sheet').forEach(function (x) { x.hidden = true; });
+          var sh = document.getElementById('azidxSheet'); if (sh) sh.hidden = false;
+          renderAzkar('');
+          var si2 = document.getElementById('azkSearch');
+          if (si2) { si2.value = ''; setTimeout(function () { try { si2.focus(); } catch (e) {} }, 120); }
+        });
+        pb.appendChild(bi);
+      }
+    }
     var si = document.getElementById('azkSearch');
     if (si) si.addEventListener('input', function () { renderAzkar(si.value); });
     var hb = document.getElementById('hKhDone');

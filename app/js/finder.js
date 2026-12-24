@@ -25,7 +25,37 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
-  function getJSON(p) { return fetch(p).then(function (r) { return r.json(); }); }
+  var FAILS = [];
+  function getJSON(p) {
+    return fetch(p, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(p + ' HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  /* إعادة محاولة: ٣ محاولات بفاصل ٤٥٠ms — الشبكة في الموبايل بتقطع أكتر من مرة */
+  function getJSONRetry(p, tries) {
+    tries = tries || 3;
+    return getJSON(p).catch(function (e) {
+      if (tries <= 1) { if (FAILS.indexOf(p) < 0) FAILS.push(p); throw e; }
+      return new Promise(function (res) { setTimeout(res, 450); }).then(function () { return getJSONRetry(p, tries - 1); });
+    });
+  }
+  function failNote() {
+    if (!FAILS.length) return '';
+    var names = FAILS.map(function (p) { return p.replace('data/', '').replace('.json', ''); }).join(' · ');
+    return '<p class="note lsFail" id="lsFailNote">تعذّر تحميل مصدر بعد ٣ محاولات: <b>' + names +
+      '</b> — النتائج ناقصة. <button type="button" class="qbtn" id="lsRetry">إعادة المحاولة</button></p>';
+  }
+  function paintFails() {
+    var box = document.getElementById('lsRes');
+    if (!box) return;
+    var old = document.getElementById('lsFailNote'); if (old) old.remove();
+    if (!FAILS.length) return;
+    var d = document.createElement('div'); d.innerHTML = failNote();
+    box.insertBefore(d.firstChild, box.firstChild);
+    var b = document.getElementById('lsRetry');
+    if (b) b.addEventListener('click', function () { FAILS = []; IDX = null; loading = null; hadReady = false; ensureIdx().then(rerun); });
+  }
 
   /* ==================== فهرس الصفحات ==================== */
   var TOTAL = 604, shown = 0, STEP = 96;
@@ -69,11 +99,11 @@
     var idx = { quran: [], dua: [], pro: [], sir: [], maw: [], asma: [], azk: [], had: [] };
     for (var i = 0; i < ay.length; i++) idx.quran.push({ s: ay[i][0], a: ay[i][1], t: nz(ay[i][2]) });
     return Promise.all([
-      getJSON('data/duas.json').catch(function () { return []; }),
-      getJSON('data/prophets.json').catch(function () { return []; }),
-      getJSON('data/seerah.json').catch(function () { return {}; }),
-      getJSON('data/mawsu.json').catch(function () { return { sections: [] }; }),
-      getJSON('data/asma.json').catch(function () { return { lists: [] }; })
+      getJSONRetry('data/duas.json').catch(function () { return []; }),
+      getJSONRetry('data/prophets.json').catch(function () { return []; }),
+      getJSONRetry('data/seerah.json').catch(function () { return {}; }),
+      getJSONRetry('data/mawsu.json').catch(function () { return { sections: [] }; }),
+      getJSONRetry('data/asma.json').catch(function () { return { lists: [] }; })
     ]).then(function (r) {
       (r[0] || []).forEach(function (d) { idx.dua.push({ s: d.s, a: d.a, t: nz(d.t) }); });
       (r[1] || []).forEach(function (p) { idx.pro.push({ name: p.name, t: nz(p.name) }); });
@@ -93,8 +123,8 @@
     });
   }
   function loadHadith() {
-    return getJSON('data/hadith.json').catch(function () { return []; }).then(function (a) {
-      return getJSON('data/hadith-sunan.json').catch(function () { return []; }).then(function (b) {
+    return getJSONRetry('data/hadith.json').catch(function () { return []; }).then(function (a) {
+      return getJSONRetry('data/hadith-sunan.json').catch(function () { return []; }).then(function (b) {
         var out = [];
         (a || []).forEach(function (h) { out.push({ b: h.b, n: h.n, ch: h.ch, g: '', t: nz(h.t), raw: h.t }); });
         (b || []).forEach(function (h) { out.push({ b: h.b, n: h.n, ch: h.ch, g: h.g || '', t: nz(h.t), raw: h.t }); });
@@ -238,4 +268,8 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
+  /* بعد كل بحث: لو مصدر فشل، تظهر ملاحظة واضحة مع زرار إعادة محاولة */
+  var _rs = runSearch;
+  runSearch = function () { _rs.apply(null, arguments); setTimeout(paintFails, 40); };
+
 })();

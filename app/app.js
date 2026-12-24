@@ -1178,23 +1178,6 @@
         var x = map[k]; if (x) $(x).click();
       });
     });
-    document.querySelectorAll('[data-more]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-more');
-        if (k === 'tasbih') { openTasbih(); return; }
-        if (k === 'asma') { openAsma(); return; }
-        if (k === 'qada') { openQada(); return; }
-        if (k === 'fasting') { openFasting(); return; }
-        if (k === 'src') { openOnly('#srcSheet'); return; }
-        if (k === 'quiz') { openOnly('#quizSheet'); return; }
-        if (k === 'tsm') { openOnly('#tsmSheet'); if (window.QTSIM) QTSIM.open(); return; }
-        if (k === 'kids') { openOnly('#kidsSheet'); if (window.QKIDS) QKIDS.open(); return; }
-        if (k === 'dl') { openOnly('#dlSheet'); if (window.QDL) QDL.open(); return; }
-        if (k === 'mut') { openOnly('#mutSheet'); if (window.QMUT) QMUT.open(); return; }
-        if (k === 'mem') { openOnly('#memSheet'); if (window.QMEM) QMEM.refresh(); return; }
-        var x = map[k]; if (x) $(x).click();
-      });
-    });
     document.querySelectorAll('#tabs .tab').forEach(function (b) {
       b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
     });
