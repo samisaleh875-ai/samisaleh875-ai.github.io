@@ -23,3 +23,6 @@ data/wordtime/
 tools/build_wordtime.py
 app/css/alive.css
 app/sw.js
+design/
+js/build-check.js
+og.png
