@@ -136,3 +136,8 @@ html[data-night="1"] body .rsheet .rbody{background:#081a23!important}
 html:not([data-night="1"]) body .rsheet,
 html:not([data-night="1"]) body .rsheet .rpanel,
 html:not([data-night="1"]) body .rsheet .rbody{background:var(--bg)!important}
+
+/* الموبايل: الشريط العلوي (sticky) كان بيغطي أعلى الكارت وسطر المدينة/التاريخ يتقصّ */
+@media (max-width:520px){
+  .home{padding-top:54px!important}
+}
