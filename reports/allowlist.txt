@@ -7,3 +7,5 @@ reports/allowlist.txt
 js/jn-bar.js
 app/download/
 .github/workflows/pages.yml
+brand/jannat-v1/reading.css
+sami-colors.css
