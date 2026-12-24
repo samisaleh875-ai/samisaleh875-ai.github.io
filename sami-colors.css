@@ -5,3 +5,31 @@
 .sc-panel img.sc-face{display:block!important;width:72px!important;height:72px!important;border-radius:16px!important;object-fit:cover!important;flex:0 0 auto!important;border:1px solid #e2dccb!important}
 .sc-head b{display:block!important;font-size:20px!important;font-weight:800!important;line-height:1.35!important;color:#14202b!important}
 .sc-head small{display:block!important;font-size:13px!important;color:#5d6470!important;margin-top:2px!important}
+
+/* ===== نص فاتح على الأسطح الغامقة (طبقة موحّدة) =====
+   البالِت بيستخدم خلفيات كحلي/تيل (#003274 · #0e7490 · #16202C · #0B1524) في الهيدر وشريط العنوان
+   والدرج الجانبي، والنص جواها كان لسه بالحبر الغامق (#0b2035) فكان مش بيتقرأ. القواعد دي بتضمن تباين
+   ٤.٥:١ على الأقل لكل نص فوق سطح غامق، من غير ما تلمس أي سطح فاتح. */
+.phead, .phead h1, .phead h2, .phead h3, .phead p, .phead .sub, .phead a,
+.bprimary, a.bprimary,
+.jn-drawer, .jn-drawer a, .jn-drawer span, .jn-drawer b, .jn-drawer div,
+.sami-sbar, .sami-sbar a, .sami-sbar span,
+.jnav-bar, .jnav-bar a,
+.topbar, .topbar a{
+  color:#FFFFFF !important;
+}
+.phead .crumb, .phead .crumb a,
+.jn-drawer small, .jn-drawer .muted{
+  color:#D6E4F2 !important;
+}
+header a.brand, header .brand, header h1, header .site-name, .sami-header a.brand{
+  color:#FFFFFF !important;
+}
+
+/* أرقام السور في فهرس القرآن: تيل فاتح كان ٤.٢٢:١ على خلفية فاتحة — تغميق */
+.s .n, .sgrid .n{ color:#0a5f68 !important; }
+/* زرار «اسمع الآن»: النص كان #0b3f63 على تيل #0e7490 = ٢.٠٦:١ */
+.ctawrap .bprimary, .ctawrap a.bprimary, a.bprimary, .bprimary{ color:#FFFFFF !important; }
+/* أزرار البطاقة السفلية على خلفية كحلية: النص كان #2a1c05 = ١.٠١:١ */
+.jnd-btn, .jnd-hero .jnd-btn, a.jnd-btn, button.jnd-btn{ color:#FFFFFF !important; }
+.jnd-hero, .jnd-hero *{ --ink:#E8F0F8; }
