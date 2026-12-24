@@ -90,6 +90,105 @@ jobs:
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
           python3 .github/scripts/inject_csp.py _site
+      # المواقيت الستة + الهجري + الميلادي تتخبز في الـHTML وقت البناء،
+      # عشان الصفحة تفضل فيها أرقام حقيقية حتى لو الزائر قافل الجافاسكريبت.
+      - name: تخبيز مواقيت ٧ أيام في HTML وقت البناء
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          """تخبيز مواقيت ٧ أيام في HTML وقت البناء (نسخة التصميم الجديد).
+          - بيحدّث أرقام خلايا #jndTimes الموجودة (بتحافظ على الأيقونات)، وبيملا #pRow،
+            والهجري/اليوم/الميلادي، ويكتب ٧ أيام JSON في #jnBake7.
+          - فشل الشبكة = تحذير والنشر يكمل."""
+          import json, re, sys, io, urllib.request, datetime
+          try:
+              from zoneinfo import ZoneInfo
+              TZ = ZoneInfo("Africa/Cairo")
+          except Exception:
+              TZ = datetime.timezone(datetime.timedelta(hours=2))
+
+          LAT, LNG, METHOD, DAYS = 30.0444, 31.2357, 5, 7
+          AR = "٠١٢٣٤٥٦٧٨٩"
+          def ad(x):
+              return "".join(AR[int(c)] if c.isdigit() else c for c in str(x))
+
+          HMONTH = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة",
+                    "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"]
+          GMONTH = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+          NAMES = [("Fajr", "الفجر", "#i-moon"), ("Sunrise", "الشروق", "#i-sun"), ("Dhuhr", "الظهر", "#i-sun"),
+                   ("Asr", "العصر", "#i-sun"), ("Maghrib", "المغرب", "#i-sun"), ("Isha", "العشاء", "#i-moon")]
+
+          def hh12(v):
+              h, m = [int(x) for x in v.split(":")[:2]]
+              return "%s:%s" % (ad(h % 12 or 12), ad("%02d" % m)), ("م" if h >= 12 else "ص")
+
+          def day_json(d):
+              url = ("https://api.aladhan.com/v1/timings/%s?latitude=%s&longitude=%s&method=%d"
+                     % (d.strftime("%d-%m-%Y"), LAT, LNG, METHOD))
+              req = urllib.request.Request(url, headers={"User-Agent": "jannat-bake/3"})
+              data = json.load(urllib.request.urlopen(req, timeout=25))["data"]
+              tm = data["timings"]
+              if not (tm.get("Fajr") and tm.get("Isha")):
+                  raise RuntimeError("timings missing for %s" % d)
+              hij, greg = data["date"]["hijri"], data["date"]["gregorian"]
+              out = {k: tm[k] for k, _, _ in NAMES}
+              out["tz"] = (data.get("meta") or {}).get("timezone") or "Africa/Cairo"
+              out["hijri"] = "%s %s %s هـ" % (ad(hij["day"]), HMONTH[int(hij["month"]["number"]) - 1], ad(hij["year"]))
+              out["weekday"] = (hij.get("weekday") or {}).get("ar") or ""
+              out["greg"] = "%s %s %s" % (ad(greg["day"]), GMONTH[int(greg["month"]["number"]) - 1], ad(greg["year"]))
+              out["key"] = "%d-%d-%d" % (d.year, d.month, d.day)
+              return out
+
+          def main(site):
+              today = datetime.datetime.now(TZ).date()
+              days = [day_json(today + datetime.timedelta(days=i)) for i in range(DAYS)]
+              d0 = days[0]
+              path = site.rstrip("/") + "/index.html"
+              s = io.open(path, encoding="utf-8").read()
+              hits = 0
+
+              # ١) أرقام خلايا الشريط الموجودة (مع الحفاظ على الأيقونات والترتيب)
+              for k, nm, _ in NAMES:
+                  h, sfx = hh12(d0[k])
+                  pat = re.compile(r'(data-k="%s".*?<div class="h">)[^<]*(</div><div class="p">)[^<]*(</div>)' % k, re.S)
+                  s, n = pat.subn(lambda m: m.group(1) + h + m.group(2) + sfx + m.group(3), s, count=1)
+                  hits += n
+
+              # ٢) جدول الكارت
+              row = "".join('<div class="pt-cell"><svg><use href="%s"/></svg><span class="n">%s</span>'
+                            '<span class="t"><bdi dir="ltr">%s</bdi> %s</span></div>'
+                            % (ic, nm, hh12(d0[k])[0], hh12(d0[k])[1]) for k, nm, ic in NAMES)
+              if '<div class="pt-row" id="pRow"></div>' in s:
+                  s = s.replace('<div class="pt-row" id="pRow"></div>', '<div class="pt-row" id="pRow">%s</div>' % row, 1); hits += 1
+
+              # ٣) الهجري / اليوم / الميلادي
+              for old, new in [('<div class="jnd-hbig" id="jndHijri">—</div>', '<div class="jnd-hbig" id="jndHijri">%s</div>' % d0["hijri"]),
+                               ('<div class="jnd-hday" id="jndHday">—</div>', '<div class="jnd-hday" id="jndHday">%s</div>' % d0["weekday"]),
+                               ('<b id="jndGreg">—</b>', '<b id="jndGreg">%s</b>' % d0["greg"])]:
+                  if old in s:
+                      s = s.replace(old, new, 1); hits += 1
+                  else:
+                      print("WARN: anchor missing:", old[:40])
+
+              # ٤) ٧ أيام للجافاسكريبت
+              payload = json.dumps({d["key"]: d for d in days}, ensure_ascii=False, separators=(",", ":"))
+              m = re.search(r'(<script type="application/json" id="jnBake7">)(.*?)(</script>)', s, re.S)
+              if m:
+                  s = s[:m.start(2)] + payload + s[m.end(2):]; hits += 1
+              else:
+                  print("WARN: jnBake7 placeholder missing")
+
+              io.open(path, "w", encoding="utf-8").write(s)
+              print("baked %d anchors — %s .. %s (%d days)" % (hits, days[0]["key"], days[-1]["key"], len(days)))
+
+          if __name__ == "__main__":
+              try:
+                  main(sys.argv[1] if len(sys.argv) > 1 else "_site")
+              except Exception as e:
+                  print("::warning::التخبيز ما اشتغلش (%s) — الصفحة تفضل زي ما هي" % e)
+                  sys.exit(0)
+          PY
           python3 .github/scripts/relax_csp_for_local.py _site
       - uses: actions/setup-python@v5
         with:

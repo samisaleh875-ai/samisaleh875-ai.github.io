@@ -940,6 +940,12 @@ body.light .jnd-city b{color:#0d2745}
 .jn-clock-d{margin-top:4px;font-size:13px;font-weight:600;color:rgba(232,240,248,.82);display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .jn-clock-d i{opacity:.5;font-style:normal}
 @media(max-width:430px){.jn-clock-v{font-size:clamp(30px,10vw,44px)}.jn-clock-d{font-size:12px}}
+
+/* تنبيه تعذّر تحميل المواقيت + زرار إعادة المحاولة */
+.jn-times-err{margin:10px auto 0;max-width:440px;padding:10px 14px;border-radius:12px;background:#3a1414;border:1px solid rgba(226,193,118,.55);color:#ffe9c7;font-size:14.5px;line-height:1.7;text-align:center}
+.jn-times-err b{color:#ffd9a0}
+.jn-times-retry{display:inline-block;margin:8px auto 0;padding:7px 18px;border-radius:999px;border:1px solid rgba(226,193,118,.75);background:rgba(226,193,118,.16);color:#ffe9c7;font:inherit;font-size:14px;cursor:pointer}
+.jn-times-stale{margin:8px auto 0;max-width:440px;font-size:13px;line-height:1.6;color:#f0d9a8;text-align:center}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://samisaleh875-ai.github.io/#website","url":"https://samisaleh875-ai.github.io/","name":"جَنَّةُ القُرءَانِ","alternateName":"جنة القرءان","inLanguage":"ar","description":"موسوعة إسلامية رقمية شاملة: القرآن الكريم وعلومه والتفسير والحديث والأذكار والمواقيت والعلوم الشرعية.","publisher":{"@id":"https://samisaleh875-ai.github.io/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://samisaleh875-ai.github.io/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebApplication","@id":"https://samisaleh875-ai.github.io/#app","name":"جَنَّةُ القُرءَانِ","url":"https://samisaleh875-ai.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"تطبيق ويب مجاني بلا إعلانات للقرآن الكريم وعلومه والأذكار والمواقيت.","publisher":{"@id":"https://samisaleh875-ai.github.io/#organization"},"isPartOf":{"@id":"https://samisaleh875-ai.github.io/#website"}},{"@type":"Organization","@id":"https://samisaleh875-ai.github.io/#organization","name":"جَنَّةُ القُرءَانِ","url":"https://samisaleh875-ai.github.io/","logo":{"@type":"ImageObject","url":"https://samisaleh875-ai.github.io/brand/jannat-v1/icon-192.png","width":192,"height":192}}]}</script>
 </head>
@@ -1182,10 +1188,10 @@ body.light .jnd-city b{color:#0d2745}
           <p class="msg" id="pMsg"></p>
         </div>
         <div class="pt-head"><svg><use href="#i-mosque"/></svg>مواقيت الصلاة اليوم</div>
-        <div class="pt-now"><span class="k" id="pName">العشاء</span><span class="v" id="pTime">٠٧:١٩ م</span></div>
+        <div class="pt-now"><span class="k" id="pName">—</span><span class="v" id="pTime">—</span></div>
         <div class="pt-div"></div>
-        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">الفجر</b></span></div>
-        <div class="pt-count" id="pCount">٨:١٧:٢٦</div>
+        <div class="pt-rem"><svg><use href="#i-clock"/></svg><span>متبقى على <b id="pName2">—</b></span></div>
+        <div class="pt-count" id="pCount">—</div>
          
         <div class="pt-row" id="pRow"></div>
         <div class="pt-done" id="pDone"></div>
@@ -1537,20 +1543,99 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   }
   jnClock(); setInterval(jnClock,1000);
 
+  /* ===== كاش آخر رد ناجح + مواقيت مخبوزة + تنبيه بدل الشرطات ===== */
+  var JN_CACHE = "jn_prayer_cache_v1";
+  function jnDayKey(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function jnCached(){
+    try {
+      var o = JSON.parse(localStorage.getItem(JN_CACHE) || "null");
+      return (o && o.t && o.t.Fajr && o.t.Isha) ? o : null;
+    } catch (e) { return null; }
+  }
+  function jnSaveCache(t){
+    try { localStorage.setItem(JN_CACHE, JSON.stringify({t: t, d: jnDayKey(), tz: window.__prayerTz || ""})); } catch (e) {}
+  }
+  /* مواقيت اليوم من المخبوز وقت البناء (٧ أيام) */
+  function jnBakedToday(){
+    try {
+      var el = document.getElementById("jnBake7");
+      var all = JSON.parse((el && el.textContent) || "null");
+      var d = all && all[jnDayKey()];
+      if (!d || !d.Fajr || !d.Isha) return null;
+      if (d.tz) { try { window.__prayerTz = d.tz; } catch (e) {} }
+      return {Fajr: d.Fajr, Sunrise: d.Sunrise || FALLBACK.Sunrise, Dhuhr: d.Dhuhr, Asr: d.Asr, Maghrib: d.Maghrib, Isha: d.Isha};
+    } catch (e) { return null; }
+  }
+  function clearTimesError(){
+    var e = document.getElementById("jnTimesErr"); if (e && e.parentNode) e.parentNode.removeChild(e);
+    var w = document.getElementById("jnTimesStale"); if (w && w.parentNode) w.parentNode.removeChild(w);
+  }
+  function timesBox(){
+    var host = document.getElementById("jndTimes") || document.getElementById("pRow");
+    return (host && host.parentNode) ? host.parentNode : null;
+  }
+  function showTimesError(){
+    if (document.getElementById("jnTimesErr")) return;
+    var host = timesBox(); if (!host) return;
+    var d = document.createElement("div");
+    d.className = "jn-times-err"; d.id = "jnTimesErr"; d.setAttribute("role", "status");
+    d.innerHTML = '<b>تعذّر تحميل المواقيت</b> — اضغط للتحديث' +
+      '<div><button type="button" class="jn-times-retry" id="jnTimesRetry">إعادة المحاولة</button></div>';
+    host.insertBefore(d, host.firstChild);
+    var b = document.getElementById("jnTimesRetry");
+    if (b) b.addEventListener("click", function(){ clearTimesError(); loadTimes(); });
+  }
+  function noteStale(day){
+    if (document.getElementById("jnTimesStale")) return;
+    var host = timesBox(); if (!host) return;
+    var d = document.createElement("div");
+    d.className = "jn-times-stale"; d.id = "jnTimesStale";
+    d.textContent = "المواقيت من آخر تحديث ناجح (" + day + ")";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "jn-times-retry"; btn.textContent = "إعادة المحاولة";
+    btn.addEventListener("click", function(){ clearTimesError(); loadTimes(); });
+    d.appendChild(document.createElement("br")); d.appendChild(btn);
+    host.insertBefore(d, host.firstChild);
+  }
+
   function loadTimes(){
     var url = "https://api.aladhan.com/v1/timings/" + Math.floor(Date.now() / 1000) +
       "?latitude=" + loc.lat + "&longitude=" + loc.lng + "&method=" + loc.method;
     var done = false;
-    function fallback(){ if (done) return; done = true; times = FALLBACK; render(); }
+    function fallback(){
+      if (done) return; done = true;
+      /* #jnBake7 في آخر الصفحة — بنستنى تحليل الـDOM قبل ما نقراه */
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applyFallback);
+      else applyFallback();
+    }
+    /* ترتيب الفشل: كاش النهارده → المخبوز بتاع النهارده → كاش قديم بتنبيه → تنبيه + إعادة محاولة */
+    function applyFallback(){
+      var c = jnCached(), same = !!(c && c.t && c.d === jnDayKey());
+      if (same) {
+        if (c.tz) { try { window.__prayerTz = c.tz; } catch (e) {} }
+        times = {Fajr: c.t.Fajr, Sunrise: c.t.Sunrise || FALLBACK.Sunrise, Dhuhr: c.t.Dhuhr, Asr: c.t.Asr, Maghrib: c.t.Maghrib, Isha: c.t.Isha};
+        render(); return;
+      }
+      var b = jnBakedToday();
+      if (b) { times = b; render(); return; }
+      if (c && c.t) {
+        if (c.tz) { try { window.__prayerTz = c.tz; } catch (e) {} }
+        times = {Fajr: c.t.Fajr, Sunrise: c.t.Sunrise || FALLBACK.Sunrise, Dhuhr: c.t.Dhuhr, Asr: c.t.Asr, Maghrib: c.t.Maghrib, Isha: c.t.Isha};
+        render(); if (c.d) noteStale(c.d); return;
+      }
+      showTimesError();
+    }
     var t = setTimeout(fallback, 6000);
     try {
-      fetch(url).then(function(r){ return r.json(); }).then(function(j){
+      fetch(url, {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(j){
         if (done) return;
         var tm = j && j.data && j.data.timings;
         if (!tm || !tm.Isha){ fallback(); return; }
         done = true; clearTimeout(t);
         try { window.__prayerTz = (j.data && j.data.meta && j.data.meta.timezone) || ""; } catch(e){}
         times = {Fajr: tm.Fajr, Sunrise: tm.Sunrise || FALLBACK.Sunrise, Dhuhr: tm.Dhuhr, Asr: tm.Asr, Maghrib: tm.Maghrib, Isha: tm.Isha};
+        jnSaveCache(times);
+        clearTimesError();
         render();
       })["catch"](function(){ clearTimeout(t); fallback(); });
     } catch (e) { fallback(); }
@@ -2107,5 +2192,6 @@ window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(appl
 </script>
 <script src="js/ayah-day.js?v=1"></script>
 <script src="design/hero-ayah.js?v=1"></script>
+<script type="application/json" id="jnBake7">null</script>
 </body>
 </html>
