@@ -407,3 +407,11 @@ html[data-rd="1"]:not([data-jn-dark="1"]) .card th{ color:#0b2035 !important; }
 .btn.pri, button.btn.pri, .btn.pri:not([disabled]), #share.btn.pri{ color:#0b2035 !important; }
 /* أزرار بخلفية غامقة كانت بنص غامق */
 .bprimary, .ctawrap .bprimary, a.bprimary{ color:#FFFFFF !important; }
+
+/* /masader/ — كروت المصادر كانت كحلي بنص كحلي */
+html:not([data-jn-dark="1"]) .src-card,
+html:not([data-jn-dark="1"]) article.src-card{ background:#FFFFFF !important; color:#0b2035 !important; }
+html:not([data-jn-dark="1"]) .src-card *,
+html:not([data-jn-dark="1"]) article.src-card *{ color:#0b2035 !important; }
+/* /quran/ — لينكات الهيرو على الشريط الكحلي */
+nav.fl a, .phead nav.fl a, header nav.fl a{ color:#FFFFFF !important; }
