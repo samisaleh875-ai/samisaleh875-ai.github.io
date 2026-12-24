@@ -89,7 +89,7 @@ footer.jfoot{margin-top:26px}
 /* فهرس البحث: ملفين بيتحمّلوا مرة واحدة وقت فتح الصفحة، وبعد كده كل البحث في الذاكرة.
    مفيش أي طلب للمحتوى مع كل حرف، ومفيش أي طلب خارج الموقع غير بحث الآيات. */
 var CORE='search-index.json', HADITH='search-hadith.json', QURAN='search-quran.json';
-var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],AYAT_N=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0;
+var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],AYAT_N=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,CORE_FAIL=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0,Q_FAIL=0;
 var AR='٠١٢٣٤٥٦٧٨٩';
 var state={q:'',sec:-1,open:{},openAyah:0};
 
@@ -174,36 +174,46 @@ function hi(text,any){
 
 /* ---------- تحميل ---------- */
 function getJSON(url,cb){
-  var done=0;
+  var done=0,x;
   function fin(d){ if(done) return; done=1; cb(d); }
   try{
-    var x=new XMLHttpRequest();
+    x=new XMLHttpRequest();
     x.open('GET',url,true);
+    x.timeout=15000;
     x.onreadystatechange=function(){
       if(x.readyState!==4) return;
       var d=null;
-      if(x.status>=200&&x.status<300){ try{ d=JSON.parse(x.responseText) }catch(e){ d=null } }
+      if(x.status>=200&&x.status<300){
+        try{ d=JSON.parse(x.responseText); }catch(e){ d=null; }
+      }
       fin(d);
     };
+    x.onerror=function(){ fin(null); };
+    x.ontimeout=function(){ fin(null); };
+    x.onabort=function(){ fin(null); };
     x.send();
   }catch(e){ fin(null); }
 }
 
 function load(){
   getJSON(CORE,function(d){
-    if(d&&d.items&&d.sections){
-      SECS=d.sections; SUR=d.surahs||[]; ITEMS=d.items;
+    if(d&&Array.isArray(d.items)&&Array.isArray(d.sections)){
+      SECS=d.sections; SUR=Array.isArray(d.surahs)?d.surahs:[]; ITEMS=d.items;
       for(var i=0;i<SECS.length;i++){ if(SECS[i].id==='hadith') HADITH_SEC=i; }
       CORE_OK=1;
-    }
+    } else { CORE_FAIL=1; }
     paint();
   });
   getJSON(QURAN,function(d){
-    if(d&&d.ayat){ AYAT=d.ayat; for(var qn=0;qn<AYAT.length;qn++){ AYAT_N.push(normAr(AYAT[qn][2])); } Q_OK=1; }
+    if(d&&Array.isArray(d.ayat)){
+      AYAT=d.ayat;
+      for(var qn=0;qn<AYAT.length;qn++){ AYAT_N.push(normAr(AYAT[qn][2]||'')); }
+      Q_OK=1;
+    } else { Q_FAIL=1; }
     paint();
   });
   getJSON(HADITH,function(d){
-    if(d&&d.items){ HAD_ITEMS=d.items; HAD_OK=1; }
+    if(d&&Array.isArray(d.items)){ HAD_ITEMS=d.items; HAD_OK=1; }
     else { HAD_FAIL=1; }
     paint();
   });
@@ -281,10 +291,21 @@ function paint(){
   } else { elAyah.innerHTML=''; }
 
   /* الحالة */
+  if(CORE_FAIL){
+    elSt.textContent='تعذّر تحميل فهرس البحث الأساسي. تحقّق من الاتصال ثم أعد تحميل الصفحة.';
+    elAyah.innerHTML='';
+    elOut.innerHTML='<p class="hint" role="alert">لم نتمكن من تحميل بيانات البحث. أعد تحميل الصفحة بعد التأكد من اتصال الإنترنت.</p>';
+    return;
+  }
+  var warnings=[];
+  if(HAD_FAIL) warnings.push('تعذّر تحميل فهرس الحديث');
+  else if(!HAD_OK) warnings.push('جارٍ تحميل فهرس الحديث');
+  if(Q_FAIL) warnings.push('تعذّر تحميل فهرس الآيات');
+  else if(!Q_OK) warnings.push('جارٍ تحميل فهرس الآيات');
   if(!CORE_OK){ elSt.textContent='بنجهّز الفهرس…'; }
-  else if(!rx.length){ elSt.textContent='الفهرس جاهز: '+arNum(ITEMS.length)+' مادة. اكتب حرفين على الأقل.'; }
-  else if(!total){ elSt.textContent='مفيش نتايج لـ«'+q+'» في الموقع.'; }
-  else { elSt.textContent='النتايج: '+arNum(total)+' في الموقع'+(an?' · '+arNum(an)+' آية':'')+(HAD_OK?'':' — لسه بنكمّل الحديث…'); }
+  else if(!rx.length){ elSt.textContent='الفهرس جاهز: '+arNum(ITEMS.length)+' مادة. اكتب حرفين على الأقل.'+(warnings.length?' — '+warnings.join(' · '):''); }
+  else if(!total){ elSt.textContent='مفيش نتايج لـ«'+q+'» في الموقع.'+(warnings.length?' — '+warnings.join(' · '):''); }
+  else { elSt.textContent='النتايج: '+arNum(total)+' في الموقع'+(an?' · '+arNum(an)+' آية':'')+(warnings.length?' — '+warnings.join(' · '):''); }
 
   /* النتايج */
   var html='',cap,shown,j2;
