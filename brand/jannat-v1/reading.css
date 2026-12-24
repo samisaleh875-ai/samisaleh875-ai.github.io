@@ -205,8 +205,8 @@ body > .wrap main > a.a:hover{border-color:var(--rd-gold)!important}
 h2, h3, h4{font-family:var(--rd-sans)!important;color:var(--rd-ink)!important;font-weight:700!important;line-height:1.6}
 
 /* ---------- ٧) اللينكات ---------- */
-body > .wrap a{color:var(--rd-link)!important;text-decoration:none}
-body > .wrap a:hover{text-decoration:underline;text-underline-offset:3px}
+body > .wrap a:not(.bprimary):not(.btn):not(.btn2):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):not(.card){color:var(--rd-link)!important;text-decoration:none}
+body > .wrap a:not(.bprimary):not(.btn):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):hover{text-decoration:underline;text-underline-offset:3px}
 body a:focus-visible, body button:focus-visible{outline:3px solid var(--rd-gold)!important;outline-offset:2px}
 
 /* ---------- ٨) الحقول والأزرار ---------- */
@@ -376,3 +376,12 @@ html[data-rd="1"]:not([data-jn-dark="1"]) .foot div{color:var(--rd-ink)!importan
 html[data-rd="1"]:not([data-jn-dark="1"]) .aya,
 html[data-rd="1"]:not([data-jn-dark="1"]) .ayah,
 html[data-rd="1"]:not([data-jn-dark="1"]) .qtext{color:var(--rd-ink)!important}
+
+/* ===== نص فاتح على الأسطح الغامقة (كل الصفحات بتحمّل الملف ده) ===== */
+.phead, .phead h1, .phead h2, .phead h3, .phead p, .phead .sub, .phead a,
+header a.brand, header .brand, header h1, header .site-name,
+.sami-header a.brand, .jn-drawer, .jn-drawer a, .jn-drawer span, .jn-drawer b,
+.sami-sbar a, .jnav-bar a, .topbar a, .jnd-btn{
+  color:#FFFFFF !important;
+}
+.phead .crumb, .phead .crumb a, .jn-drawer small{ color:#D6E4F2 !important; }
