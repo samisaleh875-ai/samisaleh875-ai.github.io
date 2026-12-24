@@ -795,3 +795,6 @@ html[data-night="1"] .shnote{background:#0d2733;border-color:var(--brand)}
 .frcard .fric{color:#0e7490 !important; background:rgba(14,116,144,.10) !important;}
 .frcard .frb{background:#0e7490 !important; color:#FFFFFF !important;}
 .frcard .frmore{color:#0a4f5c !important;}
+html .frcard .frmore, html[data-jn-dark="1"] .frcard .frmore, html[data-jn-theme="dark"] .frcard .frmore{color:#0a4f5c !important;}
+html[data-jn-dark="1"] .frcard .frt, html[data-jn-theme="dark"] .frcard .frt{color:#0b4a5a !important;}
+html[data-jn-dark="1"] .frcard .frrow p, html[data-jn-theme="dark"] .frcard .frrow p{color:#1d2a24 !important;}
