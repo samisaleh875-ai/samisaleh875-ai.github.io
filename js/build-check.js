@@ -26,3 +26,16 @@
   if (document.readyState === "complete") setTimeout(run, 0);
   else window.addEventListener("load", function () { setTimeout(run, 0); });
 })();
+
+/* تسجيل service worker — التحديث يظهر على طول (الصفحات network-first جوه sw.js).
+   التسجيل القديم كان متقفل بـ if(false&&...) في الصفحة، وده بيسجّله من كل صفحة بتحمّل الملف ده. */
+(function () {
+  'use strict';
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:') return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' })
+      .then(function (r) { try { r.update(); } catch (e) {} })
+      .catch(function () {});
+  });
+})();
