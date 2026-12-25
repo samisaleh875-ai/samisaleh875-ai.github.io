@@ -1033,9 +1033,19 @@
   if (navigator.storage && navigator.storage.persist) {
     quranP.then(function () { setTimeout(function () { try { navigator.storage.persist(); } catch (e) {} }, 1200); });
   }
+  /* نفس التأنّي: js/offline-pack.js محمّل بـdefer، فلو نادينا loadJSON قبل ما يشتغل
+     بنروح للشبكة — ولما النت مقفول بنفشل. فبنستنى الـload زي quran.json. */
+  var metaP = new Promise(function (resolve) {
+    function go() {
+      loadJSON('data/meta.json')
+        .then(resolve).catch(function () { resolve(null); });
+    }
+    if (document.readyState === 'complete') setTimeout(go, 80);
+    else window.addEventListener('load', function () { setTimeout(go, 80); });
+  });
   Promise.all([
     quranP,
-    loadJSON('data/meta.json')
+    metaP
   ]).then(function (r) {
     if (!r[0]) { $('#reader').innerHTML = '<p class="note">' + T('failLoad') + '</p>'; return; }
     boot(r);
