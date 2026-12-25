@@ -36,3 +36,5 @@ app/data/day-ayah.js
 app/js/alive.js
 .github/scripts/gate_gradient_baseline.json
 quran/*/index.html
+js/word-color.js
+sitemap.xml
