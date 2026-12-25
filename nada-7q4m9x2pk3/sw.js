@@ -1,16 +1,28 @@
 /* ندى — عامل الخدمة (أوفلاين) — نسخة محلية غير منشورة
    اللي بيتخزّن: قشرة التطبيق + البيانات + ملفات الشغل، عشان التطبيق يفتح ويشتغل من غير نت.
    الصوت على نطاقات nada-audio* وليه معاملة خاصة (كاش أولاً ثم تحديث في الخلفية). */
-var SHELL = "nada-shell-v30";
+var SHELL = "nada-shell-v31";
 var AUDIO = "nada-audio-v3";
 var ABASE = /^nada-audio(-\d+)?\.pages\.dev$/;
+
+/* [25 Dec 2026] المسارات بقت نسبة لجذر التطبيق نفسه (self.registration.scope) بدل الجذر المطلق.
+   قبل كده كل الـregexes كانت مبنية على ^/... فما كانتش بتطابق أي ملف تحت /nada-7q4m9x2pk3/. */
+var SCOPE = (function () {
+  try { return new URL(self.registration.scope).pathname; } catch (e) { return "/"; }
+})();
+
+function under(p) { return SCOPE + p; }         /* مسار كامل جوه التطبيق */
+function isUnder(p) { return SCOPE && p.indexOf(SCOPE) === 0; }
 
 var PRECACHE = [
   "./", "./index.html",
   "./app.js", "./data.js", "./links.js", "./tutor.js", "./ai.js", "./tracks.js",
-  "./teacher.css", "./teacher.js", "./img/teacher-3d.webp", "./img/teacher-motion.mp4",
-  "/favicon.ico"
+  "./teacher.css", "./teacher.js", "./teacher-svg.js", "./audio-base.js", "./term.css",
+  "./img/teacher-3d.webp", "./img/teacher-motion.mp4",
+  "./favicon.ico"
 ];
+
+var CRITICAL = ["app.js", "teacher.js", "data.js", "links.js", "tutor.js", "tracks.js", "teacher.css", "index.html"].map(under);
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -87,9 +99,7 @@ self.addEventListener("fetch", function (e) {
       }).catch(function () {
         return caches.match(r).then(function (hit) {
           return hit || caches.match("./index.html").then(function (h2) {
-            return h2 || caches.match("/web/index.html").then(function (h3) {
-              return h3 || new Response("<h1>ندى — مش متصل</h1>", { headers: { "Content-Type": "text/html; charset=utf-8" } });
-            });
+            return h2 || new Response("<h1>ندى — مش متصل</h1>", { headers: { "Content-Type": "text/html; charset=utf-8" } });
           });
         });
       })
@@ -99,15 +109,13 @@ self.addEventListener("fetch", function (e) {
 
   /* ملفات الشغل: من الكاش فورًا وحدّث في الخلفية */
   /* محتوى مادة واحدة: بيتخزن أول ما يتحمّل، وبعدها بيفتح أوفلاين */
-  if (/^\/(web\/)?split\/data-[a-z]+\.js$/.test(u.pathname)) {
+  if (isUnder(u.pathname) && /\/split\/data-[a-z]+\.js$/.test(u.pathname)) {
     e.respondWith(swr(r, SHELL));
     return;
   }
 
   /* الملفات الحرجة (الكود والستايل): شبكة أولاً عشان أي تعديل يوصل فورًا، والكاش بديل لو النت قطع */
-  if (/^\/(web\/)?(app|teacher|data|links|tutor|tracks)\.js$/.test(u.pathname) ||
-    /^\/(web\/)?teacher\.css$/.test(u.pathname) ||
-    /^\/(web\/)?index\.html$/.test(u.pathname)) {
+  if (CRITICAL.indexOf(u.pathname) >= 0) {
     e.respondWith(
       fetch(r, { cache: "reload" }).then(function (res) {
         if (res && res.ok) {
@@ -122,7 +130,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  if (/^\/(web\/)?(data|links|tutor|tracks)\.js$/.test(u.pathname) ||
+  if (/\/split\/[a-z0-9_\-]+\.js$/.test(u.pathname) ||
     /\.(css|png|svg|ico|webmanifest|woff2?)$/.test(u.pathname)) {
     e.respondWith(swr(r, SHELL));
     return;
