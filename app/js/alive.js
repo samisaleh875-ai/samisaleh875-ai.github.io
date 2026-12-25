@@ -234,7 +234,9 @@
     if (!body) return;
     var seed = daySeed();
     if (comp.tab === 'ayah') {
-      var AY = (window.QAPP && QAPP.ayahs) ? QAPP.ayahs() : [];
+      /* آيات اليوم من ملف صغير جاهز: الكارت يظهر صح من أول رسم قبل تحميل نص المصحف كله */
+      var AY = (window.QDAY && QDAY.length) ? QDAY.map(function (x) { return [x.s, x.a, x.t, x.n]; })
+             : ((window.QAPP && QAPP.ayahs) ? QAPP.ayahs() : []);
       if (!AY.length) {
         body.textContent = L('جارٍ التحميل…', 'Loading…');
         clearTimeout(comp.retry);
@@ -243,7 +245,7 @@
       }
       var gi = (seed * 37) % AY.length;
       var it = AY[gi];
-      body.innerHTML = '<p class="aAyahTxt">' + it[2] + '</p><span class="aSrc">' + suraName(it[0]) + ' · ' + L('الآية ', 'Ayah ') + ar(it[1]) + '</span>';
+      body.innerHTML = '<p class="aAyahTxt">' + it[2] + '</p><span class="aSrc">' + (it[3] || suraName(it[0])) + ' · ' + L('الآية ', 'Ayah ') + ar(it[1]) + '</span>';
       comp.idx = { s: it[0], a: it[1] };
     } else if (comp.tab === 'hadith') {
       if (!comp.hadith) {

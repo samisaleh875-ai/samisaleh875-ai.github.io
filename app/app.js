@@ -1011,10 +1011,22 @@
     document.body.setAttribute('data-ready', '1');
   }
 
+  /* نص المصحف (٢٩٤ ك.ب) مايبدأش قبل أول رسم: الشاشة والكروت تظهر الأول، وبعدها يتحمّل ويبني */
+  var quranP = new Promise(function (resolve) {
+    function go() {
+      fetch('data/quran.json').then(function (r) { return r.json(); })
+        .then(resolve).catch(function () { resolve(null); });
+    }
+    if (document.readyState === 'complete') setTimeout(go, 80);
+    else window.addEventListener('load', function () { setTimeout(go, 80); });
+  });
   Promise.all([
-    fetch('data/quran.json').then(function (r) { return r.json(); }),
+    quranP,
     fetch('data/meta.json').then(function (r) { return r.json(); })
-  ]).then(boot).catch(function (e) {
+  ]).then(function (r) {
+    if (!r[0]) { $('#reader').innerHTML = '<p class="note">' + T('failLoad') + '</p>'; return; }
+    boot(r);
+  }).catch(function (e) {
     $('#reader').innerHTML = '<p class="note">' + T('failLoad') + '</p>';
   });
 
