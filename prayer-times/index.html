@@ -80,7 +80,25 @@ html[data-jn-theme="dark"] footer a{color:#E4C778!important}
 html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
 </style>
 <link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><script id="jn-method-hook">
+(function(){
+try{
+var O=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){
+ try{
+  if(typeof u==="string"&&u.indexOf("api.aladhan.com/v1/timings")>-1){
+   var mm="5",sc="0";
+   try{mm=localStorage.getItem("jn_prayer_method")||"5";sc=localStorage.getItem("jn_prayer_asr")||"0";}catch(e){}
+   u=u.replace(/method=\d+/,"method="+mm);
+   if(u.indexOf("school=")<0){u+="&school="+sc;}
+  }
+ }catch(e){}
+ return O.apply(this,arguments);
+};
+}catch(e){}
+})();
+</script>
+</head>
 <body>
 <header>
   <a href="/" aria-label="الرئيسية">‹ الرئيسية</a>
@@ -97,7 +115,23 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
     <p class="note" id="where">المواقيت محسوبة لمدينة القاهرة افتراضيًا. يمكنك اختيار مدينتك أو السماح بتحديد موقعك للحصول على دقة أعلى.</p>
   </div>
 
-  <div class="card" id="cdCard">
+  <style id="jn-method-css">
+#jnMethod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px;margin:0 0 14px;color:var(--ink)}
+#jnMethod h2{font-size:20px;margin:0 0 6px}
+#jnMethod p{font-size:15px;line-height:1.9;margin:0}
+#jnMethod .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+#jnMethod .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#jnMethod button{font:inherit;font-size:15px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#jnMethod button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 2px rgba(200,162,74,.35);font-weight:700}
+</style>
+<div class="card" id="jnMethod">
+<h2>طريقة الحساب</h2>
+<p>المواقيت بتتحسب بطريقة الهيئة المصرية العامة للمساحة افتراضيًا. لو انت في بلد تانية، اختار طريقة الحساب والمذهب اللي يناسبوك، والمواقيت هتتحسب من جديد على طول.</p>
+<div class="row" id="jnMethRow" role="group" aria-label="طريقة الحساب"></div>
+<div class="row" id="jnAsrRow" role="group" aria-label="مذهب العصر"></div>
+<p class="note" id="jnMethNote"></p>
+</div>
+<div class="card" id="cdCard">
     <h2>الصلاة القادمة</h2>
     <div id="cd">—<small>جارٍ حساب المواقيت…</small></div>
      <p class="note" style="font-size:19px">الساعة الآن <b id="pClock">—</b></p>
@@ -457,5 +491,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
 })();</script>
 <script src="/js/build-check.js?v=2" defer></script>
+<script id="jn-method-ui">
+(function(){
+var M=[["5","الهيئة المصرية العامة للمساحة"],["3","رابطة العالم الإسلامي"],["4","أم القرى"],["2","الجمعية الإسلامية لأمريكا الشمالية"],["1","جامعة العلوم الإسلامية بكراتشي"]];
+var A=[["0","الجمهور"],["1","الحنفي"]];
+function get(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}}
+function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function refresh(){
+ var sel=document.getElementById("citySel");
+ if(sel&&sel.value&&sel.value!=="-1"){sel.dispatchEvent(new Event("change"));}
+ else{try{location.reload();}catch(e){}}
+}
+function draw(){
+ var mr=document.getElementById("jnMethRow"),ar=document.getElementById("jnAsrRow");
+ if(!mr||!ar){return;}
+ var cm=get("jn_prayer_method","5"),ca=get("jn_prayer_asr","0");
+ mr.innerHTML="";ar.innerHTML="";
+ M.forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[1];b.setAttribute("aria-pressed",p[0]===cm?"true":"false");b.onclick=function(){set("jn_prayer_method",p[0]);draw();refresh();};mr.appendChild(b);});
+ A.forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[1];b.setAttribute("aria-pressed",p[0]===ca?"true":"false");b.onclick=function(){set("jn_prayer_asr",p[0]);draw();refresh();};ar.appendChild(b);});
+ var n=document.getElementById("jnMethNote");
+ if(n){var mn="الهيئة المصرية العامة للمساحة",an="الجمهور";M.forEach(function(p){if(p[0]===cm)mn=p[1];});A.forEach(function(p){if(p[0]===ca)an=p[1];});n.textContent="المختار دلوقتي: "+mn+" — العصر على مذهب "+an+".";}
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",draw);}else{draw();}
+})();
+</script>
 </body>
 </html>
