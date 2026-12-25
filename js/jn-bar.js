@@ -281,3 +281,31 @@ var darkCss=''
     }).catch(function () {});
   } catch (e) {}
 })();
+
+/* شريط شبكة المعرفة — صفحات داخلية فقط (الرئيسية و/cards/ مستثنيين).
+   المكوّن: /network-bar.js — shadow root، مش بيتأثر بأنماط الموقع. */
+(function () {
+  "use strict";
+  if (window.__samiNetBarBoot) return;
+  window.__samiNetBarBoot = 1;
+  try {
+    var p = location.pathname.replace(/\/+$/, "");
+    if (p === "" || p === "/index.html" || p === "/cards" || p === "/cards/index.html") return;
+    if (document.documentElement.hasAttribute("data-jn-warm")) return;
+    if (!document.querySelector('script[src*="network-bar.js"]')) {
+      var sc = document.createElement("script");
+      sc.src = "/network-bar.js?v=20261222b";
+      sc.defer = true;
+      (document.head || document.documentElement).appendChild(sc);
+    }
+    function put() {
+      if (document.querySelector("sami-net-bar")) return;
+      var host = document.querySelector(".jn-bar") || document.querySelector("header");
+      if (host && host.parentNode) { host.insertAdjacentHTML("afterend", "<sami-net-bar></sami-net-bar>"); return; }
+      if (document.body) document.body.insertAdjacentHTML("afterbegin", "<sami-net-bar></sami-net-bar>");
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
+    setTimeout(put, 300);
+    window.addEventListener("load", put);
+  } catch (e) {}
+})();
