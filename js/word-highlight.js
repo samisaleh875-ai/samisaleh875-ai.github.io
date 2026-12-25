@@ -99,7 +99,8 @@
             });
             Object.keys(byA).forEach(function (n) {
               var list = byA[n].sort(function (x, y) { return x[0] - y[0]; });
-              out.a[n] = list.map(function (x, i) { return [i, x[1]]; });
+              var base = list.length ? list[0][1] : 0;
+              out.a[n] = list.map(function (x, i) { return [i, x[1] - base]; });
             });
           }
           cache[qk] = out;
