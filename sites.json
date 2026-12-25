@@ -1,14 +1,12 @@
 {
  "widths": [360, 390, 1366],
  "sites": [
-  {"name": "jannat", "url": "https://samisaleh875-ai.github.io/"},
-  {"name": "miraj", "url": "https://miraj-7ng.pages.dev/"},
-  {"name": "shuyukh", "url": "https://shuyukh.pages.dev/"},
-  {"name": "rawabti", "url": "https://rawabti.pages.dev/"},
-  {"name": "apps", "url": "https://sami-apps.pages.dev/"},
-  {"name": "rawafed", "url": "https://rawafed-dio.pages.dev/"},
-  {"name": "withaq", "url": "https://withaq-ez4.pages.dev/"},
-  {"name": "sanad", "url": "https://sanad-c19.pages.dev/"},
-  {"name": "mashro3ak", "url": "https://mashro3ak.pages.dev/"}
+  {"name": "jannah", "url": "https://samisaleh875-ai.github.io/"},
+  {"name": "rawabti", "url": "https://samisaleh875-ai.github.io/rawabti/"},
+  {"name": "miraj", "url": "https://samisaleh875-ai.github.io/miraj/"},
+  {"name": "rawafed", "url": "https://samisaleh875-ai.github.io/rawafed/"},
+  {"name": "shuyukh", "url": "https://samisaleh875-ai.github.io/shuyukh/"},
+  {"name": "sami-apps", "url": "https://samisaleh875-ai.github.io/sami-apps/"},
+  {"name": "shatranj", "url": "https://samisaleh875-ai.github.io/shatranj/"}
  ]
 }

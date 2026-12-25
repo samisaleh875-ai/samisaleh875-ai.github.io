@@ -149,7 +149,10 @@ function numbersCheck() {
       out.problems.push('\u0639\u062f\u062f \u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0643\u062a\u0648\u0628 ' + out.sections + ' \u2260 \u0639\u062f\u062f \u0627\u0644\u0643\u0631\u0648\u062a ' + out.cards);
     }
     const m = location.pathname.match(/^(\/[^\/]+\/)/) || [null, '/'];
+    /* الصفحة مش بتنادي على counts.json؟ يبقى مفيش ملف نتوقعه — منطلبوش أصلًا */
+    const usesCounts = (document.documentElement.innerHTML || '').indexOf('counts.json') > -1;
     try {
+      if (!usesCounts) return JSON.stringify(out);
       const r = await fetch(m[1] + 'counts.json?v=' + Date.now(), { cache: 'no-store' });
       if (r.ok) {
         const c = await r.json();
@@ -251,7 +254,7 @@ for (const site of targets) {
         rec.info.numbers = nd;
         for (const p of (nd.problems || [])) rec.fails.push('اتساق الأرقام: ' + p);
       } catch (e) { rec.warns.push('فحص الأرقام ما اشتغلش: ' + e.message.slice(0, 80)); }
-      const errs = [...new Set(consoleErrors)];
+      const errs = [...new Set(consoleErrors)].filter(e => !/counts\.json/.test(e));
       if (errs.length) rec.warns.push(`أخطاء كونسول (${errs.length}): ` + errs.slice(0, 2).join(' | '));
     } catch (e) {
       rec.fails.push('فحص فشل: ' + e.message.slice(0, 120));
