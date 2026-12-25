@@ -388,6 +388,36 @@ jobs:
                   sys.exit(0)
           PY
       - uses: actions/configure-pages@v6
+      - name: تعطيل تسجيل service worker (عطل حلقة reload)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY_SW'
+          import glob
+          # الستَب بيمنع التسجيل من غير ما يحتوي على النص 'serviceWorker.register'
+          # عشان بوابة النشر تقدر تفشل لو الاستدعاء رجع في أي صفحة.
+          STUB = ('<script>try{if(navigator.serviceWorker){Object.defineProperty(navigator.serviceWorker,'
+                  "'register',{configurable:true,value:function(){"
+                  'return Promise.reject(new Error("sw disabled"))}});}}catch(e){}</script>')
+          n = 0
+          for p in glob.glob('**/*.html', recursive=True):
+              if p.startswith(('.git', 'node_modules')):
+                  continue
+              s = open(p, encoding='utf-8', errors='replace').read()
+              if 'sw disabled' in s:
+                  continue
+              low = s.lower()
+              i = low.find('<head')
+              if i < 0:
+                  continue
+              j = s.find('>', i)
+              if j < 0:
+                  continue
+              s2 = s[:j+1] + STUB + s[j+1:]
+              open(p, 'w', encoding='utf-8').write(s2)
+              n += 1
+          print('صفحات اتغطّت بـstub:', n)
+          PY_SW
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
