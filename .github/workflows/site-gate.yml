@@ -1,0 +1,66 @@
+name: site-gate
+# بوابة المواقع: بتفتح كل المواقع الحية في sites.json وتفحصها.
+# جَنَّة عندها البوابة كمان جوه مسار النشر (pages.yml) — الملف ده بيغطي باقي المواقع
+# اللي مش عندها مسار نشر هنا، وبيدّي تقرير دوري عن الحالة الحية.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "اسم موقع واحد من sites.json (سيبه فاضي = كل المواقع)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: تجهيز كونفيج الفحص
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCFG'
+          import json, os
+          c = json.load(open('sites.json', encoding='utf-8'))
+          only = (os.environ.get('ONLY') or '').strip()
+          sites = c['sites']
+          if only:
+              sites = [s for s in sites if s.get('name') == only]
+              if not sites:
+                  raise SystemExit('مفيش موقع بالاسم ده في sites.json')
+          json.dump({'widths': c.get('widths', [360, 390, 1366]), 'sites': sites},
+                    open('/tmp/gate-sites.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          print('مواقع الفحص:', ', '.join(s['name'] for s in sites))
+          PYCFG
+        env:
+          ONLY: ${{ inputs.only }}
+      - name: تشغيل البوابة على المواقع الحية
+        id: gate
+        run: |
+          set -uo pipefail
+          node site-gate.mjs /tmp/gate-sites.json --out gate.json 2>&1 | tee gate.log
+          rc=${PIPESTATUS[0]}
+          {
+            echo "### نتيجة البوابة"
+            echo '```'
+            tail -n 40 gate.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - name: رفع التقرير
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-gate-report
+          path: |
+            gate.json
+            gate.log
+          if-no-files-found: warn
