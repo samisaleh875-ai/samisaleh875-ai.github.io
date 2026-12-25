@@ -145,7 +145,7 @@ jobs:
                   if rel.endswith('index.html'):
                       rel = rel[:-10]
                   url = NEW + '/' + urllib.parse.quote(rel, safe='/')
-                  s = s.replace('</head>', '<link rel="canonical" href="%s">\\n</head>' % url, 1)
+                  s = s.replace('</head>', '<link rel="canonical" href="%s">\n</head>' % url, 1)
               if s != original:
                   open(f, 'w', encoding='utf-8').write(s)
           PY
@@ -382,7 +382,7 @@ jobs:
                   if rel.endswith('index.html'):
                       rel = rel[:-10]
                   url = NEW + '/' + urllib.parse.quote(rel, safe='/')
-                  s = s.replace('</head>', '<link rel="canonical" href="%s">\\n</head>' % url, 1)
+                  s = s.replace('</head>', '<link rel="canonical" href="%s">\n</head>' % url, 1)
               if s != original:
                   open(f, 'w', encoding='utf-8').write(s)
           PY
