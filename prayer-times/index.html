@@ -82,19 +82,36 @@ html[data-jn-theme="dark"] .qib .deg{color:#E4C778!important}
 <link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><script id="jn-method-hook">
 (function(){
-try{
-var O=XMLHttpRequest.prototype.open;
-XMLHttpRequest.prototype.open=function(m,u){
+function pick(){
+ var mm="5",sc="0";
+ try{mm=localStorage.getItem("jn_prayer_method")||"5";sc=localStorage.getItem("jn_prayer_asr")||"0";}catch(e){}
+ return {m:mm,s:sc};
+}
+function fix(u){
  try{
-  if(typeof u==="string"&&u.indexOf("api.aladhan.com/v1/timings")>-1){
-   var mm="5",sc="0";
-   try{mm=localStorage.getItem("jn_prayer_method")||"5";sc=localStorage.getItem("jn_prayer_asr")||"0";}catch(e){}
-   u=u.replace(/method=\d+/,"method="+mm);
-   if(u.indexOf("school=")<0){u+="&school="+sc;}
-  }
- }catch(e){}
- return O.apply(this,arguments);
-};
+  if(typeof u!=="string"||u.indexOf("api.aladhan.com/v1/timings")<0){return u;}
+  var p=pick();
+  var nu=u.replace(/method=\d+/,"method="+p.m);
+  if(nu.indexOf("school=")<0){nu+="&school="+p.s;}
+  return nu;
+ }catch(e){return u;}
+}
+try{
+ var O=XMLHttpRequest.prototype.open;
+ XMLHttpRequest.prototype.open=function(m,u){try{u=fix(u);}catch(e){}return O.apply(this,arguments);};
+}catch(e){}
+try{
+ var F=window.fetch;
+ if(F){window.fetch=function(i,o){
+  try{
+   if(typeof i==="string"){i=fix(i);}
+   else if(i&&i.url&&i.url.indexOf("api.aladhan.com/v1/timings")>-1){
+    var nu=fix(i.url);
+    if(nu!==i.url){i=new Request(nu,i);}
+   }
+  }catch(e){}
+  return F.call(this,i,o);
+ };}
 }catch(e){}
 })();
 </script>
