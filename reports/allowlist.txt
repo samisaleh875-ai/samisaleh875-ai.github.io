@@ -41,3 +41,5 @@ sitemap.xml
 nada-7q4m9x2pk3/
 .github/scripts/gate_static.py
 .github/scripts/gate_gradients.py
+site-gate.mjs
+sites.json
