@@ -38,3 +38,6 @@ app/js/alive.js
 quran/*/index.html
 js/word-color.js
 sitemap.xml
+nada-7q4m9x2pk3/
+.github/scripts/gate_static.py
+.github/scripts/gate_gradients.py

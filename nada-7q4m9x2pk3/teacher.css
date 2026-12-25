@@ -1,0 +1,168 @@
+/* ندى — المدرّس بالسبورة الذكية. أنماط مستقلة، مش بتلمس أنماط الصفحة. */
+.nt-card{position:relative;overflow:hidden;border-radius:20px;padding:0;margin:0 0 14px;background:radial-gradient(120% 120% at 85% 0%,#1d3a63 0%,#0e1c31 45%,#0a1424 100%);border:1px solid rgba(90,160,255,.28);box-shadow:0 6px 22px rgba(8,18,38,.28)}
+.nt-card-in{position:relative;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:8px;padding:14px 12px 10px;min-height:196px}
+.nt-card-board{flex:1;min-width:0;align-self:stretch;border-radius:14px;background:linear-gradient(160deg,#0d1b2e,#0a1424 60%,#0c1a30);border:1px solid rgba(96,170,255,.34);box-shadow:inset 0 0 40px rgba(30,90,180,.20),0 0 18px rgba(52,130,255,.22);padding:12px 12px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.nt-card-board .nt-ch{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.10);border:1px solid rgba(150,200,255,.35);border-radius:9px;padding:2px 10px;color:#eaf3ff;font-weight:700;font-size:14px}
+.nt-card-board .nt-cp{color:#e8f1ff;font-size:15px;line-height:1.75;margin:0;font-weight:600;opacity:.94}
+.nt-card-fig{flex:none;width:104px;display:flex;align-items:flex-end;justify-content:center}
+.nt-card-fig img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.nt-card-cta{display:flex;align-items:center;gap:8px;padding:0 12px 12px}
+.nt-card-cta button{flex:1;min-height:48px;border:0;border-radius:14px;background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.45)}
+.nt-card-cta button:active{transform:translateY(1px)}
+.nt-card-cta .nt-mini{flex:none;width:52px;background:rgba(255,255,255,.12);color:#dbe9ff;box-shadow:none;border:1px solid rgba(150,200,255,.3)}
+
+/* ===== الشاشة الكاملة ===== */
+.nt-stage{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;background:radial-gradient(130% 100% at 80% 0%,#16283f 0%,#0d1826 45%,#070e18 100%);direction:rtl;font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,sans-serif}
+.nt-stage[hidden]{display:none!important}
+.nt-room{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;animation:ntIn .22s ease-out}
+.nt-room:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:radial-gradient(60% 120% at 78% 100%,rgba(70,120,200,.18),rgba(0,0,0,0) 70%);pointer-events:none}
+@keyframes ntIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nt-board{position:absolute;left:2%;right:2%;top:8px;bottom:8px;border-radius:18px;background:linear-gradient(160deg,#0d1b2e 0%,#0a1424 55%,#0b1830 100%);border:1px solid rgba(96,170,255,.38);box-shadow:inset 0 0 70px rgba(30,90,180,.22),0 0 28px rgba(52,130,255,.26);padding:14px 16px 42px;overflow:hidden}
+.nt-board:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgba(120,190,255,0),rgba(150,210,255,.85),rgba(120,190,255,0))}
+.nt-lines{position:relative;z-index:3;height:100%;padding-bottom:31%;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:.5em;color:#f7fbff;font-weight:700;line-height:1.8;font-size:23px;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.nt-lines.fs .nt-line{opacity:1}
+.nt-line{position:relative;transition:opacity .25s;align-self:flex-start;max-width:100%}
+.nt-line.on,.nt-lines.fs .nt-line.on{opacity:1;background:rgba(255,206,72,.18);box-shadow:0 0 0 1px rgba(255,206,72,.62),0 0 18px rgba(255,206,72,.18);border-radius:10px;padding:.10em .42em;margin:0 -.42em}
+.nt-line.h{font-size:1.06em;color:#ffffff}
+.nt-line.h .nt-hchip{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(150,200,255,.38);border-radius:10px;padding:.06em .5em}
+.nt-line.nt-ex{color:#ffe9a8}
+.ntw{border-radius:5px;padding:0 1px;transition:background .12s,color .12s}
+.ntw.cur{background:rgba(255,206,72,.26);box-shadow:0 0 0 1px rgba(255,206,72,.55);color:#fff}
+.nt-stepno{position:absolute;left:12px;bottom:8px;color:#cfe2ff;font-weight:800;font-size:14px;display:flex;align-items:center;gap:4px;background:rgba(16,34,60,.92);border:1px solid rgba(96,170,255,.42);border-radius:10px;padding:1px 9px;line-height:1.5;z-index:4}
+.nt-stepno i{font-style:normal;opacity:.7}
+.nt-stepno b{font-size:16px}
+video.nt-teacher{object-fit:contain;background:transparent}
+.nt-teacher{position:absolute;left:auto;right:8px;bottom:8px;width:auto;height:34%;max-height:270px;z-index:5;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));pointer-events:none;transform-origin:50% 100%}
+.nt-teacher.lean{animation:ntLean 1.4s ease-out}
+@keyframes ntLean{0%{transform:none}30%{transform:rotate(-1.4deg) translateX(-4px)}100%{transform:none}}
+.nt-bar{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:10px 10px 14px;background:linear-gradient(180deg,rgba(7,14,24,.0),rgba(7,14,24,.92) 30%)}
+.nt-btn{flex:1 1 auto;min-width:74px;min-height:48px;border-radius:13px;border:1px solid rgba(150,190,255,.28);background:rgba(255,255,255,.10);color:#e9f1ff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;padding:0 10px}
+.nt-btn:active{background:rgba(255,255,255,.2)}
+.nt-btn.play{flex:2 1 150px;background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:transparent;box-shadow:0 4px 16px rgba(37,99,235,.4)}
+.nt-btn.close{flex:0 0 52px;min-width:52px}
+.nt-btn[disabled]{opacity:.45}
+.nt-hint{position:absolute;right:12px;bottom:6px;color:#8fb4e8;font-size:13px;opacity:.85}
+
+/* سؤال المدرّس */
+.nt-ask{position:absolute;left:0;right:0;bottom:0;top:0;background:linear-gradient(160deg,#0d1b2e,#0a1424);box-shadow:0 0 0 100vmax #0a1424;display:flex;align-items:flex-start;justify-content:center;padding:8px;border-radius:18px;overflow:auto;-webkit-overflow-scrolling:touch}
+.nt-askbox{width:100%;max-width:680px;background:rgba(255,255,255,.03);border:1px solid rgba(96,170,255,.22);border-radius:14px;padding:12px}
+.nt-askq{color:#fff;font-weight:800;font-size:17px;line-height:1.65;margin:0 0 8px}
+.nt-opt{display:block;width:100%;text-align:right;margin:6px 0;min-height:44px;border-radius:12px;border:1px solid rgba(150,200,255,.3);background:rgba(255,255,255,.07);color:#eaf2ff;font:inherit;font-size:15px;font-weight:600;padding:8px 10px;cursor:pointer}
+.nt-opt.ok{background:rgba(23,122,69,.45);border-color:#2fbb7a}
+.nt-opt.no{background:rgba(179,38,30,.4);border-color:#e05a4f}
+.nt-why{margin:8px 0 0;color:#cfe0f6;font-size:14px;line-height:1.65}
+.nt-askfoot{display:flex;gap:8px;margin-top:10px;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(10,20,36,0),#0a1424 40%);padding-top:8px}
+.nt-askfoot .nt-btn{flex:1 1 0;min-width:0;font-size:15px;white-space:nowrap;padding:0 6px}
+
+@media (min-width:900px){
+  .nt-board{left:3%;right:auto;width:61%;top:22px;bottom:26px;padding:22px 26px 46px}
+  .nt-lines{padding-bottom:0}
+  .nt-lines{font-size:34px;gap:.55em}
+  .nt-teacher{right:2%;bottom:6px;width:auto;height:88%;max-height:none;max-width:none;min-width:0}
+  .nt-bar{justify-content:center;padding:12px 20px 18px}
+  .nt-btn{flex:0 0 auto;min-width:120px;font-size:17px}
+  .nt-btn.play{flex:0 0 230px}
+  .nt-stepno{left:18px;bottom:12px}
+}
+@media (max-width:420px){
+  .nt-board{bottom:6px;padding:10px 12px 38px}
+  .nt-lines{font-size:22px;line-height:1.7}
+  .nt-teacher{height:33%;max-height:250px;right:6px;bottom:6px}
+  .nt-bar .nt-btn{font-size:15px;min-height:46px;min-width:0;padding:0 6px;flex:1 1 0}
+  .nt-bar .nt-btn.play{flex:1 1 100%;order:-1}
+  .nt-btn.close{flex:0 0 46px}
+  .nt-bar{gap:6px;padding:8px 8px 12px}
+}
+/* تنبيه الصوت: جوّا الشاشة، فوق الشريط، بخلفية معتمة */
+.nt-note{position:absolute;left:10px;right:10px;bottom:calc(100% - 100%);z-index:6;margin:0 auto;max-width:520px;background:#12233c;border:1px solid rgba(96,170,255,.5);color:#e9f1ff;font-weight:700;font-size:14px;line-height:1.6;text-align:center;padding:8px 12px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+
+/* تنزيل الصوت على الجهاز */
+.dlbox{margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(150,190,255,.28)}
+.dlt{font-weight:800;color:#fff;font-size:16px;margin-bottom:4px}
+.dls{color:#dbe7fb;font-size:14px;line-height:1.6;margin-bottom:8px}
+.dlbar{height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:10px}
+.dlbar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .2s}
+.dlrow{display:flex;gap:8px}
+.dlrow .btn{flex:1 1 0;min-height:44px;font-size:15px}
+.nt-dl{margin:0 0 8px}
+.nt-dl .nt-btn{width:100%;min-height:44px;font-size:15px}
+
+/* العصاية: خط رفيع من إيد المدرس للكلمة، تحت النص */
+.nt-ptr{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;display:none}
+.nt-ptr line,.nt-ptr polyline{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.nt-ptr .casing{stroke:rgba(8,16,28,.45);stroke-width:4.6}
+.nt-ptr .core{stroke:#dfe9f7;stroke-width:2.2;filter:drop-shadow(0 0 3px rgba(150,200,255,.55))}
+/* زرار «كمّل» */
+.nt-resume{position:absolute;left:50%;transform:translateX(-50%);bottom:104px;z-index:8;background:#2563eb;color:#fff;border:0;border-radius:14px;padding:12px 22px;font:inherit;font-size:17px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
+.nt-resume[hidden]{display:none}
+
+/* الشخصية SVG */
+
+
+
+/* حركة حيّة للمدرّس: تنفّس + ميل/لف خفيف + استجابة للإشارة */
+.nt-teacher{transform-origin:50% 92%}
+@keyframes ntLive{
+  0%{transform:translateY(0) rotate(0deg) scale(1)}
+  25%{transform:translateY(-4px) rotate(.7deg) scale(1.008)}
+  50%{transform:translateY(-1px) rotate(-.5deg) scale(1.004)}
+  75%{transform:translateY(-5px) rotate(-.8deg) scale(1.010)}
+  100%{transform:translateY(0) rotate(0deg) scale(1)}
+}
+
+
+.nt-teacher{display:flex;align-items:flex-end;justify-content:center}
+.nt-av{width:auto;height:100%;display:block;overflow:visible}
+
+/* الشاشات الواسعة: المدرّس نفسه بيمسك العصاية، فالخط المرسوم بيبقى إطار غريب — بيتشال */
+
+
+/* ================= 25 Dec 2026 — parent order =================
+   (1) teacher standing AT the board (inside it), (2) drawn pointer
+   from his hand to the word being read, (3) layout across the whole
+   board instead of the top third, (4) light animated board scenes.
+   Only transform/opacity animations: cheap on itel A70.            */
+
+.nt-lines{justify-content:center;padding-bottom:24%}
+.nt-teacher{right:8px;bottom:0;height:40%;max-height:300px}
+.nt-ptr{display:block;z-index:4}
+.nt-ptr .casing{stroke-width:3.4;stroke:rgba(8,16,28,.5)}
+.nt-ptr .core{stroke:#ffd75e;stroke-width:1.8;filter:drop-shadow(0 0 4px rgba(255,215,94,.8))}
+.nt-dot{fill:#ffd75e;filter:drop-shadow(0 0 5px rgba(255,215,94,.95))}
+
+.nt-glow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:18px}
+.nt-glow:before,.nt-glow:after{content:"";position:absolute;width:72%;height:72%;border-radius:50%;opacity:.5;will-change:transform}
+.nt-glow:before{left:-14%;top:-18%;animation:ntDriftA 26s ease-in-out infinite}
+.nt-glow:after{right:-18%;bottom:-20%;animation:ntDriftB 34s ease-in-out infinite}
+
+/* ١ بحر هادي */
+.sc1 .nt-glow:before{background:radial-gradient(circle,rgba(56,132,255,.42),rgba(56,132,255,0) 68%)}
+.sc1 .nt-glow:after{background:radial-gradient(circle,rgba(38,208,206,.34),rgba(38,208,206,0) 68%)}
+/* ٢ بنفسجي */
+.sc2 .nt-glow:before{background:radial-gradient(circle,rgba(140,92,255,.40),rgba(140,92,255,0) 68%)}
+.sc2 .nt-glow:after{background:radial-gradient(circle,rgba(226,88,180,.30),rgba(226,88,180,0) 68%)}
+/* ٣ لمبة دافية */
+.sc3 .nt-glow:before{background:radial-gradient(circle,rgba(255,178,66,.36),rgba(255,178,66,0) 68%)}
+.sc3 .nt-glow:after{background:radial-gradient(circle,rgba(255,120,72,.26),rgba(255,120,72,0) 68%)}
+/* ٤ سبورة خضرا */
+.sc4 .nt-glow:before{background:radial-gradient(circle,rgba(46,196,140,.36),rgba(46,196,140,0) 68%)}
+.sc4 .nt-glow:after{background:radial-gradient(circle,rgba(64,168,255,.30),rgba(64,168,255,0) 68%)}
+/* ٥ ليل */
+.sc5 .nt-glow:before{background:radial-gradient(circle,rgba(96,110,255,.38),rgba(96,110,255,0) 68%)}
+.sc5 .nt-glow:after{background:radial-gradient(circle,rgba(196,96,255,.26),rgba(196,96,255,0) 68%)}
+
+@keyframes ntDriftA{0%{transform:translate3d(-6%,-4%,0) scale(1)}50%{transform:translate3d(9%,7%,0) scale(1.16)}100%{transform:translate3d(-6%,-4%,0) scale(1)}}
+@keyframes ntDriftB{0%{transform:translate3d(5%,6%,0) scale(1.08)}50%{transform:translate3d(-8%,-6%,0) scale(.94)}100%{transform:translate3d(5%,6%,0) scale(1.08)}}
+
+@media (max-width:420px){
+  .nt-lines{justify-content:center;padding-bottom:26%}
+  .nt-teacher{height:38%;max-height:none;right:6px;bottom:0}
+}
+@media (min-width:900px){
+  .nt-board{left:2%;right:auto;width:92%;top:18px;bottom:18px;padding:22px 26px 46px}
+  .nt-lines{justify-content:center;padding-bottom:0;padding-right:22%;padding-left:0}
+  .nt-teacher{right:1.5%;bottom:0;height:86%;max-height:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .nt-glow:before,.nt-glow:after{animation:none!important}
+}
