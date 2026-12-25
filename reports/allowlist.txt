@@ -43,3 +43,4 @@ nada-7q4m9x2pk3/
 .github/scripts/gate_gradients.py
 site-gate.mjs
 sites.json
+.github/workflows/site-gate.yml
