@@ -1,106 +1,100 @@
-/* Service Worker — بيتولّد آليًا. متعدّلوش بإيدك.
-   اسم الكاش = بصمة SHA-256 لمحتوى كل ملفات الموقع. */
-const CACHE = 'qapp2-2026122499468836';
-const ASSETS = [
+/* Service Worker — نسخة ٣ (٢٥ ديسمبر ٢٠٢٦)
+   الهدف: أول فتحة تبقى خفيفة (قوقعة التطبيق بس) والباقي يتكاش وقت الاستخدام،
+   والصفحة تفتح بدون إنترنت، ومفيش أي طلب عدّادات بيتكاش.
+
+   قبل كده كان بيعمل precache لـ٦٤ ملف منهم ٩ ميجا بيانات (تفسير وأحاديث وأسباب نزول)
+   مرة واحدة وذرّيًا: أي ملف يفشل = الخدمة كلها مابتركبش. ده اللي كان بيكلّف سامي
+   ميجابايتات على نت مدفوع، وبيخلي التطبيق يبان مكسور بدون إنترنت. */
+
+const CACHE = 'qapp3-20261225b';
+const OLD = /^qapp[23]-/;
+
+/* قوقعة التطبيق: كل اللي أول شاشة بتحتاجه فعلاً (~٦٥٠ كيلو) */
+const SHELL = [
   './',
-  './app.js',
-  './audio/adhan-4.mp3',
-  './contact.html',
+  './index.html',
+  './build.json',
+  './styles.css',
+  './janna-theme.css',
   './css/alive.css',
   './css/extra2.css',
   './css/radio.css',
-  './data/asbab.json',
-  './data/asma.json',
-  './data/azkar-index.js',
-  './data/duas.json',
-  './data/hadith-sunan.json',
-  './data/hadith.json',
-  './data/impactful.json',
-  './data/mawsu.json',
-  './data/meta.json',
-  './data/prophets.json',
-  './data/pickthall.json',
-  './data/quran.json',
-  './data/reciters.json',
-  './data/seerah.json',
-  './data/tafsir.json',
-  './favicon.ico',
-  './fonts/amiri-quran-ar.woff2',
-  './fonts/noto-naskh-400.woff2',
-  './fonts/scheherazade-new-ar.woff2',
+  './css/hdr-20261225.css',
+  './app.js',
+  './js/b1.js',
+  './js/b2.js',
+  './manifest.webmanifest',
   './fonts/tajawal-400.woff2',
   './fonts/tajawal-700.woff2',
-  './icons/apple-touch-icon-180.png',
+  './fonts/scheherazade-new-ar.woff2',
+  './icons/logo-64.png',
   './icons/icon-192.png',
-  './icons/icon-512-maskable.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './index.html',
-  './js/alive.js',
-  './js/badges.js',
-  './js/dl.js',
-  './js/extra.js',
-  './js/finder.js',
-  './js/hcal.js',
-  './js/hifz.js',
-  './js/i18n.js',
-  './js/imgcard.js',
-  './js/impactful.js',
-  './js/juzhizb.js',
-  './js/juzindex.js',
-  './js/kids.js',
-  './js/library.js',
-  './js/links.js',
-  './js/mem.js',
-  './js/mutash.js',
-  './js/player.js',
-  './js/prayer.js',
-  './js/pwa.js',
-  './js/qibla-live.js',
-  './js/quiz.js',
-  './js/recite.js',
-  './js/review.js',
-  './js/tasme.js',
-  './js/tasmeui.js',
-  './manifest.webmanifest',
-  './privacy.html',
-  './robots.txt',
-  './styles.css'
+  './favicon.ico'
 ];
 
-self.addEventListener('install', e => {
+/* مسارات ممنوع تتكاش نهائيًا (العدّادات) */
+const NO_CACHE = /(^|\/)(counters?|stats|visits?|hit)(\.|\/|$)/i;
+
+self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.allSettled(ASSETS.map(a => c.add(a))))
+      .then((c) => Promise.all(SHELL.map((u) =>
+        c.add(new Request(u, { cache: 'reload' })).catch(() => null)
+      )))
       .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(ks.map((k) => (OLD.test(k) && k !== CACHE) ? caches.delete(k) : null)))
+      .then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(resp => {
-      const copy = resp.clone();
-      caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {});
-      return resp;
-    }).catch(() => caches.match('./index.html')));
+function norm(u) { return u.origin + u.pathname; }
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  /* نطاقنا بس: أي طلب لمضيف تاني (زي عدّاد الزوار) بيمشي على حاله */
+  if (u.origin !== location.origin) return;
+  if (NO_CACHE.test(u.pathname)) return;
+  if (req.headers.get('range')) return; /* الصوت والتلاوات: سيبها للشبكة */
+
+  /* التنقّل: شبكة الأول (عشان أي تحديث يظهر فورًا) وبعدين آخر نسخة محفوظة */
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then((r) => {
+        if (r && r.ok) {
+          const copy = r.clone();
+          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+        }
+        return r;
+      }).catch(async () => {
+        const hit = await caches.match('./index.html', { ignoreSearch: true })
+          || await caches.match('./', { ignoreSearch: true })
+          || await caches.match(req, { ignoreSearch: true });
+        return hit || Response.error();
+      })
+    );
     return;
   }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {
-    const net = fetch(e.request).then(resp => {
-      if (resp && resp.ok) {
-        const copy = resp.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-      }
-      return resp;
-    }).catch(() => hit);
-    return hit || net;
-  }));
+
+  /* الأصول: من الكاش فورًا + تحديث في الخلفية (stale-while-revalidate) */
+  const key = norm(u);
+  e.respondWith(
+    caches.match(key, { ignoreSearch: true }).then((hit) => {
+      const net = fetch(req).then((r) => {
+        if (r && r.ok && r.type === 'basic') {
+          const copy = r.clone();
+          caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
+        }
+        return r;
+      }).catch(() => hit);
+      return hit || net;
+    })
+  );
 });
