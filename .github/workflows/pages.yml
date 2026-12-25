@@ -6,6 +6,8 @@ name: pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -595,7 +597,7 @@ jobs:
 
   deploy:
     needs: build
-    if: ${{ !cancelled() && !inputs.dry_run && needs.build.result == 'success' }}
+    if: ${{ github.event_name == 'push' && !inputs.dry_run && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
