@@ -1,5 +1,5 @@
 /* [25 Dec 2026] نسخة ملفات المحتوى: نفس نسخة data.js — عشان نسخة قديمة متخزّنة ما تتفعّلش بدل الجديدة */
-var SPLITV="1.54.112";
+var SPLITV="20261225a";
 const D=window.NADA_DATA,$=s=>document.getElementById(s);
 try{D.subjects=D.subjects.filter(function(s){return s.ready})}catch(e){}
 const DAY=86400000,IV=[1,3,7,30];

@@ -1,7 +1,7 @@
 /* ندى — عامل الخدمة (أوفلاين) — نسخة محلية غير منشورة
    اللي بيتخزّن: قشرة التطبيق + البيانات + ملفات الشغل، عشان التطبيق يفتح ويشتغل من غير نت.
    الصوت على نطاقات nada-audio* وليه معاملة خاصة (كاش أولاً ثم تحديث في الخلفية). */
-var SHELL = "nada-shell-v31";
+var SHELL = "nada-shell-v34";
 var AUDIO = "nada-audio-v3";
 var ABASE = /^nada-audio(-\d+)?\.pages\.dev$/;
 
@@ -90,7 +90,7 @@ self.addEventListener("fetch", function (e) {
   /* فتح صفحة (تنقّل): شبكة أولاً، ولو مفيش نت نفتح القشرة من الكاش */
   if (r.mode === "navigate") {
     e.respondWith(
-      fetch(r).then(function (res) {
+      fetch(r, { cache: "reload" }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(SHELL).then(function (c) { try { c.put(r, copy); } catch (x) { } });
