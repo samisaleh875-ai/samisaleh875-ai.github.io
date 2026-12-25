@@ -147,3 +147,6 @@ html:not([data-night="1"]) body .rsheet .rbody{background:var(--bg)!important}
   font:500 12.5px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,Arial;color:var(--muted,#8fa3ad);opacity:.85}
 .aCounts .aDot{opacity:.5}
 html[data-night="1"] .aCounts{color:#8fa3ad}
+
+/* سطر العدّادات: مخفي لحد ما تجيله أرقام حقيقية — ممنوع يبان بنقط أو صفر وهمي */
+.aCounts[hidden]{display:none!important}
