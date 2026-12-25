@@ -8,11 +8,34 @@ let S=Object.assign({q:{},days:[],daily:{},exams:{},rank:0,calc:null,plan:null},
 const save=function(){try{LS.setItem("nada_p",JSON.stringify(P));LS.setItem("nada_s",JSON.stringify(S))}catch(e){}};
 D.subjects.forEach(s=>s.units.forEach(u=>u.lessons.sort((a,b)=>(a.ord||99)-(b.ord||99))));
 const lessonsOf=s=>s.units.flatMap(u=>u.lessons);
-const allQ=s=>lessonsOf(s).flatMap(l=>(l.qs||[]).map((q,i)=>({q,key:l.id+"#"+i,l})));
+const allQ=s=>lessonsOf(s).flatMap(l=>{
+ if(l.qs&&l.qs.length) return l.qs.map((q,i)=>({q,key:l.id+"#"+i,l}));
+ var n=(l.nq||0),o=[];for(var i=0;i<n;i++)o.push({q:null,key:l.id+"#"+i,l});return o});
 const nqs=l=>(l&&l.qs)?l.qs.length:((l&&l.nq)||0);
 const allN=s=>lessonsOf(s).reduce((a,l)=>a+nqs(l),0);
 var SUBOF=null;
 function subOfLesson(id){if(!SUBOF){SUBOF={};D.subjects.forEach(function(s){(s.units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){SUBOF[l.id]=s.id})})})}return SUBOF[id]||null}
+var UNITOF=null;
+function unitOfLesson(id){if(!UNITOF){UNITOF={};D.subjects.forEach(function(s){(s.units||[]).forEach(function(u){(u.lessons||[]).forEach(function(l){UNITOF[l.id]=u.id})})})}return UNITOF[id]||null}
+/* [25 Dec 2026] تحميل وحدة واحدة بس (الباب/الوحدة) بدل ملف المادة كله */
+function mergeUnit(sid,uid){
+ var C=window.NADA_UNITS&&window.NADA_UNITS[sid+"/"+uid];if(!C)return false;
+ var s=D.subjects.find(function(x){return x.id===sid});if(!s)return false;
+ var U=(s.units||[]).find(function(u){return u.id===uid});if(!U)return false;
+ (U.lessons||[]).forEach(function(l){
+  var src=null;(C.units||[]).forEach(function(cu){if(cu.id!==uid)return;(cu.lessons||[]).forEach(function(cl){if(cl.id===l.id)src=cl})});
+  if(src){if(src.qs)l.qs=src.qs;if(src.body)l.body=src.body;if(src.bdv)l.bdv=src.bdv}});
+ return true}
+function ensureUnit(sid,uid,cb){
+ var s=D.subjects.find(function(x){return x.id===sid});
+ if(!s||!s.ready||!uid||s._loaded){cb();return}
+ if(window.NADA_UNITS&&window.NADA_UNITS[sid+"/"+uid]){mergeUnit(sid,uid);cb();return}
+ var sc=document.createElement("script");
+ sc.src="split/u/"+sid+"-"+uid+".js";
+ sc.onload=function(){if(!mergeUnit(sid,uid)){ensureSub(sid,cb);return}cb()};
+ sc.onerror=function(){ensureSub(sid,cb)};
+ document.head.appendChild(sc);
+}
 function isLoaded(sid){var s=D.subjects.find(function(x){return x.id===sid});return !s||!s.ready||s._loaded===true}
 function mergeSub(sid){var C=window.NADA_CONTENT&&window.NADA_CONTENT[sid];if(!C)return false;
  var s=D.subjects.find(function(x){return x.id===sid});if(!s)return false;
@@ -21,6 +44,28 @@ function mergeSub(sid){var C=window.NADA_CONTENT&&window.NADA_CONTENT[sid];if(!C
   if(src){if(src.qs)l.qs=src.qs;if(src.body)l.body=src.body;if(src.bdv)l.bdv=src.bdv}})});
  s._loaded=true;return true}
 function offlineMsg(s){set(s.name||"ندى",'<div class="note" style="text-align:center;padding:24px 12px;line-height:2">هَذِهِ المَادَّةُ غَيْرُ مُتَاحَةٍ دُونَ اتِّصَالٍ بِالإِنْتَرْنِت.<br>اتَّصِلْ بِالإِنْتَرْنِت مَرَّةً وَاحِدَةً لِتُحَمَّلَ، وَبَعْدَهَا تَعْمَلُ بِلَا اتِّصَال.<br><button class="btn" style="margin-top:16px" onclick="location.reload()">إِعَادَةُ المُحَاوَلَة</button></div>')}
+function applySkel(s,C){
+ var byId={};(C.units||[]).forEach(function(u){byId[u.id]=u});
+ (s.units||[]).forEach(function(u){
+  var f=byId[u.id];if(!f)return;
+  if(f.name)u.name=f.name;if(f.term)u.term=f.term;
+  var lm={};(f.lessons||[]).forEach(function(l){lm[l.id]=l});
+  (u.lessons||[]).forEach(function(l){var full=lm[l.id];if(!full)return;for(var k in full){if(k==='id'||k==='nq'||k==='ord'||k==='term')continue;l[k]=full[k]}});
+ });
+ s._skel=true;
+}
+/* [25 Dec 2026] بيانات الدروس الكاملة (العنوان/الهدف/المصدر) بتتحمّل مع صفحة المادة أو الدرس، مش مع فتح التطبيق */
+function ensureSkel(sid,cb){
+ var s=D.subjects.find(function(x){return x.id===sid});
+ if(!s||!s.ready||s._skel){cb();return}
+ var C=window.NADA_SKEL&&window.NADA_SKEL[sid];
+ if(C){applySkel(s,C);cb();return}
+ var sc=document.createElement("script");
+ sc.src="split/skel-"+sid+".js";
+ sc.onload=function(){var C2=window.NADA_SKEL&&window.NADA_SKEL[sid];if(C2)applySkel(s,C2);cb()};
+ sc.onerror=function(){cb()};
+ document.head.appendChild(sc);
+}
 function ensureSub(sid,cb){
  var s=D.subjects.find(function(x){return x.id===sid});
  if(!s||!s.ready||s._loaded){cb();return}
@@ -302,6 +347,17 @@ function lkFind(q){
  if(c)c.textContent=n?(ar(tot)+(en?" lessons found":" دَرْسًا فِيهْ نَتِيجَة")):"";
 }
 function linksRoute(){
+ /* [25 Dec 2026] links.js (١٤٤ كيلوبايت) بيتحمّل عند فتح القسم بس، مش مع كل فتحة للتطبيق */
+ if(!window.NADA_LINKS&&!window._lkLoading){
+  window._lkLoading=1;
+  var sc=document.createElement("script");
+  sc.src="links.js?v=1.54.112";
+  sc.onload=function(){window._lkLoading=0;LK=(window.NADA_LINKS&&window.NADA_LINKS.subjects)||[];linksRoute()};
+  sc.onerror=function(){window._lkLoading=0;set(document.getElementById("ttl").textContent,"<div class=\"note\">تَعَذَّرَ تَحْمِيلُ رَوَابِطِ المَنْهَجِ.</div>")};
+  document.head.appendChild(sc);
+  set("روابط المنهج",'<div class="note" style="text-align:center;padding:24px 12px">… جَارٍ تَحْمِيلُ رَوَابِطِ المَنْهَجِ …</div>');
+  return;
+ }
  var en=isEN(),st=lkStats();
  var h='<div class="hero"><div class="kick">'+(en?"VERIFIED VIDEOS, MATCHED LESSON BY LESSON":"فِيدْيُوهَاتٌ مُرَاجَعَةٌ، دَرْسٌ بِدَرْسٍ")+'</div><h1>'+(en?"CURRICULUM LINKS":"رَوَابِطُ المَنْهَجِ")+'</h1><div class="pills"><span class="pill">'+ar(st.links)+(en?" links":" رَابِطًا")+'</span><span class="pill">'+ar(st.lessons)+(en?" lessons":" دَرْسًا")+'</span><span class="pill">'+ar(st.subjects)+(en?" subjects":" مَوَادّ")+'</span></div></div>';
  var opts='';
@@ -339,11 +395,15 @@ function route(){
  var parts=location.hash.slice(1).split("/");var r0=parts[0],a0=parts[1];
  if(r0==="d"||r0==="w"||r0==="k"||r0==="x"){ensureAll(function(){route2()});return}
  var sid=(r0==="s"||r0==="u"||r0==="e"||r0==="paper")?a0:((r0==="l"||r0==="q")?subOfLesson(a0):null);
- if(sid&&!isLoaded(sid)){ensureSub(sid,function(){route2()});return}
+ if((r0==="l"||r0==="q")&&sid&&!isLoaded(sid)){
+  ensureSkel(sid,function(){ensureUnit(sid,unitOfLesson(a0),function(){route2()})});return}
+ if(sid&&!isLoaded(sid)){
+  if(r0==="s"||r0==="u"||r0==="paper"||r0==="e"){ensureSkel(sid,function(){route2()});return}
+  ensureSub(sid,function(){route2()});return}
  route2();
 }
 function route2(){if(timer){clearInterval(timer);timer=null}
- try{if(!window._bgStarted){window._bgStarted=1;setTimeout(bgPrefetch,1500)}}catch(e){}
+ try{/* [25 Dec 2026] أمر الأب: كل مادة تحمّل بياناتها لوحدها عند الفتح — مفيش تحميل مسبق لكل المواد */}catch(e){}
  const [r,a]=location.hash.slice(1).split("/");
  try{document.body.setAttribute("data-route",(r===""||r==="subjects")?"home":r)}catch(e){}
  ({s:subj,u:(x)=>unit(x,location.hash.slice(1).split("/")[2]||""),l:lesson,q:()=>startLesson(a),p:prog,w:ink,x:exam,d:daily,e:examStart,t:plan,k:sixty,f:stories,c:calc,g:glossary,m:manhaj,paper:paper,subjects:subjectsRoute,v:linksRoute}[r]||home)(a)}
@@ -468,7 +528,7 @@ function aroot(id){
 }
 function au(p){var i=p.indexOf("/");var id=i<0?p:p.slice(0,i);return aroot(id)+"/audio/"+p}
 function afetch(p,o){return Promise.resolve({ok:false,status:0,json:function(){return Promise.resolve(null)}})}
-function bdSW(){try{if(!navigator.serviceWorker)return;void 0}catch(e){}}
+function bdSW(){try{if(!navigator.serviceWorker)return;navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})}catch(e){}}
 function bdReady(){var st=$("bdst");if(!st||BSPEAK)return;
  st.textContent=isEN()?("Ready — "+(BMAP?(BMAP.length+" sentences"):(BMAN?BMAN.count+" sentences":"..."))):("جاهِز — "+(BMAP?bdN(BMAP.length)+" جُملَة مَسموعَة":(BMAN?BMAN.count+" جُملَة":"...")))}
 function bdBidi(t){t=String(t).replace(/\s*([=\u00f7\u00d7\/])\s*/g,'\u00A0$1\u00A0');return String(t).split(/(<[^>]*>)/).map(function(s){if(/^</.test(s))return s;return s.replace(/(\([A-Za-z0-9][^()\u0621-\u064A]{0,40}\)|[A-Za-z0-9][A-Za-z0-9 .,:;!?'\"\/&%+=\u00d7\u00f7\-]{0,60}[A-Za-z0-9)]?)/g,function(m){return '\u200E<span dir="ltr"'+((m.length<=24&&/[=\u00f7\u00d7\/\u221a\u03bb%]/.test(m))?' class="ltrn"':'')+'>'+m+'</span>\u200E'});}).join('')}
@@ -678,11 +738,23 @@ function unitCard(s,u,i){var n=u.lessons.length,tq=u.lessons.reduce((a,l)=>a+nqs
  return `<details class="ucard"${op}><summary><div class="utop"><span class="unum">${ar(i+1)}</span><span class="uname">${u.name}<div class="umeta"><span>${dr(n)}</span><span>${qc(tq)}</span><span><span dir="ltr">${ar(dn)}/${ar(n)}</span><span class="gsp">&#160;</span>مُكْتَمِل</span></div></span><span class="uchev">${ic("arrowL")}</span></div><div class="uprog"><div class="bar"><i style="width:${pc}%"></i></div><b>${pz(pc)}٪</b></div></summary><div class="uless"><div class="lgrid">${u.lessons.map((l,k)=>lessonRow(l,k)).join("")}</div><a class="btn g" style="margin-top:12px" href="#u/${s.id}/${u.id}">${ic("books")} صَفْحَةُ البَاب</a></div></details>`}
 function lessonRow(l,i){var st=lstat(l),p=P[l.id]||{},n=nqs(l);
  return `<button class="card" onclick="location.hash='l/${l.id}'"><span class="ic num">${ar(i+1)}</span><span class="tx">${isoT(l.title)}<div class="sub" style="margin-top:7px"><span class="st ${st.k}">${st.t}</span> · ${qc(n)}${p.best!=null?` · أَفْضَلُ نَتِيجَةٍ <span dir="ltr">${ar(p.best)}/${ar(n)}</span>`:""}</div></span></button>`}
+
+/* ===== الترمين (٢٥ ديسمبر) — المادة اللي ليها term بتتعرض بالترم، والافتراضي الترم التاني ===== */
+var _termSel={};
+function subjTerms(s){var t={};(s.units||[]).forEach(function(u){if(u.term)t[String(u.term)]=1});return Object.keys(t).sort()}
+function curTerm(s){var ts=subjTerms(s);if(!ts.length)return null;var sel=_termSel[s.id];if(sel&&ts.indexOf(String(sel))>=0)return String(sel);return ts.indexOf("2")>=0?"2":ts[ts.length-1]}
+function shownUnits(s){var t=curTerm(s);if(!t)return s.units;return s.units.filter(function(u){return !u.term||String(u.term)===t})}
+function termBar(s){var ts=subjTerms(s);if(!ts.length)return "";var sel=curTerm(s);
+ var nm={"1":"التَّرْمُ الأَوَّلُ (مُرَاجَعَة)","2":"التَّرْمُ الثَّانِى"};
+ return '<div class="termbar">'+ts.map(function(t){
+  return '<button class="tbtn'+(t===sel?' on':'')+'" onclick="setTerm(\''+s.id+'\',\''+t+'\')">'+(isEN()?("Term "+t):(nm[t]||t))+'</button>'
+ }).join("")+'</div>'}
+function setTerm(sid,t){_termSel[sid]=String(t);route2()}
 function subj(id){_openUnit=(function(){try{var u=nextUp();return u&&u.l?u.l.id:null}catch(e){return null}})();const s=D.subjects.find(x=>x.id==id);if(!s){location.hash="";return home()}if(!s.ready)return set(s.name,'<div class="note">هَذِهِ المَادَّةُ قَيْدُ الإِعْدَادِ.</div>');
  const dn=lessonsOf(s).filter(l=>P[l.id]&&P[l.id].done).length;
  set(s.name,`<div class="hero" style="padding:16px 18px"><div class="kick">المَادَّةُ</div><h1 style="margin:4px 0 10px">${s.name}</h1>${s.book?`<div style="margin:-2px 0 10px;font-size:15px;color:#e9e1ff">${isEN()?s.book.en:s.book.ar}</div>`:""}<div class="pills"><span class="pill">${ar(s.units.length)} ${uword(s)}</span><span class="pill">${dr(lessonsOf(s).length)}</span><span class="pill">${qc(allQ(s).length)}</span><span class="pill">إِتْقَان <b dir="ltr">${pz(pct(s))}٪</b></div><div class="bar"><i style="width:${pct(s)}%"></i></div></div>`
  +`<h2 class="sect">${uword(s)} المَادَّة<span class="sub" style="font-weight:400"> · <span dir="ltr">${ar(dn)}/${ar(lessonsOf(s).length)}</span><span class="gsp">&#160;</span>مُكْتَمِل</span></h2>`
- +'<div class="ustack">'+s.units.map((u,i)=>unitCard(s,u,i)).join("")+'</div>')
+ +termBar(s)+'<div class="ustack">'+shownUnits(s).map((u,i)=>unitCard(s,u,i)).join("")+'</div>')
 }
 function unit(sid,uid){const r=findU(sid,uid);if(!r){location.hash='s/'+sid;return}
  const s=r.s,u=r.u,pc=upct(u),dn=u.lessons.filter(l=>P[l.id]&&P[l.id].done).length,tq=u.lessons.reduce((a,l)=>a+nqs(l),0);
@@ -1046,7 +1118,7 @@ function paperCards(){return `<h2 class="sect">وَرَقَةُ الِامْتِ
 function paperLink(s){return `<a class="btn g" style="margin-top:12px" href="#paper/${s.id}">وَرَقَةُ الِامْتِحَانِ</a>`}
 function paper(sid){const s=D.subjects.find(function(x){return x.id==sid&&x.ready})||D.subjects.find(function(x){return x.ready});
  if(!s)return set("وَرَقَةُ الِامْتِحَانِ","<p>لَا تُوجَدُ مَادَّةٌ جَاهِزَةٌ بَعْدُ.</p>");
- const mcq=allQ(s).sort(function(){return Math.random()-.5}).slice(0,PAPER.mcq);
+ const mcq=allQ(s).filter(function(x){return !!x.q}).sort(function(){return Math.random()-.5}).slice(0,PAPER.mcq);
  const wr=paperLessons(s).sort(function(){return Math.random()-.5}).slice(0,PAPER.wr).map(function(l){
   const a=WORD[l.id].slice().sort(function(){return Math.random()-.5});return {lid:l.id,title:l.title,q:a[0]}});
  begin("paper","وَرَقَةُ الِامْتِحَانِ",mcq,mcq.length*60+wr.length*6*60);
