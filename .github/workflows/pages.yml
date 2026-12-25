@@ -454,6 +454,8 @@ jobs:
           BID="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
           printf '{"build":"%s","at":"%s"}\n' "$BID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/build.json
           cp fresh-check.js _site/fresh-check.js
+          # /app/ و أي قسم تحته: نسخة build.json في نفس المجلد عشان المسار النسبي يشتغل
+          for d in $(find _site -mindepth 1 -maxdepth 2 -type d | grep -v '/\.' ); do [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json"; done
           python3 - "$BID" <<'PYEOF'
           import glob, re, sys
           bid = sys.argv[1]
