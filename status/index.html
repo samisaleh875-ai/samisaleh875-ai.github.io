@@ -183,19 +183,13 @@ h1{font-size:clamp(20px,5vw,28px);line-height:1.25;margin:0;font-weight:600;lett
 
   // key = مفتاح العدّاد. key = null: موقع مقصود ألّا يُعدّ (الشطرنج).
   var SITES = [
-    {key:"quran",     name:"جنة القرءان",       path:"/"},
-    {key:"app",       name:"القرآن والقبلة",     path:"/app/"},
-    {key:"miraj",     name:"مِعراج",             path:"/miraj/"},
-    {key:"shuyukh",   name:"موسوعة الشيوخ",      path:"/shuyukh/"},
-    {key:null,        name:"موسوعة الشطرنج",     path:"/shatranj/", note:"لا يُحتسب"},
-    {key:"rawafed",   name:"روافد",              path:"/rawafed/"},
-    {key:"bawsala",   name:"بوصلة",              path:"/rawafed/bawsala/"},
-    {key:"sanad",     name:"متجر سند",           path:"/sanad/"},
-    {key:"mashro3ak", name:"مشروعك",             path:"/mashro3ak/"},
-    {key:"withaq",    name:"وِثاق",              path:"/withaq/"},
-    {key:"rawabti",   name:"روابطي",             path:"/rawabti/"},
-    {key:"eshtaghal", name:"اشتغل من البيت",     path:"/eshtaghal-min-elbait/"},
-    {key:"sami-apps", name:"تطبيقاتي",           path:"/sami-apps/"}
+    {name:"جنة القرءان",       path:"/",              keys:["quran"]},
+    {name:"القرآن والقبلة",     path:"/app/",           keys:["app"]},
+    {name:"مِعراج",             path:"/miraj/",         keys:["miraj","withaq"]},
+    {name:"موسوعة الشيوخ",      path:"/shuyukh/",       keys:["shuyukh"]},
+    {name:"موسوعة الشطرنج",     path:"/shatranj/",      keys:null, note:"لا يُحتسب"},
+    {name:"روافد",              path:"/rawafed/",       keys:["rawafed","bawsala","sanad","mashro3ak","eshtaghal"]},
+    {name:"تطبيقاتي",           path:"/sami-apps/",     keys:["sami-apps"]}
   ];
 
   var BASE = "https://samisaleh875-ai.github.io";
@@ -272,23 +266,31 @@ h1{font-size:clamp(20px,5vw,28px);line-height:1.25;margin:0;font-weight:600;lett
   }
 
   function measure(site){
-    var url = API + encodeURIComponent(site.key) + "&t=" + Date.now();
-    var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
-    var opts = {cache:"no-store", mode:"cors", credentials:"omit"};
-    if(ctrl) opts.signal = ctrl.signal;
-    return fetch(url, opts).then(function(r){
-      if(!r.ok) throw new Error("http");
-      return r.json();
-    }).then(function(d){
-      if(!d || d.ok === false) throw new Error("bad");
-      var visits = (typeof d.total === "number") ? d.total : (typeof d.visits === "number" ? d.visits : null);
-      var dl = (typeof d.downloads === "number") ? d.downloads : (typeof d.dlTotal === "number" ? d.dlTotal : null);
-      var today = (typeof d.today === "number") ? d.today : null;
-      return {visits:visits, dl:dl, today:today};
-    }).catch(function(){ return null; }).then(function(res){
-      clearTimeout(timer);
-      return res;
+    var keys = site.keys || (site.key ? [site.key] : []);
+    function one(k){
+      var url = API + encodeURIComponent(k) + "&t=" + Date.now();
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+      var opts = {cache:"no-store", mode:"cors", credentials:"omit"};
+      if(ctrl) opts.signal = ctrl.signal;
+      return fetch(url, opts).then(function(r){
+        if(!r.ok) throw new Error("http");
+        return r.json();
+      }).then(function(d){
+        if(!d || d.ok === false) throw new Error("bad");
+        var visits = (typeof d.total === "number") ? d.total : (typeof d.visits === "number" ? d.visits : null);
+        var dl = (typeof d.downloads === "number") ? d.downloads : (typeof d.dlTotal === "number" ? d.dlTotal : null);
+        var today = (typeof d.today === "number") ? d.today : null;
+        clearTimeout(timer);
+        return {visits:visits, dl:dl, today:today};
+      }).catch(function(){ clearTimeout(timer); return null; });
+    }
+    return Promise.all(keys.map(one)).then(function(parts){
+      if(!parts.length) return null;
+      for(var i=0;i<parts.length;i++){ if(!parts[i] || parts[i].visits === null) return null; }
+      var v=0,d=0,t=0,tok=true;
+      parts.forEach(function(p){ v += p.visits; d += (p.dl||0); if(typeof p.today==="number") t += p.today; else tok=false; });
+      return {visits:v, dl:d, today:(tok?t:null), parts:keys.length};
     });
   }
 
@@ -303,7 +305,7 @@ h1{font-size:clamp(20px,5vw,28px);line-height:1.25;margin:0;font-weight:600;lett
     $("err").classList.remove("on");
 
     var jobs = rows.map(function(r){
-      if(!r.site.key){
+      if(!r.site.keys && !r.site.key){
         r.vis.querySelector(".v").textContent = "—";
         r.dl.querySelector(".v").textContent = "—";
         return Promise.resolve({ok:false, skip:true});
@@ -358,3 +360,4 @@ h1{font-size:clamp(20px,5vw,28px);line-height:1.25;margin:0;font-weight:600;lett
 </script>
 </body>
 </html>
+
