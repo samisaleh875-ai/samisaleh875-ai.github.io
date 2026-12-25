@@ -43,7 +43,11 @@
 
   function srcInfo(src) {
     var m = /everyayah\.com\/data\/([^\/]+)\/(\d{3})(\d{3})\.mp3/.exec(src || '');
-    if (!m) return null;
+    if (!m) {
+      var q = /api\.mp3quran\.net\/v4\/recitations\/([^\/]+)\/r1\/surahs\/(\d+)\/clip\?ayah=(\d+)/.exec(src || '');
+      if (!q) return null;
+      return { rec: 'mp3quran:' + q[1], s: parseInt(q[2], 10), n: parseInt(q[3], 10), remote: true };
+    }
     return { rec: m[1], s: parseInt(m[2], 10), n: parseInt(m[3], 10) };
   }
 
@@ -54,6 +58,7 @@
   /* لفّ كلمات الآية في spans. بيرجّع مصفوفة الكلمات (بدون علامات الوقف). */
   function wrap(el) {
     if (!el) return null;
+    if (el.__jw && el.__jwText !== el.textContent) { el.__jw = null; el.__jwText = null; }
     if (el.__jw) return el.__jw;
     var node = el.firstChild;
     if (!node || node.nodeType !== 3) return null;
@@ -73,10 +78,36 @@
     }
     el.replaceChild(frag, node);
     el.__jw = words;
+    el.__jwText = el.textContent;
     return words;
   }
 
   function load(rec, s, cb) {
+    if (rec.indexOf('mp3quran:') === 0) {
+      var qk = 'q/' + rec + '/' + s;
+      if (qk in cache) { cb(cache[qk]); return; }
+      fetch('https://api.mp3quran.net/v4/recitations/' + rec.slice(9) + '/r1/surahs/' + s + '/word-timings', { credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var out = { a: {} };
+          if (j && j.data && j.data.words && j.data.words.length) {
+            var byA = {};
+            j.data.words.forEach(function (w) {
+              var n = w[0];
+              if (!byA[n]) byA[n] = [];
+              byA[n].push([w[1], w[2]]);
+            });
+            Object.keys(byA).forEach(function (n) {
+              var list = byA[n].sort(function (x, y) { return x[0] - y[0]; });
+              out.a[n] = list.map(function (x, i) { return [i, x[1]]; });
+            });
+          }
+          cache[qk] = out;
+          cb(out);
+        })
+        .catch(function () { cache[qk] = null; cb(null); });
+      return;
+    }
     var key = rec + '/' + s;
     if (key in cache) { cb(cache[key]); return; }
     if (failed[rec]) { cb(null); return; }
@@ -118,7 +149,7 @@
 
   function start(info) {
     injectStyle();
-    var el = ayahEl(info.n);
+    var el = info.remote ? (document.getElementById('atext') || ayahEl(info.n)) : ayahEl(info.n);
     var spans = wrap(el);
     cur = { rec: info.rec, s: info.s, n: info.n, events: null, spans: spans, idx: -1 };
     if (!spans) return;
