@@ -135,8 +135,15 @@
     E.bPlay = bPlay; E.bNext = bNext; E.bPrev = bPrev; E.bBig = bBig; E.bSml = bSml; E.bEr = bEr; E.bX = bX;
 
     bPlay.addEventListener("click", toggle);
-    bNext.addEventListener("click", function () { stop(); go(st.i + 1); });
-    bPrev.addEventListener("click", function () { stop(); go(st.i - 1); });
+    /* [25 Dec 2026] في وضع الملف الواحد: التنقّل بيحرّك الصوت وي كمّل شغل لو كان شغّال */
+    bNext.addEventListener("click", function () {
+      if (st.playing && st.audioMode === "single") { go(st.i + 1); stepAndPlay(); return; }
+      stop(); go(st.i + 1);
+    });
+    bPrev.addEventListener("click", function () {
+      if (st.playing && st.audioMode === "single") { go(st.i - 1); stepAndPlay(); return; }
+      stop(); go(st.i - 1);
+    });
     bBig.addEventListener("click", function () { zoom(+4); });
     bSml.addEventListener("click", function () { zoom(-4); });
     bEr.addEventListener("click", function () { stop(); erase(); });
@@ -172,31 +179,99 @@
     if (!b) return "";
     return b.replace(/\/+$/, "") + "/";
   }
+  /* [25 Dec 2026] نجرب الأول على نفس الاستضافة (ملف الدرس الواحد)، وبعدها هوست الصوت القديم */
+  function baseList() {
+    var b = abase();
+    return b ? ["", b] : [""];
+  }
 
   function probeAudio(id, cb) {
-    var done = false;
+    /* [25 Dec 2026] الترتيب: ملف الدرس الواحد على نفس الاستضافة → مقاطع محلية → هوست الصوت القديم.
+       مهلة ١٢ ثانية للمحاولة، و«الصوت غير متاح» بس لما كل المسارات ترجّع ٤٠٤ فعلًا. */
+    var done = false, last = "net", i = 0;
     function fin(r) { if (done) return; done = true; cb(r); }
-    var t = setTimeout(function () { fin({ mode: "none" }); }, 2500);
-    try {
-      fetch(abase() + "audio/" + id + "/index.json", { cache: "no-cache" }).then(function(r){ if(!r.ok) return fetch(abase() + "/audio/" + id + "/index.json",{cache:"no-cache"}); return r; }).then(function (r) {
-        if (!r.ok) throw 0;
+    var bases = baseList();
+    var plans = [];
+    for (var bi = 0; bi < bases.length; bi++) {
+      plans.push({ base: bases[bi], kind: "single" });   /* ملف واحد أسرع وأولى */
+      plans.push({ base: bases[bi], kind: "files" });
+    }
+    function step() {
+      if (i >= plans.length) { fin({ mode: "none", reason: last }); return; }
+      var p = plans[i++];
+      var url = p.kind === "single" ? (p.base + "audio/" + id + ".mp3") : (p.base + "audio/" + id + "/index.json");
+      var ctl = null, to = null;
+      try { if (typeof AbortController !== "undefined") ctl = new AbortController(); } catch (e) { ctl = null; }
+      to = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) { } }, 12000);
+      var opts = { cache: "no-cache" };
+      if (ctl) opts.signal = ctl.signal;
+      if (p.kind === "single") opts.method = "HEAD";
+      fetch(url, opts).then(function (r) {
+        clearTimeout(to);
+        if (r.status === 404) { last = "404"; step(); return; }
+        if (!r.ok) { last = "net"; step(); return; }
         var ct = (r.headers && r.headers.get ? (r.headers.get("content-type") || "") : "");
-        if (ct && ct.indexOf("json") < 0) throw 0;   /* استضافة بترجّع صفحة HTML لأي مسار: مفيش صوت */
-        return r.json();
-      }).then(function (j) {
-        clearTimeout(t);
-        if (j && j.files && j.files.length) fin({ mode: "files", files: j.files });
-        else fin({ mode: "none" });
-      }).catch(function () {
-        try {
-          fetch(abase() + "audio/" + id + ".mp3", { method: "HEAD", cache: "no-cache" }).then(function (r) {
-            var ct = (r && r.headers && r.headers.get ? (r.headers.get("content-type") || "") : "");
-            var okAudio = r && r.ok && /audio|mpeg|octet-stream/i.test(ct);
-            clearTimeout(t); fin(okAudio ? { mode: "single" } : { mode: "none" });
-          }).catch(function () { clearTimeout(t); fin({ mode: "none" }); });
-        } catch (e) { clearTimeout(t); fin({ mode: "none" }); }
-      });
-    } catch (e) { clearTimeout(t); fin({ mode: "none" }); }
+        if (p.kind === "single") {
+          if (/audio|mpeg|octet-stream/i.test(ct)) fin({ mode: "single", base: p.base }); else { last = "404"; step(); }
+          return;
+        }
+        if (ct && ct.indexOf("json") < 0) { last = "404"; step(); return; }
+        return r.json().then(function (j) {
+          if (j && j.files && j.files.length) fin({ mode: "files", files: j.files, base: p.base });
+          else { last = "404"; step(); }
+        });
+      }).catch(function () { clearTimeout(to); last = "net"; step(); });
+    }
+    step();
+  }
+  /* ===== درس بصوت واحد متصل: الخطوات بتتقدّم بنسبة طول كل خطوة من النص ===== */
+  function wholeMarks() {
+    var n = st.steps.length, lens = [], tot = 0, i;
+    for (i = 0; i < n; i++) { var len = plain(st.steps[i].html || "").length || 1; lens.push(len); tot += len; }
+    var acc = 0, out = [];
+    for (i = 0; i < n; i++) { var a0 = acc / tot; acc += lens[i]; out.push([a0, acc / tot]); }
+    return out;
+  }
+  function playWhole(onWord, onEnd) {
+    var a = audioEl();
+    /* [25 Dec 2026] بنشغّل من نفس المكان اللي الفحص لاقى الملف فيه (مش من هوست الصوت ثابت) */
+    var base = (st.audioBase == null) ? abase() : st.audioBase;
+    var url = base + "audio/" + st.lesson.id + ".mp3";
+    if (a.getAttribute("data-whole") !== st.lesson.id + "@" + base) {
+      a.setAttribute("data-whole", st.lesson.id + "@" + base);
+      a.src = url;
+      st._wholeFailed = false;
+    }
+    st.wholeMarks = st.wholeMarks || wholeMarks();
+    var marks = st.wholeMarks;
+    if (a._onTime) { try { a.removeEventListener("timeupdate", a._onTime); } catch (e) { } }
+    a._onTime = function () {
+      var d = a.duration || 0; if (!d || !isFinite(d)) return;
+      var p = a.currentTime / d, idx = 0, i;
+      for (i = 0; i < marks.length; i++) { if (p >= marks[i][0]) idx = i; }
+      if (idx !== st.i) { st._noSeek = true; go(idx, true); st._noSeek = false; }
+      var m = marks[st.i] || [0, 1];
+      var loc = (p - m[0]) / Math.max(1e-6, (m[1] - m[0]));
+      var ws = E.lines.querySelectorAll(".nt-line.on .ntw");
+      if (ws.length) markWord(Math.max(0, Math.min(ws.length - 1, Math.floor(loc * ws.length))));
+    };
+    a.addEventListener("timeupdate", a._onTime);
+    /* الملف مش راضي يشتغل: نجرّب مكان تاني، وبعدها نكمّل بصريًّا بدل ما نسبها ساكتة */
+    a.onerror = function () {
+      if (st._wholeFailed) return; st._wholeFailed = true;
+      var alt = abase();
+      if (alt && st.audioBase !== alt) {
+        st.audioBase = alt; a.removeAttribute("data-whole");
+        playWhole(onWord, onEnd); return;
+      }
+      try { a.removeEventListener("timeupdate", a._onTime); } catch (e) { }
+      st.audioMode = "none"; st.audioReason = "net";
+      st.playing = true; setPlayBtn();
+      narrate(st.steps[st.i], onWord, onEnd);
+    };
+    a.onended = function () { try { a.removeEventListener("timeupdate", a._onTime); } catch (e) { } setMotion(false); if (onEnd) onEnd(); };
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () { noteLoading(); });
   }
   function audioEl() {
     if (st.audio) return st.audio;
@@ -204,12 +279,12 @@
     D.body.appendChild(a); st.audio = a; return a;
   }
   function fileUrl(step) {
-    var id = st.lesson.id, u;
+    var id = st.lesson.id, u, b = (st.audioBase == null ? abase() : st.audioBase);
     if (st.audioMode === "files") {
       var f = st.files[Math.min(step, st.files.length - 1)];
-      u = abase() + "audio/" + id + "/" + (f && f.f ? f.f : f);
+      u = b + "audio/" + id + "/" + (f && f.f ? f.f : f);
     } else {
-      u = abase() + "audio/" + id + ".mp3";
+      u = b + "audio/" + id + ".mp3";
     }
     return u;
   }
@@ -240,18 +315,25 @@
   /* ---------- ضبط النص جوّا السبورة: صغّر الخط ثم اشيل أقدم الجمل ---------- */
   function fitBoard() {
     if (!E.lines) return;
-    var h = E.lines.clientHeight;
+    /* [25 Dec 2026] الارتفاع المتاح = صندوق المحتوى من غير الحشو (الحشو تحت محجوز للمدرس) */
+    var _cs = g.getComputedStyle(E.lines);
+    var h = E.lines.clientHeight - (parseFloat(_cs.paddingTop) || 0) - (parseFloat(_cs.paddingBottom) || 0);
+    if (!h || h < 40) h = E.lines.clientHeight;
     if (!h) return;
     var cur = E.lines.querySelector(".nt-line.on");
     var fs = parseFloat(g.getComputedStyle(E.lines).fontSize) || 22;
     var base = fs, guard = 0;
-    function lastBottom() {
-      var k = E.lines.children, last = k[k.length - 1];
-      return last ? last.offsetTop + last.offsetHeight : 0;
+    /* [25 Dec 2026] بعد ما بقى التخطيط متوسّط رأسيًا، offsetTop بقى بيبدأ من فوق بالسالب،
+       فبنقيس ارتفاع المحتوى كله (آخر سطر − أول سطر) مش آخر سطر لوحده */
+    function contentH() {
+      var k = E.lines.children;
+      if (!k.length) return 0;
+      var first = k[0], last = k[k.length - 1];
+      return (last.offsetTop + last.offsetHeight) - first.offsetTop;
     }
     function over() {
       if (cur && cur.offsetHeight > h - 4) return true;
-      return lastBottom() > h - 2;
+      return contentH() > h - 2;
     }
     /* الأفضلية للخط الكبير: نشيل أقدم الجمل الأول، ونصغّر بس لو الجملة الحالية نفسها مش داخلة */
     while (over() && E.lines.children.length > 2) {
@@ -399,9 +481,18 @@
       st.timer = setTimeout(function () { if (st.wordTimer) { clearInterval(st.wordTimer); st.wordTimer = null; } setMotion(false); onWord(n - 1); onEnd(); }, ms + 120);
     }
 
+    /* لسه بنفحص الصوت؟ نستنى الفحص بدل ما نروح للصوت البديل */
+    if (st.audioMode === "pending" && !st._waited) {
+      st._waited = true;
+      st._wantPlay = true;
+      noteLoading();
+      return;
+    }
+    st._waited = false;
     var _voice = null;
     if (!(st.audioMode === "files" || st.audioMode === "single")) _voice = maleArabicVoice();
-    if (st.audioMode === "files" || st.audioMode === "single") {
+    if (st.audioMode === "single") { playWhole(onWord, onEnd); return; }
+    if (st.audioMode === "files") {
       var a = audioEl();
       a.src = fileUrl(st.i);
       var _done = false;
@@ -433,7 +524,8 @@
       a.onerror = failTo;
       var pr = a.play();
       if (pr && pr.catch) pr.catch(failTo);
-      setTimeout(function () { if (!_done && a.readyState === 0) failTo(); }, 4500);
+      setTimeout(function () { if (!_done && a.readyState === 0) { noteLoading(); } }, 4500);
+      setTimeout(function () { if (!_done && a.readyState === 0) failTo(); }, 14000);
       return;
     }
     var v = _voice;
@@ -457,9 +549,21 @@
     run(total);   /* مفيش صوت على الجهاز: الشرح بصري والكلمة بتتنطق بالعين */
   }
 
+  var _ldShown = false;
+  function noteLoading() {
+    if (_ldShown) return; _ldShown = true;
+    try {
+      var n = mk("div", "nt-note");
+      n.textContent = L("جَارِي تَحْمِيلُ الصَّوْتِ…", "Loading the audio…");
+      if (E.stage) E.stage.appendChild(n);
+      setTimeout(function () { if (n && n.parentNode) n.parentNode.removeChild(n); _ldShown = false; }, 4000);
+    } catch (e) { }
+  }
+
   var _nvShown = false;
   function noteNoVoice() {
     if (_nvShown) return;
+    if (st.audioReason && st.audioReason !== "404") { noteLoading(); return; }
     _nvShown = true;
     try {
       var n = mk("div", "nt-note");
@@ -502,6 +606,12 @@
     if (!st.steps.length) return;
     st.i = Math.max(0, Math.min(st.steps.length - 1, i));
     render(true); setPlayBtn();
+    /* في وضع الملف الواحد: التنقّل بيحرّك الصوت لنفس النسبة */
+    if (!st._noSeek && st.audioMode === "single" && st.audio && st.audio.duration && st.wholeMarks && st.playing) {
+      var m = st.wholeMarks[st.i];
+      /* [25 Dec 2026] ننزل جوّه الخطوة شويّة (٤٠٠ مللي) عشان ما ترجعش للخطوة اللي قبلها */
+      if (m) {       try { st.audio.currentTime = Math.min(st.audio.duration - 0.2, m[0] * st.audio.duration + 0.4); } catch (e) { } }
+    }
   }
   function next() {
     if (st.i + 1 >= st.steps.length) { finish(); return; }
@@ -610,11 +720,16 @@
     requestAnimationFrame(function () { E.stage.className = "nt-stage on"; });
     applyFs();
     setPlayBtn();
+    st.audioMode = "pending"; st.files = null; st.audioBase = null; st.audioReason = ""; st.wholeMarks = null;
     probeAudio(lesson.id, function (r) {
-      st.audioMode = r.mode; st.files = r.files || null;
+      if (r.mode === "files" || r.mode === "single") { st.audioMode = r.mode; st.files = r.files || null; st.audioBase = (r.base || ""); st.audioReason = ""; }
+      else { st.audioMode = "none"; st.audioReason = r.reason || "net"; }
+      if (st._wantPlay) { st._wantPlay = false; try { stepAndPlay(); } catch (e) { } }
     });
     D.documentElement.style.overflow = "hidden";
-    go(0, true);
+    /* [25 Dec 2026] لو أول خطوة عنوان بس، السبورة بتفتح فاضية — نبدأ من الخطوة اللي بعدها */
+    var _start = (st.steps.length > 1 && st.steps[0] && st.steps[0].k === "h") ? 1 : 0;
+    go(_start, true);
   }
   function close() {
     stop(); dropAsk();
@@ -627,6 +742,13 @@
 
   /* ---------- بطاقة الدرس ---------- */
   function cardHTML(lesson, subjectName) {
+    /* [25 Dec 2026] نبدأ فحص الصوت أول ما صفحة الدرس تفتح، مش لما الطالب يدوس «اشرح» */
+    try {
+      if (lesson && lesson.id && !st._warmed) {
+        st._warmed = lesson.id;
+        setTimeout(function () { try { probeAudio(lesson.id, function () { }); } catch (e) { } }, 250);
+      }
+    } catch (e) { }
     var steps = stepsOf(lesson);
     var head = "", first = "";
     for (var i = 0; i < steps.length; i++) {

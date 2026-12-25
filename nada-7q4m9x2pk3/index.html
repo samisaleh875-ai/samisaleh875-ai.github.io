@@ -5,7 +5,7 @@
 
 <title>ندى — مدرسك الخاص للثانوية العامة</title>
 <meta name="description" content="ندى: تطبيق مذاكرة للثانوية العامة — شرح صوتي لكل درس، بنك أسئلة، روابط المنهج بالفيديو، وتقدّم محفوظ. عربي وإنجليزي في نفس الصفحة.">
-<link rel="stylesheet" href="teacher.css?v=31">
+<link rel="stylesheet" href="teacher.css?v=32"><link rel="stylesheet" href="term.css?v=1">
 <meta name="theme-color" content="#4c2c92">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ندى">
@@ -822,14 +822,13 @@ window.nadaApplyLang=function(){
  paintLang();
 })();
 </script>
-<script src="links.js?v=1.54.112"></script>
 <script src="data.js?v=1.54.112"></script>
 <script src="tracks.js?v=1.54.113"></script>
 <script>window.NADA_AI_ENDPOINT="https://nada-ai.samisaleh875.workers.dev/ask";window.NADA_AI_KEY="nk_2777f40f81b494800c633229";</script>
 <script src="ai.js?v=3"></script>
 <script src="tutor.js?v=1.54.113"></script>
 <script src="audio-base.js?v=3"></script>
-<script src="teacher.js?v=30"></script>
+<script src="teacher.js?v=42"></script>
 <script>
 /* ---- nada: content loader (bundled data.js stays the offline fallback) ---- */
 (function(){
@@ -845,7 +844,7 @@ window.nadaApplyLang=function(){
   var t=db.transaction(ST,"readwrite").objectStore(ST).put(v,k);
   t.onsuccess=function(){res(1)};t.onerror=function(){res(0)}}catch(e){res(0)}})},function(){return 0})}
  function boot(){if(started)return;started=1;
-  var sc=document.createElement("script");sc.src="app.js?v=13";sc.async=false;
+  var sc=document.createElement("script");sc.src="app.js?v=18";sc.async=false;
   document.body.appendChild(sc);
   setTimeout(function(){try{window.cntPaint&&window.cntPaint()}catch(e){}},500)}
  var guard=setTimeout(boot,1200);
