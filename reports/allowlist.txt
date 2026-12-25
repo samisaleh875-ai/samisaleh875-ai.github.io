@@ -44,3 +44,9 @@ nada-7q4m9x2pk3/
 site-gate.mjs
 sites.json
 .github/workflows/site-gate.yml
+-nada-7q4m9x2pk3/teacher (2).js
+-nada-7q4m9x2pk3/worker/gemini-worker.js
+-nada-7q4m9x2pk3/worker/gemini-worker-v2.js
+-nada-7q4m9x2pk3/worker/gemini-worker-v3.js
+-nada-7q4m9x2pk3/worker/gemini-worker-v4.js
+-nada-7q4m9x2pk3/worker/gemini-worker-v5.js

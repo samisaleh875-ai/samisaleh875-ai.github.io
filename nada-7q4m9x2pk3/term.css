@@ -1,0 +1,5 @@
+
+/* شريط الترمين — وظيفي بس، نفس ألوان التطبيق */
+.termbar{display:flex;gap:8px;margin:0 0 10px}
+.tbtn{flex:1 1 0;min-height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:0 10px}
+.tbtn.on{background:var(--p);color:#fff;border-color:var(--p)}

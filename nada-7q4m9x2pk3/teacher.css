@@ -155,8 +155,9 @@ video.nt-teacher{object-fit:contain;background:transparent}
 @keyframes ntDriftB{0%{transform:translate3d(5%,6%,0) scale(1.08)}50%{transform:translate3d(-8%,-6%,0) scale(.94)}100%{transform:translate3d(5%,6%,0) scale(1.08)}}
 
 @media (max-width:420px){
-  .nt-lines{justify-content:center;padding-bottom:26%}
-  .nt-teacher{height:38%;max-height:none;right:6px;bottom:0}
+  /* النص بياخد المنطقة اللي فوق المدرس بالظبط، فمفيش سطر بيتخبى وراه */
+  .nt-lines{justify-content:center;padding-bottom:62%}
+  .nt-teacher{height:34%;max-height:none;right:6px;bottom:0}
 }
 @media (min-width:900px){
   .nt-board{left:2%;right:auto;width:92%;top:18px;bottom:18px;padding:22px 26px 46px}
