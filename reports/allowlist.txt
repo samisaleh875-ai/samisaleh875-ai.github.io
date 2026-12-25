@@ -392,3 +392,5 @@ sites.json
 -nada-7q4m9x2pk3/term.css
 -nada-7q4m9x2pk3/tracks.js
 -nada-7q4m9x2pk3/tutor.js
+brand/jannat-live/scene.webp
+brand/jannat-live/scene-wide.webp

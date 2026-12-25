@@ -173,13 +173,13 @@ function hi(text,any){
 }
 
 /* ---------- تحميل ---------- */
-function getJSON(url,cb){
+function getJSON(url,cb,ms){
   var done=0,x;
   function fin(d){ if(done) return; done=1; cb(d); }
   try{
     x=new XMLHttpRequest();
     x.open('GET',url,true);
-    x.timeout=15000;
+    x.timeout=ms||30000;
     x.onreadystatechange=function(){
       if(x.readyState!==4) return;
       var d=null;
@@ -212,11 +212,20 @@ function load(){
     } else { Q_FAIL=1; }
     paint();
   });
+}
+
+/* فهرس الحديث أكبر ملف في البحث (٦٫٨ ميجا) — بيتحمّل أول ما المستخدم يبدأ يكتب،
+   مش مع فتح الصفحة، وبمهلة أطول عشان الاتصال البطيء ما يقطعوش عند ١٥ ثانية. */
+var HAD_STARTED=0;
+function loadHadith(){
+  if(HAD_STARTED) return;
+  HAD_STARTED=1;
+  paint();
   getJSON(HADITH,function(d){
     if(d&&Array.isArray(d.items)){ HAD_ITEMS=d.items; HAD_OK=1; }
     else { HAD_FAIL=1; }
     paint();
-  });
+  },90000);
 }
 
 function hadNum(t){var m=/([٠-٩0-9]+(?:\.[٠-٩0-9]+)?)\s*$/.exec(t||'');if(!m)return '';return m[1].replace(/[٠-٩]/g,function(d){return String(AR.indexOf(d));}).replace(/\./g,'-');}
@@ -299,7 +308,7 @@ function paint(){
   }
   var warnings=[];
   if(HAD_FAIL) warnings.push('تعذّر تحميل فهرس الحديث');
-  else if(!HAD_OK) warnings.push('جارٍ تحميل فهرس الحديث');
+  else if(HAD_STARTED&&!HAD_OK) warnings.push('جارٍ تحميل فهرس الحديث');
   if(Q_FAIL) warnings.push('تعذّر تحميل فهرس الآيات');
   else if(!Q_OK) warnings.push('جارٍ تحميل فهرس الآيات');
   if(!CORE_OK){ elSt.textContent='بنجهّز الفهرس…'; }
@@ -336,6 +345,7 @@ function paint(){
 /* ---------- الأحداث ---------- */
 var t=null;
 function onType(){
+  loadHadith();
   state.q=elQ.value;
   state.open={};
   if(elBox){ if(state.q) elBox.className='sbox on'; else elBox.className='sbox'; }
@@ -379,6 +389,7 @@ function startQuery(){
     if(!q&&location.hash){ q=decodeURIComponent(location.hash.replace(/^#q=?/,'')); }
   }catch(e){ q=''; }
   if(q){
+    loadHadith();
     elQ.value=q;
     state.q=q;
     if(elBox) elBox.className='sbox on';
