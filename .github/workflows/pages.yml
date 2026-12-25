@@ -115,7 +115,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/shuyukh
-          rsync -a source-shuyukh/ _site/shuyukh/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy' --exclude 'node_modules' --exclude '*.md' --exclude '*.tar.gz' --exclude '*.tgz'
+          test -s source-shuyukh/out/index.html
+          test -s source-shuyukh/out/sitemap.xml
+          rsync -a source-shuyukh/out/ _site/shuyukh/
           python3 - <<'PY'
           import glob, os, re, urllib.parse
           ROOT = '_site/shuyukh'
@@ -350,7 +352,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/shuyukh
-          rsync -a source-shuyukh/ _site/shuyukh/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy' --exclude 'node_modules' --exclude '*.md' --exclude '*.tar.gz' --exclude '*.tgz'
+          test -s source-shuyukh/out/index.html
+          test -s source-shuyukh/out/sitemap.xml
+          rsync -a source-shuyukh/out/ _site/shuyukh/
           python3 - <<'PY'
           import glob, os, re, urllib.parse
           ROOT = '_site/shuyukh'
