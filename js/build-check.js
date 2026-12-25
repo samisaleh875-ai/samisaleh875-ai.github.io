@@ -12,7 +12,7 @@
     var done = "";
     try { done = sessionStorage.getItem(KEY) || ""; } catch (e) {}
     var req;
-    try { req = fetch("build.json?t=" + Date.now(), { cache: "no-store", credentials: "same-origin" }); }
+    try { req = fetch("/build.json?t=" + Date.now(), { cache: "no-store", credentials: "same-origin" }); }
     catch (e) { return; }
     req.then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
