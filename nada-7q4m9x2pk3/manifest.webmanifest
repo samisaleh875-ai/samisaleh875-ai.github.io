@@ -3,14 +3,17 @@
  "short_name": "ندى",
  "lang": "ar",
  "dir": "rtl",
- "start_url": "/web/",
- "scope": "/web/",
+ "start_url": "/nada-7q4m9x2pk3/",
+ "scope": "/nada-7q4m9x2pk3/",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#f5f2fb",
  "theme_color": "#4c2c92",
  "icons": [
-  {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-  {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  {
+   "src": "favicon.ico",
+   "sizes": "any",
+   "type": "image/x-icon"
+  }
  ]
 }
