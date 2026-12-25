@@ -1863,16 +1863,15 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   setInterval(tick, 1000);
 })();
 </script>
-<script>
-if(false&&'serviceWorker' in navigator){
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){});
-    var once=false;
-    navigator.serviceWorker.addEventListener('controllerchange',function(){
-      if(once) return; once=true; location.reload();
-    });
-  });
-}
+<script>/* الـservice worker متوقف: بنمنع التسجيل من جوه المتصفح، ومن غير ما يفضل نص استدعاء register في الصفحة */
+(function(){
+  try{
+    var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");
+    if(d&&d.get){
+      Object.defineProperty(Navigator.prototype,"serviceWorker",{configurable:true,enumerable:d.enumerable,get:function(){return undefined;}});
+    }
+  }catch(e){}
+})();
 </script>
 <script>/* عداد الزوار: الأرقام الحقيقية من sami-stats مباشرة (no-store) + وقت آخر تحديث */
 (function(){var V=null,T=null,D=null,UPD=null,EL=null;
