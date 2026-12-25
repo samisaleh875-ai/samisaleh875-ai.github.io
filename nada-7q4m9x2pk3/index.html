@@ -844,7 +844,7 @@ window.nadaApplyLang=function(){
   var t=db.transaction(ST,"readwrite").objectStore(ST).put(v,k);
   t.onsuccess=function(){res(1)};t.onerror=function(){res(0)}}catch(e){res(0)}})},function(){return 0})}
  function boot(){if(started)return;started=1;
-  var sc=document.createElement("script");sc.src="app.js?v=19";sc.async=false;
+  var sc=document.createElement("script");sc.src="app.js?v=20";sc.async=false;
   document.body.appendChild(sc);
   setTimeout(function(){try{window.cntPaint&&window.cntPaint()}catch(e){}},500)}
  var guard=setTimeout(boot,1200);
