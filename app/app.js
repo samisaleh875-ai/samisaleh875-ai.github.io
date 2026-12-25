@@ -828,14 +828,14 @@
   var TAF = null, tafP = null;
   var ASB = null, asbP = null;
   function loadTaf() {
-    if (!tafP) tafP = fetch('data/tafsir.json').then(function (r) { return r.json(); }).then(function (d) {
-      TAF = {}; d.forEach(function (x) { TAF[x[0] + ':' + x[1]] = x[2]; }); return TAF;
+    if (!tafP) tafP = loadJSON('data/tafsir.json').then(function (d) {
+      TAF = {}; (d || []).forEach(function (x) { TAF[x[0] + ':' + x[1]] = x[2]; }); return TAF;
     });
     return tafP;
   }
   function loadAsb() {
-    if (!asbP) asbP = fetch('data/asbab.json').then(function (r) { return r.json(); }).then(function (d) {
-      ASB = {}; d.forEach(function (x) { ASB[x[0] + ':' + x[1]] = x[2]; }); return ASB;
+    if (!asbP) asbP = loadJSON('data/asbab.json').then(function (d) {
+      ASB = {}; (d || []).forEach(function (x) { ASB[x[0] + ':' + x[1]] = x[2]; }); return ASB;
     });
     return asbP;
   }
@@ -1011,18 +1011,31 @@
     document.body.setAttribute('data-ready', '1');
   }
 
+  /* اقرا من الجهاز الأول (لو المستخدم نزّل النصوص)، وإلا من الشبكة */
+  function loadJSON(u) {
+    var p = (window.QSTORE && window.QSTORE.json) ? window.QSTORE.json(u) : Promise.resolve(null);
+    return p.then(function (v) {
+      if (v) return v;
+      return fetch(u).then(function (r) { return r.json(); });
+    });
+  }
+
   /* نص المصحف (٢٩٤ ك.ب) مايبدأش قبل أول رسم: الشاشة والكروت تظهر الأول، وبعدها يتحمّل ويبني */
   var quranP = new Promise(function (resolve) {
     function go() {
-      fetch('data/quran.json').then(function (r) { return r.json(); })
+      loadJSON('data/quran.json')
         .then(resolve).catch(function () { resolve(null); });
     }
     if (document.readyState === 'complete') setTimeout(go, 80);
     else window.addEventListener('load', function () { setTimeout(go, 80); });
   });
+  /* خزّن النصوص على الجهاز بشكل دائم قدر الإمكان (مرة واحدة) */
+  if (navigator.storage && navigator.storage.persist) {
+    quranP.then(function () { setTimeout(function () { try { navigator.storage.persist(); } catch (e) {} }, 1200); });
+  }
   Promise.all([
     quranP,
-    fetch('data/meta.json').then(function (r) { return r.json(); })
+    loadJSON('data/meta.json')
   ]).then(function (r) {
     if (!r[0]) { $('#reader').innerHTML = '<p class="note">' + T('failLoad') + '</p>'; return; }
     boot(r);

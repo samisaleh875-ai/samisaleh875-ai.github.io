@@ -4107,9 +4107,6 @@
 
   /* ---------- التفسير: خمسة مصادر ---------- */
   var TAF_EDS = [
-    { id: 'muyassar', n: 'الميسر', e: 'Al-Muyassar', remote: true },
-    { id: 'saadi', n: 'السعدي', e: 'As-Saadi', remote: true },
-    { id: 'ibnkathir', n: 'ابن كثير', e: 'Ibn Kathir', remote: true },
     { id: 'jalalayn', n: 'الجلالين', e: 'Al-Jalalayn', local: 'tafsir' },
     { id: 'asbab', n: 'أسباب النزول', e: 'Asbab al-Nuzul', local: 'asbab' }
   ];
@@ -4119,7 +4116,11 @@
     if (tafLocal[kind]) return Promise.resolve(tafLocal[kind]);
     if (tafLocalP[kind]) return tafLocalP[kind];
     var url = kind === 'asbab' ? 'data/asbab.json' : 'data/tafsir.json';
-    tafLocalP[kind] = fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    var src = (window.QSTORE && window.QSTORE.json) ? window.QSTORE.json(url) : Promise.resolve(null);
+    tafLocalP[kind] = src.then(function (v) {
+      if (v) return v;
+      return fetch(url).then(function (r) { return r.json(); });
+    }).then(function (d) {
       tafLocal[kind] = d || []; return tafLocal[kind];
     }).catch(function () { tafLocalP[kind] = null; return []; });
     return tafLocalP[kind];
