@@ -527,7 +527,6 @@ function aroot(id){
   return ABASES[s]||AUDIO_BASE||"";
 }
 function au(p){var i=p.indexOf("/");var id=i<0?p:p.slice(0,i);return aroot(id)+"/audio/"+p}
-function afetch(p,o){return Promise.resolve({ok:false,status:0,json:function(){return Promise.resolve(null)}})}
 function bdSW(){try{if(!navigator.serviceWorker)return;navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})}catch(e){}}
 function bdReady(){var st=$("bdst");if(!st||BSPEAK)return;
  st.textContent=isEN()?("Ready — "+(BMAP?(BMAP.length+" sentences"):(BMAN?BMAN.count+" sentences":"..."))):("جاهِز — "+(BMAP?bdN(BMAP.length)+" جُملَة مَسموعَة":(BMAN?BMAN.count+" جُملَة":"...")))}
@@ -545,25 +544,8 @@ function bdInit(id){var r=findL(id);if(!r)return;var l=r[1];var prev=window._BID
  bdHi(keep?BI:-1);
  if(BEN2)bnMount();
  if(LSEN)lsMount();
- afetch(id+"/map.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(m){
-  if(!m||!m.spoken||!m.spoken.length)return;
-  var mm=[],q,v;
-  for(q=0;q<m.spoken.length;q++){v=(m.spoken[q]|0)-1;if(v<0||v>=BDS.length-FXOFF)return;mm.push(v+FXOFF)}
-  BMAP=mm;BTOTAL=(m.total||(BDS.length-FXOFF));
-  var els=$("bdlines").children,sp={},k;
-  for(k=0;k<mm.length;k++)sp[mm[k]]=1;
-  for(k=0;k<els.length;k++){els[k].classList.remove("bdhide");els[k].classList.remove("bdmute");if(!BEN2&&!sp[k]){var _mt=String((BDS[k]&&BDS[k].t)||"").replace(/<[^>]*>/g,"");if(/[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FF]{2,}/.test(_mt))els[k].classList.add("bdmute")}}
-  if(!BSPEAK){bdHi(mm[0]);bdReady()}
- }).catch(function(){});
- afetch(id+"/index.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){
-  if(!j||!j.files||!j.files.length){bdNoAudio();return}
-  BMAN=j;BVER=(j.v||1);var a=document.createElement("audio");a.preload="auto";a.id="bdau";
-  a.addEventListener("ended",function(){if(!BSPEAK)return;BI++;setTimeout(bdPlayIdx,0)});
-  a.addEventListener("error",function(){if(!BSPEAK)return;BI++;bdPlayIdx()});
-  a.addEventListener("timeupdate",function(){var _b=document.getElementById("bdbar");if(!_b)return;if(a.duration>0){_b.style.width=(100*a.currentTime/a.duration).toFixed(1)+"%"}else{_b.style.width="0%"}});
-  document.body.appendChild(a);BAU=a;
-  bdReady();
- }).catch(function(){bdNoAudio()})}
+
+}
 function bdFit(){var bd=$("bdlines");if(!bd)return;var els=bd.children;if(!els.length)return;
  var cs=getComputedStyle(bd);
  var budget=parseFloat(bd.getAttribute("data-bud"))||0;
@@ -669,10 +651,7 @@ function lsReset(){LSOK=0;try{if(LSAUD){LSAUD.pause();LSAUD.removeAttribute("src
 function lsMount(){var c=document.querySelector(".bdctl");if(!c||document.getElementById("lspp"))return;
  var b=document.createElement("button");b.id="lspp";b.type="button";b.onclick=lsPlay;b.disabled=true;
  b.innerHTML=isEN()?"▶ Listening passage":"▶ اسْمَعْ مَقْطَعَ الاسْتِمَاع";c.appendChild(b);
- afetch(BID+"/listen.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){
-  var bb=document.getElementById("lspp");if(!bb)return;
-  if(!j||!j.d){bb.innerHTML=isEN()?"Listening passage is still being recorded":"مَقْطَعُ الاسْتِمَاعِ لِسَهْ بَيِتْسَجَّلْ";return}
-  LSOK=1;bb.disabled=false;LSEN=1})}
+}
 function lsPlay(){if(!LSOK)return;
  if(LSAUD&&!LSAUD.paused){LSAUD.pause();var b=document.getElementById("lspp");if(b)b.innerHTML=isEN()?"▶ Listening passage":"▶ اسْمَعْ مَقْطَعَ الاسْتِمَاع";return}
  try{bdStop()}catch(e){}try{if(BNAUD)bdNoAudio()}catch(e){}try{if(BNSPK)bnStop()}catch(e){}
@@ -685,13 +664,9 @@ function lsPlay(){if(!LSOK)return;
 function bnMount(){var c=document.querySelector(".bdctl");if(!c||$("bnpp"))return;
  var b=document.createElement("button");b.id="bnpp";b.type="button";b.onclick=bnPlay;
  c.insertBefore(b,c.children[1]||null);bdSetBtn();bnLoad()}
-function bnLoad(){afetch(BID+"/en/index.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){
- var b=$("bnpp");if(!b)return;
- if(!j||!j.files||!j.files.length){b.disabled=true;b.textContent=isEN()?"Pronunciation is still being recorded":"النُّطْقُ لِسَهْ بَيِتْسَجَّلْ";return}
- BNMAN=j;BNVER=(j.v||1);b.disabled=false;b.innerHTML=isEN()?"▶ English pronunciation":"▶ اسْمَعْ النُّطْق الإِنْجِلِيزِيّ";
- return afetch(BID+"/en/map.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(m){
-  if(!m||!m.spoken||!m.spoken.length)return;var mm=[],q,v;
-  for(q=0;q<m.spoken.length;q++){v=(m.spoken[q]|0)-1;if(v<0||v>=BDS.length)return;mm.push(v)}BNMAP=mm})}).catch(function(){})}
+/* [25 Dec 2026] اتشال مسار الصوت الإنجليزي (en/index.json + en/map.json): مفيش مقابل في البناء الجديد وكل الدروس enaudio:0 */
+function bnLoad(){}
+
 function bnHi(i){var bd=$("bdlines");if(!bd)return;var els=bd.children,k;
  for(k=0;k<els.length;k++)els[k].classList.toggle("cur",k===i);
  if(i>=0&&els[i]){var _el=els[i];bd.scrollTop=(_el.offsetHeight<=bd.clientHeight)?Math.max(0,_el.offsetTop-bd.clientHeight/2+_el.offsetHeight/2):Math.max(0,_el.offsetTop-10)}
