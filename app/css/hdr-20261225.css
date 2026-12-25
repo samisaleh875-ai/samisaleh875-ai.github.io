@@ -150,3 +150,12 @@ html[data-night="1"] .aCounts{color:#8fa3ad}
 
 /* سطر العدّادات: مخفي لحد ما تجيله أرقام حقيقية — ممنوع يبان بنقط أو صفر وهمي */
 .aCounts[hidden]{display:none!important}
+
+/* حزمة أوفلاين: تنزيل النصوص للجهاز + مؤشر بدون نت (٢٥ ديسمبر ٢٠٢٦) */
+.opstat{display:block;font-size:13px;line-height:1.6;opacity:.78;margin-top:6px}
+.opbar{height:6px;border-radius:6px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:8px}
+.opbar[hidden]{display:none}
+.opbar i{display:block;height:100%;width:0;background:var(--gold,#c9a24a);transition:width .2s ease}
+.seg button.opBtn.saved{opacity:.8}
+#opOff{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:rgba(12,26,42,.96);color:#e8dcc0;border:1px solid rgba(201,162,74,.45);border-radius:999px;padding:6px 14px;font-size:13px;pointer-events:none}
+#opOff[hidden]{display:none}
