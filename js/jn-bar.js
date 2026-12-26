@@ -1,6 +1,14 @@
 /* شريط جَنَّة الموحّد: شعار + رجوع + وضع ليلي — نفس المفتاح (jq_portal_theme) في كل الصفحات */
 (function () {
   "use strict";
+  /* طبقة الأجواء الحية الموحدة لكل الصفحات الداخلية */
+  if (!document.querySelector("script[data-jn-atmosphere]")) {
+    var atmosphereScript = document.createElement("script");
+    atmosphereScript.src = "/js/jn-atmosphere.js?v=20261226a";
+    atmosphereScript.async = true;
+    atmosphereScript.setAttribute("data-jn-atmosphere", "1");
+    (document.head || document.documentElement).appendChild(atmosphereScript);
+  }
   if (window.__jnBar) return; window.__jnBar = 1;
   /* مفتاح جديد: أي إعداد قديم محفوظ على "ليلي" ما يغلبش الفاتح. الفاتح افتراضي. */
   var KEY = "jn_appearance";
