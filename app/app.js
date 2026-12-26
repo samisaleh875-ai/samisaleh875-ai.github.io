@@ -137,6 +137,14 @@
   }
 
   function renderPage() {
+    if (!AY.length) {
+      var readerEl = $('#reader');
+      if (readerEl) readerEl.innerHTML = '<p class="note" role="status">جارٍ تحميل نص المصحف عند فتح القارئ…</p>';
+      ensureQuran().then(function () { renderPage(); }).catch(function () {
+        if (readerEl) readerEl.innerHTML = '<p class="note" role="alert">تعذّر تحميل نص المصحف. تحقّق من الاتصال ثم أعد المحاولة.</p>';
+      });
+      return;
+    }
     var start = PSTART[st.page - 1];
     window.qSuraNow = AY[start][0];
     var end = st.page < 604 ? PSTART[st.page] - 1 : AY.length - 1;
@@ -174,9 +182,14 @@
     save();
   }
 
-  function goPage(p) { if (typeof showView === 'function') showView('reader'); st.page = Math.min(604, Math.max(1, p)); renderPage(); window.scrollTo(0, 0); }
+  function goPage(p) {
+    st.page = Math.min(604, Math.max(1, p));
+    if (typeof showView === 'function') showView('reader'); else renderPage();
+    window.scrollTo(0, 0);
+  }
   function goAyah(s, a) {
     if (!(s >= 1 && s <= 114)) return false;
+    if (!AY.length) { ensureQuran().then(function () { goAyah(s, a); }); return true; }
     var su = SURAS[s - 1];
     if (!(a >= 1 && a <= su.ayas)) return false;
     var g = gidx(s, a);
@@ -801,6 +814,13 @@
     return { a: a, b: b };
   }
   function renderWard() {
+    if (!AY.length) {
+      var waiting = 'يظهر نطاق الورد بعد تحميل نص المصحف عند فتحه.';
+      var we = $('#wardText'); if (we) we.textContent = waiting;
+      var wh = $('#hWard'); if (wh) wh.textContent = waiting;
+      var wb = $('#wardOpen'); if (wb) wb.disabled = false;
+      return;
+    }
     var r = wardRange(), done = st.ward.last === todayStr();
     var wAr = !window.QI || QI.lang === 'ar';
     var sN = function (n) { return wAr ? SURAS[n - 1].name : (SURAS[n - 1].en || SURAS[n - 1].name); };
@@ -840,6 +860,7 @@
     return asbP;
   }
   function openTafsir(g) {
+    if (!AY.length) { ensureQuran().then(function () { openTafsir(g); }); return; }
     var s = AY[g][0], a = AY[g][1];
     var mb = document.getElementById('tafMutBtn');
     if (mb) mb.setAttribute('data-g', String(g));
@@ -883,6 +904,13 @@
   }
   function buildNorm() { if (!NORM) NORM = AY.map(function (x) { return norm(x[2]); }); }
   function runSearch(q) {
+    if (!AY.length) {
+      $('#qInfo').textContent = 'جارٍ تحميل نص المصحف لبدء البحث…';
+      ensureQuran().then(function () { runSearch(q); }).catch(function () {
+        $('#qInfo').textContent = 'تعذّر تحميل نص المصحف. أعد المحاولة بعد التحقق من الاتصال.';
+      });
+      return;
+    }
     var nq = norm(q);
     if (nq.length < 2) { $('#qInfo').textContent = T('searchMin'); $('#qList').innerHTML = ''; return; }
     buildNorm();
@@ -937,11 +965,14 @@
     $('#btnPray').addEventListener('click', function () { renderPray(); openOnly('#praySheet'); });
     $('#btnQibla').addEventListener('click', function () { renderQibla(); openOnly('#qiblaSheet'); });
     $('#wardOpen').addEventListener('click', function () {
-      if (!st.ward.started) { st.ward.started = true; save(); renderWard(); }
-      var r = wardRange();
-      goAyah(AY[r.a][0], AY[r.a][1]);
+      ensureQuran().then(function () {
+        if (!st.ward.started) { st.ward.started = true; save(); renderWard(); }
+        var r = wardRange();
+        goAyah(AY[r.a][0], AY[r.a][1]);
+      });
     });
     $('#wardDone').addEventListener('click', function () {
+      if (!AY.length) { ensureQuran().then(function () { $('#wardDone').click(); }); return; }
       var t = todayStr();
       if (st.ward.last === t) return;
       var y = new Date(); y.setDate(y.getDate() - 1);
@@ -1004,14 +1035,13 @@
     return offerGuide;
   }
 
-  function boot(data) {
-    AY = data[0]; var meta = data[1];
+  function boot(meta) {
     SURAS = meta.suras; PAGES = meta.pages;
     PSTART = PAGES.map(function (p) { return gidx(p.s, p.a); });
     buildJuz();
-    window.QSURAS = SURAS; window.AYTEXT = AY.map(function (x) { return x[2]; }); window.QPAGES = PAGES;
+    window.QSURAS = SURAS; window.AYTEXT = []; window.QPAGES = PAGES;
     window.qGoAyah = goAyah; window.qGoPage = goPage; window.showView = showView;
-    load(); cityLoad(); buildIndex(); buildSettings(); buildPray(); wire(); applyLook(); renderWard(); renderPage(); wireHome(); showView('home'); autoLocate();
+    load(); cityLoad(); buildIndex(); buildSettings(); buildPray(); wire(); applyLook(); wireHome(); showView('home'); autoLocate();
     var guided = wireGuide();
     if (!guided && !cityChosen) {
       try { if (localStorage.getItem(GUIDE_KEY) !== '1') openOnly('#praySheet'); } catch (e) {}
@@ -1029,21 +1059,31 @@
     });
   }
 
-  /* نص المصحف (٢٩٤ ك.ب) مايبدأش قبل أول رسم: الشاشة والكروت تظهر الأول، وبعدها يتحمّل ويبني */
-  var quranP = new Promise(function (resolve) {
-    function go() {
-      loadJSON('data/quran.json')
-        .then(resolve).catch(function () { resolve(null); });
+  /* نص المصحف لا يُحمّل عند فتح التطبيق؛ يُجلب مرة واحدة عند أول فتح للقارئ/ميزة تعتمد على الآيات. */
+  var quranP = null;
+  function ensureQuran() {
+    if (AY.length) return Promise.resolve(AY);
+    if (!quranP) {
+      quranP = loadJSON('data/quran.json').then(function (data) {
+        if (!data || !Array.isArray(data[0]) || !data[0].length) throw new Error('Quran payload is invalid');
+        AY = data[0];
+        window.AYTEXT = AY.map(function (x) { return x[2]; });
+        buildJuz();
+        renderWard();
+        renderHome();
+        if (navigator.storage && navigator.storage.persist) {
+          setTimeout(function () { try { navigator.storage.persist(); } catch (e) {} }, 1200);
+        }
+        return AY;
+      }).catch(function (err) {
+        quranP = null;
+        throw err;
+      });
     }
-    if (document.readyState === 'complete') setTimeout(go, 80);
-    else window.addEventListener('load', function () { setTimeout(go, 80); });
-  });
-  /* خزّن النصوص على الجهاز بشكل دائم قدر الإمكان (مرة واحدة) */
-  if (navigator.storage && navigator.storage.persist) {
-    quranP.then(function () { setTimeout(function () { try { navigator.storage.persist(); } catch (e) {} }, 1200); });
+    return quranP;
   }
-  /* نفس التأنّي: js/offline-pack.js محمّل بـdefer، فلو نادينا loadJSON قبل ما يشتغل
-     بنروح للشبكة — ولما النت مقفول بنفشل. فبنستنى الـload زي quran.json. */
+
+  /* بيانات الفهرس الخفيفة تكفي لعرض الصفحة الرئيسية؛ لا تحتوي نص المصحف. */
   var metaP = new Promise(function (resolve) {
     function go() {
       loadJSON('data/meta.json')
@@ -1052,13 +1092,13 @@
     if (document.readyState === 'complete') setTimeout(go, 80);
     else window.addEventListener('load', function () { setTimeout(go, 80); });
   });
-  Promise.all([
-    quranP,
-    metaP
-  ]).then(function (r) {
-    if (!r[0]) { $('#reader').innerHTML = '<p class="note">' + T('failLoad') + '</p>'; return; }
-    boot(r);
-  }).catch(function (e) {
+  metaP.then(function (meta) {
+    if (!meta || !Array.isArray(meta.suras) || !Array.isArray(meta.pages)) {
+      $('#reader').innerHTML = '<p class="note">' + T('failLoad') + '</p>';
+      return;
+    }
+    boot(meta);
+  }).catch(function () {
     $('#reader').innerHTML = '<p class="note">' + T('failLoad') + '</p>';
   });
 
@@ -1174,6 +1214,7 @@
     } else {
       if (homeTimer) { clearInterval(homeTimer); homeTimer = null; }
       window.scrollTo(0, 0);
+      if (v === 'reader') renderPage();
     }
   }
   var tabsAnchor = null;
@@ -1588,6 +1629,13 @@
     return out;
   }
   function renderHifz() {
+    if (!AY.length) {
+      $('#hifzWard').textContent = 'جارٍ تحميل بيانات الحفظ…';
+      ensureQuran().then(function () { renderHifz(); }).catch(function () {
+        $('#hifzWard').textContent = 'تعذّر تحميل بيانات الحفظ. أعد المحاولة.';
+      });
+      return;
+    }
     hifzNorm();
     var perEl = $('#hifzPer'); if (!perEl) return;
     var pos = st.hifz.pos, ini = hifzInit();
