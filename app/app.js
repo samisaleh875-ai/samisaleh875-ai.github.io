@@ -138,6 +138,7 @@
 
   function renderPage() {
     if (!AY.length) {
+      if (curView !== 'reader') return;
       var readerEl = $('#reader');
       if (readerEl) readerEl.innerHTML = '<p class="note" role="status">جارٍ تحميل نص المصحف عند فتح القارئ…</p>';
       ensureQuran().then(function () { renderPage(); }).catch(function () {
