@@ -31,11 +31,11 @@
       + '#jnPalBox{background:var(--jn-card,#0b1726);border:1px solid rgba(201,162,78,.55);border-radius:18px;padding:18px;width:min(92vw,420px);max-height:86vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}'
       + '#jnPalBox h3{margin:0 0 4px;color:var(--jn-gold,#c9a24e);font:800 19px/1.4 inherit}'
       + '#jnPalBox p{margin:0 0 12px;color:var(--jn-muted,#9fb0c4);font:600 14px/1.6 inherit}'
-      + '#jnPalGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}'
-      + '.jnPalB{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;border:1.5px solid rgba(201,162,78,.3);background:rgba(255,255,255,.04);color:var(--jn-ink,#e8f0f8);font:700 14px/1 inherit;cursor:pointer}'
+      + '#jnPalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}'
+      + '.jnPalB{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px;border-radius:12px;border:1.5px solid rgba(201,162,78,.3);background:rgba(255,255,255,.04);color:var(--jn-ink,#e8f0f8);font-family:inherit;font-size:14px;font-weight:700;line-height:1.4;cursor:pointer}'
       + '.jnPalB[aria-pressed="true"]{border-color:var(--jn-gold,#c9a24e);box-shadow:0 0 0 2px rgba(201,162,78,.45)}'
       + '.jnPalB i{width:16px;height:16px;border-radius:50%;display:block;flex:0 0 auto;border:1px solid rgba(255,255,255,.25)}'
-      + '#jnPalX{margin-top:14px;width:100%;padding:11px;border-radius:12px;border:1px solid rgba(201,162,78,.5);background:transparent;color:var(--jn-ink,#e8f0f8);font:800 15px inherit;cursor:pointer}';
+      + '#jnPalX{margin-top:14px;width:100%;min-height:46px;padding:11px;border-radius:12px;border:1px solid rgba(201,162,78,.5);background:transparent;color:var(--jn-ink,#e8f0f8);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}';
     (document.head || document.documentElement).appendChild(s);
   }
 
@@ -82,11 +82,25 @@
     for (k in P) if (P.hasOwnProperty(k) && k !== 'bronze') opts += '<button class="jnPalB" type="button" data-k="' + k + '" aria-pressed="false"><i style="background:' + P[k][4] + '"></i><span>' + NAMES[k] + '</span></button>';
     s.innerHTML = '<div id="jnPalBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3><p>اختر ما يريح عينك. يُحفظ اختيارك على جهازك.</p><div id="jnPalGrid">' + opts + '</div><button id="jnPalX" type="button">إغلاق</button></div>';
     document.body.appendChild(s);
-    s.addEventListener('click', function(e){ if (e.target === s) s.classList.remove('on'); });
-    document.getElementById('jnPalX').onclick = function(){ s.classList.remove('on'); };
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') s.classList.remove('on'); });
+    function closeSheet(){
+      s.classList.remove('on');
+      if (s._returnFocus && typeof s._returnFocus.focus === 'function') s._returnFocus.focus();
+    }
+    s.addEventListener('click', function(e){ if (e.target === s) closeSheet(); });
+    document.getElementById('jnPalX').onclick = closeSheet;
+    document.addEventListener('keydown', function(e){
+      if (!s.classList.contains('on')) return;
+      if (e.key === 'Escape'){ e.preventDefault(); closeSheet(); return; }
+      if (e.key === 'Tab'){
+        var focusable = s.querySelectorAll('button:not([disabled])');
+        if (!focusable.length) return;
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
     s.querySelectorAll('.jnPalB').forEach(function(b){
-      b.onclick = function(){ apply(b.getAttribute('data-k')); setTimeout(function(){ s.classList.remove('on'); }, 160); };
+      b.onclick = function(){ apply(b.getAttribute('data-k')); setTimeout(closeSheet, 160); };
     });
     return s;
   }
@@ -100,7 +114,7 @@
       b = document.getElementById(ids[i]);
       if (b && b.getAttribute('data-jnPal') !== '1'){
         b.setAttribute('data-jnPal','1');
-        b.addEventListener('click', function(e){ e.preventDefault(); var s = sheet(); mark(get()); s.classList.add('on'); });
+        b.addEventListener('click', function(e){ e.preventDefault(); var s = sheet(); s._returnFocus = b; mark(get()); s.classList.add('on'); var active = s.querySelector('.jnPalB[aria-pressed="true"]') || s.querySelector('.jnPalB'); if (active) active.focus(); });
       }
     }
   }
