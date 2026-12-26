@@ -274,6 +274,30 @@ jobs:
                   sys.exit(0)
           PY
           python3 .github/scripts/relax_csp_for_local.py _site
+      - name: تعطيل service worker في بيئة المعاينة فقط
+        run: |
+          set -euo pipefail
+          python3 - <<'PY_SW'
+          import glob
+          STUB = ('<script>try{var d=Object.getOwnPropertyDescriptor(Navigator.prototype,"serviceWorker");'
+                  'if(d&&d.get){Object.defineProperty(Navigator.prototype,"serviceWorker",'
+                  '{configurable:true,enumerable:d.enumerable,get:function(){return undefined}});}}'
+                  'catch(e){}</script>')
+          for p in glob.glob('_site/**/*.html', recursive=True):
+              norm = p.replace('\\\\', '/')
+              if norm.startswith('_site/app/'):
+                  continue
+              s = open(p, encoding='utf-8', errors='replace').read()
+              if 'sw disabled' in s:
+                  continue
+              i = s.lower().find('<head')
+              if i < 0:
+                  continue
+              j = s.find('>', i)
+              if j >= 0:
+                  s = s[:j+1] + STUB + s[j+1:]
+                  open(p, 'w', encoding='utf-8').write(s)
+          PY_SW
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
