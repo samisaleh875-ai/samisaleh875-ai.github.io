@@ -869,5 +869,5 @@ html:not([data-night="1"]) #praySheet .dateline{ color:#4a5a55; }               
 html:not([data-night="1"]) .plist .prow.nextrow .pn,
 html:not([data-night="1"]) .plist .prow.nextrow .pt{ color:#0b5a6e; }              /* ٣٫٩٨ → ٥٫٨٧ */
 /* الصفوف اللي فاتت وقتها: opacity ‏٠٫٥٥ كانت بتنزّل النص لـ٢٫٦٢ (فاتح) و٣٫٨٥ (غامق) */
-html:not([data-night="1"]) .plist li.past{ opacity:.85; }                           /* ٢٫٦٢ → ٤٫٧٠ */
-html[data-night="1"] .plist li.past{ opacity:.78; }                                 /* ٣٫٨٥ → ٦٫٧١ */
+html:not([data-night="1"]) .plist li.past{ opacity:.82; }                           /* ٢٫٦٢ → ٤٫٦٢ (أقل قيمة بتعدّي) */
+html[data-night="1"] .plist li.past{ opacity:.62; }                                 /* ٣٫٨٥ → ٤٫٥٤ (أقل قيمة بتعدّي) */
