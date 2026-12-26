@@ -567,21 +567,6 @@ body.light .foot .copy{color:#39485a}body.light .foot .sadaqa{color:#8a5f24}
 body.light .tools #btnMode .ic-sun{display:block}
 body.light .tools #btnMode .ic-moon{display:none}
 /* ===== لوحة الألوان ===== */
-#palSheet{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(3,10,22,.72);backdrop-filter:blur(3px);padding:16px}
-#palSheet.on{display:flex}
-#palBox{width:min(460px,100%);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#0a1c33,#071426);border:1px solid var(--line-2);border-radius:20px;padding:16px 16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6);color:var(--ink)}
-body.light #palBox{background:linear-gradient(180deg,#ffffff,#eef4fb);border-color:#c9d8ea;color:#152238}
-#palBox h3{margin:2px 0 4px;font-size:19px;color:var(--gold-2)}
-#palBox p{margin:0 0 12px;font-size:13.5px;color:var(--ink-3)}
-body.light #palBox p{color:#4d6a8a}
-#palGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.palOpt{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:rgba(9,26,48,.55);font-size:13.5px;color:inherit}
-body.light .palOpt{background:#fff;border-color:#d6e2f0}
-.palOpt[aria-pressed="true"]{border-color:var(--gold-2);box-shadow:0 0 0 1px var(--gold-3) inset}
-.palOpt .dot{width:20px;height:20px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
-.palOpt .nm{flex:1 1 auto;text-align:start}
-#palX{position:absolute;top:14px;inset-inline-end:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:16px;line-height:1}
-#palWrap{position:relative;width:min(460px,100%)}
 /* ===== تنبيه صغير ===== */
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:95;max-width:min(420px,92vw);padding:11px 15px;border-radius:14px;background:rgba(7,20,38,.96);border:1px solid var(--line-2);color:var(--ink);font-size:14px;line-height:1.8;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -1415,18 +1400,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
 </footer>
 
 <div id="palSheet" aria-hidden="true">
-  <div id="palWrap">
-    <div id="palBox" role="dialog" aria-modal="true" aria-label="لون الموقع">
-      <button id="palX" type="button" aria-label="إغلاق">✕</button>
-      <h3>لون الموقع</h3>
-      <p>اختار اللي يريّح عينك. الاختيار بيتحفظ على جهازك.</p>
-      <div id="palGrid"></div>
-    </div>
-  </div>
-</div>
-<div id="toast" role="status"></div>
-<script>
-(function(){
+  <div id="ction(){
   "use strict";
   var CAIRO = {lat: 30.0444, lng: 31.2357};
   var FALLBACK = {Fajr: "05:14", Sunrise: "06:47", Dhuhr: "11:53", Asr: "14:41", Maghrib: "16:59", Isha: "18:23"};
@@ -1963,7 +1937,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
 })();</script>
 <!-- c.js مش مستخدم: بيستولي على عنصر .sami-counts ويخفيه لما شكل الرد مختلف، والأرقام بتتجاب من /n مباشرة فوق -->
-<link rel="stylesheet" href="sami-colors.css?v=h3"><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-600.woff2" crossorigin><link rel="stylesheet" href="design/tokens.css?v=20261224b"><link rel="stylesheet" href="design/components.css?v=20261224b"><link rel="stylesheet" href="design/home.css?v=20261226c"><link rel="stylesheet" href="design/arena.css?v=20261226c"><script src="design/theme.js?v=20261226c" defer></script><script src="design/arena.js?v=20261226c" defer></script><script defer src="js/counter-hit.js?v=20261223"></script>
+<link rel="stylesheet" href="sami-colors.css?v=h3"><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-600.woff2" crossorigin><link rel="stylesheet" href="design/tokens.css?v=20261224b"><link rel="stylesheet" href="design/components.css?v=20261224b"><link rel="stylesheet" href="design/home.css?v=20261226d"><link rel="stylesheet" href="design/arena.css?v=20261226d"><script src="design/theme.js?v=20261226d" defer></script><script src="design/arena.js?v=20261226d" defer></script><script defer src="js/counter-hit.js?v=20261223"></script>
 <script>/* تبديل الوضع الفاتح/الغامق في الرئيسية — نفس مفتاح jn_appearance بتاع الشريط الموحّد */
 (function(){
   var KEY='jn_appearance';
