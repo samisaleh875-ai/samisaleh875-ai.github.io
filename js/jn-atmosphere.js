@@ -23,6 +23,69 @@
       "@media(prefers-reduced-motion:reduce){#jn-live-atmosphere{opacity:.045!important}}";
     document.head.appendChild(css);
 
+    /* User-controlled scene switch; placed in the existing control rail. */
+    var rail = document.querySelector(".tools") || document.querySelector(".jn-bar");
+    var sceneButton = document.createElement("button");
+    sceneButton.type = "button";
+    sceneButton.className = "jn-scene-toggle";
+    sceneButton.id = "jnSceneToggle";
+    sceneButton.setAttribute("aria-pressed", "true");
+    sceneButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5 8.5 12l3.5 3.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>المشهد الحي</span>';
+    if (rail) {
+      if (rail.classList.contains("tools")) {
+        var themeSelect = rail.querySelector(".theme-select");
+        if (themeSelect && themeSelect.nextSibling) rail.insertBefore(sceneButton, themeSelect.nextSibling);
+        else rail.appendChild(sceneButton);
+      } else rail.appendChild(sceneButton);
+    }
+    var paused = false;
+    try { paused = localStorage.getItem("jn_scene_motion") === "off"; } catch (e) {}
+    function paintToggle() {
+      sceneButton.setAttribute("aria-pressed", paused ? "false" : "true");
+      sceneButton.setAttribute("aria-label", paused ? "تشغيل المشهد الحي" : "إيقاف المشهد الحي");
+      sceneButton.title = paused ? "تشغيل المشهد الحي" : "إيقاف المشهد الحي";
+      canvas.style.visibility = paused ? "hidden" : "visible";
+      if (paused) sleep(); else if (!reduced) wake();
+    }
+    sceneButton.addEventListener("click", function () {
+      paused = !paused;
+      try { localStorage.setItem("jn_scene_motion", paused ? "off" : "on"); } catch (e) {}
+      paintToggle();
+    });
+
+
+    var controlStyle = document.createElement("style");
+    controlStyle.id = "jn-scene-controls-css";
+    controlStyle.textContent =
+      ".jn-scene-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 11px;border:1px solid rgba(226,193,118,.5);border-radius:11px;background:rgba(7,24,43,.86);color:#f1d69b;font:inherit;font-size:14px;font-weight:800;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s,transform .2s}" +
+      ".jn-scene-toggle svg{width:18px;height:18px;flex:0 0 auto}" +
+      ".jn-scene-toggle[aria-pressed='false']{background:rgba(7,24,43,.5);color:#b8c5d2;border-style:dashed}" +
+      ".jn-scene-toggle:focus-visible{outline:3px solid #e2c176;outline-offset:3px}" +
+      ".jn-scene-toggle:active{transform:translateY(1px)}" +
+      "@media(max-width:620px){.jn-scene-toggle{width:38px;min-width:38px;padding:0}.jn-scene-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}" +
+      "html[data-jn-theme='light'] .jn-scene-toggle{background:#fffaf0;color:#80601e;border-color:#c9a24e}" +
+      ".jn-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}" +
+      ".jn-reveal.jn-visible{opacity:1;transform:none}" +
+      "@media(prefers-reduced-motion:reduce){.jn-reveal{opacity:1;transform:none;transition:none}.jn-scene-toggle{transition:none}}";
+    document.head.appendChild(controlStyle);
+
+    /* Progressive reveal: content remains visible if the observer is unavailable. */
+    if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      var revealTargets = document.querySelectorAll(".jn-card,.jnd-hero,.jnd-card,.jn-clock,.stats .it,.tiles .tile");
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("jn-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .08, rootMargin: "0px 0px -28px 0px" });
+      Array.prototype.forEach.call(revealTargets, function (node, index) {
+        node.classList.add("jn-reveal");
+        node.style.transitionDelay = (Math.min(index % 6, 5) * 45) + "ms";
+        observer.observe(node);
+      });
+    }
+
     var ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
     if (!ctx) { canvas.remove(); return; }
     var w = 0, h = 0, dpr = 1, raf = 0, last = 0, tick = 0;
@@ -114,6 +177,8 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden) sleep(); else wake(); });
     resize();
     if (!reduced) wake();
+    else { draw(window.performance && performance.now ? performance.now() : 0); if (raf) cancelAnimationFrame(raf); raf = 0; }
+    paintToggle();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
