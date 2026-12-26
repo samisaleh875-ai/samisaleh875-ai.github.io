@@ -1867,3 +1867,45 @@ html[data-jn-ds] .stage-main>.stats{order:4!important;margin:var(--jn-s4) auto 0
   html[data-jn-ds] .stage-main>.jn-clock{margin-top:10px!important}
   html[data-jn-ds] .stage-main>.stats{margin-top:12px!important}
 }
+
+
+/* 26 Dec 2026 — verified homepage correction from the supplied desktop screenshots.
+   The prayer/Hijri/Qibla console is intentionally moved below the clock panel. */
+html[data-jn-ds] .stage-main{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+}
+html[data-jn-ds] .stage-main>.tiles{order:1!important}
+html[data-jn-ds] .stage-main>.jn-clock{
+  order:2!important;margin:var(--jn-s4) auto 0!important;
+}
+html[data-jn-ds] .stage-main>.jnd{
+  order:3!important;width:100%!important;margin:var(--jn-s5) auto 0!important;
+}
+html[data-jn-ds] .stage-main>.stats{
+  order:4!important;margin:var(--jn-s4) auto 0!important;
+}
+/* Prevent the Arabic word edges and diacritics from being clipped by tight line boxes. */
+html[data-jn-ds] .brand,
+html[data-jn-ds] .brand .mark,
+html[data-jn-ds] .jn-card-body{overflow:visible!important;min-width:0!important}
+html[data-jn-ds] .brand .mark{flex:0 1 auto!important;max-width:100%!important}
+html[data-jn-ds] .brand h1{
+  display:block!important;max-width:100%!important;min-width:0!important;
+  overflow:visible!important;text-overflow:clip!important;white-space:normal!important;
+  line-height:1.55!important;padding:.12em .08em .2em!important;
+  flex:0 1 auto!important;
+}
+html[data-jn-ds] .jn-card-title{
+  display:block!important;width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow:visible!important;
+  white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;
+  line-height:1.58!important;padding:.22em .2em .34em!important;
+  font-size:clamp(32px,4.2vw,60px)!important;
+}
+@media(max-width:760px){
+  html[data-jn-ds] .stage-main>.jn-clock{order:2!important;margin-top:14px!important}
+  html[data-jn-ds] .stage-main>.jnd{order:3!important;margin-top:16px!important}
+  html[data-jn-ds] .brand .mark{max-width:100%!important}
+  html[data-jn-ds] .brand h1{font-size:clamp(20px,5.2vw,26px)!important;line-height:1.5!important}
+  html[data-jn-ds] .jn-card-title{font-size:clamp(30px,8vw,46px)!important;line-height:1.55!important}
+}
