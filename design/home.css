@@ -1909,3 +1909,72 @@ html[data-jn-ds] .jn-card-title{
   html[data-jn-ds] .brand h1{font-size:clamp(20px,5.2vw,26px)!important;line-height:1.5!important}
   html[data-jn-ds] .jn-card-title{font-size:clamp(30px,8vw,46px)!important;line-height:1.55!important}
 }
+
+/* ٢٧ ديسمبر — ضبط لوحة الترحيب: منع قص عنوان «جنة القرءان» وتقليل أبعاد اللوحة */
+html[data-jn-ds] .jn-card{
+  width:min(calc(100% - 36px),1160px)!important;
+  min-height:clamp(280px,29vw,390px)!important;
+  overflow:hidden!important;
+  align-items:stretch!important;
+}
+html[data-jn-ds] .jn-card-art{
+  width:48%!important;
+  background-size:100% 100%,contain!important;
+  background-position:left center,center center!important;
+}
+html[data-jn-ds] .jn-card-body{
+  width:56%!important;
+  flex:0 0 56%!important;
+  min-width:0!important;
+  padding:clamp(18px,2.2vw,30px) clamp(14px,2vw,26px)!important;
+  gap:clamp(8px,1.2vw,16px)!important;
+  overflow:visible!important;
+}
+html[data-jn-ds] .jn-card-title{
+  width:100%!important;
+  max-width:100%!important;
+  padding:.18em .12em .3em!important;
+  font-size:clamp(32px,3.7vw,58px)!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+html[data-jn-ds] .jn-card-sub{
+  max-width:38ch!important;
+  font-size:clamp(13px,1.15vw,17px)!important;
+  line-height:1.65!important;
+}
+html[data-jn-ds] .jn-card-nav{
+  max-width:480px!important;
+  gap:clamp(4px,.55vw,8px)!important;
+}
+html[data-jn-ds] .jn-card-nav a{
+  min-width:0!important;
+  min-height:48px!important;
+  padding:8px 3px!important;
+  font-size:clamp(11px,.9vw,14px)!important;
+}
+html[data-jn-ds] .jn-card-nav svg{
+  width:22px!important;height:22px!important;
+}
+@media(max-width:760px){
+  html[data-jn-ds] .jn-card{
+    width:calc(100% - 24px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  html[data-jn-ds] .jn-card-body{
+    width:auto!important;flex:none!important;min-width:0!important;
+    padding:20px 14px 22px!important;
+  }
+  html[data-jn-ds] .jn-card-title{
+    font-size:clamp(30px,7.5vw,44px)!important;
+    line-height:1.4!important;
+  }
+  html[data-jn-ds] .jn-card-nav{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    max-width:none!important;
+  }
+}
