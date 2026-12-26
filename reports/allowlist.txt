@@ -400,3 +400,4 @@ fresh-check.js
 .github/scripts/check_pages_rendered.py
 app/manifest.webmanifest
 app/manifest.webmanifest
+sitemap-ayah.xml
