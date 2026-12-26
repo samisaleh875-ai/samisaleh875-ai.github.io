@@ -1,55 +1,71 @@
-/* design/theme.js — مبدّل مظهر الموقع (٤ ثيمات). مفيش مكتبات، بيشتغل على كروم قديم. */
+/* Jannat unified theme and palette control. */
 (function () {
-  'use strict';
-  var KEY = 'jn_ds_theme';
+  "use strict";
+  var KEY = "jn_ds_theme";
   var OK = { royal: 1, emerald: 1, sand: 1, midnight: 1 };
   var root = document.documentElement;
-  var FULL = { royal: 'الأزرق الملكي', emerald: 'الأخضر الوقور', sand: 'الرملي الدافئ', midnight: 'الليلي الداكن' };
-  var SHORT = { royal: 'الملكي', emerald: 'الوقور', sand: 'الرملي', midnight: 'الليلي' };
-
+  var wrap, toggle, menu, choices;
   function apply(name) {
-    if (!OK[name]) name = 'royal';
-    root.setAttribute('data-theme', name);
+    if (!OK[name]) name = "royal";
+    root.setAttribute("data-theme", name);
     try { localStorage.setItem(KEY, name); } catch (e) {}
-    var sel = document.getElementById('themeSel');
-    if (sel && sel.value !== name) sel.value = name;
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      var bg = getComputedStyle(root).getPropertyValue('--navy').trim();
-      if (bg) meta.setAttribute('content', bg);
+      var bg = getComputedStyle(root).getPropertyValue("--navy").trim();
+      if (bg) meta.setAttribute("content", bg);
     }
+    if (choices) Array.prototype.forEach.call(choices, function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-theme-choice") === name ? "true" : "false");
+    });
   }
-
-  /* على الشاشات الصغيرة أسماء الثيمات بتتقصّر عشان الاختيار ميتقطعش */
-  function labels() {
-    var sel = document.getElementById('themeSel');
-    if (!sel) return;
-    var small = window.matchMedia('(max-width:650px)').matches;
-    var opts = sel.options, i, k;
-    for (i = 0; i < opts.length; i++) {
-      k = opts[i].value;
-      opts[i].text = (small ? SHORT[k] : FULL[k]) || FULL[k];
-    }
-    sel.setAttribute('title', small ? 'مظهر الموقع' : (FULL[sel.value] || 'مظهر الموقع'));
+  function placeMenu() {
+    if (!toggle || !menu || menu.hidden) return;
+    var r = toggle.getBoundingClientRect(), width = Math.min(276, window.innerWidth - 24);
+    menu.style.width = width + "px";
+    menu.style.left = Math.max(12, Math.min(window.innerWidth - width - 12, r.right - width)) + "px";
+    menu.style.top = Math.max(12, Math.min(window.innerHeight - 230, r.bottom + 10)) + "px";
   }
-
-  var saved = 'royal';
-  try { saved = localStorage.getItem(KEY) || 'royal'; } catch (e) {}
-  apply(saved);
-
+  function close() {
+    if (!toggle || !menu) return;
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  }
+  function open() {
+    menu.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    placeMenu();
+  }
   function bind() {
-    var sel = document.getElementById('themeSel');
-    if (!sel) return;
-    sel.value = root.getAttribute('data-theme') || 'royal';
-    sel.addEventListener('change', function () { apply(sel.value); });
-    labels();
-    window.addEventListener('resize', labels);
+    wrap = document.getElementById("jnPaletteWrap");
+    toggle = document.getElementById("jnPaletteToggle");
+    menu = document.getElementById("jnPaletteMenu");
+    if (!wrap || !toggle || !menu) return;
+    choices = menu.querySelectorAll("[data-theme-choice]");
+    var saved = "royal";
+    try { saved = localStorage.getItem(KEY) || "royal"; } catch (e) {}
+    apply(saved);
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (menu.hidden) open(); else close();
+    });
+    Array.prototype.forEach.call(choices, function (button) {
+      button.addEventListener("click", function () {
+        apply(button.getAttribute("data-theme-choice"));
+        close();
+        toggle.focus();
+      });
+    });
+    document.addEventListener("click", function (event) {
+      if (!menu.hidden && !wrap.contains(event.target) && !menu.contains(event.target)) close();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !menu.hidden) { close(); toggle.focus(); }
+    });
+    window.addEventListener("resize", function () { if (!menu.hidden) placeMenu(); }, { passive: true });
+    window.addEventListener("scroll", function () { if (!menu.hidden) placeMenu(); }, { passive: true });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bind);
-  } else {
-    bind();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind, { once: true });
+  else bind();
 })();
 
 /* المشهد الحي للصفحة الرئيسية — نفس المحرك المستخدم في بقية الأقسام */
