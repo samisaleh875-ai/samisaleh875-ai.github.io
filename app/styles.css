@@ -838,3 +838,8 @@ section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }
 /* ٢٦ ديسمبر ٢٠٢٦ — أي وقت جوه كارت الهيرو لازم يبان: النص الغامق كان على خلفية كحلية (١٫٠٧:١) */
 .aHeroTime .tm, #aHero .aHeroTime .tm{ color:#E8F0F8!important }
 .aHeroTime .ht.on .tm, #aHero .aHeroTime .ht.on .tm{ color:#2a1c04!important }
+
+/* ٢٦ ديسمبر ٢٠٢٦ — الشريحة النشطة: الخلفية الذهبية مش بتطبق (قاعدة تانية بتلغيها)،
+   فالنص الغامق كان على كحلي (١٫٠٧:١). الحل: نص ذهبي فاتح على الخلفية الغامقة. */
+#hTimes .ht.on b, #hTimes .ht.on .tm, #hTimes .ht.on i,
+#aHero .aChips .ht.on b, #aHero .aChips .ht.on .tm, #aHero .aChips .ht.on i{ color:#f7dc95!important }
