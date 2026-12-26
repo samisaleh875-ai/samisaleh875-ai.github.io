@@ -100,6 +100,16 @@
     });
     grid += '</div>';
     panel.innerHTML = head + dn + fs + grid + '<button type="button" class="sc-reset">رجوع للأصل</button>';
+    /* ٢٦ ديسمبر ٢٠٢٦: صورة الهوية — لو فشلت نجرب /icon-192.png، ولو فشلت برضه المربع يتشال خالص */
+    (function () {
+      var face = panel.querySelector('img.sc-face');
+      if (!face) return;
+      var tried = false;
+      face.addEventListener('error', function () {
+        if (!tried) { tried = true; face.src = '/icon-192.png'; }
+        else if (face.parentNode) { face.parentNode.removeChild(face); }
+      });
+    })();
 
     function cur() { return document.documentElement.getAttribute('data-jqt') || ''; }
     function sync() {
