@@ -3,17 +3,24 @@
   'use strict';
   if (window.__jnPalette) return;
   window.__jnPalette = true;
-  var KEY = 'jq_theme', DEF = 'navy';
+  var KEY = 'jq_theme', DEF = 'night';
   /* bg, card, ink, muted, accent, accent2 — كلها درجات غامقة بنفس صبغة الاسم */
   var P = {
-    /* bronze is reserved for the warm homepage skin; it is not a visitor option. */
     bronze:   ['#12100c','#1b1710','#f2ece0','#b8ad99','#c9a24e','#8a6a2a'],
+    gold:     ['#12100a','#1c1810','#f5eeda','#bcb094','#e4c778','#a8853c'],
+    emerald:  ['#08130f','#0f1d17','#e2f2ea','#9dbfae','#3fbf95','#2a8a6b'],
+    sky:      ['#0a1319','#111e26','#e3f1fa','#9db6c6','#57b6d8','#2f7f9e'],
+    sand:     ['#12100b','#1c1811','#f2ebdc','#bdb29c','#c8a86a','#8f7642'],
+    olive:    ['#101208','#1a1d10','#eef2dc','#b3bb96','#a8bb5c','#75853a'],
+    rose:     ['#150b0e','#1f1116','#f7e6ea','#c9a3ac','#d97e95','#9c4a60'],
+    amber:    ['#130f07','#1d160c','#f6ecda','#c0ae90','#e0a24a','#a8742a'],
+    turquoise:['#071414','#0e2020','#dff5f2','#93b8b4','#35c2b6','#1e857c'],
     navy:     ['#0b1524','#16202C','#e8f0f8','#9fb0c4','#c9a24e','#8a6a2a'],
-    night:    ['#050f1f','#0b1726','#e8f0f8','#9fb0c4','#e4c778','#a8853c'],
-    sand:     ['#17140f','#242018','#f2ebdc','#bdb29c','#c8a86a','#8f7642'],
-    charcoal: ['#121415','#1c1f21','#e9eced','#a9b3b8','#c9b98f','#8d8060']
+    violet:   ['#100d17','#181326','#eee7fb','#b3a8cc','#a98bdc','#7558a8'],
+    charcoal: ['#121415','#1c1f21','#e9eced','#a9b3b8','#b8c2c9','#7d8a91'],
+    night:    ['#050f1f','#0b1726','#e8f0f8','#9fb0c4','#c9a24e','#8a6a2a']
   };
-  var NAMES = {navy:'كحلي ملكي',night:'ليلي هادئ',sand:'رملي دافئ',charcoal:'فحمي هادئ'};
+  var NAMES = {bronze:'برونزي',gold:'ذهبي',emerald:'زمردي',sky:'سماوي',sand:'رملي',olive:'زيتوني',rose:'وردي',amber:'كهرماني',turquoise:'فيروزي',navy:'كحلي',violet:'بنفسجي',charcoal:'فحمي',night:'أسود'};
   var ORDER = ['bg','card','ink','muted','accent','accent2'];
   var VAR = {bg:['--jn-bg','--bg','--jq-paper','--t-bg1','--panel2'],card:['--jn-card','--card','--jq-card','--t-card','--panel'],
              ink:['--jn-ink','--ink','--jq-ink','--t-ink'],muted:['--jn-muted','--muted','--jq-muted','--t-muted'],
@@ -79,7 +86,7 @@
     if (s) return s;
     s = document.createElement('div'); s.id = 'jnPalSheet';
     var opts = '', k;
-    for (k in P) if (P.hasOwnProperty(k) && k !== 'bronze') opts += '<button class="jnPalB" type="button" data-k="' + k + '" aria-pressed="false"><i style="background:' + P[k][4] + '"></i><span>' + NAMES[k] + '</span></button>';
+    for (k in P) if (P.hasOwnProperty(k)) opts += '<button class="jnPalB" type="button" data-k="' + k + '" aria-pressed="false"><i style="background:' + P[k][4] + '"></i><span>' + NAMES[k] + '</span></button>';
     s.innerHTML = '<div id="jnPalBox" role="dialog" aria-modal="true" aria-label="لون الموقع"><h3>لون الموقع</h3><p>اختر ما يريح عينك. يُحفظ اختيارك على جهازك.</p><div id="jnPalGrid">' + opts + '</div><button id="jnPalX" type="button">إغلاق</button></div>';
     document.body.appendChild(s);
     s.addEventListener('click', function(e){ if (e.target === s) s.classList.remove('on'); });
