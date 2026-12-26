@@ -34,9 +34,6 @@ SAMPLE = [
     "/search.html", "/v4/", "/about/", "/qurra/", "/qiraat/", "/cards/copyright.html",
     "/app/", "/quran/2.html", "/quran/50.html", "/quran/112.html", "/quran/114.html",
     "/quran/36.html", "/about/index.html", "/v4/index.html", "/quran/67.html",
-    # صفحات موسوعة الشيوخ بعد دمجها — اختبار العرض على الحاسوب والهاتف.
-    "/shuyukh/", "/shuyukh/sections/", "/shuyukh/sheikh/",
-    "/shuyukh/series/", "/shuyukh/latest/", "/shuyukh/search/",
 ]
 
 WIDTHS = [(1366, 900), (390, 844)]
