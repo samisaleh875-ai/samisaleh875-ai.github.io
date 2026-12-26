@@ -34,6 +34,9 @@ SAMPLE = [
     "/search.html", "/v4/", "/about/", "/qurra/", "/qiraat/", "/cards/copyright.html",
     "/app/", "/quran/2.html", "/quran/50.html", "/quran/112.html", "/quran/114.html",
     "/quran/36.html", "/about/index.html", "/v4/index.html", "/quran/67.html",
+    # صفحات موسوعة الشيوخ بعد دمجها — اختبار العرض على الحاسوب والهاتف.
+    "/shuyukh/", "/shuyukh/sections/", "/shuyukh/sheikh/",
+    "/shuyukh/series/", "/shuyukh/latest/", "/shuyukh/search/",
 ]
 
 WIDTHS = [(1366, 900), (390, 844)]
@@ -229,6 +232,8 @@ def main() -> int:
 
     with sync_playwright() as pw:
         browser = getattr(pw, args.engine).launch()
+        # بوابة العرض لا تختبر التخزين المؤقت؛ اعزل Service Workers داخل Playwright.
+        context = browser.new_context(service_workers="block")
         def _is_redirect(pth):
             """صفحة تحويل (meta refresh / location.replace) مالهاش محتوى أصلاً — مش عيب إن مفيش فوتر.
             الصفحة اللي بتحوّل لها موجودة في العيّنة وبتتفحص بنفسها."""
@@ -249,7 +254,8 @@ def main() -> int:
             url = args.base.rstrip("/") + "/" + path.lstrip("/")
             for (w, h) in WIDTHS:
                 checked += 1
-                page = browser.new_page(viewport={"width": w, "height": h})
+                page = context.new_page()
+                page.set_viewport_size({"width": w, "height": h})
                 errors = []
 
                 def _on_console(m, bucket=errors):
