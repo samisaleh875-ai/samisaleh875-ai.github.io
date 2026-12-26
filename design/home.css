@@ -1708,3 +1708,9 @@ html[data-jn-ds] body.light .jnd .jnd-city{color:#4a627a!important}
 html[data-jn-ds] body.light .jnd .jnd-city b{color:#7a5a20!important}
 html[data-jn-ds] body.light .jnd .jnd-play{background:rgba(226,193,118,.2)!important;color:#7a5a20!important;border-color:rgba(150,112,45,.45)!important}
 html[data-jn-ds] body.light .jnd .jnd-hbig small{color:#4a627a!important}
+
+/* ٢٦ ديسمبر — البلاطات في الوضع الغامق على الديسكتوب: مفيش عنصر في التدفق جوه البلاطة
+   (الصورة والليبل absolute) فكانت بتنزل لـ2px. نفس ارتفاع الوضع الفاتح (74*--u). */
+@media (min-width:761px){
+  html[data-jn-ds] .stage .tiles>.tile.card{min-height:calc(74*var(--u))!important}
+}
