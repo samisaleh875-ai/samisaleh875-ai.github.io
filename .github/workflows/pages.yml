@@ -634,27 +634,39 @@ jobs:
           # anywhere in HTML, JS, CSS, JSON, XML, or build source.
           import pathlib
           text_exts = {'.html', '.js', '.css', '.json', '.xml', '.webmanifest', '.mjs', '.py', '.md', '.txt', '.yml', '.yaml', '.sh'}
-          corpus = []
+          assets, name_to_paths = [], {}
+          for root, dirs, files in os.walk('_site'):
+              for name in files:
+                  if name.lower().endswith(('.js', '.css')):
+                      p = os.path.join(root, name)
+                      assets.append((p, name))
+                      name_to_paths.setdefault(name, []).append(p)
+          tokens = sorted(name_to_paths, key=len, reverse=True)
+          pattern = re.compile('|'.join(re.escape(x) for x in tokens)) if tokens else None
+          referenced, hero_ref = set(), False
           for root, dirs, files in os.walk('_site'):
               dirs[:] = [d for d in dirs if d not in {'.git'}]
               for name in files:
                   p = os.path.join(root, name)
-                  if pathlib.Path(name).suffix.lower() in text_exts:
-                      try:
-                          with open(p, encoding='utf-8', errors='ignore') as fh: corpus.append((p, fh.read()))
-                      except OSError: pass
+                  if pathlib.Path(name).suffix.lower() not in text_exts: continue
+                  try:
+                      with open(p, encoding='utf-8', errors='ignore') as fh: body = fh.read()
+                  except OSError:
+                      continue
+                  if 'hero_azhar_c.jpg' in body: hero_ref = True
+                  if pattern:
+                      for match in pattern.finditer(body):
+                          for target in name_to_paths.get(match.group(0), []):
+                              if target != p: referenced.add(target)
           removed, kept = [], []
-          for root, dirs, files in os.walk('_site'):
-              for name in files:
-                  if not name.lower().endswith(('.js', '.css')): continue
-                  p = os.path.join(root, name)
-                  rel = os.path.relpath(p, '_site').replace(os.sep, '/')
-                  if any(src != p and (name in body or rel in body) for src, body in corpus):
-                      kept.append(rel)
-                  else:
-                      os.remove(p); removed.append(rel)
+          for p, name in assets:
+              rel = os.path.relpath(p, '_site').replace(os.sep, '/')
+              if p in referenced:
+                  kept.append(rel)
+              else:
+                  os.remove(p); removed.append(rel)
           # Keep the original Al-Azhar JPEG only if another published page still references it.
-          if os.path.isfile('_site/hero_azhar_c.jpg') and not any('hero_azhar_c.jpg' in body for src, body in corpus):
+          if os.path.isfile('_site/hero_azhar_c.jpg') and not hero_ref:
               os.remove('_site/hero_azhar_c.jpg')
           print('تنظيف الأصول اليتيمة: حُذف', len(removed), 'وأُبقي', len(kept), 'ملف CSS/JS له مرجع نصي.')
           if os.environ.get('GITHUB_STEP_SUMMARY'):
