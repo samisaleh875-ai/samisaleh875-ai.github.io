@@ -575,7 +575,7 @@ jobs:
             [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json" && cp _site/fresh-check.js "$d/fresh-check.js"
           done
           python3 - "$BID" <<'PYEOF'
-          import glob, re, sys
+          import glob, re, sys, os
           bid = sys.argv[1]
           n = 0
           for f in glob.glob('_site/**/*.html', recursive=True):
@@ -585,6 +585,8 @@ jobs:
               o = s
               s = re.sub(r'<meta name="build"[^>]*>\s*', '', s)
               s = re.sub(r'<script src="[^"]*fresh-check\.js[^"]*"[^>]*></script>\s*', '', s)
+              # Strip the obsolete build-check script from every published HTML page.
+              s = re.sub(r'<script\\b[^>]*src=[\"\\'][^\"\\']*build-check\\.js[^\"\\']*[\"\\'][^>]*>\\s*</script>\\s*', '', s, flags=re.I)
               if '<head' in s:
                   s = re.sub(r'(<head[^>]*>)', r'\1<meta name="build" content="' + bid + '">', s, count=1)
               if '</body>' in s:
@@ -592,6 +594,11 @@ jobs:
                   s = s.replace('</body>', '<script src="' + '../' * depth + 'fresh-check.js" defer></script></body>', 1)
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s); n += 1
+          # Remove the obsolete script itself from the published artifact.
+          try:
+              os.remove('_site/js/build-check.js')
+          except FileNotFoundError:
+              pass
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
       - uses: actions/upload-pages-artifact@v5
