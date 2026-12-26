@@ -261,12 +261,106 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: samisaleh875-ai/shuyukh
+          ref: main
+          path: _shuyukh_src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: تجهيز ملفات الموقع
         id: buildprep
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
           python3 .github/scripts/inject_csp.py _site
+      - name: بناء ودمج موسوعة الشيوخ داخل جنة القرءان
+        id: shuyukh
+        run: |
+          set -euo pipefail
+          cd _shuyukh_src
+          node --check build-static.js
+          node build-static.js
+          node .github/scripts/test-sitemap.mjs
+          node .github/scripts/test-local-links.mjs
+          node - <<'NODE'
+          const fs = require('fs');
+          const sections = JSON.parse(fs.readFileSync('sections.json', 'utf8')).sections;
+          const missing = sections.filter(s => !fs.existsSync('section/' + s.id + '/index.html'));
+          if (missing.length) throw new Error('صفحات أقسام ناقصة: ' + missing.map(s => s.id).join(', '));
+          for (const p of ['index.html','sitemap.xml','sheikh/index.html','sections/index.html','latest/index.html','search/index.html']) {
+            if (!fs.existsSync(p)) throw new Error('ملف دمج أساسي ناقص: ' + p);
+          }
+          const sheikhs = fs.readdirSync('sheikh').filter(x => fs.existsSync('sheikh/' + x + '/index.html'));
+          const series = fs.readdirSync('series').filter(x => fs.existsSync('series/' + x + '/index.html'));
+          console.log('تم التحقق من ' + sections.length + ' قسمًا و' + sheikhs.length + ' صفحة شيخ و' + series.length + ' صفحة سلسلة.');
+          NODE
+          mkdir -p out
+          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy' --exclude '*.md' --exclude '*.tar.gz' --exclude '*.tgz'
+          python3 - <<'PY'
+          import glob, os, re, urllib.parse
+          NEW = 'https://samisaleh875-ai.github.io/shuyukh'
+          for f in glob.glob('out/**/*', recursive=True):
+              if not os.path.isfile(f) or not f.endswith(('.html', '.js', '.css', '.webmanifest')):
+                  continue
+              try:
+                  s = open(f, encoding='utf-8').read()
+              except Exception:
+                  continue
+              original = s
+              if f.endswith('.html'):
+                  s = re.sub(r'((?:href|src|srcset|action|content|data-[a-z-]+)\s*=\s*)(["\'])/(?!/|shuyukh/)',
+                             lambda m: m.group(1) + m.group(2) + '/shuyukh/', s, flags=re.I)
+              s = re.sub(r"""(['"])/(?!/|shuyukh/)""", lambda m: m.group(1) + '/shuyukh/', s)
+              s = re.sub(r'url\(/(?!/|shuyukh/)', 'url(/shuyukh/', s)
+              tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
+              if len(tags) > 1:
+                  for tag in tags[1:]:
+                      s = s.replace(tag, '', 1)
+              robots = re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']*)', s, re.I)
+              noindex = bool(robots and 'noindex' in robots.group(1).lower())
+              if not tags and not noindex and '</head>' in s:
+                  rel = f[len('out/'):]
+                  if rel.endswith('index.html'):
+                      rel = rel[:-len('index.html')]
+                  url = NEW + '/' + urllib.parse.quote(rel, safe='/')
+                  s = s.replace('</head>', '<link rel="canonical" href="' + url + '">\n</head>', 1)
+              if s != original:
+                  open(f, 'w', encoding='utf-8').write(s)
+          print('تم تحويل المسارات المطلقة إلى /shuyukh/ ومراجعة canonical.')
+          PY
+          BID="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          printf '{"build":"%s","at":"%s"}
+' "$BID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > out/build.json
+          cp fresh-check.js out/fresh-check.js
+          python3 - "$BID" <<'PY'
+          import glob, re, sys
+          bid = sys.argv[1]
+          changed = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              s = open(f, encoding='utf-8').read()
+              old = s
+              s = re.sub(r'<meta name="build"[^>]*>s*', '', s)
+              s = re.sub(r'<script src="[^"]*fresh-check.js[^"]*"[^>]*></script>s*', '', s)
+              if '<head' in s:
+                  s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + '<meta name="build" content="' + bid + '">', s, count=1)
+              if '</body>' in s:
+                  s = s.replace('</body>', '<script src="/shuyukh/fresh-check.js" defer></script></body>', 1)
+              if s != old:
+                  open(f, 'w', encoding='utf-8').write(s)
+                  changed += 1
+          print('بصمة بناء موسوعة الشيوخ:', bid, '— صفحات:', changed)
+          PY
+          cd ..
+          mkdir -p _site/shuyukh
+          rsync -a _shuyukh_src/out/ _site/shuyukh/
+          test -s _site/shuyukh/index.html
+          test -s _site/shuyukh/sitemap.xml
+          test -s _site/shuyukh/sheikh/index.html
+          test -s _site/shuyukh/sections/index.html
+          test -s _site/shuyukh/latest/index.html
+          echo "اكتمل دمج ملفات موسوعة الشيوخ في مجلد النشر /shuyukh/."
       # المواقيت الستة + الهجري + الميلادي تتخبز في الـHTML وقت البناء،
       # عشان الصفحة تفضل فيها أرقام حقيقية حتى لو الزائر قافل الجافاسكريبت.
       - name: تخبيز مواقيت ٧ أيام في HTML وقت البناء
@@ -401,11 +495,11 @@ jobs:
                   'catch(e){}</script>')
           n = 0
           for p in glob.glob('**/*.html', recursive=True) + glob.glob('_site/**/*.html', recursive=True):
-              if p.startswith(('.git', 'node_modules')):
+              if p.startswith(('.git', 'node_modules', '_shuyukh_src/')):
                   continue
               # تطبيق القرآن محتاج الـservice worker الحقيقي: من غيره الصفحة مش بتفتح أوفلاين
               norm = p.replace('\\', '/')
-              if norm.startswith('app/') or norm.startswith('_site/app/'):
+              if norm.startswith('app/') or norm.startswith('_site/app/') or norm.startswith('_site/shuyukh/'):
                   print('مسموح بالـsw:', norm)
                   continue
               s = open(p, encoding='utf-8', errors='replace').read()
@@ -435,7 +529,8 @@ jobs:
           import json
           c = json.load(open('sites.json', encoding='utf-8'))
           json.dump({'widths': c.get('widths', [360, 390, 1366]),
-                     'sites': [{'name': 'jannat', 'url': 'http://127.0.0.1:8099/'}]},
+                     'sites': [{'name': 'jannat', 'url': 'http://127.0.0.1:8099/'},
+                               {'name': 'shuyukh', 'url': 'http://127.0.0.1:8099/shuyukh/'}]},
                     open('/tmp/gate-cfg.json', 'w', encoding='utf-8'), ensure_ascii=False)
           PYCFG
           (cd _site && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/gate-srv.log 2>&1 &)
@@ -455,12 +550,17 @@ jobs:
           printf '{"build":"%s","at":"%s"}\n' "$BID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > _site/build.json
           cp fresh-check.js _site/fresh-check.js
           # /app/ و أي قسم تحته: نسخة build.json في نفس المجلد عشان المسار النسبي يشتغل
-          for d in $(find _site -mindepth 1 -maxdepth 2 -type d | grep -v '/\.' ); do [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json"; done
+          for d in $(find _site -mindepth 1 -maxdepth 2 -type d | grep -v '/\.' ); do
+            case "$d" in _site/shuyukh|_site/shuyukh/*) continue;; esac
+            [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json"
+          done
           python3 - "$BID" <<'PYEOF'
           import glob, re, sys
           bid = sys.argv[1]
           n = 0
           for f in glob.glob('_site/**/*.html', recursive=True):
+              if f.startswith('_site/shuyukh/'):
+                  continue
               s = open(f, encoding='utf-8').read()
               o = s
               s = re.sub(r'<meta name="build"[^>]*>\s*', '', s)

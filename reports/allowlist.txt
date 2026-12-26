@@ -1,4 +1,5 @@
 # قايمة الملفات المسموح تتغير في الباتش الحالي.
+sitemap-index.xml
 *.html
 build.json
 reports/baseline.json
