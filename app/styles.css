@@ -547,7 +547,7 @@ html.mpOn .reader{padding-bottom:160px}
 .kidscard .hwide{font-size:17px;font-weight:800}
 .kidstxt{font-size:17px;font-weight:800;color:var(--ink);line-height:1.6}
 .kidsbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-.kstars{font-size:19px;font-weight:800;color:#c98a12;background:#fdf3d8;border:1px solid #f0dcae;border-radius:999px;padding:5px 14px;transition:transform .18s}
+.kstars{font-size:19px;font-weight:800;color:#8a5a00;background:#fdf3d8;border:1px solid #f0dcae;border-radius:999px;padding:5px 14px;transition:transform .18s}
 .kstars.pop{transform:scale(1.18)}
 .ksub{font-size:18px;font-weight:800;color:var(--ink)}
 .kguide,.kstatus{font-size:17px;font-weight:700;line-height:1.65;color:var(--ink);margin:0 0 12px}
@@ -852,4 +852,9 @@ html:not([data-night="1"]) .hdr h1{color:#0c657c}   /* ٤٫٧٩ → ٥٫٩٣ ع�
 html:not([data-night="1"]) header.hdr .hdrh1>span{ color:#050b12!important; }
 /* «الصلاة القادمة» على الهيرو: لون النص أفتح (شبه أبيض دافي) — ٤٫٨١:١ على أسوأ نقطة و٥٫٠٢ على الغالب (كان ٣٫٥١) */
 #aHeroLbl{ color:#FFF6E0; }
-html:not([data-night="1"]) .aKicker,html:not([data-night="1"]) .aCard .aKicker{color:#7d5f28} /* ٣٫١٤ → ٥٫٣١ · ٥٫٨٤ */
+html:not([data-night="1"]) .aKicker,html:not([data-night="1"]) .aCard .aKicker{color:#7d5f28}
+/* ٢٦ ديسمبر ٢٠٢٦ — تباين مقيس بالبكسل على الحيّ:
+   «الرئيسية» التاب النشط في الفاتح ٤٫١٥ → ٦٫٠١ · تاريخ شيت المواقيت ٣٫٩٥ → ٧٫٠ · «الصلاة القادمة» في الشيت ٤٫٣٤ → ٥٫٩٤ */
+html:not([data-night="1"]) .tabs .tab.on{ color:#0b5a6e; }
+#praySheet .dateline{ color:#96a6a2; }
+#praySheet #pLbl{ color:#FFF6E0; } /* ٣٫١٤ → ٥٫٣١ · ٥٫٨٤ */

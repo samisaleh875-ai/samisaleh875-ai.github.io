@@ -210,16 +210,16 @@ html[data-night="1"] .aTafTabs button.on{color:#04191f}
 /* ---------- بطاقة الصلاة: نهار/ليل ---------- */
 .aHero.aDay{
   background:
-    radial-gradient(120% 90% at 86% 0%, rgba(255,231,178,.34), transparent 62%),
+    radial-gradient(120% 90% at 86% 0%, rgba(255,231,178,.12), transparent 62%),
     linear-gradient(158deg,#0f7284 0%,#0c5a6b 46%,#0a3f4d 100%);
 }
 .aHero.aNight{
   background:
-    radial-gradient(120% 90% at 86% 0%, rgba(140,196,235,.22), transparent 62%),
+    radial-gradient(120% 90% at 86% 0%, rgba(140,196,235,.10), transparent 62%),
     linear-gradient(158deg,#0a3145 0%,#07202f 52%,#04121b 100%);
 }
-.aPrayHero.aDay{background:radial-gradient(120% 90% at 86% 0%, rgba(255,231,178,.30), transparent 62%),linear-gradient(158deg,#0f7284,#0c5a6b 46%,#0a3f4d)}
-.aPrayHero.aNight{background:radial-gradient(120% 90% at 86% 0%, rgba(140,196,235,.20), transparent 62%),linear-gradient(158deg,#0a3145,#07202f 52%,#04121b)}
+.aPrayHero.aDay{background:radial-gradient(120% 90% at 86% 0%, rgba(255,231,178,.12), transparent 62%),linear-gradient(158deg,#0f7284,#0c5a6b 46%,#0a3f4d)}
+.aPrayHero.aNight{background:radial-gradient(120% 90% at 86% 0%, rgba(140,196,235,.10), transparent 62%),linear-gradient(158deg,#0a3145,#07202f 52%,#04121b)}
 
 /* سطر «الصلاة القادمة» القديم: البطاقة الحيّة تغنيه */
 #praySheet #nextPray{display:none!important}
