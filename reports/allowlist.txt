@@ -397,3 +397,4 @@ sites.json
 brand/jannat-live/scene.webp
 brand/jannat-live/scene-wide.webp
 fresh-check.js
+.github/scripts/check_pages_rendered.py
