@@ -810,12 +810,19 @@ html[data-night="1"] .kidscard, html[data-night="1"] .aSecHead, html[data-night=
 #hResume{ color:var(--ink); }
 /* شريحة العدّاد على الهيرو الذهبي: خلفية غامقة بدل النص الأبيض على ذهبي */
 span.ht{ background:rgba(11,21,36,.42); }
-/* شريحة العدّاد على الشريط الذهبي */
-.ht .tm{ color:#0B1524; }
+/* ٢٦ ديسمبر ٢٠٢٦: الشرايح بقت غامقة (rgba(11,21,36,.5)) فالنص الغامق جواها كان بيختفي.
+   وقت الصلاة جوه الشريحة ياخد لون فاتح، والشريحة النشطة ترجع ذهبية بنصها الغامق. */
+.ht .tm{ color:#E8F0F8; }
 /* تفاصيل داخل كارت المتابعة والهيرو */
 .aResume .tm, .aResume .num, .aComp .tm, .aComp .num{ color:var(--ink); }
 .aKicker, .aCard .aKicker{ color:var(--gold); }
 #aHero .ht, #aHero .htimes .ht, .htimes .ht{ background:rgba(11,21,36,.5); }
+/* الشريحة النشطة (الصلاة القادمة): ذهبية بنص غامق — القاعدة اللي فوق كانت بتلغي خلفيتها */
+#aHero .aChips .ht.on, #aHero .htimes .ht.on, #hTimes .ht.on{
+  background:linear-gradient(180deg,rgba(244,208,138,.95),rgba(228,176,96,.95));
+  border-color:rgba(244,208,138,.9);
+}
+#aHero .aChips .ht.on .tm, #hTimes .ht.on .tm, #aHero .aChips .ht.on i, #hTimes .ht.on i, #aHero .aChips .ht.on b, #hTimes .ht.on b{ color:#3a2606; }
 /* صف المتابعة في الرئيسية: بيورّث لون body الغامق فوق سطح كحلي */
 section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }
 

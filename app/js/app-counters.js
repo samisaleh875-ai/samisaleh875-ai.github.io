@@ -10,7 +10,7 @@
   var V = BASE + "?site=app";
   var D = BASE + "?site=app-dl";
   var LS = "app.counters.v3";
-  var APK = "/app/quran-qibla.apk";
+  var APK = "quran-qibla.apk";
 
   function day() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }); }

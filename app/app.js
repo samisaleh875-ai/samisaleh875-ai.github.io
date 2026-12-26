@@ -899,12 +899,21 @@
     $('#qList').innerHTML = html;
   }
 
+  /* ٢٦ ديسمبر ٢٠٢٦: تاب «المزيد» و«القبلة» بيفتحوا شيت من غير ما ياخدوا حالة التفعيل —
+     الشيت بيفضل مضوّي على التاب الغلط. بنسجّل الشاشة الحقيقية ونرجّع التفعيل عليها. */
+  var curView = 'home';
+  function markTabs(v) {
+    document.querySelectorAll('#tabs .tab').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-view') === v);
+    });
+  }
   function closeAll() {
     var kids = $('#kidsSheet');
     if (kids && !kids.hidden && window.QKIDS) QKIDS.close();
     var tsm = $('#tsmSheet');
     if (tsm && !tsm.hidden && window.QTSIM) QTSIM.close();
     document.querySelectorAll('.sheet').forEach(function (x) { x.hidden = true; });
+    markTabs(curView);
   }
   function openOnly(q) { closeAll(); $(q).hidden = false; }
 
@@ -1147,8 +1156,8 @@
     tickHome();
   }
   function showView(v) {
-    if (v === 'qibla') { renderQibla(); openOnly('#qiblaSheet'); return; }
-    if (v === 'more') { openOnly('#moreSheet'); return; }
+    if (v === 'qibla') { renderQibla(); openOnly('#qiblaSheet'); markTabs('qibla'); return; }
+    if (v === 'more') { openOnly('#moreSheet'); markTabs('more'); return; }
     var home = $('#home'), reader = $('#reader'), bar = $('.bar'), foot = $('.foot');
     closeAll();
     var isHome = v === 'home';
@@ -1157,9 +1166,8 @@
     if (bar) bar.hidden = isHome;
     if (foot) foot.hidden = false;
     document.querySelectorAll('.links').forEach(function (x) { x.hidden = isHome; });
-    document.querySelectorAll('#tabs .tab').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-view') === v);
-    });
+    curView = v;
+    markTabs(v);
     if (isHome) {
       renderHome();
       if (!homeTimer) homeTimer = setInterval(tickHome, 1000);

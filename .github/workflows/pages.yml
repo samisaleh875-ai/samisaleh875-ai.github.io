@@ -551,7 +551,7 @@ jobs:
           # /app/ و أي قسم تحته: نسخة build.json في نفس المجلد عشان المسار النسبي يشتغل
           for d in $(find _site -mindepth 1 -maxdepth 2 -type d | grep -v '/\.' ); do
             case "$d" in _site/shuyukh|_site/shuyukh/*) continue;; esac
-            [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json"
+            [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json" && cp _site/fresh-check.js "$d/fresh-check.js"
           done
           python3 - "$BID" <<'PYEOF'
           import glob, re, sys
@@ -567,7 +567,8 @@ jobs:
               if '<head' in s:
                   s = re.sub(r'(<head[^>]*>)', r'\1<meta name="build" content="' + bid + '">', s, count=1)
               if '</body>' in s:
-                  s = s.replace('</body>', '<script src="/fresh-check.js" defer></script></body>', 1)
+                  depth = f[len('_site/'):].count('/')
+                  s = s.replace('</body>', '<script src="' + '../' * depth + 'fresh-check.js" defer></script></body>', 1)
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s); n += 1
           print('بصمة البناء:', bid, '— صفحات:', n)
