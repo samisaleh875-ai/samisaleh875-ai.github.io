@@ -1,4 +1,5 @@
 # قايمة الملفات المسموح تتغير في الباتش الحالي.
+shuyukh/
 sitemap-index.xml
 *.html
 build.json
