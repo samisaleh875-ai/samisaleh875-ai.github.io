@@ -402,3 +402,11 @@ fresh-check.js
 app/manifest.webmanifest
 app/manifest.webmanifest
 sitemap-ayah.xml
+-miraj-v2/index.html
+-miraj-v2/data/ar (2).json
+-miraj-v2/data/ar (3).json
+-miraj-v2/data/ar-books (2).json
+-miraj-v2/data/ar-books.json
+-miraj-v2/data/meta.json
+-miraj-v2/data/w0.json
+-miraj-v2/data/world-0 (2).json
