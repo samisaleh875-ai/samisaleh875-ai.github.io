@@ -858,16 +858,3 @@ html:not([data-night="1"]) .aKicker,html:not([data-night="1"]) .aCard .aKicker{c
 html:not([data-night="1"]) .tabs .tab.on{ color:#0b5a6e; }
 #praySheet .dateline{ color:#96a6a2; }
 #praySheet #pLbl{ color:#FFF6E0; } /* ٣٫١٤ → ٥٫٣١ · ٥٫٨٤ */
-
-/* ٢٦ ديسمبر ٢٠٢٦ — جولة تباين ٨: قياس بالبكسل (لقطة + مودال اللون) على الحيّ بعد نشر تباين ٧.
-   كل الأرقام من نصوص فعلية في شيت المواقيت، ٣٩٠ و٩١١ بكسل. */
-/* سطر «طريقة الحساب» في الشيت: #4a5a55 على خلفية غامقة ٨،٢٦،٣٥ = ٢٫٤٨:١ */
-html[data-night="1"] #methLine{ color:#96a6a2; }                                   /* ٢٫٤٨ → ٦٫٩٣ */
-/* تاريخ الشيت في الفاتح: #96a6a2 على كارت فاتح ٢٤٤،٢٤٠،٢٣٢ = ٢٫٢٣:١ (كان ٣٫٩٥ قبل التعديل الغامق) */
-html:not([data-night="1"]) #praySheet .dateline{ color:#4a5a55; }                  /* ٢٫٢٣ → ٦٫٤١ */
-/* صف الصلاة القادمة في الفاتح: --brand #0e7490 على الكارت = ٣٫٩٨–٤٫٣٢:١ */
-html:not([data-night="1"]) .plist .prow.nextrow .pn,
-html:not([data-night="1"]) .plist .prow.nextrow .pt{ color:#0b5a6e; }              /* ٣٫٩٨ → ٥٫٨٧ */
-/* الصفوف اللي فاتت وقتها: opacity ‏٠٫٥٥ كانت بتنزّل النص لـ٢٫٦٢ (فاتح) و٣٫٨٥ (غامق) */
-html:not([data-night="1"]) .plist li.past{ opacity:.85; }                           /* ٢٫٦٢ → ٤٫٧٠ */
-html[data-night="1"] .plist li.past{ opacity:.78; }                                 /* ٣٫٨٥ → ٦٫٧١ */
