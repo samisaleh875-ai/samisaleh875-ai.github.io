@@ -617,6 +617,12 @@ jobs:
               im.thumbnail(limit, resample)
               im.save(dst, 'WEBP', quality=quality, method=6)
           save_webp('_site/hero_azhar_c.jpg', '_site/hero_azhar_thumb.webp', (640, 640), 74)
+          # Use the generated optimized thumbnail in the deployed homepage only.
+          home = '_site/index.html'
+          if os.path.isfile(home):
+              with open(home, encoding='utf-8') as fh: page = fh.read()
+              page = page.replace('src="hero_azhar_c.jpg?v=20261226a"', 'src="hero_azhar_thumb.webp?v=20261226b"')
+              with open(home, 'w', encoding='utf-8') as fh: fh.write(page)
           for img in ('brand/jannat-live/design.webp', 'brand/jannat-live/scene.webp', 'brand/jannat-live/scene-wide.webp'):
               if os.path.isfile('_site/' + img): save_webp('_site/' + img, '_site/' + img, (1600, 1600), 78)
 
