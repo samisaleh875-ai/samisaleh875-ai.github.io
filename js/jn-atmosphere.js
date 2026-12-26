@@ -66,12 +66,15 @@
       "html[data-jn-theme='light'] .jn-scene-toggle{background:#fffaf0;color:#80601e;border-color:#c9a24e}" +
       ".jn-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}" +
       ".jn-reveal.jn-visible{opacity:1;transform:none}" +
+      ".jn-reveal:not(.jn-visible){pointer-events:none}" +
+      ".jn-reveal.jn-visible.card,.jn-reveal.jn-visible.panel,.jn-reveal.jn-visible.zk{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease}" +
+      ".card.jn-visible:hover,.panel.jn-visible:hover{box-shadow:0 18px 42px rgba(2,10,24,.2)!important;border-color:rgba(201,162,78,.62)!important}" +
       "@media(prefers-reduced-motion:reduce){.jn-reveal{opacity:1;transform:none;transition:none}.jn-scene-toggle{transition:none}}";
     document.head.appendChild(controlStyle);
 
     /* Progressive reveal: content remains visible if the observer is unavailable. */
     if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-      var revealTargets = document.querySelectorAll(".jn-card,.jnd-hero,.jnd-card,.jn-clock,.stats .it,.tiles .tile");
+      var revealTargets = document.querySelectorAll(".jn-card,.jnd-hero,.jnd-card,.jn-clock,.stats .it,.tiles .tile,.card,.panel,.zk,.sgrid > a,.grid > a,.links > a,.toc > a,.qib,.u");
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
