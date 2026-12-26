@@ -1771,7 +1771,7 @@ html[data-jn-ds] .stage-main>.jnd .jnd-t .n{font-size:16px!important}
 html[data-jn-ds] .stage-main>.jn-clock{
  width:calc(100% - 2 * var(--jn-pad))!important;max-width:var(--jn-wrap)!important;
  min-height:108px!important;margin-inline:auto!important;
- background:linear-gradient(125deg,#0b2340,#153b5d)!important;
+ background:linear-gradient(145deg,var(--navy),var(--navy2))!important;
  border:1px solid rgba(226,193,118,.4)!important;border-radius:20px!important;
  color:#f7e8c4!important;
 }
