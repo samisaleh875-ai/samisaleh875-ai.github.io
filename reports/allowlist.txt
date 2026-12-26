@@ -402,3 +402,6 @@ fresh-check.js
 app/manifest.webmanifest
 app/manifest.webmanifest
 sitemap-ayah.xml
+README.md
+api-retry.js
+prayer-adv.js
