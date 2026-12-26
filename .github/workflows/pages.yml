@@ -600,8 +600,8 @@ jobs:
           except FileNotFoundError:
               pass
           # Minify the app's large combined feature bundles in the published copy.
-          if [ -f _site/app/js/b2.js ]; then npx --yes terser@5.39.0 _site/app/js/b2.js --format comments=false --output _site/app/js/b2.js; fi
-          if [ -f _site/app/app.js ]; then npx --yes terser@5.39.0 _site/app/app.js --format comments=false --output _site/app/app.js; fi
+          if [ -f _site/app/js/b2.js ]; then npx --yes terser@5.39.0 _site/app/js/b2.js --format comments=false --output _site/app/js/b2.min.js && mv _site/app/js/b2.min.js _site/app/js/b2.js; fi
+          if [ -f _site/app/app.js ]; then npx --yes terser@5.39.0 _site/app/app.js --format comments=false --output _site/app/app.min.js && mv _site/app/app.min.js _site/app/app.js; fi
           # Compress the three large first-screen/background images for the published copy only.
           try:
               from PIL import Image
