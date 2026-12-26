@@ -1695,6 +1695,29 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     };
   })();
 
+  // ===== اختيار الثيم الحديث (أربع لوحات متناسقة) =====
+  // القائمة كانت ظاهرة في الهيدر لكن بلا مستمع change؛ لذلك كان الاختيار لا يغيّر ألوان الموقع.
+  (function(){
+    var picker = document.getElementById("themeSel");
+    if (!picker) return;
+    var allowed = ["royal", "emerald", "sand", "midnight"];
+    var selected = "royal";
+    try {
+      var saved = localStorage.getItem("jq_theme_choice");
+      if (allowed.indexOf(saved) !== -1) selected = saved;
+    } catch (e) {}
+    function applyTheme(value){
+      if (allowed.indexOf(value) === -1) value = "royal";
+      document.documentElement.setAttribute("data-theme", value);
+      picker.value = value;
+      try { localStorage.setItem("jq_theme_choice", value); } catch (e) {}
+    }
+    applyTheme(selected);
+    picker.addEventListener("change", function(){
+      applyTheme(picker.value);
+    });
+  })();
+
   // ===== الوضع الليلي / النهاري (منفصل عن الألوان، ومحفوظ) =====
   function setMode(m){
     document.body.classList.toggle("light", m === "light");
