@@ -1399,8 +1399,9 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   </div>
 </footer>
 
-<div id="palSheet" aria-hidden="true">
-  <div id="ction(){
+<div id="toast" role="status"></div>
+<script>
+(function(){
   "use strict";
   var CAIRO = {lat: 30.0444, lng: 31.2357};
   var FALLBACK = {Fajr: "05:14", Sunrise: "06:47", Dhuhr: "11:53", Asr: "14:41", Maghrib: "16:59", Isha: "18:23"};
