@@ -1193,15 +1193,24 @@ html .nav a,html .stage .nav a{flex:0 0 auto}
       <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quran"/></svg><h1>جنة القرءان</h1></div>
       <div class="sub"><i></i>الموسوعة الإسلامية الشاملة<i class="r"></i></div>
     </div>
-    <div class="tools"><button type="button" id="btnPalette" hidden aria-hidden="true" tabindex="-1"></button><select class="theme-select" id="themeSel" aria-label="مظهر الموقع" title="مظهر الموقع"><option value="royal">الأزرق الملكي</option><option value="emerald">الأخضر الوقور</option><option value="sand">الرملي الدافئ</option><option value="midnight">الليلي الداكن</option></select>
+    <div class="tools" aria-label="أدوات الموقع">
+      <div class="jn-palette-wrap" id="jnPaletteWrap">
+        <button type="button" class="jn-palette-toggle" id="jnPaletteToggle" aria-label="منظومة ألوان الموقع" title="منظومة ألوان الموقع" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c-4.9 0-8.8 3.1-8.8 7.1 0 3.4 2.8 5.6 6.2 5.6h1.1c.9 0 1.5.7 1.5 1.4 0 .9-.7 1.3-.7 2.2 0 1 .8 1.7 1.9 1.7 4.5 0 7.6-3.6 7.6-8.2 0-5.5-4-9.8-8.8-9.8Z" fill="none" stroke="currentColor" stroke-width="1.65"/><circle cx="8.1" cy="9.4" r="1.25" fill="currentColor"/><circle cx="12" cy="7.6" r="1.25" fill="currentColor"/><circle cx="15.8" cy="9.4" r="1.25" fill="currentColor"/></svg>
+        </button>
+        <div class="jn-palette-menu" id="jnPaletteMenu" role="group" aria-label="اختيار لوحة الألوان" hidden>
+          <p class="jn-palette-title">هوية جنة القرءان</p>
+          <button type="button" data-theme-choice="royal"><i class="jn-swatch sw-royal"></i><span>الكحلي والذهبي</span><b>✓</b></button>
+          <button type="button" data-theme-choice="emerald"><i class="jn-swatch sw-emerald"></i><span>الأخضر الوقور</span><b>✓</b></button>
+          <button type="button" data-theme-choice="sand"><i class="jn-swatch sw-sand"></i><span>الرملي الدافئ</span><b>✓</b></button>
+          <button type="button" data-theme-choice="midnight"><i class="jn-swatch sw-midnight"></i><span>الليلي الداكن</span><b>✓</b></button>
+        </div>
+      </div>
+      <a class="jn-radio-tool" href="radio.html" aria-label="إذاعة القرآن الكريم" title="إذاعة القرآن الكريم"><svg><use href="#i-radio"></use></svg><span>الإذاعة</span></a>
       <a href="search" aria-label="بحث في الموسوعة" title="بحث"><svg><use href="#i-search"/></svg></a>
       <a href="/app/" download aria-label="تحميل تطبيق الأندرويد" title="تحميل التطبيق"><svg><use href="#i-dl"/></svg></a>
-      
-      
       <button type="button" class="aa" id="btnFont" aria-label="حجم الخط" title="حجم الخط"><b>A<i class="up"></i>A</b></button>
       <button type="button" id="btnShare" aria-label="مشاركة الصفحة" title="مشاركة"><svg><use href="#i-share"/></svg></button>
-    
-      <a class="jn-radio-tool" href="radio.html" aria-label="إذاعة القرآن الكريم" title="إذاعة القرآن الكريم"><svg><use href="#i-radio"></use></svg></a>
     </div>
   </div>
   <div class="navwrap"><div class="wrap">
@@ -1974,7 +1983,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',function(){setTimeout(apply,1500);setTimeout(apply,5000)});
 })();</script>
 <!-- c.js مش مستخدم: بيستولي على عنصر .sami-counts ويخفيه لما شكل الرد مختلف، والأرقام بتتجاب من /n مباشرة فوق -->
-<link rel="stylesheet" href="sami-colors.css?v=h3"><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-600.woff2" crossorigin><link rel="stylesheet" href="design/tokens.css?v=20261224b"><link rel="stylesheet" href="design/components.css?v=20261224b"><link rel="stylesheet" href="design/home.css?v=20261224b"><link rel="stylesheet" href="design/arena.css?v=1"><script src="design/theme.js?v=2" defer></script><script src="design/arena.js?v=1" defer></script><script defer src="js/counter-hit.js?v=20261223"></script>
+<link rel="stylesheet" href="sami-colors.css?v=h3"><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-400.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="design/fonts/plex-arabic-600.woff2" crossorigin><link rel="stylesheet" href="design/tokens.css?v=20261224b"><link rel="stylesheet" href="design/components.css?v=20261224b"><link rel="stylesheet" href="design/home.css?v=20261226c"><link rel="stylesheet" href="design/arena.css?v=20261226c"><script src="design/theme.js?v=20261226c" defer></script><script src="design/arena.js?v=20261226c" defer></script><script defer src="js/counter-hit.js?v=20261223"></script>
 <script>/* تبديل الوضع الفاتح/الغامق في الرئيسية — نفس مفتاح jn_appearance بتاع الشريط الموحّد */
 (function(){
   var KEY='jn_appearance';
