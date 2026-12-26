@@ -586,7 +586,7 @@ jobs:
               s = re.sub(r'<meta name="build"[^>]*>\s*', '', s)
               s = re.sub(r'<script src="[^"]*fresh-check\.js[^"]*"[^>]*></script>\s*', '', s)
               # Strip the obsolete build-check script from every published HTML page.
-              s = re.sub(r'<script\\b[^>]*src=[\"\\'][^\"\\']*build-check\\.js[^\"\\']*[\"\\'][^>]*>\\s*</script>\\s*', '', s, flags=re.I)
+              s = re.sub(r'<script[^>]*src="[^"]*build-check\.js[^"]*"[^>]*></script>\s*', '', s, flags=re.I)
               if '<head' in s:
                   s = re.sub(r'(<head[^>]*>)', r'\1<meta name="build" content="' + bid + '">', s, count=1)
               if '</body>' in s:
@@ -599,6 +599,56 @@ jobs:
               os.remove('_site/js/build-check.js')
           except FileNotFoundError:
               pass
+          # Compress the three large first-screen/background images for the published copy only.
+          try:
+              from PIL import Image
+          except ImportError:
+              import subprocess
+              subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--quiet', 'Pillow'])
+              from PIL import Image
+          resample = Image.Resampling.LANCZOS if hasattr(Image, 'Resampling') else Image.LANCZOS
+          def save_webp(src, dst, limit, quality):
+              if not os.path.isfile(src): return
+              im = Image.open(src)
+              if im.mode not in ('RGB', 'RGBA'): im = im.convert('RGB')
+              im.thumbnail(limit, resample)
+              im.save(dst, 'WEBP', quality=quality, method=6)
+          save_webp('_site/hero_azhar_c.jpg', '_site/hero_azhar_thumb.webp', (640, 640), 74)
+          for img in ('brand/jannat-live/design.webp', 'brand/jannat-live/scene.webp', 'brand/jannat-live/scene-wide.webp'):
+              if os.path.isfile('_site/' + img): save_webp('_site/' + img, '_site/' + img, (1600, 1600), 78)
+
+          # Conservative orphan cleanup: retain any CSS/JS whose name is mentioned
+          # anywhere in HTML, JS, CSS, JSON, XML, or build source.
+          import pathlib
+          text_exts = {'.html', '.js', '.css', '.json', '.xml', '.webmanifest', '.mjs', '.py', '.md', '.txt', '.yml', '.yaml', '.sh'}
+          corpus = []
+          for root, dirs, files in os.walk('_site'):
+              dirs[:] = [d for d in dirs if d not in {'.git'}]
+              for name in files:
+                  p = os.path.join(root, name)
+                  if pathlib.Path(name).suffix.lower() in text_exts:
+                      try:
+                          with open(p, encoding='utf-8', errors='ignore') as fh: corpus.append((p, fh.read()))
+                      except OSError: pass
+          removed, kept = [], []
+          for root, dirs, files in os.walk('_site'):
+              for name in files:
+                  if not name.lower().endswith(('.js', '.css')): continue
+                  p = os.path.join(root, name)
+                  rel = os.path.relpath(p, '_site').replace(os.sep, '/')
+                  if any(src != p and (name in body or rel in body) for src, body in corpus):
+                      kept.append(rel)
+                  else:
+                      os.remove(p); removed.append(rel)
+          # Keep the original Al-Azhar JPEG only if another published page still references it.
+          if os.path.isfile('_site/hero_azhar_c.jpg') and not any('hero_azhar_c.jpg' in body for src, body in corpus):
+              os.remove('_site/hero_azhar_c.jpg')
+          print('تنظيف الأصول اليتيمة: حُذف', len(removed), 'وأُبقي', len(kept), 'ملف CSS/JS له مرجع نصي.')
+          if os.environ.get('GITHUB_STEP_SUMMARY'):
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+                  summary.write('\n### تنظيف الأصول اليتيمة\n')
+                  summary.write('حُذف من حزمة النشر: ' + str(len(removed)) + ' — أُبقي لوجود مرجع: ' + str(len(kept)) + '\n')
+                  if removed: summary.write('\n' + '\n'.join('- ' + p for p in removed) + '\n')
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
       - uses: actions/upload-pages-artifact@v5
