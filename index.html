@@ -1701,6 +1701,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     var picker = document.getElementById("themeSel");
     if (!picker) return;
     var allowed = ["royal", "emerald", "sand", "midnight"];
+    var paletteForTheme = {royal:"navy", emerald:"emerald", sand:"sand", midnight:"night"};
     var selected = "royal";
     try {
       var saved = localStorage.getItem("jq_theme_choice");
@@ -1710,6 +1711,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
       if (allowed.indexOf(value) === -1) value = "royal";
       document.documentElement.setAttribute("data-theme", value);
       picker.value = value;
+      applyPalette(paletteForTheme[value]);
       try { localStorage.setItem("jq_theme_choice", value); } catch (e) {}
     }
     applyTheme(selected);
@@ -1729,8 +1731,12 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
   setMode(__savedMode);
   try { localStorage.setItem("jq_portal_theme", __savedMode); } catch (e) {}
   try {
+    var savedTheme = localStorage.getItem("jq_theme_choice");
+    var themePalettes = {royal:"navy", emerald:"emerald", sand:"sand", midnight:"night"};
     var savedPal = localStorage.getItem("jq_palette");
-    if (savedPal) applyPalette(savedPal); else applyPalette("gold");
+    if (themePalettes[savedTheme]) applyPalette(themePalettes[savedTheme]);
+    else if (savedPal) applyPalette(savedPal);
+    else applyPalette("gold");
   } catch (e) { applyPalette("gold"); }
 
   // ===== تنبيه صغير =====
