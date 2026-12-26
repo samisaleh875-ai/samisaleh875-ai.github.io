@@ -2064,3 +2064,63 @@ html[data-jn-ds] .jn-card-nav a {
     padding:20px 14px 22px!important;
   }
 }
+
+
+/* ٢٧ ديسمبر — ترتيب الصفحة الرئيسية حسب التسلسل المعتمد:
+   بطاقات الأقسام ← أرقام الموسوعة ← الساعة والصلاة والتقويم والقبلة ← الصدقة الجارية.
+   يُطبّق الترتيب نفسه على سطح المكتب والهاتف. */
+html[data-jn-ds] .stage-main{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+}
+html[data-jn-ds] .stage-main>.pt{order:0!important}
+html[data-jn-ds] .stage-main>.tiles{order:1!important;width:100%!important}
+html[data-jn-ds] .stage-main>.stats{order:2!important;width:min(100% - 36px,1160px)!important;margin:clamp(22px,3vw,38px) auto!important}
+html[data-jn-ds] .stage-main>.jn-clock{order:3!important;width:min(100% - 36px,1160px)!important;margin:0 auto 16px!important}
+html[data-jn-ds] .stage-main>.jnd{order:4!important;width:min(100% - 36px,1160px)!important;margin:0 auto 22px!important}
+html[data-jn-ds] .stage-main>.sadaqa-end{
+  order:5!important;
+  width:min(100% - 36px,1160px)!important;
+  margin:8px auto 28px!important;
+  padding:18px 22px!important;
+  text-align:center!important;
+  color:var(--gold-1)!important;
+  font-size:clamp(17px,1.5vw,21px)!important;
+  font-weight:800!important;
+  line-height:1.8!important;
+  background:linear-gradient(135deg,rgba(8,28,50,.96),rgba(12,43,70,.94))!important;
+  border:1px solid rgba(226,193,118,.52)!important;
+  border-radius:18px!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html[data-jn-ds] .stage-main>.tiles{
+  position:relative!important;
+  inset:auto!important;
+  height:auto!important;
+  max-width:1160px!important;
+  margin:clamp(18px,2.5vw,30px) auto 0!important;
+  padding:0 18px!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+}
+html[data-jn-ds] .stage-main>.tiles .tile{min-width:0!important}
+html[data-jn-ds] .stage-main>.tiles .tile .lb{overflow-wrap:anywhere!important}
+@media(max-width:760px){
+  html[data-jn-ds] .stage-main>.tiles{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:10px!important;
+    padding:0 12px!important;
+  }
+  html[data-jn-ds] .stage-main>.stats,
+  html[data-jn-ds] .stage-main>.jn-clock,
+  html[data-jn-ds] .stage-main>.jnd,
+  html[data-jn-ds] .stage-main>.sadaqa-end{width:calc(100% - 24px)!important}
+  html[data-jn-ds] .stage-main>.stats{margin:20px auto!important}
+  html[data-jn-ds] .stage-main>.jn-clock{margin:0 auto 12px!important}
+  html[data-jn-ds] .stage-main>.jnd{margin:0 auto 16px!important}
+  html[data-jn-ds] .stage-main>.sadaqa-end{margin:8px auto 20px!important;padding:14px!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+  html[data-jn-ds] .stage-main>.tiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
