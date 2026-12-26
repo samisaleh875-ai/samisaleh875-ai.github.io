@@ -261,3 +261,78 @@ html[data-jn-dark="1"] .aComp .tm, html[data-jn-theme="dark"] .aComp .tm,
 html[data-jn-dark="1"] .aComp .num, html[data-jn-theme="dark"] .aComp .num{ color:#E8F0F8 !important; }
 html[data-jn-dark="1"] .foot a, html[data-jn-theme="dark"] .foot a,
 html[data-jn-dark="1"] footer a, html[data-jn-theme="dark"] footer a{ color:#C8D6E4 !important; }
+
+
+/* ===== طبقة توحيد البالِتات الداخلية: الأسطح تتبع اختيار الزائر ===== */
+/* لا تطبّق على الرئيسية ذات الهوية البرونزية أو صفحات القراءة ذات نظامها المستقل. */
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) {
+  color:var(--jn-ink,#e8f0f8);
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .card,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) section.card,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .box,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .panel,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .bk,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aCard,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aSeg,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aBar,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .kidscard {
+  background-color:var(--jn-card,#16202c)!important;
+  background-image:none!important;
+  color:var(--jn-ink,#e8f0f8)!important;
+  border-color:rgba(201,162,78,.28)!important;
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .card :is(h1,h2,h3,h4,p,li,span,b,strong,label),
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .box :is(h1,h2,h3,h4,p,li,span,b,strong,label),
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .panel :is(h1,h2,h3,h4,p,li,span,b,strong,label),
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aCard :is(h1,h2,h3,h4,p,li,span,b,strong,label),
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .kidscard :is(h1,h2,h3,h4,p,li,span,b,strong,label) {
+  color:var(--jn-ink,#e8f0f8)!important;
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .card small,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .box small,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .panel small,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aCard small {
+  color:var(--jn-muted,#9fb0c4)!important;
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) a:not(.b):not(.btn),
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aLinkBtn {
+  color:var(--jn-gold,#c9a24e)!important;
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .b,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .btn,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) button.b,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) a.b,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .back {
+  background:var(--jn-gold,#c9a24e)!important;
+  color:var(--jn-bg,#0b1524)!important;
+  border-color:var(--jn-gold2,#8a6a2a)!important;
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) select,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) textarea {
+  background:var(--jn-bg,#0b1524)!important;
+  color:var(--jn-ink,#e8f0f8)!important;
+  border-color:rgba(201,162,78,.35)!important;
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) th {
+  background:var(--jn-card,#16202c)!important;
+  color:var(--jn-ink,#e8f0f8)!important;
+}
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-bar,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-drawer,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-drawer .jn-dr-head {
+  background:var(--jn-card,#16202c)!important;
+  color:var(--jn-ink,#e8f0f8)!important;
+  border-color:rgba(201,162,78,.4)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) *,
+  html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) *::before,
+  html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) *::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
