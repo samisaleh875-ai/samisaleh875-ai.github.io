@@ -144,8 +144,7 @@ var darkCss=''
       + '<button class="jn-dr-x" id="jnDrawerClose" type="button" aria-label="قفل القائمة">' + close + '</button></div>'
       + '<div class="jn-dr-body">'
       + '<a class="jn-dr-home" href="/">' + home + '<span>الرئيسية</span></a>'
-      + '<label class="sr" for="jnDrawerSearch">ابحث في أقسام جنة القرآن</label>'
-      + '<input class="jn-dr-search" id="jnDrawerSearch" type="search" placeholder="ابحث عن قسم أو خدمة…" autocomplete="off" enterkeyhint="search" />'
+      + '<input class="jn-dr-search" id="jnDrawerSearch" type="search" aria-label="ابحث في أقسام جنة القرآن" placeholder="ابحث عن قسم أو خدمة…" autocomplete="off" enterkeyhint="search" />'
       + '<button class="jn-dr-fwd" id="jnDrawerFwd" type="button">' + arrowL + '<span>تقدم</span></button>';
     for (var gi = 0; gi < GROUPS.length; gi++) {
       h += '<div class="jn-dr-g"><div class="jn-dr-gt">' + GROUPS[gi].t + '</div>';
