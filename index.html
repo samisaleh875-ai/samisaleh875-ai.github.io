@@ -1737,27 +1737,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
     var opts = document.querySelectorAll(".palOpt");
     for (var i=0;i<opts.length;i++){ opts[i].setAttribute("aria-pressed", opts[i].getAttribute("data-k")===k ? "true":"false"); }
   }
-  (function buildSheet(){
-    var grid = document.getElementById("palGrid"); if (!grid) return;
-    var html = "";
-    for (var k in PALS){ if (!PALS.hasOwnProperty(k)) continue;
-      html += '<button class="palOpt" type="button" data-k="'+k+'" aria-pressed="false"><span class="dot" style="background:linear-gradient(140deg,'+PALS[k][2]+','+PALS[k][4]+')"></span><span class="nm">'+PALS[k][0]+'</span></button>';
-    }
-    grid.innerHTML = html;
-    var sheet = document.getElementById("palSheet");
-    grid.onclick = function(e){
-      var b = e.target.closest ? e.target.closest(".palOpt") : null; if (!b) return;
-      applyPalette(b.getAttribute("data-k"));
-      setTimeout(function(){ sheet.classList.remove("on"); sheet.setAttribute("aria-hidden","true"); }, 160);
-    };
-    var close = function(){ sheet.classList.remove("on"); sheet.setAttribute("aria-hidden","true"); };
-    document.getElementById("palX").onclick = close;
-    sheet.addEventListener("click", function(e){ if (e.target === sheet) close(); });
-    document.addEventListener("keydown", function(e){ if ((e.key === "Escape" || e.key === "Esc") && sheet.classList.contains("on")) close(); });
-    document.getElementById("btnPalette").onclick = function(){
-      sheet.classList.add("on"); sheet.setAttribute("aria-hidden","false");
-    };
-  })();
+  /* تم استبدال نافذة الألوان القديمة بلوحة الاختيار الجديدة في شريط الأدوات. */
 
   // ===== اختيار الثيم الحديث (أربع لوحات متناسقة) =====
   // القائمة كانت ظاهرة في الهيدر لكن بلا مستمع change؛ لذلك كان الاختيار لا يغيّر ألوان الموقع.
