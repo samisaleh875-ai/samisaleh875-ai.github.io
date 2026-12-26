@@ -1712,7 +1712,7 @@ fit();window.addEventListener('resize',fit,{passive:true});window.addEventListen
       document.documentElement.setAttribute("data-theme", value);
       picker.value = value;
       applyPalette(paletteForTheme[value]);
-      try { localStorage.setItem("jq_theme_choice", value); } catch (e) {}
+      try { localStorage.setItem("jq_theme_choice", value); localStorage.setItem("jn_ds_theme", value); } catch (e) {}
     }
     applyTheme(selected);
     picker.addEventListener("change", function(){
