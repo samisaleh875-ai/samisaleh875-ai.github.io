@@ -53,7 +53,9 @@ def scan():
             if not f.lower().endswith((".html", ".css", ".js")):
                 continue
             p = os.path.join(dp, f)
-            if os.path.relpath(p, ROOT).replace(os.sep, "/") in ALLOW_PATHS:
+            rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
+            # موسوعة الشيوخ تحتفظ بلوحتها اللونية المستقلة؛ لا نطبق عليها حارس ألوان جنة القرءان.
+            if rel.startswith("shuyukh/") or rel in ALLOW_PATHS:
                 continue
             try:
                 s = open(p, encoding="utf-8", errors="replace").read()

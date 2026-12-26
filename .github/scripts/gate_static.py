@@ -95,7 +95,8 @@ def main():
         if re.search(r'http-equiv\s*=\s*["\']refresh["\']', raw, re.I) or re.search(r'location\.(replace|href)\s*=', raw):
             continue
         # 0) صفحات مستقلة معلنة — الثيم/النافبار/طريق الرئيسية مش منطقيين عليها
-        standalone = r in ALLOW_STANDALONE
+        # موسوعة الشيوخ تطبيق مستقل مدمج؛ نتجاوز متطلبات ثيم ونافبار جنة القرءان فقط، مع استمرار فحص الروابط.
+        standalone = r in ALLOW_STANDALONE or r.startswith('shuyukh/')
         # 1) الثيم
         if r not in ALLOW_NO_THEME and not standalone:
             if 'data-jn-dark' not in raw and 'data-jn-theme' not in raw:
