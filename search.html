@@ -89,6 +89,7 @@ footer.jfoot{margin-top:26px}
 /* فهرس البحث: ملفين بيتحمّلوا مرة واحدة وقت فتح الصفحة، وبعد كده كل البحث في الذاكرة.
    مفيش أي طلب للمحتوى مع كل حرف، ومفيش أي طلب خارج الموقع غير بحث الآيات. */
 var CORE='search-index.json', HADITH='search-hadith.json', QURAN='search-quran.json';
+var CORE_STARTED=0;
 var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],AYAT_N=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,CORE_FAIL=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0,Q_FAIL=0;
 var AR='٠١٢٣٤٥٦٧٨٩';
 var state={q:'',sec:-1,open:{},openAyah:0};
@@ -196,6 +197,8 @@ function getJSON(url,cb,ms){
 }
 
 function load(){
+  if(CORE_STARTED) return;
+  CORE_STARTED=1;
   getJSON(CORE,function(d){
     if(d&&Array.isArray(d.items)&&Array.isArray(d.sections)){
       SECS=d.sections; SUR=Array.isArray(d.surahs)?d.surahs:[]; ITEMS=d.items;
@@ -345,6 +348,7 @@ function paint(){
 /* ---------- الأحداث ---------- */
 var t=null;
 function onType(){
+  load();
   loadHadith();
   state.q=elQ.value;
   state.open={};
@@ -389,6 +393,7 @@ function startQuery(){
     if(!q&&location.hash){ q=decodeURIComponent(location.hash.replace(/^#q=?/,'')); }
   }catch(e){ q=''; }
   if(q){
+    load();
     loadHadith();
     elQ.value=q;
     state.q=q;
@@ -397,8 +402,7 @@ function startQuery(){
   }
 }
 
-elSt.textContent='بنجهّز الفهرس…';
-load();
+elSt.textContent='اكتب كلمة أو عبارة لبدء البحث وتحميل الفهارس عند الحاجة.';
 startQuery();
 try{ elQ.focus() }catch(e){}
 })();
