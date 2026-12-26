@@ -11,7 +11,7 @@
     canvas.id = "jn-live-atmosphere";
     canvas.setAttribute("aria-hidden", "true");
     canvas.setAttribute("role", "presentation");
-    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.19;mix-blend-mode:screen;";
+    canvas.style.cssText = "position:sticky;top:0;display:block;width:100%;height:100vh;margin-bottom:-100vh;z-index:0;pointer-events:none;opacity:.19;mix-blend-mode:screen;";
     document.body.insertBefore(canvas, document.body.firstChild);
 
     var css = document.createElement("style");
