@@ -188,8 +188,9 @@ function solve(){
         var parts=asaba.sons*2+asaba.daughters;
         var sonsVal=remVal*(asaba.sons*2)/parts;
         var dVal=remVal*asaba.daughters/parts;
-        if(asaba.sons>0) rows.push({label:EN?"Sons":"الأبناء", amount:sonsVal, note:frac(asaba.sons*2,parts)});
-        if(asaba.daughters>0) rows.push({label:EN?"Daughters":"البنات", amount:dVal, note:frac(asaba.daughters,parts)});
+        var gs=gcd(remShare*asaba.sons*2,den*parts), gd=gcd(remShare*asaba.daughters,den*parts);
+        if(asaba.sons>0) rows.push({label:EN?"Sons":"الأبناء", amount:sonsVal, note:frac(remShare*asaba.sons*2/gs,den*parts/gs)});
+        if(asaba.daughters>0) rows.push({label:EN?"Daughters":"البنات", amount:dVal, note:frac(remShare*asaba.daughters/gd,den*parts/gd)});
         total+=remVal;
       } else {
         rows.push({label:EN?"Remainder (needs a scholar)":"الباقي (محتاج فتوى)", amount:remVal, note:frac(remShare,den)});
