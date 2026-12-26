@@ -129,7 +129,7 @@
 
     /* Progressive reveal: content remains visible if the observer is unavailable. */
     if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-      var revealTargets = document.querySelectorAll(".jn-card,.jnd-hero,.jnd-card,.jn-clock,.stats .it,.tiles .tile,.card,.panel,.zk,.sgrid > a,.grid > a,.links > a,.toc > a,.qib,.u");
+      var revealTargets = document.querySelectorAll(".jn-card,.jnd-hero,.jnd-card,.jn-clock,.stats .it,.panel,.zk,.card:not(.tile),.sgrid > a,.grid > a,.links > a,.toc > a,.qib,.u");
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
