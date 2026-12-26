@@ -273,7 +273,7 @@ jobs:
         id: buildprep
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '_shuyukh_src' ./ _site/
           python3 .github/scripts/inject_csp.py _site
       - name: بناء ودمج موسوعة الشيوخ داخل جنة القرءان
         id: shuyukh
