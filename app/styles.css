@@ -823,6 +823,9 @@ span.ht{ background:rgba(11,21,36,.42); }
   border-color:rgba(244,208,138,.9);
 }
 #aHero .aChips .ht.on .tm, #hTimes .ht.on .tm, #aHero .aChips .ht.on i, #hTimes .ht.on i, #aHero .aChips .ht.on b, #hTimes .ht.on b{ color:#3a2606; }
+/* ٢٦ ديسمبر ٢٠٢٦ — الشريحة النشطة كانت نصها غامق على خلفية غامقة (١٫٢٣:١). الخلفية الذهبية بقت صريحة. */
+#aHero .aChips .ht.on, #hTimes .ht.on{ background:linear-gradient(180deg,#f7dc95,#e9c46a)!important; border-radius:10px }
+#aHero .aChips .ht.on .tm, #hTimes .ht.on .tm{ color:#2a1c04!important }
 /* صف المتابعة في الرئيسية: بيورّث لون body الغامق فوق سطح كحلي */
 section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }
 
