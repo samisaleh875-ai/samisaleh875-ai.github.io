@@ -60,11 +60,32 @@ jobs:
         id: grad
         continue-on-error: true
         run: python3 .github/scripts/gate_gradients.py
+      - name: بوابة خريطة الموقع — الخرائط متصغرش أبدًا
+        id: smap
+        continue-on-error: true
+        run: |
+          python3 - <<'PY_SMAP'
+          import re, sys, os
+          p = 'sitemap-index.xml'
+          if not os.path.isfile(p):
+              sys.exit('sitemap-index.xml مش موجود')
+          s = open(p, encoding='utf-8').read()
+          locs = re.findall(r'<loc>([^<]+)</loc>', s)
+          print('خرائط في الفهرس:', len(locs))
+          for u in locs:
+              print(' -', u)
+          MIN = 9
+          if len(locs) < MIN:
+              sys.exit('الفهرس اتقلّص: %d < %d — الخرائط متتصغرش' % (len(locs), MIN))
+          dup = len(locs) - len(set(locs))
+          if dup:
+              sys.exit('روابط مكررة في الفهرس: %d' % dup)
+          PY_SMAP
       - name: ملخّص البوابة (منع النشر بهدوء)
         id: summary
         run: |
           ok=true
-          for pair in "اختبار الحارس=${{ steps.units.outcome }}" "قايمة الملفات=${{ steps.allow.outcome }}" "فحص HTML=${{ steps.html.outcome }}" "البوابات الرخيصة=${{ steps.static.outcome }}" "بوابة التدرّجات=${{ steps.grad.outcome }}"; do
+          for pair in "اختبار الحارس=${{ steps.units.outcome }}" "قايمة الملفات=${{ steps.allow.outcome }}" "فحص HTML=${{ steps.html.outcome }}" "البوابات الرخيصة=${{ steps.static.outcome }}" "بوابة التدرّجات=${{ steps.grad.outcome }}" "خريطة الموقع=${{ steps.smap.outcome }}"; do
             name="${pair%%=*}"; res="${pair#*=}"
             if [ "$res" != "success" ]; then echo "::warning::البوابة منعت النشر — $name: $res"; ok=false; fi
           done
