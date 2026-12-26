@@ -1843,3 +1843,51 @@ html[data-jn-ds] body.light .stage-main .tiles>.tile.card>.lb{
 @media(max-width:760px){
  html[data-jn-ds] .stage-main .tiles>.tile.card{aspect-ratio:2.15/1!important}
 }
+
+
+/* 26 Dec 2026 — consolidated homepage correction.
+   Keep one hero, restore all section artwork in both themes, and finish the page
+   with the statistics -> prayer/compass -> clock -> footer sequence. */
+html[data-jn-ds] .jn-mosque,
+html[data-jn-ds] .jn-card{display:none!important}
+
+/* The old prayer aside duplicates the unified JND dashboard. */
+html[data-jn-ds] .stage-main > aside.pt{display:none!important}
+
+/* Section artwork must never be suppressed by the light theme. */
+html[data-jn-ds] .stage-main .tiles .tile.card img.ic,
+html[data-jn-ds] body.light .stage-main .tiles .tile.card img.ic{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:100%!important;height:auto!important;
+  min-height:0!important;object-fit:cover!important;
+}
+
+/* Text-only SVG tiles use the full card canvas instead of their 120x134 intrinsic size. */
+html[data-jn-ds] .stage-main .tiles .tile.noimg>svg,
+html[data-jn-ds] .stage-main .tiles .tile.noimg>img{
+  display:block!important;width:100%!important;height:100%!important;
+  min-height:134px!important;max-width:none!important;object-fit:cover!important;
+  flex:1 1 auto!important;
+}
+html[data-jn-ds] .stage-main .tiles .tile.noimg{
+  min-height:180px!important;overflow:hidden!important;
+}
+html[data-jn-ds] .stage-main .tiles .tile.noimg .lb{
+  flex:0 0 auto!important;min-height:48px!important;
+}
+
+/* Stable reading order: encyclopaedia figures, prayer/compass dashboard, live clock, footer. */
+html[data-jn-ds] .stage-main>.stats{order:1!important}
+html[data-jn-ds] .stage-main>.jnd{order:2!important;margin-top:var(--jn-s5)!important}
+html[data-jn-ds] .stage-main>.jn-clock{order:3!important;margin-top:var(--jn-s3)!important}
+html[data-jn-ds] .stage-main>.foot{order:4!important}
+html[data-jn-ds] .stage-main{display:flex!important;flex-direction:column!important}
+html[data-jn-ds] .stage-main>.tiles{order:0!important}
+
+@media(max-width:600px){
+  html[data-jn-ds] .stage-main .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  html[data-jn-ds] .stage-main .tiles .tile.card img.ic{aspect-ratio:16/10!important}
+  html[data-jn-ds] .stage-main .tiles .tile.noimg{min-height:150px!important}
+  html[data-jn-ds] .stage-main>.jnd{margin-top:16px!important}
+  html[data-jn-ds] .stage-main>.jn-clock{margin-top:10px!important}
+}
