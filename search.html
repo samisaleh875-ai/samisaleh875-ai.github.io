@@ -86,8 +86,7 @@ footer.jfoot{margin-top:26px}
 <script>
 (function(){
 "use strict";
-/* فهرس البحث: ملفين بيتحمّلوا مرة واحدة وقت فتح الصفحة، وبعد كده كل البحث في الذاكرة.
-   مفيش أي طلب للمحتوى مع كل حرف، ومفيش أي طلب خارج الموقع غير بحث الآيات. */
+/* فهارس البحث لا تبدأ مع فتح الصفحة أو مجرد التركيز؛ تبدأ بعد إدخال استعلام صالح (حرفان فأكثر)، ثم تبقى في الذاكرة. */
 var CORE='search-index.json', HADITH='search-hadith.json', QURAN='search-quran.json';
 var CORE_STARTED=0;
 var SECS=[],SUR=[],ITEMS=[],HAD_ITEMS=[],AYAT=[],AYAT_N=[],MERGED=0,HADITH_SEC=-1,CORE_OK=0,CORE_FAIL=0,HAD_OK=0,HAD_FAIL=0,Q_OK=0,Q_FAIL=0;
@@ -348,9 +347,9 @@ function paint(){
 /* ---------- الأحداث ---------- */
 var t=null;
 function onType(){
-  load();
-  loadHadith();
   state.q=elQ.value;
+  var query=String(state.q||'').replace(/\s+/g,' ').trim();
+  if(query.length>=2){ load(); loadHadith(); }
   state.open={};
   if(elBox){ if(state.q) elBox.className='sbox on'; else elBox.className='sbox'; }
   if(t) clearTimeout(t);
@@ -393,12 +392,11 @@ function startQuery(){
     if(!q&&location.hash){ q=decodeURIComponent(location.hash.replace(/^#q=?/,'')); }
   }catch(e){ q=''; }
   if(q){
-    load();
-    loadHadith();
     elQ.value=q;
     state.q=q;
     if(elBox) elBox.className='sbox on';
-    paint();
+    if(q.replace(/\s+/g,' ').trim().length>=2){ load(); loadHadith(); paint(); }
+    else { elSt.textContent='اكتب حرفين على الأقل لبدء البحث وتحميل الفهارس.'; }
   }
 }
 
