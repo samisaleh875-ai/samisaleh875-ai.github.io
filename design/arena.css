@@ -10,8 +10,8 @@ html[data-jn-ds] .jn-arena{
   border-radius:30px;color:#f7f4ed;
   background:
     radial-gradient(ellipse at 78% 18%,rgba(201,162,78,.19),transparent 38%),
-    radial-gradient(ellipse at 12% 90%,rgba(32,111,159,.25),transparent 42%),
-    linear-gradient(125deg,#061427 0%,#0b2542 52%,#07182b 100%);
+    radial-gradient(ellipse at 12% 90%,rgba(116,83,43,.18),transparent 42%),
+    linear-gradient(125deg,#061427 0%,#0a1b30 52%,#07182b 100%);
   box-shadow:0 26px 72px rgba(3,13,27,.22),inset 0 1px 0 rgba(255,255,255,.08);
 }
 html[data-jn-ds] .jn-arena:before{
