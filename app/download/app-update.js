@@ -5,8 +5,8 @@
 (function () {
   "use strict";
   var KEY = "sami_app_ver_quran";
-  var MANIFEST = "/app/download/version.json";
-  var APK = "/app/quran-qibla.apk";
+  var MANIFEST = "download/version.json";
+  var APK = "quran-qibla.apk";
 
   function show(v) {
     if (document.getElementById("samiUpdBar")) return;
