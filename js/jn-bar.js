@@ -81,6 +81,12 @@
     + '.jn-drawer .jn-dr-t{color:#f7e3b0!important;font-weight:800;font-size:19px}'
     + '.jn-drawer .jn-dr-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(226,193,118,.45);background:rgba(255,255,255,.06)!important;color:#f7e3b0!important;cursor:pointer}'
     + '.jn-drawer .jn-dr-body{box-sizing:border-box;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 34px}'
+    + '.jn-drawer .jn-dr-search{position:sticky;top:0;z-index:2;display:block;width:100%;min-height:48px;margin:0 0 12px;padding:10px 14px;border:1px solid rgba(226,193,118,.48);border-radius:12px;background:#101f32!important;color:#f7e3b0!important;font:inherit;font-size:16px;outline-offset:3px}'
+    + '.jn-drawer .jn-dr-search::placeholder{color:#b9c6d5}'
+    + '.jn-drawer .jn-dr-g a[hidden],.jn-drawer .jn-dr-g[hidden]{display:none!important}'
+    + '.jn-drawer .jn-dr-empty{display:none;padding:14px;text-align:center;color:#c8d6e4;border:1px dashed rgba(226,193,118,.35);border-radius:12px}'
+    + '.jn-drawer .jn-dr-empty.on{display:block}'
+    + 'html.jn-dr-open,html.jn-dr-open body{overflow:hidden!important;overscroll-behavior:contain}'
     + 'html.jn-dr-open sami-a11y{display:none!important}'
     + '.jn-drawer .jn-dr-home,.jn-drawer .jn-dr-fwd{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;min-height:48px;padding:0 13px;margin:0 0 10px;border-radius:12px;border:1.5px solid rgba(226,193,118,.5);background:rgba(255,255,255,.07)!important;color:#f7e3b0!important;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}'
     + '.jn-drawer .jn-dr-g{margin:15px 0 0}'
@@ -128,24 +134,28 @@ var darkCss=''
   var close = '<svg class="jn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   /* مجموعات الدرج: الرئيسية فوق، وبعدها ٣ مجموعات، وزرار اللغة في الآخر */
   var GROUPS = [
-    { t: "القرآن والذكر", items: [["quran.html", "القرآن الكريم"], ["tafsir.html", "التفسير"], ["adhkar.html", "الأذكار"], ["hadith.html", "الحديث"]] },
-    { t: "المواقيت والعبادة", items: [["prayer.html", "مواقيت الصلاة"], ["tasbeeh.html", "السبحة"], ["ruqya.html", "الرقية"], ["radio.html", "الإذاعة"]] },
-    { t: "المكتبة والتطبيقات", items: [["lib.html", "المكتبة"], ["apps.html", "التطبيقات"]] }
+    { t: "القرآن وعلومه", items: [["/quran/", "القرآن الكريم"], ["/tafsir/", "التفسير"], ["/ulum/", "علوم القرآن"], ["/search/", "البحث الشامل"]] },
+    { t: "الحديث والسيرة والعلماء", items: [["/hadith/", "الحديث النبوي"], ["/seera/", "السيرة النبوية"], ["/ulama/", "موسوعة العلماء"], ["/shuyukh/", "موسوعة الشيوخ"], ["/fatawa/", "الفتاوى والإرشادات"], ["/tadabbur/", "مقالات وخواطر"]] },
+    { t: "العبادة والذكر", items: [["/prayer-times/", "مواقيت الصلاة والقبلة"], ["/adhkar/", "الأذكار"], ["/ruqya/", "الرقية الشرعية"], ["/tasbeeh/", "السبحة الإلكترونية"], ["/hifz/", "الحفظ والمراجعة"], ["/muraja3a/", "التسميع الصوتي"]] },
+    { t: "المكتبة والوسائط", items: [["/maktaba/", "المكتبة الإسلامية"], ["/radio/", "إذاعة القرآن"], ["/kids/", "ركن الأطفال"], ["/sections/", "كل أقسام الموسوعة"], ["/app/", "تطبيق جنة القرآن"]] }
   ];
   function drawerHTML() {
     var h = '<div class="jn-dr-head"><span class="jn-dr-t">جنة القرءان</span>'
       + '<button class="jn-dr-x" id="jnDrawerClose" type="button" aria-label="قفل القائمة">' + close + '</button></div>'
       + '<div class="jn-dr-body">'
       + '<a class="jn-dr-home" href="/">' + home + '<span>الرئيسية</span></a>'
+      + '<label class="sr" for="jnDrawerSearch">ابحث في أقسام جنة القرآن</label>'
+      + '<input class="jn-dr-search" id="jnDrawerSearch" type="search" placeholder="ابحث عن قسم أو خدمة…" autocomplete="off" enterkeyhint="search" />'
       + '<button class="jn-dr-fwd" id="jnDrawerFwd" type="button">' + arrowL + '<span>تقدم</span></button>';
     for (var gi = 0; gi < GROUPS.length; gi++) {
       h += '<div class="jn-dr-g"><div class="jn-dr-gt">' + GROUPS[gi].t + '</div>';
       for (var ii = 0; ii < GROUPS[gi].items.length; ii++) {
-        h += '<a href="/' + GROUPS[gi].items[ii][0] + '">' + GROUPS[gi].items[ii][1] + '</a>';
+        h += '<a href="' + GROUPS[gi].items[ii][0] + '">' + GROUPS[gi].items[ii][1] + '</a>';
       }
       h += '</div>';
     }
-    h += '<div class="jn-dr-lang" id="jnDrawerLang"></div></div>';
+    h += '<div class="jn-dr-empty" id="jnDrawerEmpty" role="status">لا توجد أقسام مطابقة لبحثك.</div>'
+      + '<div class="jn-dr-lang" id="jnDrawerLang"></div></div>';
     return h;
   }
   function build() {
@@ -164,12 +174,33 @@ var darkCss=''
     dr.setAttribute("aria-label", "قائمة جنة القرءان"); dr.setAttribute("aria-hidden", "true");
     dr.innerHTML = drawerHTML();
     document.body.appendChild(dr);
+    var searchBox = document.getElementById("jnDrawerSearch");
+    var emptyBox = document.getElementById("jnDrawerEmpty");
+    function filterDrawer() {
+      var q = (searchBox.value || "").trim().toLocaleLowerCase("ar");
+      var visible = 0;
+      var groups = dr.querySelectorAll(".jn-dr-g");
+      for (var gi = 0; gi < groups.length; gi++) {
+        var links = groups[gi].querySelectorAll("a");
+        var groupVisible = 0;
+        for (var li = 0; li < links.length; li++) {
+          var match = !q || links[li].textContent.toLocaleLowerCase("ar").indexOf(q) !== -1;
+          links[li].hidden = !match;
+          if (match) groupVisible++;
+        }
+        groups[gi].hidden = groupVisible === 0;
+        visible += groupVisible;
+      }
+      emptyBox.classList.toggle("on", !!q && visible === 0);
+    }
     function openDr() {
       dr.classList.add("on"); dr.setAttribute("aria-hidden", "false");
       document.documentElement.classList.add("jn-dr-open");
+      searchBox.value = ""; filterDrawer();
       var fabs = document.querySelectorAll("sami-a11y");
       for (var fi = 0; fi < fabs.length; fi++) { fabs[fi].setAttribute("data-jn-fab", fabs[fi].style.display || ""); fabs[fi].style.setProperty("display", "none", "important"); }
       document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "true");
+      window.requestAnimationFrame(function () { try { searchBox.focus({ preventScroll: true }); } catch (e) {} });
     }
     function closeDr() {
       dr.classList.remove("on"); dr.setAttribute("aria-hidden", "true");
@@ -177,6 +208,7 @@ var darkCss=''
       var fabs2 = document.querySelectorAll("sami-a11y[data-jn-fab]");
       for (var fj = 0; fj < fabs2.length; fj++) { fabs2[fj].style.removeProperty("display"); fabs2[fj].removeAttribute("data-jn-fab"); }
       document.getElementById("jnMenuBtn").setAttribute("aria-expanded", "false");
+      try { document.getElementById("jnMenuBtn").focus({ preventScroll: true }); } catch (e) {}
     }
     /* شريط واحد: الهيدر القديم بيتشال — بس لو مبقى فيه روابط تنقّل (التنقّل بقى في الدرج) */
     try {
@@ -200,7 +232,17 @@ var darkCss=''
     document.getElementById("jnMenuBtn").addEventListener("click", function () { if (dr.classList.contains("on")) closeDr(); else openDr(); });
     document.getElementById("jnDrawerClose").addEventListener("click", closeDr);
     document.getElementById("jnDrawerFwd").addEventListener("click", function () { if (window.history && window.history.length > 1) window.history.forward(); else location.href = "/"; });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDr(); });
+    searchBox.addEventListener("input", filterDrawer);
+    dr.addEventListener("click", function (e) { if (e.target === dr) closeDr(); });
+    dr.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var focusable = dr.querySelectorAll('a[href]:not([hidden]),button:not([disabled]),input:not([disabled])');
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dr.classList.contains("on")) closeDr(); });
     document.getElementById("jnBackBtn").addEventListener("click", function () {
       if (window.history && window.history.length > 1) window.history.back(); else location.href = "/";
     });
