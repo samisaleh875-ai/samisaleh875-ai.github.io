@@ -575,7 +575,7 @@ jobs:
             [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json" && cp _site/fresh-check.js "$d/fresh-check.js"
           done
           python3 - "$BID" <<'PYEOF'
-          import glob, re, sys, os, subprocess
+          import glob, re, sys, os
           bid = sys.argv[1]
           n = 0
           for f in glob.glob('_site/**/*.html', recursive=True):
@@ -599,81 +599,6 @@ jobs:
               os.remove('_site/js/build-check.js')
           except FileNotFoundError:
               pass
-          # Minify the app's large combined feature bundles in the published copy.
-          if os.path.isfile('_site/app/js/b2.js'):
-              subprocess.run(['npx', '--yes', 'terser@5.39.0', '_site/app/js/b2.js', '--format', 'comments=false', '--output', '_site/app/js/b2.min.js'], check=True)
-              os.replace('_site/app/js/b2.min.js', '_site/app/js/b2.js')
-          if os.path.isfile('_site/app/app.js'):
-              subprocess.run(['npx', '--yes', 'terser@5.39.0', '_site/app/app.js', '--format', 'comments=false', '--output', '_site/app/app.min.js'], check=True)
-              os.replace('_site/app/app.min.js', '_site/app/app.js')
-          # Compress the three large first-screen/background images for the published copy only.
-          try:
-              from PIL import Image
-          except ImportError:
-              import subprocess
-              subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--quiet', 'Pillow'])
-              from PIL import Image
-          resample = Image.Resampling.LANCZOS if hasattr(Image, 'Resampling') else Image.LANCZOS
-          def save_webp(src, dst, limit, quality):
-              if not os.path.isfile(src): return
-              im = Image.open(src)
-              if im.mode not in ('RGB', 'RGBA'): im = im.convert('RGB')
-              im.thumbnail(limit, resample)
-              im.save(dst, 'WEBP', quality=quality, method=6)
-          save_webp('_site/hero_azhar_c.jpg', '_site/hero_azhar_thumb.webp', (640, 640), 74)
-          # Use the generated optimized thumbnail in the deployed homepage only.
-          home = '_site/index.html'
-          if os.path.isfile(home):
-              with open(home, encoding='utf-8') as fh: page = fh.read()
-              page = page.replace('src="hero_azhar_c.jpg?v=20261226a"', 'src="hero_azhar_thumb.webp?v=20261226b"')
-              with open(home, 'w', encoding='utf-8') as fh: fh.write(page)
-          for img in ('brand/jannat-live/design.webp', 'brand/jannat-live/scene.webp', 'brand/jannat-live/scene-wide.webp'):
-              if os.path.isfile('_site/' + img): save_webp('_site/' + img, '_site/' + img, (1600, 1600), 78)
-
-          # Conservative orphan cleanup: retain any CSS/JS whose name is mentioned
-          # anywhere in HTML, JS, CSS, JSON, XML, or build source.
-          import pathlib
-          text_exts = {'.html', '.js', '.css', '.json', '.xml', '.webmanifest', '.mjs', '.py', '.md', '.txt', '.yml', '.yaml', '.sh'}
-          assets, name_to_paths = [], {}
-          for root, dirs, files in os.walk('_site'):
-              for name in files:
-                  if name.lower().endswith(('.js', '.css')):
-                      p = os.path.join(root, name)
-                      assets.append((p, name))
-                      name_to_paths.setdefault(name, []).append(p)
-          tokens = sorted(name_to_paths, key=len, reverse=True)
-          pattern = re.compile('|'.join(re.escape(x) for x in tokens)) if tokens else None
-          referenced, hero_ref = set(), False
-          for root, dirs, files in os.walk('_site'):
-              dirs[:] = [d for d in dirs if d not in {'.git'}]
-              for name in files:
-                  p = os.path.join(root, name)
-                  if pathlib.Path(name).suffix.lower() not in text_exts: continue
-                  try:
-                      with open(p, encoding='utf-8', errors='ignore') as fh: body = fh.read()
-                  except OSError:
-                      continue
-                  if 'hero_azhar_c.jpg' in body: hero_ref = True
-                  if pattern:
-                      for match in pattern.finditer(body):
-                          for target in name_to_paths.get(match.group(0), []):
-                              if target != p: referenced.add(target)
-          removed, kept = [], []
-          for p, name in assets:
-              rel = os.path.relpath(p, '_site').replace(os.sep, '/')
-              if p in referenced:
-                  kept.append(rel)
-              else:
-                  os.remove(p); removed.append(rel)
-          # Keep the original Al-Azhar JPEG only if another published page still references it.
-          if os.path.isfile('_site/hero_azhar_c.jpg') and not hero_ref:
-              os.remove('_site/hero_azhar_c.jpg')
-          print('تنظيف الأصول اليتيمة: حُذف', len(removed), 'وأُبقي', len(kept), 'ملف CSS/JS له مرجع نصي.')
-          if os.environ.get('GITHUB_STEP_SUMMARY'):
-              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-                  summary.write('\n### تنظيف الأصول اليتيمة\n')
-                  summary.write('حُذف من حزمة النشر: ' + str(len(removed)) + ' — أُبقي لوجود مرجع: ' + str(len(kept)) + '\n')
-                  if removed: summary.write('\n' + '\n'.join('- ' + p for p in removed) + '\n')
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
       - uses: actions/upload-pages-artifact@v5
