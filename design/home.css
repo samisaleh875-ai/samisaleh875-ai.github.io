@@ -1672,3 +1672,39 @@ html[data-jn-ds] .jnd .jnd-head a{color:#f0d99f!important}
 /* تباين: علامة الدرجة وحروف البوصلة جوه الكونسول الغامق */
 html[data-jn-ds] .jnd .jnd-deg small{color:#ffe1a0!important}
 html[data-jn-ds] .jnd .jnd-dial text{fill:#f7e3b0!important;color:#f7e3b0!important}
+
+/* ٢٦ ديسمبر — تباين كونسول الصلاة في الوضع الفاتح (كان نص فاتح على كروت فاتحة: ١٫١–٢٫١). */
+html[data-jn-ds] body.light .jnd .jnd-head h2{color:#17324c!important}
+html[data-jn-ds] body.light .jnd .jnd-head a{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-pill{color:#6b4f1b!important;background:rgba(226,193,118,.22)!important;border-color:rgba(150,112,45,.45)!important}
+html[data-jn-ds] body.light .jnd .jnd-count{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-legend{color:#4a627a!important}
+html[data-jn-ds] body.light .jnd .jnd-legend b{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-chip{background:rgba(255,255,255,.82)!important;border-color:#c9d7e3!important}
+html[data-jn-ds] body.light .jnd .jnd-chip b{color:#17324c!important}
+html[data-jn-ds] body.light .jnd .jnd-chip em{color:#4a627a!important}
+html[data-jn-ds] body.light .jnd .jnd-card{background:#fff!important;border-color:#d5e0ea!important}
+html[data-jn-ds] body.light .jnd .jnd-card h3{color:#17324c!important}
+html[data-jn-ds] body.light .jnd .jnd-hbig{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-hday,html[data-jn-ds] body.light .jnd .jnd-qlbl,html[data-jn-ds] body.light .jnd .jnd-qdir{color:#4a627a!important}
+html[data-jn-ds] body.light .jnd .jnd-fajr{color:#4a627a!important}
+html[data-jn-ds] body.light .jnd .jnd-fajr b{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-deg{color:#17324c!important}
+html[data-jn-ds] body.light .jnd .jnd-deg small{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-dial{background:radial-gradient(circle,rgba(226,193,118,.18),#fff 72%)!important;border-color:rgba(150,112,45,.5)!important}
+html[data-jn-ds] body.light .jnd .jnd-dial text{fill:#17324c!important;color:#17324c!important}
+html[data-jn-ds] body.light .jnd .jnd-verse{background:linear-gradient(110deg,#f7fafc,#eef4f9)!important;border-color:#d5e0ea!important}
+html[data-jn-ds] body.light .jnd .jnd-q{color:#17324c!important}
+html[data-jn-ds] body.light .jnd .jnd-ref{color:#4a627a!important}
+html[data-jn-ds] body.light .jnd .jnd-t{background:#fff!important;border-color:#d5e0ea!important}
+html[data-jn-ds] body.light .jnd .jnd-t svg{color:#8a682b!important}
+html[data-jn-ds] body.light .jnd .jnd-t .n{color:#33495e!important}
+html[data-jn-ds] body.light .jnd .jnd-t .h{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-t .p{color:#4a627a!important}
+html[data-jn-ds] body.light .jnd .jnd-t.now{background:#fff8e6!important;border-color:#c9a24e!important}
+html[data-jn-ds] body.light .jnd .jnd-t.now .n,html[data-jn-ds] body.light .jnd .jnd-t.now .h,html[data-jn-ds] body.light .jnd .jnd-t.now svg{color:#6b4f1b!important}
+html[data-jn-ds] body.light .jnd .jnd-t.now:before{color:#6b4f1b!important}
+html[data-jn-ds] body.light .jnd .jnd-city{color:#4a627a!important}
+html[data-jn-ds] body.light .jnd .jnd-city b{color:#7a5a20!important}
+html[data-jn-ds] body.light .jnd .jnd-play{background:rgba(226,193,118,.2)!important;color:#7a5a20!important;border-color:rgba(150,112,45,.45)!important}
+html[data-jn-ds] body.light .jnd .jnd-hbig small{color:#4a627a!important}
