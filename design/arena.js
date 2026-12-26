@@ -24,7 +24,7 @@
         '<span class="jn-arena-orbit"></span>'+
         '<span class="jn-arena-art-caption">جنة القرءان<small>معرفةٌ تُقرأ.. وأثرٌ يبقى</small></span>'+
       '</div>';
-    tiles.parentNode.insertBefore(hero,tiles);
+    var mosque=document.querySelector(".jn-mosque");\n    if(mosque&&mosque.parentNode)mosque.parentNode.insertBefore(hero,mosque);\n    else tiles.parentNode.insertBefore(hero,tiles);
     if("IntersectionObserver" in window && !(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
       hero.style.opacity="0";
       hero.style.transform="translateY(18px)";
