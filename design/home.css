@@ -1652,3 +1652,16 @@ html[data-jn-ds] .jn-mosque{
 @media(prefers-reduced-motion:reduce){
   html[data-jn-ds] .jn-mosque{scroll-behavior:auto}
 }
+
+/* ٢٦ ديسمبر — ارتفاع بلاطات الأقسام على الموبايل.
+   قاعدة html[data-jn-ds] .tiles .tile.card (aspect-ratio:auto!important;height:auto!important)
+   كانت بتتغلب على قاعدة الموبايل .stage .tiles>.tile.card{aspect-ratio:2.15/1} في index.html،
+   وأبناء البلاطة كلهم position:absolute فمافيش عنصر في التدفق → الارتفاع كان بيرجع لحدود 2px.
+   القاعدة دي أعلى specificity من الاتنين وبتحصر نفسها تحت 760px بس. */
+@media (max-width:760px){
+  html[data-jn-ds] .stage .tiles>.tile.card{
+    aspect-ratio:2.15/1!important;
+    height:auto!important;
+    min-height:64px!important;
+  }
+}
