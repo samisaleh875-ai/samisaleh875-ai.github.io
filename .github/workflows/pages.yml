@@ -575,7 +575,7 @@ jobs:
             [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json" && cp _site/fresh-check.js "$d/fresh-check.js"
           done
           python3 - "$BID" <<'PYEOF'
-          import glob, re, sys, os
+          import glob, re, sys, os, subprocess
           bid = sys.argv[1]
           n = 0
           for f in glob.glob('_site/**/*.html', recursive=True):
@@ -600,8 +600,12 @@ jobs:
           except FileNotFoundError:
               pass
           # Minify the app's large combined feature bundles in the published copy.
-          if [ -f _site/app/js/b2.js ]; then npx --yes terser@5.39.0 _site/app/js/b2.js --format comments=false --output _site/app/js/b2.min.js && mv _site/app/js/b2.min.js _site/app/js/b2.js; fi
-          if [ -f _site/app/app.js ]; then npx --yes terser@5.39.0 _site/app/app.js --format comments=false --output _site/app/app.min.js && mv _site/app/app.min.js _site/app/app.js; fi
+          if os.path.isfile('_site/app/js/b2.js'):
+              subprocess.run(['npx', '--yes', 'terser@5.39.0', '_site/app/js/b2.js', '--format', 'comments=false', '--output', '_site/app/js/b2.min.js'], check=True)
+              os.replace('_site/app/js/b2.min.js', '_site/app/js/b2.js')
+          if os.path.isfile('_site/app/app.js'):
+              subprocess.run(['npx', '--yes', 'terser@5.39.0', '_site/app/app.js', '--format', 'comments=false', '--output', '_site/app/app.min.js'], check=True)
+              os.replace('_site/app/app.min.js', '_site/app/app.js')
           # Compress the three large first-screen/background images for the published copy only.
           try:
               from PIL import Image
