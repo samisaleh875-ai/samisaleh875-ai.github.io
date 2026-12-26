@@ -1042,7 +1042,7 @@
     buildJuz();
     window.QSURAS = SURAS; window.AYTEXT = []; window.QPAGES = PAGES;
     window.qGoAyah = goAyah; window.qGoPage = goPage; window.showView = showView;
-    load(); cityLoad(); buildIndex(); buildSettings(); buildPray(); wire(); applyLook(); wireHome(); showView('home'); autoLocate();
+    load(); cityLoad(); buildIndex(); buildSettings(); buildPray(); wire(); applyLook(); renderWard(); wireHome(); showView('home'); autoLocate();
     var guided = wireGuide();
     if (!guided && !cityChosen) {
       try { if (localStorage.getItem(GUIDE_KEY) !== '1') openOnly('#praySheet'); } catch (e) {}
