@@ -842,4 +842,5 @@ section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }
 /* ٢٦ ديسمبر ٢٠٢٦ — الشريحة النشطة: الخلفية الذهبية مش بتطبق (قاعدة تانية بتلغيها)،
    فالنص الغامق كان على كحلي (١٫٠٧:١). الحل: نص ذهبي فاتح على الخلفية الغامقة. */
 #hTimes .ht.on b, #hTimes .ht.on .tm, #hTimes .ht.on i,
-#aHero .aChips .ht.on b, #aHero .aChips .ht.on .tm, #aHero .aChips .ht.on i{ color:#f7dc95!important }
+/* سطر #f7dc95 اتشال: كان بيلوّن نص الشريحة النشطة بلون خلفيتها الذهبية (مش باين) */
+#aHero .aChips .ht.on b, #aHero .aChips .ht.on .tm, #aHero .aChips .ht.on i, #hTimes .ht.on b, #hTimes .ht.on .tm, #hTimes .ht.on i{ color:#2a1c04!important }
