@@ -844,3 +844,7 @@ section#home.home .aSr, section#home.home .aSr span{ color:var(--ink); }
 #hTimes .ht.on b, #hTimes .ht.on .tm, #hTimes .ht.on i,
 /* سطر #f7dc95 اتشال: كان بيلوّن نص الشريحة النشطة بلون خلفيتها الذهبية (مش باين) */
 #aHero .aChips .ht.on b, #aHero .aChips .ht.on .tm, #aHero .aChips .ht.on i, #hTimes .ht.on b, #hTimes .ht.on .tm, #hTimes .ht.on i{ color:#2a1c04!important }
+
+/* تباين — الوضع الفاتح فقط (٢٦ ديسمبر ٢٠٢٦): تيل الهيدر والذهب تحت ٤٫٥:١ */
+html:not([data-night="1"]) .hdr h1{color:#0c657c}   /* ٤٫٧٩ → ٥٫٩٣ على الخلفية · ٦٫٥٢ على الكارت */
+html:not([data-night="1"]) .aKicker,html:not([data-night="1"]) .aCard .aKicker{color:#7d5f28} /* ٣٫١٤ → ٥٫٣١ · ٥٫٨٤ */
