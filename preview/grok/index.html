@@ -32,9 +32,9 @@ button,input{font:inherit}button,a{color:inherit}a{text-decoration:none}button{c
 .palette-row[hidden]{display:none}.palette-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.palette-row button{border:1px solid var(--line);border-radius:12px;padding:12px 6px;background:#0b2946;color:#f7e7b8}.palette-row button:before{content:"";display:block;width:25px;height:25px;border-radius:50%;margin:0 auto 6px;background:var(--swatch)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f0d89a;color:#201805;padding:10px 18px;border-radius:999px;z-index:80;display:none;font-weight:800}
 @media(max-width:900px){.topin{flex-wrap:wrap;justify-content:center}.brand{width:100%;justify-content:center}.actions{width:100%;justify-content:center;flex-wrap:wrap}.nav{display:none}.hero{grid-template-columns:1fr;min-height:0;padding:28px 7%}.hero-art{min-height:180px}.orb{width:190px}.metrics{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:1fr}.quicknav{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.featuregrid{grid-template-columns:1fr 1fr}.assistant{grid-template-columns:1fr}.reader{grid-template-columns:1fr}.surahlist{max-height:250px}.surahlist #surahButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}}
 @media(max-width:520px){.wrap{width:min(100% - 22px,1440px)}.topin{min-height:66px}.brand{min-width:0}.brand strong{font-size:21px}.brandmark{width:40px;height:40px}.hero{margin-top:12px;border-radius:20px}.hero h1{font-size:43px}.hero p{font-size:15px}.hero-art{min-height:145px}.orb{width:145px}.metrics{gap:8px}.metric{padding:10px}.metric b{font-size:23px}.clock{padding:12px}.clock strong{font-size:28px}.quicknav{grid-template-columns:repeat(3,1fr);gap:3px}.quickitem{font-size:12px}.grid{gap:8px}.tile{min-height:145px;padding:13px}.tile h3{font-size:17px}.tile .tileicon{font-size:38px}.featuregrid{grid-template-columns:1fr}.sectionhead h2{font-size:22px}.readpanel{padding:14px}.readpanel p{font-size:20px}.footer{padding:20px}}
-</style>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jnAmbient{display:none}.tile{transition:none}.tile:hover{transform:none}.radio-mini[aria-pressed="true"] b{animation:none}}\n</style>
 </head>
-<body>
+<body>\n<canvas id="jnAmbient" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap topin">
 <a class="brand" href="#home"><span class="brandmark"><img src="../../brand/jannat-v1/icon-192.png" alt="" width="38" height="38"></span><span><strong>جنة القرءان</strong><small>الموسوعة الإسلامية الشاملة</small></span></a>
 <nav class="nav"><a href="#doors">أبواب الموسوعة</a><a href="#quran">المصحف</a><a href="#features">المركز الذكي</a><a href="#assistant">المساعد</a></nav>
@@ -82,7 +82,39 @@ button,input{font:inherit}button,a{color:inherit}a{text-decoration:none}button{c
 <div class="modal" id="modal"><div class="modalbox glass"><button class="close" id="modalClose">×</button><h3 id="modalTitle">البحث الموسوعي</h3><p id="modalDesc" style="color:var(--muted)">اكتب كلمة للبحث في أبواب المعاينة.</p><input class="searchbox" id="globalSearch" placeholder="ابحث في الموسوعة..." style="width:100%"><div id="searchResults" style="margin-top:12px"></div><div id="palettePanel" class="palette-row" hidden><button data-palette="royal" style="--swatch:#0b3157">ملكي</button><button data-palette="emerald" style="--swatch:#164c42">زمردي</button><button data-palette="sand" style="--swatch:#72542b">رملي</button><button data-palette="midnight" style="--swatch:#111a30">ليلي</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ambientCanvas=$("#jnAmbient");
+if(ambientCanvas){
+ const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const ambientCtx=ambientCanvas.getContext("2d");
+ let ambientDots=[],ambientFrame=0,ambientRunning=false,ambientWidth=0,ambientHeight=0;
+ function resizeAmbient(){
+  const ratio=Math.min(window.devicePixelRatio||1,1.5);
+  ambientWidth=window.innerWidth;ambientHeight=window.innerHeight;
+  ambientCanvas.width=Math.round(ambientWidth*ratio);ambientCanvas.height=Math.round(ambientHeight*ratio);
+  ambientCanvas.style.width=ambientWidth+"px";ambientCanvas.style.height=ambientHeight+"px";
+  ambientCtx.setTransform(ratio,0,0,ratio,0,0);
+  ambientDots=Array.from({length:Math.min(34,Math.max(16,Math.round(ambientWidth/32)))},()=>({x:Math.random()*ambientWidth,y:Math.random()*ambientHeight,r:.6+Math.random()*1.6,vx:(Math.random()-.5)*.16,vy:-.08-Math.random()*.18,a:.18+Math.random()*.34}));
+ }
+ function drawAmbient(){
+  if(!ambientRunning||document.hidden||motionQuery.matches)return;
+  ambientCtx.clearRect(0,0,ambientWidth,ambientHeight);
+  for(const p of ambientDots){
+   p.x+=p.vx;p.y+=p.vy;
+   if(p.y< -8){p.y=ambientHeight+8;p.x=Math.random()*ambientWidth}
+   if(p.x< -8)p.x=ambientWidth+8;if(p.x>ambientWidth+8)p.x=-8;
+   ambientCtx.beginPath();ambientCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ambientCtx.fillStyle="rgba(232,199,121,"+p.a+")";ambientCtx.shadowColor="#e8c779";ambientCtx.shadowBlur=8;ambientCtx.fill();
+  }
+  ambientFrame=requestAnimationFrame(drawAmbient);
+ }
+ function stopAmbient(){ambientRunning=false;if(ambientFrame)cancelAnimationFrame(ambientFrame);ambientFrame=0;ambientCtx.clearRect(0,0,ambientWidth,ambientHeight)}
+ function startAmbient(){if(motionQuery.matches||document.hidden||ambientRunning)return;ambientRunning=true;ambientFrame=requestAnimationFrame(drawAmbient)}
+ resizeAmbient();window.addEventListener("resize",resizeAmbient,{passive:true});
+ document.addEventListener("visibilitychange",()=>document.hidden?stopAmbient():startAmbient());
+ if(motionQuery.addEventListener)motionQuery.addEventListener("change",()=>motionQuery.matches?stopAmbient():startAmbient());
+ startAmbient();
+}
+const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
 function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.style.display="none",2400)}
 function tick(){const d=new Date();$("#clock").textContent=new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(d);$("#date").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(d)}
 tick();setInterval(tick,1000);
