@@ -28,7 +28,7 @@ An isolated prototype of the visual direction supplied by the owner. This is a p
 
 ## Verified against the current main tree
 
-The category routes and image assets used by the prototype were checked for existence in the repository tree; all 29 relative links/assets resolved to existing paths. The radio stream URL was read from the official `radio.html` page. The Quran JSON file exists at `app/data/quran.json` (about 1.4 MB).
+The category routes and image assets used by the prototype were checked for existence in the repository tree; all 45 relative links/assets resolved to existing paths. The radio stream URL was read from the official `radio.html` page. The Quran JSON file exists at `app/data/quran.json` (about 1.4 MB) and is loaded only when the reader approaches the viewport.
 
 ## Remaining work before calling this a complete Grok-level experience
 
