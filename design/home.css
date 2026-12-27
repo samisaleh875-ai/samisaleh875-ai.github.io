@@ -2123,3 +2123,10 @@ html[data-jn-ds] .stage-main>.stats{margin:var(--jn-s5) auto 0!important}
 html[data-jn-ds] .stage-main>.sadaqa-end{display:block!important;width:100%!important;margin:var(--jn-s5) auto 0!important;padding:18px 12px!important;text-align:center!important;color:var(--on-navy-2)!important;font-size:var(--jn-t2)!important;line-height:1.8!important;border-top:1px solid var(--line)!important}
 html[data-jn-ds] .stage-main>.tiles>.tile.card>svg.card-art{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:1.55/1!important;object-fit:cover!important;max-width:none!important;max-height:none!important}
 @media(max-width:760px){html[data-jn-ds] .stage-main>aside.pt{margin-top:16px!important}html[data-jn-ds] .stage-main>.jn-clock,html[data-jn-ds] .stage-main>.jnd{margin-top:16px!important}html[data-jn-ds] .stage-main>.sadaqa-end{margin-top:18px!important}}
+
+
+/* الصفحة الرئيسية: إخفاء العناوين المضافة أسفل كروت الأقسام فقط.
+   تبقى الصور والنصوص المطبوعة داخل تصميم كل كارت كما هي، مع حفظ مساحة العنوان حتى لا يتغير مقاس الكروت. */
+.stage-main .tiles .tile > .lb {
+  visibility: hidden;
+}
