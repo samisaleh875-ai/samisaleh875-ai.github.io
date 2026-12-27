@@ -13,8 +13,8 @@ An isolated prototype of the visual direction supplied by the owner. This is a p
 - Lightweight animated ambient layer (golden particles), with reduced-motion support and pause while the tab is hidden.
 - Restores the last selected preview surah locally on the same browser.
 - Four preview palette choices plus light/dark mode.
-- Reader panel reads verses from the existing `app/data/quran.json` file at runtime. It does not copy, rewrite, or modify Quran text.
-- Search is limited to the category directory in this prototype and links to the official sections.
+- Reader panel provides all 114 surah names, surah search, verse pagination, and previous/next surah navigation. It reads verses from the existing `app/data/quran.json` file at runtime and restores the last selected surah/verse locally. It does not copy, rewrite, or modify Quran text.
+- Search is limited to the category directory in this prototype and links to the official sections. Quick actions link to the existing official prayer-times, Qibla, revision, favorites, and surah-index pages.
 - Assistant area is explicitly a UI demonstration and is not connected to an AI provider.
 - Footer includes the owner-provided sadaqah wording and official legal/contact/app links.
 
@@ -28,7 +28,7 @@ An isolated prototype of the visual direction supplied by the owner. This is a p
 
 ## Verified against the current main tree
 
-The category routes and image assets used by the prototype were checked for existence in the repository tree; all 45 relative links/assets resolved to existing paths. The radio stream URL was read from the official `radio.html` page. The Quran JSON file exists at `app/data/quran.json` (about 1.4 MB) and is loaded only when the reader approaches the viewport.
+The category routes and image assets used by the prototype were checked for existence in the repository tree; all relative links/assets were checked against the current main tree; no missing paths were found in the latest static scan. The radio stream URL was read from the official `radio.html` page. The Quran JSON file exists at `app/data/quran.json` (about 1.4 MB) and is loaded only when the reader approaches the viewport.
 
 ## Remaining work before calling this a complete Grok-level experience
 
