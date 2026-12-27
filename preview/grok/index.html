@@ -82,7 +82,7 @@ button,input{font:inherit}button,a{color:inherit}a{text-decoration:none}button{c
 <div class="modal" id="modal"><div class="modalbox glass"><button class="close" id="modalClose">×</button><h3 id="modalTitle">البحث الموسوعي</h3><p id="modalDesc" style="color:var(--muted)">اكتب كلمة للبحث في أبواب المعاينة.</p><input class="searchbox" id="globalSearch" placeholder="ابحث في الموسوعة..." style="width:100%"><div id="searchResults" style="margin-top:12px"></div><div id="palettePanel" class="palette-row" hidden><button data-palette="royal" style="--swatch:#0b3157">ملكي</button><button data-palette="emerald" style="--swatch:#164c42">زمردي</button><button data-palette="sand" style="--swatch:#72542b">رملي</button><button data-palette="midnight" style="--swatch:#111a30">ليلي</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const ambientCanvas=$("#jnAmbient");
+const ambientCanvas=document.querySelector("#jnAmbient");
 if(ambientCanvas){
  const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
  const ambientCtx=ambientCanvas.getContext("2d");
