@@ -10,6 +10,8 @@ An isolated prototype of the visual direction supplied by the owner. This is a p
 - Eighteen category links routed to existing official site destinations.
 - Mini radio control using the Cairo Quran Radio stream already listed in the official `radio.html` page; the full radio directory remains linked for station selection.
 - Local-time clock and localized date.
+- Lightweight animated ambient layer (golden particles), with reduced-motion support and pause while the tab is hidden.
+- Restores the last selected preview surah locally on the same browser.
 - Four preview palette choices plus light/dark mode.
 - Reader panel reads verses from the existing `app/data/quran.json` file at runtime. It does not copy, rewrite, or modify Quran text.
 - Search is limited to the category directory in this prototype and links to the official sections.
@@ -26,7 +28,7 @@ An isolated prototype of the visual direction supplied by the owner. This is a p
 
 ## Verified against the current main tree
 
-The category routes and image assets used by the prototype were checked for existence in the repository tree. The radio stream URL was read from the official `radio.html` page. The Quran JSON file exists at `app/data/quran.json` (about 1.4 MB).
+The category routes and image assets used by the prototype were checked for existence in the repository tree; all 29 relative links/assets resolved to existing paths. The radio stream URL was read from the official `radio.html` page. The Quran JSON file exists at `app/data/quran.json` (about 1.4 MB).
 
 ## Remaining work before calling this a complete Grok-level experience
 
@@ -34,9 +36,10 @@ The category routes and image assets used by the prototype were checked for exis
 2. Test all category routes from the nested preview path.
 3. Confirm radio playback in supported browsers and graceful fallback when blocked.
 4. Test Quran JSON loading and verse display, including network failure.
-5. Replace the assistant mock UI with a real provider adapter only after selecting an approved model/provider and securing its key server-side; never place secrets in browser code.
-6. Connect prayer times, saved reading position, favorites, and account features to their existing production modules through explicit adapters.
-7. Add visual screenshots and a test report to this PR before considering merge.
+5. Run a browser-level visual pass; JavaScript syntax and repository path checks pass, but no real browser screenshots have been captured yet.
+6. Replace the assistant mock UI with a real provider adapter only after selecting an approved model/provider and securing its key server-side; never place secrets in browser code.
+7. Connect prayer times, saved reading position, favorites, and account features to their existing production modules through explicit adapters.
+8. Add visual screenshots and a test report to this PR before considering merge.
 
 ## Preview entry
 
