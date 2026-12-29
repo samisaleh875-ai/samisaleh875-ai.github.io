@@ -95,7 +95,9 @@
     ['/about/', 'عن الموقع'],
     ['/privacy/', 'الخصوصية'],
     ['/terms/', 'الشروط'],
-    ['/contact/', 'اتصل بنا']
+    ['/contact/', 'اتصل بنا'],
+    ['/rights/', 'المصادر والحقوق'],
+    ['/rawabti/', 'روابطي']
   ];
   var NET = [
     ['https://miraj-7ng.pages.dev/', 'مِعراج'],
@@ -123,7 +125,10 @@
     'html[data-jn-theme="dark"] .jnf-links a,html.dark .jnf-links a{color:#f1e7cf;background:rgba(255,255,255,.06);' +
     'border-color:rgba(226,193,118,.35)}' +
     'html[data-jn-theme="dark"] .jnf-net-t,html.dark .jnf-net-t{color:#c9bda6}' +
-    'html[data-jn-theme="dark"] .jnf-net a,html.dark .jnf-net a{color:#e2c176}';
+    'html[data-jn-theme="dark"] .jnf-net a,html.dark .jnf-net a{color:#e2c176}' +
+    '.jnf-inst,.jnf-rights{margin:0 0 10px;font-size:16px;line-height:1.9;color:#3a3226}' +
+    '.jnf-rights{color:#6E6152;font-size:15px;margin:12px 0 0}' +
+    '.jnf-inst a{color:#8A6420;font-weight:800;text-decoration:none;border-bottom:1px dotted currentColor}';
 
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
@@ -179,7 +184,17 @@
     net.appendChild(t);
     net.appendChild(nul);
 
+    var inst = document.createElement('p');
+    inst.className = 'jnf-inst';
+    inst.innerHTML = 'ثبّت جَنَّة على جهازك: <a href="/app/jannat-1.1.0.apk?v=20261229" download>أندرويد (APK)</a> · <a href="/app/">آيفون وأي جهاز (تثبيت من المتصفح)</a>';
+
+    var rights = document.createElement('p');
+    rights.className = 'jnf-rights';
+    rights.innerHTML = '© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة · صدقة جارية عن سامي صالح ووالديه وإخوته.';
+
+    f.appendChild(inst);
     f.appendChild(ul);
+    f.appendChild(rights);
     f.appendChild(net);
     document.body.appendChild(f);
   });
