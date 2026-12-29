@@ -192,11 +192,12 @@
     rights.className = 'jnf-rights';
     rights.innerHTML = '© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة · صدقة جارية عن سامي صالح ووالديه وإخوته.';
 
+    var fl = document.querySelector('.flinks-wrap');
     f.appendChild(inst);
-    f.appendChild(ul);
+    if (!fl) f.appendChild(ul);
     f.appendChild(rights);
     f.appendChild(net);
-    document.body.appendChild(f);
+    if (fl && fl.parentNode) { fl.parentNode.insertBefore(f, fl); } else { document.body.appendChild(f); }
   });
 })();
 
