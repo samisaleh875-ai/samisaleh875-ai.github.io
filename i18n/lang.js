@@ -59,7 +59,9 @@
           n.nodeValue = m[1] + map['\u0628\u0627\u0642\u064A \u0639\u0644\u0649'] + ' ' + nm + ' ' + toLatin(m[3]);
           continue;
         }
-        if (LATIN && /[\u0660-\u0669]/.test(t) && NUM_ONLY.test(t)) n.nodeValue = toLatin(v);
+        if (LATIN && /[\u0660-\u0669]/.test(t)) {
+          if (NUM_ONLY.test(t) || !AR_LETTER.test(t)) n.nodeValue = toLatin(v);
+        }
       }
     } catch (e) {}
   }
@@ -88,6 +90,13 @@
       }
     } catch (e) {}
     /* longest source first: "مواقيت الصلاة والتقويم" before "مواقيت الصلاة" */
+    var seen = {}, uniq = [], j;
+    for (j = out.length - 1; j >= 0; j--) {
+      if (seen[out[j][0]]) continue;
+      seen[out[j][0]] = 1;
+      uniq.push(out[j]);
+    }
+    out = uniq;
     out.sort(function (x, y) { return y[0].length - x[0].length; });
     for (var i = 0; i < out.length; i++) map[out[i][0]] = out[i][1];
     return out;
