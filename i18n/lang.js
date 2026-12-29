@@ -32,6 +32,38 @@
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
   var ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
 
+  /* لغة لاتينية: الأرقام تتحول لاتيني. العربي والأردية والفارسية تفضل عربي-هندي. */
+  var LATIN = !(lang === 'ar' || lang === 'ur' || lang === 'fa');
+  var NUM_ONLY = /^[\u0660-\u0669\s:.,\u066B\u066C%+\-\u2013\u2014]*(\s*(AM|PM|am|pm|\u0635|\u0645))?$/;
+  var COUNTDOWN = /^(\s*)\u0628\u0627\u0642\u064A \u0639\u0644\u0649\s+(.+?)\s+([\u0660-\u0669]{1,2}:[\u0660-\u0669]{2}(?::[\u0660-\u0669]{2})?)\s*$/;
+  var map = {};
+
+  function toLatin(s) {
+    return s.replace(/[\u0660-\u0669]/g, function (d) {
+      return String(d.charCodeAt(0) - 0x0660);
+    }).replace(/\u066B/g, '.').replace(/\u066C/g, ',');
+  }
+
+  function polish(root) {
+    if (!root || !root.nodeType) return;
+    try {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n, v, t, m, nm;
+      while ((n = w.nextNode())) {
+        v = n.nodeValue;
+        if (!v) continue;
+        t = v.trim();
+        if (!t) continue;
+        m = COUNTDOWN.exec(t);
+        if (m && map['\u0628\u0627\u0642\u064A \u0639\u0644\u0649']) {
+          nm = map[m[2]] || m[2];
+          n.nodeValue = m[1] + map['\u0628\u0627\u0642\u064A \u0639\u0644\u0649'] + ' ' + nm + ' ' + toLatin(m[3]);
+          continue;
+        }
+        if (LATIN && /[\u0660-\u0669]/.test(t) && NUM_ONLY.test(t)) n.nodeValue = toLatin(v);
+      }
+    } catch (e) {}
+  }
+
   var pairs = null;
 
   function buildPairs(ar, tgt) {
@@ -48,8 +80,16 @@
       if (!AR_LETTER.test(a)) continue;
       out.push([a, t]);
     }
+    /* حقوق النشر: نستخدم ترجمة full.194 (الاسم عربي جوه الترجمة) بدل المفتاح القديم */
+    try {
+      if (ar['full.181'] && tgt['full.194']) {
+        var r = String(tgt['full.194']).replace(/^\u00A9\s*[\u0660-\u06690-9]+\s*/, '');
+        if (r) out.push([String(ar['full.181']).replace(/^\s+|\s+$/g, ''), r]);
+      }
+    } catch (e) {}
     /* longest source first: "مواقيت الصلاة والتقويم" before "مواقيت الصلاة" */
     out.sort(function (x, y) { return y[0].length - x[0].length; });
+    for (var i = 0; i < out.length; i++) map[out[i][0]] = out[i][1];
     return out;
   }
 
@@ -99,7 +139,7 @@
   var pending = null;
   function schedule() {
     if (pending) return;
-    pending = setTimeout(function () { pending = null; translate(document.body); }, 80);
+    pending = setTimeout(function () { pending = null; translate(document.body); polish(document.body); }, 80);
   }
 
   function getJSON(url) {
@@ -113,6 +153,7 @@
       pairs = buildPairs(res[0], res[1]);
       if (!pairs.length) return;              /* 404 / empty: page stays Arabic, nothing breaks */
       translate(document.body);
+      polish(document.body);
       if (window.MutationObserver) {
         var mo = new MutationObserver(schedule);
         mo.observe(document.body, { childList: true, subtree: true, characterData: true });
