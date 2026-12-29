@@ -1,109 +1,110 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1">
-<head><meta name="jn-build" content="20261224-0055">
+<head><meta name="build" content="20261229-054756-4be4857"><meta name="jn-build" content="20261224-0055">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بوابة بلدك — جهة الفتوى الرسمية ومواقيت الصلاة — جنة القرءان</title>
-<meta name="description" content="اختر بلدك لتعرف جهة الفتوى الرسمية فيه ومواقيت الصلاة اليوم في عاصمته.">
+<title>بوابة بلدك | جنة القرءان</title>
+<meta name="description" content="اختر بلدك: جهة الفتوى الرسمية فيه، ومواقيت الصلاة اليوم في عاصمته، واختيارك محفوظ على جهازك.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/balad/">
+<meta property="og:title" content="القرءان الكريم بأربع عشرة لغة — جنة القرءان">
+<meta property="og:description" content="المصحف كاملًا بالرسم العثماني، ومع كل آية ترجمتها إلى أربع عشرة لغة بترجمات منشورة معتمدة.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/langs/">
+<meta property="og:locale" content="ar_AR">
 <style>
 @font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
-:root{--ink:#1a1a1a;--teal:#0c7f8a}
 *{box-sizing:border-box}
-body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}
-header{background:var(--teal);color:#fff;padding:14px 16px}
-header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-main{max-width:720px;margin:0 auto;padding:16px}
-h1{font-size:26px;margin:10px 0 4px}
-.intro{font-size:18px;color:#33505e;margin:0 0 14px}
-.panel{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0}
-label{font-size:16px;font-weight:700;display:block;margin-bottom:6px}
-select{font-family:inherit;font-size:18px;padding:9px 12px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:var(--ink);min-width:220px}
-.card{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0}
-.card h2{font-size:20px;margin:0 0 6px}
-.card a{color:#0e7490;font-weight:700;font-size:17px}
-.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
-.t{background:#f2f8f9;border-radius:10px;padding:8px 10px;text-align:center}
-.t b{display:block;font-size:16px;color:#5b7784;font-weight:700}
-.t span{font-size:20px;font-weight:700;color:#0b3b45}
-.note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}
-footer{text-align:center;font-size:16px;color:#5b7784;padding:18px 12px 26px}
+body{margin:0;background:var(--t-bg1,#eef7fb);color:var(--ink,#152a33);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.9}
+header.top{background:var(--t-card,#0c7f8a);color:var(--t-ink,#fff);padding:12px 14px}
+header.top .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top a{color:var(--t-ink,#fff);text-decoration:none;font-weight:700;font-size:18px}
+header.top .back{margin-inline-start:auto;border:1px solid var(--t-line,rgba(255,255,255,.55));border-radius:10px;padding:5px 12px;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:14px 12px 30px}
+h1{font-size:25px;margin:8px 0 6px;line-height:1.5;color:var(--t-h1,#075e66)}
+.intro{font-size:17px;color:var(--t-muted,#2d4b57);margin:0 0 12px}
+.card{background:var(--t-card,#fff);border:1px solid var(--t-line,#cfe3ea);border-radius:16px;padding:12px;margin:0 0 14px}
+.notice{font-size:16px;color:var(--t-muted,#3a5b68);background:var(--t-soft,#f2f9fc);border:1px solid var(--t-line,#cfe3ea);border-inline-start:5px solid var(--t-accent,#0c7f8a);border-radius:12px;padding:10px 13px;margin:0 0 14px}
+.lbl{font-size:16px;color:var(--t-muted,#4d6b78);margin:0 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;line-height:1.4;padding:8px 13px;border-radius:999px;border:1.5px solid var(--t-accent,#0c7f8a);background:transparent;color:var(--t-accent,#075e66);cursor:pointer;min-height:40px}
+.chip .c{font-size:16px;opacity:.8;margin-inline-start:5px}
+.row{display:flex;gap:10px;align-items:center}
+.row2{display:flex;gap:10px;margin-top:10px}
+.row2 .navbtn{flex:1 1 0;justify-content:center}
+select{font:inherit;font-size:17px;padding:9px 10px;border:1.5px solid var(--t-line,#cfe3ea);border-radius:12px;background:var(--t-card,#fff);color:var(--ink,#152a33);width:100%;min-height:46px}
+.navbtn{font:inherit;font-size:16px;padding:9px 14px;border:1.5px solid var(--t-accent,#0c7f8a);border-radius:12px;background:transparent;color:var(--t-accent,#075e66);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.navbtn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.meta{font-size:16px;color:var(--t-muted,#4d6b78);line-height:1.85;margin:10px 0 0}
+.meta b{color:var(--t-h2,inherit);font-weight:700}
+.ayah{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--t-line,#e6f0f4)}
+.ayah:last-child{border-bottom:0}
+.an{flex:0 0 auto;width:30px;height:30px;line-height:30px;text-align:center;background:var(--t-soft,#e6f4f6);color:var(--t-accent,#075e66);border-radius:50%;font-size:16px;margin-top:6px}
+.at{flex:1 1 200px;min-width:0;font-size:23px;line-height:2.15;color:var(--ink,#12252d);text-align:right}
+.tt{flex:1 1 100%;font-size:17px;line-height:1.85;color:var(--ink,#22424f);background:var(--t-soft,#f7fbfd);border:1px solid var(--t-line,#e6f0f4);border-radius:10px;padding:9px 11px}
+.tt[dir="ltr"]{text-align:left}
+.status{font-size:16px;color:var(--t-muted,#4d6b78);padding:14px 4px;margin:0}
+footer{text-align:center;font-size:16px;color:var(--t-muted,#4d6b78);padding:10px 12px 24px;line-height:2}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 10px}
+.links a{font-size:16px;font-weight:700;padding:8px 14px;border-radius:12px;border:1.5px solid var(--t-accent,#0c7f8a);background:transparent;color:var(--t-accent,#075e66);text-decoration:none}
+@media(min-width:600px){h1{font-size:29px}.at{font-size:25px}.tt{font-size:18px}}
+.staticsrc table{width:100%;border-collapse:collapse;font-size:16px}
+.staticsrc td,.staticsrc th{border-bottom:1px solid #dde7ea;padding:6px 8px;text-align:right}
+a.chip{text-decoration:none}
 </style>
+<link rel="stylesheet" href="/janna-theme.css?v=20261221b">
 <link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css?v=20261229d">
-<link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/balad/index.html"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/balad/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/balad/index.html"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/langs/index.html"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/langs/index.html"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
-</head>
-<body>
-<header><a href="/">جنة القرءان</a></header>
-<main>
-<h1>بوابة بلدك</h1>
-<p class="intro">اختر بلدك: تشوف جهة الفتوى الرسمية فيه، ومواقيت الصلاة اليوم في عاصمته.</p>
-<div class="panel"><label for="c">البلد</label><select id="c"><option value="0">مصر</option><option value="1">السعودية</option><option value="2">الأردن</option><option value="3">المغرب</option><option value="4">تركيا</option><option value="5">إندونيسيا</option><option value="6">الإمارات</option><option value="7">قطر</option></select></div>
-<div id="out" aria-live="polite"></div>
-<div class="note">جهات الفتوى المذكورة هي الجهات الرسمية في بلدها، وكل رابط مفحوص بتاريخه الظاهر أعلى البطاقة. المواقيت من خدمة AlAdhan وتُحسب بطريقة البلد، وتظل تقديرية فالأفضل مطابقتها مع مسجدك.</div>
-</main>
-<footer>
-النص بالرسم العثماني كما في المصحف · جنة القرءان
-
+<meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><style>
+.bw{max-width:100%;box-sizing:border-box;padding:0 2px}
+.bw *{box-sizing:border-box}
+.bc{background:#fff;border:1px solid #dbe7ea;border-radius:18px;padding:16px;margin:14px 0;max-width:100%}
+.bc h2{font-size:21px;color:#0a5b73;margin:0 0 8px}
+.bc p{font-size:17px;line-height:1.9;margin:8px 0}
+.bsel{width:100%;max-width:100%;font:inherit;font-size:17px;padding:10px;border:1px solid #d8e3e6;border-radius:12px;background:#fff}
+.brow{display:flex;justify-content:space-between;border-bottom:1px dashed #dbe7ea;padding:8px 0;font-size:17px}
+.brow b{color:#0a5b73}
+.bnote{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px;font-size:16px;line-height:1.8}
+.bbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid #0e7490;background:#fff;color:#0e7490;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;margin:8px 6px 0 0}
+.bbtn.solid{background:#0e7490;color:#fff}
+.bmeta{font-size:14px;color:#5b7178;line-height:1.9}
+.berr{color:#b91c1c;font-weight:700}
+</style>
+</head><body><div class="bw"><div class="bc"><h2>بوابة بلدك</h2><p>اختر بلدك لترى جهة الفتوى الرسمية فيه، ومواقيت الصلاة اليوم في عاصمته. اختيارك يُحفظ على جهازك وحده.</p><p><label for="country" class="bmeta">البلد</label><select id="country" class="bsel"><option value="">اختر بلدك لعرض المواقيت</option><option value="eg">مصر</option><option value="sa">السعودية</option><option value="jo">الأردن</option><option value="ma">المغرب</option><option value="tr">تركيا</option><option value="id">إندونيسيا</option><option value="ae">الإمارات</option><option value="qa">قطر</option><option value="my">ماليزيا</option><option value="bn">بروناي</option></select></p><div id="panel"><p class="bmeta" id="empty">اختر بلدك لعرض المواقيت.</p></div><div class="bnote" style="margin-top:10px">المواقيت تقديرية بحسب طريقة الحساب المذكورة، وتُقابل بالمسجد في بلدك. والفتوى تُؤخذ من الجهة الرسمية المذكورة، لا من هذا الموقع.</div></div><div class="bc"><h2>البلاد المنشورة</h2><div class="brow"><b>مصر</b><span class="bmeta">دار الإفتاء المصرية</span></div><div class="brow"><b>السعودية</b><span class="bmeta">الرئاسة العامة للبحوث العلمية والإفتاء</span></div><div class="brow"><b>الأردن</b><span class="bmeta">دائرة الإفتاء العام</span></div><div class="brow"><b>المغرب</b><span class="bmeta">وزارة الأوقاف والشؤون الإسلامية — المجلس العلمي الأعلى</span></div><div class="brow"><b>تركيا</b><span class="bmeta">رئاسة الشؤون الدينية</span></div><div class="brow"><b>إندونيسيا</b><span class="bmeta">مجلس العلماء الإندونيسي</span></div><div class="brow"><b>الإمارات</b><span class="bmeta">الهيئة العامة للشؤون الإسلامية والأوقاف</span></div><div class="brow"><b>قطر</b><span class="bmeta">وزارة الأوقاف والشؤون الإسلامية</span></div><div class="brow"><b>ماليزيا</b><span class="bmeta">دائرة التنمية الإسلامية الماليزية (JAKIM)</span></div><div class="brow"><b>بروناي</b><span class="bmeta">مفتي الدولة</span></div></div><div class="bc"><h2>بلاد أخرى</h2><p class="bmeta">بقية البلاد <b>مش متاح</b>: لم أجد لكل بلد جهة إفتاء رسمية بلينك متحقق، وما لم أتحقق منه لا يُنشر. وإذا كنت خارج هذه البلاد فارجع إلى جهة الفتوى الرسمية في بلدك مباشرة.</p></div><div class="bc"><h2>روابط نافعة</h2><a class="bbtn" href="/fatwa/">جهات الفتوى</a><a class="bbtn" href="/salahayat/">آيات الصلاة</a><a class="bbtn" href="/fatawa/">الفتاوى</a><a class="bbtn" href="/sections/">الأقسام</a></div></div><footer>
+  النص بالرسم العثماني كما في المصحف · جنة القرءان
+  
 <style id="flinks-css">.flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="https://samisaleh875-ai.github.io/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk?v=20261229">تطبيق الأندرويد</a></nav></footer>
-<script>
-var D=[{"n":"مصر","a":"دار الإفتاء المصرية","u":"https://www.dar-alifta.org/ar","city":"Cairo","country":"Egypt","m":"5"},{"n":"السعودية","a":"الرئاسة العامة للبحوث العلمية والإفتاء","u":"https://www.alifta.gov.sa","city":"Riyadh","country":"Saudi Arabia","m":"4"},{"n":"الأردن","a":"دائرة الإفتاء العام","u":"https://www.aliftaa.jo","city":"Amman","country":"Jordan","m":"23"},{"n":"المغرب","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.habous.gov.ma","city":"Rabat","country":"Morocco","m":"21"},{"n":"تركيا","a":"رئاسة الشؤون الدينية (ديانت)","u":"https://www.diyanet.gov.tr","city":"Ankara","country":"Turkey","m":"13"},{"n":"إندونيسيا","a":"وزارة الشؤون الدينية","u":"https://kemenag.go.id","city":"Jakarta","country":"Indonesia","m":"20"},{"n":"الإمارات","a":"الهيئة العامة للشؤون الإسلامية والأوقاف","u":"https://www.awqaf.gov.ae","city":"Abu Dhabi","country":"United Arab Emirates","m":"16"},{"n":"قطر","a":"وزارة الأوقاف والشؤون الإسلامية","u":"https://www.awqaf.gov.qa","city":"Doha","country":"Qatar","m":"10"}];
-function ar(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
-/* آخر تحقق من روابط الجهات: ٢٨ ديسمبر ٢٠٢٦ (فحص آلي). الحالة: ok = ٢٠٠، redirect = تحويل، blocked = الموقع يمنع الفحص الآلي */
-var CHK={"0":"ok","1":"redirect","2":"ok","3":"ok","4":"blocked","5":"ok","6":"ok","7":"ok"};
-var ORDER=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
-function paint(i,t,hij){
-  document.getElementById("pt").innerHTML=ORDER.map(function(o){
-     var v=(t[o[0]]||"").split(" ")[0];
-     return '<div class="t"><b>'+o[1]+'</b><span>'+ar(v)+'</span></div>';
-  }).join("")+'<div class="t" style="grid-column:1/-1"><b>التاريخ الهجري</b><span style="font-size:17px">'+ar(hij)+'</span></div>';
-}
-function cached(i){ try{ var raw=localStorage.getItem("jq_balad_"+i); return raw?JSON.parse(raw):null; }catch(e){ return null; } }
-function save(i,t,hij){ try{ localStorage.setItem("jq_balad_"+i, JSON.stringify({t:t,h:hij,at:Date.now()})); }catch(e){} }
-function render(i){
-  var c=D[i], out=document.getElementById("out");
-  var chk=CHK[String(i)]||"ok";
-  var chkLine = chk==="ok" ? "آخر تحقق من الرابط: ٢٨ ديسمبر ٢٠٢٦"
-    : chk==="redirect" ? "الرابط يحوّل إلى صفحة أخرى — آخر تحقق: ٢٨ ديسمبر ٢٠٢٦"
-    : "الموقع يمنع الفحص الآلي، والرابط يعمل من المتصفح — آخر تحقق: ٢٨ ديسمبر ٢٠٢٦";
-  out.innerHTML='<div class="card"><h2>'+c.n+'</h2>'
-    +'<div>جهة الفتوى الرسمية: <a href="'+c.u+'" target="_blank" rel="noopener">'+c.a+'</a></div>'
-    +'<div class="chk">'+chkLine+'</div>'
-    +'<div id="pt" class="times" aria-live="polite">جارٍ تحميل المواقيت…</div>'
-    +'<div class="times-src">المصدر: AlAdhan (طريقة حساب البلد رقم '+c.m+') · المواقيت تقديرية، طابقها مع مسجدك.</div>'
-    +'<button type="button" class="again" id="again">حدّث المواقيت</button></div>';
-  document.getElementById("again").onclick=function(){ render(i); };
-  var old=cached(i);
-  var ctrl = window.AbortController ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
-  fetch("https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(c.city)+"&country="+encodeURIComponent(c.country)+"&method="+c.m, ctrl?{signal:ctrl.signal}:undefined)
-   .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
-   .then(function(d){
-     if(timer) clearTimeout(timer);
-     var t=d.data.timings;
-     var hij=d.data.date.hijri.day+" "+d.data.date.hijri.month.ar+" "+d.data.date.hijri.year;
-     paint(i,t,hij); save(i,t,hij);
-     var n=document.getElementById("pt"); if(n) n.setAttribute("data-fresh","1");
-   })
-   .catch(function(){
-     if(timer) clearTimeout(timer);
-     var n=document.getElementById("pt"); if(!n) return;
-     if(old && old.t){
-       paint(i,old.t,old.h);
-       var d=new Date(old.at);
-       n.insertAdjacentHTML("afterend",'<div class="times-old">تعذّر التحديث الآن — هذه مواقيت محفوظة من آخر زيارة ('+ar(d.getDate())+'/'+ar(d.getMonth()+1)+').</div>');
-     } else {
-       n.textContent="تعذّر تحميل المواقيت الآن. تحقق من الاتصال ثم اضغط «حدّث المواقيت».";
-     }
-   });
-}
-document.getElementById("c").onchange=function(){render(+this.value)};
-render(0);
-</script>
-<script>try{if(navigator.serviceWorker){addEventListener('load',function(){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script><script src="/js/site-nav.js?v=20261229d" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
-<link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=20261229c" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="/js/build-check.js?v=2" defer></script>
-</body>
+<script src="/js/site-nav.js?v=20261229d" defer></script><script src="/js/jn-bar.js?v=20261223-nobar" defer></script>
+<script src="/langs/app.js?v=20261229d" defer></script>
+<link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=20261229c" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script>
+<script src="../fresh-check.js" defer></script></body>
 </html>
+<script>(function(){
+var D=[{"code": "eg", "name": "مصر", "city": "القاهرة", "meth": "5", "mname": "المصري العام", "body": "دار الإفتاء المصرية", "url": "https://www.dar-alifta.org/"}, {"code": "sa", "name": "السعودية", "city": "الرياض", "meth": "4", "mname": "أم القرى", "body": "الرئاسة العامة للبحوث العلمية والإفتاء", "url": "https://www.alifta.net/"}, {"code": "jo", "name": "الأردن", "city": "عمّان", "meth": "23", "mname": "الأردن", "body": "دائرة الإفتاء العام", "url": "https://www.aliftaa.jo/"}, {"code": "ma", "name": "المغرب", "city": "الرباط", "meth": "21", "mname": "المغرب", "body": "وزارة الأوقاف والشؤون الإسلامية — المجلس العلمي الأعلى", "url": "https://www.habous.gov.ma/"}, {"code": "tr", "name": "تركيا", "city": "أنقرة", "meth": "13", "mname": "ديانت", "body": "رئاسة الشؤون الدينية", "url": "https://www.diyanet.gov.tr/"}, {"code": "id", "name": "إندونيسيا", "city": "جاكرتا", "meth": "20", "mname": "كيميناج", "body": "مجلس العلماء الإندونيسي", "url": "https://mui.or.id/"}, {"code": "ae", "name": "الإمارات", "city": "أبو ظبي", "meth": "16", "mname": "دبي", "body": "الهيئة العامة للشؤون الإسلامية والأوقاف", "url": "https://www.awqaf.gov.ae/"}, {"code": "qa", "name": "قطر", "city": "الدوحة", "meth": "10", "mname": "قطر", "body": "وزارة الأوقاف والشؤون الإسلامية", "url": "https://www.awqaf.gov.qa/"}, {"code": "my", "name": "ماليزيا", "city": "كوالالمبور", "meth": "17", "mname": "جاكيم", "body": "دائرة التنمية الإسلامية الماليزية (JAKIM)", "url": "https://www.islam.gov.my/"}, {"code": "bn", "name": "بروناي", "city": "بندر سري بكاوان", "meth": "3", "mname": "رابطة العالم الإسلامي", "body": "مفتي الدولة", "url": "https://www.mufti.gov.bn/"}];var sel=document.getElementById('country'),panel=document.getElementById('panel');
+var K='jn.balad.v1';
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function row(k,v){var d=document.createElement('div');d.className='brow';var a=document.createElement('b');a.textContent=k;var b=document.createElement('span');b.textContent=v;d.appendChild(a);d.appendChild(b);return d;}
+function show(code){
+ var c=null;for(var i=0;i<D.length;i++)if(D[i].code===code)c=D[i];
+ if(!c){panel.innerHTML='<p class="bmeta" id="empty">اختر بلدك لعرض المواقيت.</p>';return;}
+ panel.innerHTML='';
+ var h=document.createElement('h2');h.textContent=c.name;panel.appendChild(h);
+ var p1=document.createElement('p');p1.innerHTML='<b>جهة الفتوى الرسمية:</b> ';p1.appendChild(document.createTextNode(c.body));panel.appendChild(p1);
+ var a1=document.createElement('a');a1.className='bbtn solid';a1.setAttribute('href',c.url);a1.target='_blank';a1.rel='noopener noreferrer';a1.textContent='افتح موقع الجهة';panel.appendChild(a1);
+ var a2=document.createElement('a');a2.className='bbtn';a2.setAttribute('href',c.code+'.html');a2.textContent='صفحة البلد';panel.appendChild(a2);
+ var pm=document.createElement('p');pm.className='bmeta';pm.textContent='مدينة المواقيت: '+c.city+' · طريقة الحساب: '+c.mname;panel.appendChild(pm);
+ var box=document.createElement('div');box.id='times';panel.appendChild(box);
+ var st=document.createElement('p');st.className='bmeta';st.id='tst';st.textContent='جارٍ التحميل…';panel.appendChild(st);
+ fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(c.city)+'&country='+encodeURIComponent(c.name)+'&method='+c.meth)
+  .then(function(r){return r.json();}).then(function(d){
+    if(!d.data)throw new Error('no');var t=d.data.timings;var box=document.getElementById('times');box.innerHTML='';
+    [['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]].forEach(function(x){box.appendChild(row(x[0],ar(x[1])));});
+    document.getElementById('tst').textContent='التاريخ الهجري: '+ar(d.data.date.hijri.date)+' هـ';
+  }).catch(function(){document.getElementById('tst').className='berr';document.getElementById('tst').textContent='تعذّر جلب المواقيت الآن.';});
+ try{localStorage.setItem(K,code);}catch(e){}
+}
+sel.addEventListener('change',function(){show(sel.value);});
+try{var s=localStorage.getItem(K);if(s){sel.value=s;show(s);}}catch(e){}
+})();</script>
