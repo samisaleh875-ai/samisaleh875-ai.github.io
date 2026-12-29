@@ -1,0 +1,960 @@
+diff --git a/books/b-001.html b/books/b-001.html
+--- a/books/b-001.html
++++ b/books/b-001.html
+@@ -6,7 +6,7 @@
+ <title>جامع البيان عن تأويل آي القرآن (تفسير الطبري) | جنة القرءان</title>
+ <meta name="description" content="محمد بن جرير الطبري — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-001.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-001.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-003.html b/books/b-003.html
+--- a/books/b-003.html
++++ b/books/b-003.html
+@@ -6,7 +6,7 @@
+ <title>الجامع لأحكام القرآن (تفسير القرطبي) | جنة القرءان</title>
+ <meta name="description" content="محمد بن أحمد القرطبي — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-003.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-003.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-008.html b/books/b-008.html
+--- a/books/b-008.html
++++ b/books/b-008.html
+@@ -6,7 +6,7 @@
+ <title>الكشاف عن حقائق غوامض التنزيل | جنة القرءان</title>
+ <meta name="description" content="محمود بن عمر الزمخشري — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-008.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-008.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-010.html b/books/b-010.html
+--- a/books/b-010.html
++++ b/books/b-010.html
+@@ -6,7 +6,7 @@
+ <title>تفسير أبي السعود (إرشاد العقل السليم) | جنة القرءان</title>
+ <meta name="description" content="أبو السعود العمادي — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-010.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-010.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-013.html b/books/b-013.html
+--- a/books/b-013.html
++++ b/books/b-013.html
+@@ -6,7 +6,7 @@
+ <title>البحر المحيط | جنة القرءان</title>
+ <meta name="description" content="أبو حيان الأندلسي — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-013.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-013.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-014.html b/books/b-014.html
+--- a/books/b-014.html
++++ b/books/b-014.html
+@@ -6,7 +6,7 @@
+ <title>الدر المنثور في التفسير بالمأثور | جنة القرءان</title>
+ <meta name="description" content="جلال الدين السيوطي — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-014.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-014.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-016.html b/books/b-016.html
+--- a/books/b-016.html
++++ b/books/b-016.html
+@@ -6,7 +6,7 @@
+ <title>أسباب النزول | جنة القرءان</title>
+ <meta name="description" content="علي بن أحمد الواحدي — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-016.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-016.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-017.html b/books/b-017.html
+--- a/books/b-017.html
++++ b/books/b-017.html
+@@ -6,7 +6,7 @@
+ <title>لباب النقول في أسباب النزول | جنة القرءان</title>
+ <meta name="description" content="جلال الدين السيوطي — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-017.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-017.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-019.html b/books/b-019.html
+--- a/books/b-019.html
++++ b/books/b-019.html
+@@ -6,7 +6,7 @@
+ <title>الإتقان في علوم القرآن | جنة القرءان</title>
+ <meta name="description" content="جلال الدين السيوطي — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-019.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-019.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-024.html b/books/b-024.html
+--- a/books/b-024.html
++++ b/books/b-024.html
+@@ -6,7 +6,7 @@
+ <title>مجاز القرآن | جنة القرءان</title>
+ <meta name="description" content="أبو عبيدة معمر بن المثنى — التفسير وعلوم القرآن">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-024.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-024.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-029.html b/books/b-029.html
+--- a/books/b-029.html
++++ b/books/b-029.html
+@@ -6,7 +6,7 @@
+ <title>صحيح مسلم | جنة القرءان</title>
+ <meta name="description" content="مسلم بن الحجاج — الحديث وعلومه">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-029.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-029.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-030.html b/books/b-030.html
+--- a/books/b-030.html
++++ b/books/b-030.html
+@@ -6,7 +6,7 @@
+ <title>سنن أبي داود | جنة القرءان</title>
+ <meta name="description" content="سليمان بن الأشعث السجستاني — الحديث وعلومه">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-030.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-030.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-032.html b/books/b-032.html
+--- a/books/b-032.html
++++ b/books/b-032.html
+@@ -6,7 +6,7 @@
+ <title>سنن النسائي (المجتبى) | جنة القرءان</title>
+ <meta name="description" content="أحمد بن شعيب النسائي — الحديث وعلومه">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-032.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-032.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-041.html b/books/b-041.html
+--- a/books/b-041.html
++++ b/books/b-041.html
+@@ -6,7 +6,7 @@
+ <title>الأدب المفرد | جنة القرءان</title>
+ <meta name="description" content="محمد بن إسماعيل البخاري — الحديث وعلومه">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-041.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-041.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-048.html b/books/b-048.html
+--- a/books/b-048.html
++++ b/books/b-048.html
+@@ -6,7 +6,7 @@
+ <title>علل الحديث | جنة القرءان</title>
+ <meta name="description" content="علي بن عبد الله ابن المديني — الحديث وعلومه">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-048.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-048.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-064.html b/books/b-064.html
+--- a/books/b-064.html
++++ b/books/b-064.html
+@@ -6,7 +6,7 @@
+ <title>بداية المجتهد ونهاية المقتصد | جنة القرءان</title>
+ <meta name="description" content="محمد بن أحمد ابن رشد — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-064.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-064.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-066.html b/books/b-066.html
+--- a/books/b-066.html
++++ b/books/b-066.html
+@@ -6,7 +6,7 @@
+ <title>الفروق | جنة القرءان</title>
+ <meta name="description" content="شهاب الدين القرافي — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-066.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-066.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-067.html b/books/b-067.html
+--- a/books/b-067.html
++++ b/books/b-067.html
+@@ -6,7 +6,7 @@
+ <title>المغني | جنة القرءان</title>
+ <meta name="description" content="عبد الله بن أحمد ابن قدامة — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-067.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-067.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-070.html b/books/b-070.html
+--- a/books/b-070.html
++++ b/books/b-070.html
+@@ -6,7 +6,7 @@
+ <title>نيل الأوطار | جنة القرءان</title>
+ <meta name="description" content="محمد بن علي الشوكاني — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-070.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-070.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-071.html b/books/b-071.html
+--- a/books/b-071.html
++++ b/books/b-071.html
+@@ -6,7 +6,7 @@
+ <title>إعلام الموقعين عن رب العالمين | جنة القرءان</title>
+ <meta name="description" content="محمد بن أبي بكر ابن قيم الجوزية — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-071.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-071.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-072.html b/books/b-072.html
+--- a/books/b-072.html
++++ b/books/b-072.html
+@@ -6,7 +6,7 @@
+ <title>المستصفى من علم الأصول | جنة القرءان</title>
+ <meta name="description" content="أبو حامد الغزالي — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-072.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-072.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-074.html b/books/b-074.html
+--- a/books/b-074.html
++++ b/books/b-074.html
+@@ -6,7 +6,7 @@
+ <title>الإحكام في أصول الأحكام | جنة القرءان</title>
+ <meta name="description" content="علي بن حزم — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-074.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-074.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-075.html b/books/b-075.html
+--- a/books/b-075.html
++++ b/books/b-075.html
+@@ -6,7 +6,7 @@
+ <title>الموافقات | جنة القرءان</title>
+ <meta name="description" content="إبراهيم بن موسى الشاطبي — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-075.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-075.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-076.html b/books/b-076.html
+--- a/books/b-076.html
++++ b/books/b-076.html
+@@ -6,7 +6,7 @@
+ <title>قواعد الأحكام في مصالح الأنام | جنة القرءان</title>
+ <meta name="description" content="عز الدين بن عبد السلام — الفقه وأصوله">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-076.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-076.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-078.html b/books/b-078.html
+--- a/books/b-078.html
++++ b/books/b-078.html
+@@ -6,7 +6,7 @@
+ <title>الإبانة عن أصول الديانة | جنة القرءان</title>
+ <meta name="description" content="أبو الحسن الأشعري — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-078.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-078.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-079.html b/books/b-079.html
+--- a/books/b-079.html
++++ b/books/b-079.html
+@@ -6,7 +6,7 @@
+ <title>اللمع في الرد على أهل الزيغ والبدع | جنة القرءان</title>
+ <meta name="description" content="أبو الحسن الأشعري — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-079.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-079.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-085.html b/books/b-085.html
+--- a/books/b-085.html
++++ b/books/b-085.html
+@@ -6,7 +6,7 @@
+ <title>إحياء علوم الدين | جنة القرءان</title>
+ <meta name="description" content="أبو حامد الغزالي — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-085.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-085.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-086.html b/books/b-086.html
+--- a/books/b-086.html
++++ b/books/b-086.html
+@@ -6,7 +6,7 @@
+ <title>منهاج العابدين | جنة القرءان</title>
+ <meta name="description" content="أبو حامد الغزالي — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-086.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-086.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-087.html b/books/b-087.html
+--- a/books/b-087.html
++++ b/books/b-087.html
+@@ -6,7 +6,7 @@
+ <title>الرسالة القشيرية | جنة القرءان</title>
+ <meta name="description" content="عبد الكريم القشيري — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-087.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-087.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-089.html b/books/b-089.html
+--- a/books/b-089.html
++++ b/books/b-089.html
+@@ -6,7 +6,7 @@
+ <title>حلية الأولياء وطبقات الأصفياء | جنة القرءان</title>
+ <meta name="description" content="أبو نعيم الأصبهاني — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-089.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-089.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-092.html b/books/b-092.html
+--- a/books/b-092.html
++++ b/books/b-092.html
+@@ -6,7 +6,7 @@
+ <title>عدة الصابرين وذخيرة الشاكرين | جنة القرءان</title>
+ <meta name="description" content="ابن قيم الجوزية — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-092.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-092.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-093.html b/books/b-093.html
+--- a/books/b-093.html
++++ b/books/b-093.html
+@@ -6,7 +6,7 @@
+ <title>الفوائد | جنة القرءان</title>
+ <meta name="description" content="ابن قيم الجوزية — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-093.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-093.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-096.html b/books/b-096.html
+--- a/books/b-096.html
++++ b/books/b-096.html
+@@ -6,7 +6,7 @@
+ <title>أدب الدنيا والدين | جنة القرءان</title>
+ <meta name="description" content="علي بن محمد الماوردي — العقيدة والتزكية">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-096.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-096.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-103.html b/books/b-103.html
+--- a/books/b-103.html
++++ b/books/b-103.html
+@@ -6,7 +6,7 @@
+ <title>البداية والنهاية | جنة القرءان</title>
+ <meta name="description" content="إسماعيل بن عمر ابن كثير — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-103.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-103.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-106.html b/books/b-106.html
+--- a/books/b-106.html
++++ b/books/b-106.html
+@@ -6,7 +6,7 @@
+ <title>أسد الغابة في معرفة الصحابة | جنة القرءان</title>
+ <meta name="description" content="علي بن محمد ابن الأثير — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-106.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-106.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-107.html b/books/b-107.html
+--- a/books/b-107.html
++++ b/books/b-107.html
+@@ -6,7 +6,7 @@
+ <title>الإصابة في تمييز الصحابة | جنة القرءان</title>
+ <meta name="description" content="أحمد بن علي ابن حجر العسقلاني — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-107.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-107.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-110.html b/books/b-110.html
+--- a/books/b-110.html
++++ b/books/b-110.html
+@@ -6,7 +6,7 @@
+ <title>وفيات الأعيان وأنباء أبناء الزمان | جنة القرءان</title>
+ <meta name="description" content="أحمد بن محمد ابن خلكان — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-110.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-110.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-112.html b/books/b-112.html
+--- a/books/b-112.html
++++ b/books/b-112.html
+@@ -6,7 +6,7 @@
+ <title>مروج الذهب ومعادن الجوهر | جنة القرءان</title>
+ <meta name="description" content="علي بن الحسين المسعودي — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-112.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-112.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-113.html b/books/b-113.html
+--- a/books/b-113.html
++++ b/books/b-113.html
+@@ -6,7 +6,7 @@
+ <title>أخبار مكة وما جاء فيها من الآثار | جنة القرءان</title>
+ <meta name="description" content="محمد بن عبد الله الأزرقي — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-113.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-113.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-115.html b/books/b-115.html
+--- a/books/b-115.html
++++ b/books/b-115.html
+@@ -6,7 +6,7 @@
+ <title>معجم البلدان | جنة القرءان</title>
+ <meta name="description" content="ياقوت الحموي — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-115.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-115.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-116.html b/books/b-116.html
+--- a/books/b-116.html
++++ b/books/b-116.html
+@@ -6,7 +6,7 @@
+ <title>الروض الأنف | جنة القرءان</title>
+ <meta name="description" content="عبد الرحمن السهيلي — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-116.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-116.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-117.html b/books/b-117.html
+--- a/books/b-117.html
++++ b/books/b-117.html
+@@ -6,7 +6,7 @@
+ <title>زاد المعاد في هدي خير العباد | جنة القرءان</title>
+ <meta name="description" content="ابن قيم الجوزية — السيرة والتاريخ">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-117.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-117.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-120.html b/books/b-120.html
+--- a/books/b-120.html
++++ b/books/b-120.html
+@@ -6,7 +6,7 @@
+ <title>الخصائص | جنة القرءان</title>
+ <meta name="description" content="أبو الفتح ابن جني — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-120.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-120.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-122.html b/books/b-122.html
+--- a/books/b-122.html
++++ b/books/b-122.html
+@@ -6,7 +6,7 @@
+ <title>الكامل في اللغة والأدب | جنة القرءان</title>
+ <meta name="description" content="المبرد — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-122.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-122.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-123.html b/books/b-123.html
+--- a/books/b-123.html
++++ b/books/b-123.html
+@@ -6,7 +6,7 @@
+ <title>البيان والتبيين | جنة القرءان</title>
+ <meta name="description" content="عمرو بن بحر الجاحظ — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-123.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-123.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-125.html b/books/b-125.html
+--- a/books/b-125.html
++++ b/books/b-125.html
+@@ -6,7 +6,7 @@
+ <title>عيون الأخبار | جنة القرءان</title>
+ <meta name="description" content="عبد الله بن مسلم ابن قتيبة — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-125.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-125.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-126.html b/books/b-126.html
+--- a/books/b-126.html
++++ b/books/b-126.html
+@@ -6,7 +6,7 @@
+ <title>أدب الكاتب | جنة القرءان</title>
+ <meta name="description" content="ابن قتيبة — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-126.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-126.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-127.html b/books/b-127.html
+--- a/books/b-127.html
++++ b/books/b-127.html
+@@ -6,7 +6,7 @@
+ <title>إصلاح المنطق | جنة القرءان</title>
+ <meta name="description" content="يعقوب بن إسحاق ابن السكيت — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-127.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-127.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-133.html b/books/b-133.html
+--- a/books/b-133.html
++++ b/books/b-133.html
+@@ -6,7 +6,7 @@
+ <title>القاموس المحيط | جنة القرءان</title>
+ <meta name="description" content="محمد بن يعقوب الفيروزآبادي — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-133.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-133.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/books/b-134.html b/books/b-134.html
+--- a/books/b-134.html
++++ b/books/b-134.html
+@@ -6,7 +6,7 @@
+ <title>المزهر في علوم اللغة وأنواعها | جنة القرءان</title>
+ <meta name="description" content="جلال الدين السيوطي — اللغة والأدب">
+ <meta name="robots" content="index,follow">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/maktaba/catalog/b-134.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/books/b-134.html">
+ <link rel="icon" href="/brand/jannat-v1/icon-192.png">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="جنة القرءان">
+diff --git a/khaled/b/b-01.html b/khaled/b/b-01.html
+--- a/khaled/b/b-01.html
++++ b/khaled/b/b-01.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-01.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-01.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-02.html b/khaled/b/b-02.html
+--- a/khaled/b/b-02.html
++++ b/khaled/b/b-02.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-02.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-02.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-03.html b/khaled/b/b-03.html
+--- a/khaled/b/b-03.html
++++ b/khaled/b/b-03.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-03.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-03.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-04.html b/khaled/b/b-04.html
+--- a/khaled/b/b-04.html
++++ b/khaled/b/b-04.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-04.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-04.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-05.html b/khaled/b/b-05.html
+--- a/khaled/b/b-05.html
++++ b/khaled/b/b-05.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-05.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-05.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-06.html b/khaled/b/b-06.html
+--- a/khaled/b/b-06.html
++++ b/khaled/b/b-06.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-06.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-06.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-07.html b/khaled/b/b-07.html
+--- a/khaled/b/b-07.html
++++ b/khaled/b/b-07.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-07.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-07.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-08.html b/khaled/b/b-08.html
+--- a/khaled/b/b-08.html
++++ b/khaled/b/b-08.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-08.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-08.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-09.html b/khaled/b/b-09.html
+--- a/khaled/b/b-09.html
++++ b/khaled/b/b-09.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-09.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-09.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-10.html b/khaled/b/b-10.html
+--- a/khaled/b/b-10.html
++++ b/khaled/b/b-10.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-10.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-10.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-11.html b/khaled/b/b-11.html
+--- a/khaled/b/b-11.html
++++ b/khaled/b/b-11.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-11.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-11.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-12.html b/khaled/b/b-12.html
+--- a/khaled/b/b-12.html
++++ b/khaled/b/b-12.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-12.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-12.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-13.html b/khaled/b/b-13.html
+--- a/khaled/b/b-13.html
++++ b/khaled/b/b-13.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-13.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-13.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-14.html b/khaled/b/b-14.html
+--- a/khaled/b/b-14.html
++++ b/khaled/b/b-14.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-14.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-14.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-15.html b/khaled/b/b-15.html
+--- a/khaled/b/b-15.html
++++ b/khaled/b/b-15.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-15.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-15.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-16.html b/khaled/b/b-16.html
+--- a/khaled/b/b-16.html
++++ b/khaled/b/b-16.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-16.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-16.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-17.html b/khaled/b/b-17.html
+--- a/khaled/b/b-17.html
++++ b/khaled/b/b-17.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-17.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-17.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-18.html b/khaled/b/b-18.html
+--- a/khaled/b/b-18.html
++++ b/khaled/b/b-18.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-18.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-18.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-19.html b/khaled/b/b-19.html
+--- a/khaled/b/b-19.html
++++ b/khaled/b/b-19.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-19.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-19.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-20.html b/khaled/b/b-20.html
+--- a/khaled/b/b-20.html
++++ b/khaled/b/b-20.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-20.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-20.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-21.html b/khaled/b/b-21.html
+--- a/khaled/b/b-21.html
++++ b/khaled/b/b-21.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-21.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-21.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-22.html b/khaled/b/b-22.html
+--- a/khaled/b/b-22.html
++++ b/khaled/b/b-22.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-22.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-22.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-23.html b/khaled/b/b-23.html
+--- a/khaled/b/b-23.html
++++ b/khaled/b/b-23.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-23.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-23.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-24.html b/khaled/b/b-24.html
+--- a/khaled/b/b-24.html
++++ b/khaled/b/b-24.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-24.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-24.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-25.html b/khaled/b/b-25.html
+--- a/khaled/b/b-25.html
++++ b/khaled/b/b-25.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-25.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-25.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-26.html b/khaled/b/b-26.html
+--- a/khaled/b/b-26.html
++++ b/khaled/b/b-26.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-26.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-26.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-27.html b/khaled/b/b-27.html
+--- a/khaled/b/b-27.html
++++ b/khaled/b/b-27.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-27.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-27.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-28.html b/khaled/b/b-28.html
+--- a/khaled/b/b-28.html
++++ b/khaled/b/b-28.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-28.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-28.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-29.html b/khaled/b/b-29.html
+--- a/khaled/b/b-29.html
++++ b/khaled/b/b-29.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-29.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-29.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
+diff --git a/khaled/b/b-30.html b/khaled/b/b-30.html
+--- a/khaled/b/b-30.html
++++ b/khaled/b/b-30.html
+@@ -8,7 +8,7 @@
+ <meta property="og:image:alt" content="جنة القرءان">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
+-<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled-mohamed-khaled/b/b-30.html">
++<link rel="canonical" href="https://samisaleh875-ai.github.io/khaled/b/b-30.html">
+ <link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+ <link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
+ <link rel="icon" type="image/png" sizes="512x512" href="/brand/jannat-v1/icon-512.png?v=2">
