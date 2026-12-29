@@ -1,0 +1,31 @@
+name: fontsfix2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: جلب jn-bar.js من الفرع
+        run: |
+          set -euxo pipefail
+          git remote set-branches origin '*'
+          git fetch --depth 1 origin fonts-picker-20261229
+          git show FETCH_HEAD:js/jn-bar.js > /tmp/jn-bar.new.js
+          wc -c /tmp/jn-bar.new.js
+          grep -c 'jn-fonts.js' /tmp/jn-bar.new.js
+          cp /tmp/jn-bar.new.js js/jn-bar.js
+          find js -maxdepth 1 -name 'jn-bar (*).js' -print -delete || true
+          git config user.name "sami-bot"
+          git config user.email "sami-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -m "خطوط: jn-bar.js يحمّل jn-fonts.js + تنضيف الملفات المكررة"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
