@@ -54,11 +54,17 @@
   }
 
   function apply(text) {
-    var i, p, out = text;
+    var i, p, out = text, left = text;
     for (i = 0; i < pairs.length; i++) {
       p = pairs[i];
-      if (out.indexOf(p[0]) > -1) out = out.split(p[0]).join(p[1]);
+      if (out.indexOf(p[0]) > -1) {
+        out = out.split(p[0]).join(p[1]);
+        left = left.split(p[0]).join(' ');
+      }
     }
+    /* anything still Arabic and not in ui.ar.json: leave the whole node alone,
+       so a sentence is either fully translated or fully untouched, never mixed */
+    if (AR_LETTER.test(left)) return text;
     return out;
   }
 
