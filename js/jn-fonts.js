@@ -8,7 +8,7 @@
   if (window.__jnFonts) return; window.__jnFonts = 1;
 
     var KEY = 'jn-font';
-    var CSS_HREF = '/assets/css/fonts.css?v=20261229c';
+    var CSS_HREF = '/assets/css/fonts.css?v=20261229d';
     var FONTS = [
       { id: '',             name: 'الخط الافتراضي', note: 'نوتو سانس العربي', stack: '"Noto Sans Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif' },
       { id: 'amiri',        name: 'أميري',          note: 'نسخي كلاسيكي',    stack: "'Amiri',serif" },
