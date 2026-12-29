@@ -499,3 +499,4 @@ assets/css/quran-audio.css
 # 28 ديسمبر 2026 — قسم الإذاعات الإنجليزي
 en/radio/
 radio/
+.github/workflows/seo-meta.yml
