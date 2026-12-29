@@ -137,6 +137,7 @@ try{
   <div class="banner">
    <span class="bg" aria-hidden="true"></span>
    <span class="veil" aria-hidden="true"></span>
+   <img class="mushaf" src="assets/img/mushaf.png" alt="" width="218" height="152" aria-hidden="true">
    <span class="frame" aria-hidden="true"><i class="c1"><svg class="corn" viewBox="0 0 90 90" fill="none" aria-hidden="true"><path d="M4 86V30C4 15 15 4 30 4h56" stroke="currentColor" stroke-width="2"/><path d="M16 86V36c0-11 9-20 20-20h50" stroke="currentColor" stroke-width="1.2" opacity=".65"/><path d="M4 46c0-6 5-11 11-11s11 5 11 11M46 4c6 0 11 5 11 11" stroke="currentColor" stroke-width="1.4" opacity=".9"/><circle cx="15" cy="15" r="3" fill="currentColor" opacity=".85"/></svg></i><i class="c2"><svg class="corn" viewBox="0 0 90 90" fill="none" aria-hidden="true"><path d="M4 86V30C4 15 15 4 30 4h56" stroke="currentColor" stroke-width="2"/><path d="M16 86V36c0-11 9-20 20-20h50" stroke="currentColor" stroke-width="1.2" opacity=".65"/><path d="M4 46c0-6 5-11 11-11s11 5 11 11M46 4c6 0 11 5 11 11" stroke="currentColor" stroke-width="1.4" opacity=".9"/><circle cx="15" cy="15" r="3" fill="currentColor" opacity=".85"/></svg></i><i class="c3"><svg class="corn" viewBox="0 0 90 90" fill="none" aria-hidden="true"><path d="M4 86V30C4 15 15 4 30 4h56" stroke="currentColor" stroke-width="2"/><path d="M16 86V36c0-11 9-20 20-20h50" stroke="currentColor" stroke-width="1.2" opacity=".65"/><path d="M4 46c0-6 5-11 11-11s11 5 11 11M46 4c6 0 11 5 11 11" stroke="currentColor" stroke-width="1.4" opacity=".9"/><circle cx="15" cy="15" r="3" fill="currentColor" opacity=".85"/></svg></i><i class="c4"><svg class="corn" viewBox="0 0 90 90" fill="none" aria-hidden="true"><path d="M4 86V30C4 15 15 4 30 4h56" stroke="currentColor" stroke-width="2"/><path d="M16 86V36c0-11 9-20 20-20h50" stroke="currentColor" stroke-width="1.2" opacity=".65"/><path d="M4 46c0-6 5-11 11-11s11 5 11 11M46 4c6 0 11 5 11 11" stroke="currentColor" stroke-width="1.4" opacity=".9"/><circle cx="15" cy="15" r="3" fill="currentColor" opacity=".85"/></svg></i></span>
    <div class="inner">
     <div class="copy">
@@ -426,20 +427,33 @@ try{
     var o=e.target.closest && e.target.closest('[data-close]'); if(o){ var sh=document.getElementById(o.getAttribute('data-close')); if(sh) sh.classList.remove('open'); return; }
     if(e.target.closest && e.target.closest('#c-open,#c-open-m')){ var s2=document.getElementById('c-sheet'); if(s2){ var mm=document.getElementById('m-sheet'); if(mm) mm.classList.remove('open'); s2.classList.add('open'); } }
   });
-  // real counters: increment visits once per session, downloads read-only
+  // real counters: عداد الموقع الرسمي (sami-counters) — قراءة + زيادة مشاهدة مرة لكل جلسة
+  var SVC='https://sami-counters.samisaleh875.workers.dev', SITE='quran';
   function fmt(n){ return (n||0).toLocaleString('en-US'); }
+  function paint(v,d){
+    var a=document.getElementById('ctr-visits'), b=document.getElementById('ctr-dl');
+    if(a && typeof v==='number') a.textContent=fmt(v);
+    if(b && typeof d==='number') b.textContent=fmt(d);
+  }
   try{
-    var seen = sessionStorage.getItem('jn.v');
-    var url = 'https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/jannat-system/visits';
-    fetch(url).then(function(r){return r.json()}).then(function(d){
-      if(d && typeof d.value==='number'){ document.getElementById('ctr-visits').textContent=fmt(d.value); sessionStorage.setItem('jn.v','1'); }
+    var vid=localStorage.getItem('jn.vid');
+    if(!vid){ vid='j'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('jn.vid',vid); }
+    fetch(SVC+'/api/count?site='+SITE).then(function(r){return r.json()}).then(function(d){
+      if(d && typeof d.views==='number') paint(d.views, d.downloads);
     }).catch(function(){});
-    fetch('https://abacus.jasoncameron.dev/get/jannat-system/downloads').catch(function(){return null}).then(function(r){return r?r.json():null}).then(function(d){
-      if(d && typeof d.value==='number'){ document.getElementById('ctr-dl').textContent=fmt(d.value); }
-    }).catch(function(){});
+    if(!sessionStorage.getItem('jn.v')){
+      fetch(SVC+'/api/count?site='+SITE+'&type=view&n=1&vid='+encodeURIComponent(vid)).then(function(r){return r.json()}).then(function(d){
+        if(d && typeof d.views==='number'){ paint(d.views, d.downloads); }
+        sessionStorage.setItem('jn.v','1');
+      }).catch(function(){});
+    }
   }catch(e){}
 })();
 </script>
 <script src="i18n/lang.js" defer></script>
+<script>
+(function(){function ic(){var u=document.querySelector('#t-ico use');if(u)u.setAttribute('href',document.documentElement.getAttribute('data-theme')==='light'?'#i-moon':'#i-sun');}
+ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
 </body>
 </html>

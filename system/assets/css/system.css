@@ -515,3 +515,22 @@ html[data-theme="light"] .banner .tag{color:#4a3a10}
 .knet a{font-size:.8rem;color:var(--txt-2);text-decoration:none;padding:4px 10px;border:1px solid rgba(var(--accent-rgb),.22);border-radius:999px}
 .knet a:hover{color:var(--accent);border-color:rgba(var(--accent-rgb),.5)}
 @media(max-width:759px){.fgrid{grid-template-columns:1fr 1fr;gap:22px}.fbrand{grid-column:1/-1}}
+
+/* --- دفعة الإصلاحات: البانر الفاتح، المصحف، الأيقونة، الموبايل --- */
+html[data-theme="light"] .banner .veil{background:linear-gradient(180deg,rgba(4,11,24,.58),rgba(4,11,24,.34) 42%,rgba(4,11,24,.80))}
+html[data-theme="light"] .banner h1{text-shadow:0 2px 16px rgba(0,0,0,.62)}
+html[data-theme="light"] .banner .sub{color:#eaf2ff;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.65);background:none}
+html[data-theme="light"] .banner .tag{color:#ffe6a8;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.banner .mushaf{position:absolute;inset-inline-start:2.5%;bottom:8%;width:min(26%,190px);height:auto;z-index:-1;
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.6)) brightness(1.05);pointer-events:none}
+html[data-theme="light"] .ibtn{color:#3d2c07}
+@media (max-width:759px){
+  .chips{flex-wrap:wrap;overflow:visible;justify-content:center;padding:0 10px 10px}
+  .banner .mushaf{width:34%;inset-inline-start:-3%;bottom:3%;opacity:.85}
+  .banner .sub{background:none;box-shadow:none;padding:0;display:block}
+}
+@media (max-width:559px){.banner .sub{background:none!important;box-shadow:none!important;padding:0!important}}
+
+html[data-theme="light"] .hero .aurora{display:none}
+.banner .mushaf{inset-inline-start:auto;left:2.5%}
+@media (max-width:759px){.banner .mushaf{inset-inline-start:auto;left:-3%}}
