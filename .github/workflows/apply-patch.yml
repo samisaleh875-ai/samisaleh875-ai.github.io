@@ -54,4 +54,10 @@ jobs:
             exit 0
           fi
           git commit -m "${{ inputs.message }}"
-          git push
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push; then ok=1; break; fi
+            echo "push failed, attempt $i — rebasing"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          done
+          if [ "$ok" != "1" ]; then echo "::error::push failed after 5 attempts"; exit 1; fi
