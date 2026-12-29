@@ -1,0 +1,99 @@
+name: jn-fix-20261229
+
+# إصلاحات دفعة ٢٩ ديسمبر ٢٠٢٦ (مراجعة شات جي بي تي): «المقصد الشرعي»، رسالة البحث الفارغة،
+# تكرار أبي ذر، عمود جدول المناسك، فصحى المواقيت والعلماء والوصايا، عدد الأبواب بالإنجليزية.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/jn-fix-20261229.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jn-fix-20261229
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: التعديلات
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, re
+
+          def load(p):
+              with io.open(p, encoding='utf-8') as fh:
+                  return fh.read()
+
+          def save(p, s):
+              with io.open(p, 'w', encoding='utf-8') as fh:
+                  fh.write(s)
+
+          def rep(path, old, new, count=1):
+              s = load(path)
+              n = s.count(old)
+              assert n == count, (path, 'expected', count, 'found', n, old[:60])
+              save(path, s.replace(old, new))
+              print('OK', path, '->', new[:50])
+
+          rep('index.html', 'المقصد صحي', 'المقصد الشرعي', 2)
+          rep('sections/index.html', 'المقصد صحي', 'المقصد الشرعي', 1)
+          rep('i18n/ui.ar.json', 'المقصد صحي', 'المقصد الشرعي', 1)
+
+          rep('index.html', '<b>لا بابَ بهذا الاسم</b>امسح', '<b>لا بابَ بهذا الاسم.</b> امسح', 1)
+
+          s = load('rijal/index.html')
+          s2, k = re.subn(r'<a class="rc" href="r-13\.html">.*?</a>', '', s, flags=re.S)
+          assert k == 1, ('r-13 count', k)
+          save('rijal/index.html', s2)
+          rep('rijal/index.html', 'عدد الحلقات في الفهرس: 13', 'عدد الحلقات في الفهرس: 12', 1)
+
+          rep('manasik/index.html', '<th>الوجه</th>', '<th>وجه المقارنة</th>', 1)
+
+          rep('prayer-times/index.html',
+              '<p>المواقيت بتتحسب بطريقة الهيئة المصرية العامة للمساحة افتراضيًا. لو انت في بلد تانية، اختار طريقة الحساب والمذهب اللي يناسبوك، والمواقيت هتتحسب من جديد على طول.</p>',
+              '<p>تُحسب المواقيت بطريقة الهيئة المصرية العامة للمساحة افتراضيًا. وإذا كنت في بلد أخرى، فاختر طريقة الحساب والمذهب الذي يناسبك، وستُحسب المواقيت من جديد على الفور.</p>', 1)
+
+          rep('ulama/index.html',
+              'مفيش ترجمة ملفقة، ومفيش معلومة بلا مصدر، وأي حقل ناقص مكتوب عليه «غير موثّق عندنا».',
+              'لا توجد ترجمة ملفّقة، ولا معلومة بلا مصدر، وأي حقل ناقص مكتوب عليه «غير موثّق لدينا».', 1)
+          rep('ulama/index.html',
+              'ولما الهجري مش موثّق بنحسبه تقديريًا من الميلادي ونقول كده في صفحة العالم.',
+              'وإذا لم يكن الهجري موثّقًا نحسبه تقديريًا من الميلادي، ونذكر ذلك في صفحة العالم.', 1)
+          rep('ulama/index.html', 'data-n="أبو العينين شعيشع أبو العينين شعيشع مصر', 'data-n="أبو العينين شعيشع مصر', 1)
+
+          rep('wasaya/index.html',
+              'الباقي <b>مش متاح</b>: كل بطاقة لازم تكون بنص حديث ورقمه من الصحيحين متحقَّقين، وما لقيتش مصدر منشور أتحقق منه لبقية الأحاديث في الوقت الحالي، فما كتبتش حديثًا من الذاكرة ولا بلا رقم.',
+              'والباقي <b>غير متاح</b>: كل بطاقة لا بد أن تكون بنص حديث ورقمه من الصحيحين متحقَّقين، ولم أجد مصدرًا منشورًا أتحقق منه لبقية الأحاديث في الوقت الحالي، فلم أكتب حديثًا من الذاكرة ولا بلا رقم.', 1)
+
+          rep('en/index.html', 'the lessons: twenty-three sections opening from one place.',
+              'the lessons: sixty sections opening from one place.', 1)
+
+          print('ALL DONE')
+          PY
+
+      - name: الكوميت والدفع
+        run: |
+          set -euo pipefail
+          rm -rf .github/workflows/.github
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغييرات"; exit 0; fi
+          git commit -m "إصلاحات ٢٩ ديسمبر: المقصد الشرعي، رسالة البحث، تكرار أبي ذر، عمود المناسك، فصحى المواقيت والعلماء والوصايا، عدد الأبواب بالإنجليزية"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push; then ok=1; break; fi
+            echo "push failed $i"
+            git pull --rebase --autostash || true
+          done
+          test "$ok" = "1"
