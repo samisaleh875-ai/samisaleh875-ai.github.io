@@ -72,7 +72,7 @@ html.jn-font-open{overflow:hidden!important}
   border:1px solid rgba(233,196,111,.45);background:rgba(255,255,255,.06);color:#f7e3b0}
 .jn-fx:hover,.jn-fx:focus-visible{border-color:rgba(233,196,111,.85);background:rgba(233,196,111,.14)}
 .jn-fx svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.jn-fhint{margin:10px 2px 14px;font-size:14.5px;line-height:1.85;color:#d6e4f5}
+.jn-fhint{margin:10px 2px 14px;font-size:14.5px;line-height:1.85;color:#d6e4f5!important}
 .jn-flist{display:block}
 .jn-fontrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;
   margin:7px 0;padding:10px 13px;border-radius:14px;cursor:pointer;text-align:right;
