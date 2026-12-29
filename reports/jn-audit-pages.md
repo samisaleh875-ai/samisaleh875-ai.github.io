@@ -1,5 +1,5 @@
 # تقرير jn_audit_fix — المرحلة: pages
-أُنشئ: ad3iya/d/index.html
-أُنشئ: khaled/b/index.html
-أُنشئ: lugha/z/index.html
-أُنشئ: en/tafsir/compare.html
+موجود من قبل: ad3iya/d/index.html
+موجود من قبل: khaled/b/index.html
+موجود من قبل: lugha/z/index.html
+موجود من قبل: en/tafsir/compare.html
