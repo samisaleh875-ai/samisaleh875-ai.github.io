@@ -500,3 +500,16 @@ html[data-theme="light"] .banner .copy::before{background:rgba(255,255,255,.78);
 html[data-theme="light"] .banner .sub{color:#10203a}
 html[data-theme="light"] .banner .tag{color:#4a3a10}
 @media (max-width:559px){.pals{grid-template-columns:1fr 1fr}.counters{font-size:.72rem;padding:6px 12px}}
+
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding:8px 0 18px}
+.fcol h3{font-size:.95rem;margin:0 0 10px;color:var(--accent)}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcol a{font-size:.86rem;color:var(--txt-2);text-decoration:none;opacity:.92}
+.fcol a:hover{color:var(--accent)}
+.fbrand-t{display:block;font-size:1.1rem;margin-bottom:8px;color:var(--txt)}
+.fcol .sadaqa{margin:0;font-size:.84rem;color:var(--txt-2);line-height:1.8;max-width:30ch}
+.knet{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 0;border-top:1px solid rgba(var(--accent-rgb),.18);border-bottom:1px solid rgba(var(--accent-rgb),.18)}
+.knet-t{font-size:.8rem;color:var(--accent);letter-spacing:.02em}
+.knet a{font-size:.8rem;color:var(--txt-2);text-decoration:none;padding:4px 10px;border:1px solid rgba(var(--accent-rgb),.22);border-radius:999px}
+.knet a:hover{color:var(--accent);border-color:rgba(var(--accent-rgb),.5)}
+@media(max-width:759px){.fgrid{grid-template-columns:1fr 1fr;gap:22px}.fbrand{grid-column:1/-1}}
