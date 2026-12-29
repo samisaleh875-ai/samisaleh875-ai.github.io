@@ -1,0 +1,50 @@
+name: site-fixes
+
+# إصلاحات ميكانيكية على الصفحات، بتتنفذ في CI وبتعمل الكوميت بنفسها.
+# أول إصلاح: الصفحات اللي canonical بتاعها بيشاور على عنوان مش موجود (404)
+# بتتشال وتشاور على نفسها — من غير أي لمس للنص أو الشكل.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fix-canonicals.py'
+      - '.github/workflows/site-fixes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-fixes
+  cancel-in-progress: false
+
+jobs:
+  canonical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: إصلاح الـcanonical
+        run: python3 fix-canonicals.py
+      - name: كوميت التغييرات
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "مفيش تغيير — خلاص"
+            exit 0
+          fi
+          git add -A
+          git commit -m "canonical: كل صفحة تشاور على نفسها بدل عنوان مش موجود"
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "اتدفع"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::الدفع فشل"
+          exit 1
