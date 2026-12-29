@@ -1,0 +1,28 @@
+name: fontsver
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: bump
+        run: |
+          set -euo pipefail
+          NEW=20261229b
+          grep -rlE 'js/jn-bar\.js\?v=' --include='*.html' . | xargs -r sed -i -E "s#js/jn-bar\.js\?v=[0-9A-Za-z._-]+#js/jn-bar.js?v=$NEW#g" || true
+          grep -rlE 'jn-fonts\.js\?v=' --include='*.html' . | xargs -r sed -i -E "s#jn-fonts\.js\?v=[0-9A-Za-z._-]+#jn-fonts.js?v=$NEW#g" || true
+          git config user.name "site-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "كاش: jn-bar.js و jn-fonts.js على $NEW" || echo "no change"
+          git push
+      - name: dispatch pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY"
