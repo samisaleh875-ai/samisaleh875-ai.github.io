@@ -1,0 +1,40 @@
+name: cssver
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: bump
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, sys
+          def edit(path, pairs):
+              t = io.open(path, encoding='utf-8').read()
+              for old, new in pairs:
+                  n = t.count(old)
+                  if n < 1:
+                      print('MISSING in', path); sys.exit(1)
+                  t = t.replace(old, new)
+                  print(path, n, 'x')
+              io.open(path, 'w', encoding='utf-8').write(t)
+          edit('js/jn-fonts.js', [('fonts.css?v=20261229c', 'fonts.css?v=20261229d')])
+          edit('js/jn-bar.js', [('jn-fonts.js?v=20261229a', 'jn-fonts.js?v=20261229d')])
+          PY
+          grep -rlE 'js/jn-bar\.js\?v=' --include='*.html' . | xargs -r sed -i -E "s#js/jn-bar\.js\?v=[0-9A-Za-z._-]+#js/jn-bar.js?v=20261229d#g" || true
+          git config user.name "site-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "كاش: fonts.css → 20261229d و jn-fonts.js → 20261229d" || echo "no change"
+          git push
+      - name: dispatch pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY"
