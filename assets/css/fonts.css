@@ -103,3 +103,5 @@ html.jn-font-open{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){
   .jn-fontrow{transition:none}
 }
+
+html body .jn-fontsheet p.jn-fhint{margin:10px 2px 14px;font-size:14.5px;line-height:1.85;color:#d6e4f5!important}
