@@ -45,7 +45,7 @@ html body .wrap section.intro a.jump:hover{border-color:#FFD777!important}
 @media(min-width:760px){.dgrid{grid-template-columns:1fr 1fr}}
 .dcard{background:#fff;border:1px solid var(--m-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;box-shadow:var(--m-shadow)}
 .dcard h3{margin:0 0 6px;font-size:20px;line-height:1.6;font-weight:800;color:#0b2035!important}
-.dcard .src{margin:0 0 8px;font-size:15.5px;line-height:1.8;color:#46617a!important}
+.dcard .src{margin:0 0 8px;font-size:16px;line-height:1.8;color:#46617a!important}
 .dcard p{margin:0 0 10px;font-size:17px;line-height:1.85;color:#1f3448}
 .dcard .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .dcard .links a{
@@ -93,7 +93,7 @@ html:not([data-jn-dark="1"]) .chip[aria-pressed="true"]{background:#C9A24E!impor
 .bk .au{margin:0 0 8px;font-size:17px;line-height:1.75;color:#1f3448!important}
 .bk .au span{color:#6b7f92;font-weight:700}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.tag{font-size:15.5px;line-height:1.7;border:1px solid #d9c69a;background:#fdf5e5;color:#6f4d12;border-radius:999px;padding:3px 12px}
+.tag{font-size:16px;line-height:1.7;border:1px solid #d9c69a;background:#fdf5e5;color:#6f4d12;border-radius:999px;padding:3px 12px}
 .tag.r{border-color:#cfdeeb;background:#f3f8fc;color:#46617a}
 .tag.flag{border-color:#e3c98f;background:#fff8e8;color:#8a6420;font-weight:700}
 .bk .ft{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
@@ -103,7 +103,7 @@ html:not([data-jn-dark="1"]) .chip[aria-pressed="true"]{background:#C9A24E!impor
   font-weight:800;font-size:17.5px;text-decoration:none!important;white-space:nowrap
 }
 .bk .ft a.go:hover{background:#E4C778!important}
-.bk .sn{font-size:15.5px;line-height:1.7;color:#46617a!important;max-width:100%;overflow-wrap:anywhere}
+.bk .sn{font-size:16px;line-height:1.7;color:#46617a!important;max-width:100%;overflow-wrap:anywhere}
 .bk .sn b{color:#6f4d12;font-weight:700}
 
 /* الترقيم */

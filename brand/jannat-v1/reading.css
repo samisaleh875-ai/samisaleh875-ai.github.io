@@ -84,7 +84,7 @@ body > .wrap{
 
 /* ---------- ٤) شريط المسار ---------- */
 body > .wrap > nav{
-  font-size:15.5px!important;
+  font-size:16px!important;
   line-height:1.9;
   color:var(--rd-muted)!important;
   margin:0 0 12px!important;
@@ -200,7 +200,7 @@ body > .wrap main > a.a b{
 }
 body > .wrap main > a.a span{
   color:var(--rd-muted)!important;
-  font-size:15.5px!important;
+  font-size:16px!important;
   background:none!important;
 }
 body > .wrap main > a.a:hover{border-color:var(--rd-gold)!important}
@@ -241,13 +241,13 @@ body > .wrap > footer{
   margin:18px 0 0!important;
   padding:14px 0 0!important;
   border-top:1px solid var(--rd-line);
-  font-size:15px!important;
+  font-size:16px!important;
   line-height:1.85!important;
   color:var(--rd-muted)!important;
   text-align:start;
 }
 body > .wrap > footer a{color:var(--rd-link)!important}
-body > .wrap > footer div{color:var(--rd-muted)!important;font-size:15px!important}
+body > .wrap > footer div{color:var(--rd-muted)!important;font-size:16px!important}
 
 /* ---------- ٩) الفوتر: شريط هوية غامق زي الشريط العلوي ---------- */
 .foot{
@@ -260,10 +260,10 @@ body > .wrap > footer div{color:var(--rd-muted)!important;font-size:15px!importa
 }
 .foot .wrap{max-width:900px;padding:0 18px;box-sizing:border-box}
 .foot .sadaqa{color:var(--rd-foot-gold)!important;font-size:17px!important;font-weight:700!important;margin:0 0 10px!important;line-height:1.8}
-.foot .copy, .foot .links, .foot .all{font-size:15px!important;line-height:1.9;margin:6px 0!important}
+.foot .copy, .foot .links, .foot .all{font-size:16px!important;line-height:1.9;margin:6px 0!important}
 .foot a, .foot .links a, .foot .all a{color:var(--rd-foot-ink)!important;text-decoration:none}
 .foot .links a{margin:0 6px;border-bottom:1px solid rgba(201,216,230,.35)}
-.foot #sami-counter{font-size:15px!important;color:var(--rd-foot-ink)!important;margin-top:10px}
+.foot #sami-counter{font-size:16px!important;color:var(--rd-foot-ink)!important;margin-top:10px}
 .foot #sami-counter b{color:var(--rd-foot-gold)!important}
 
 /* ---------- ١٠) الوضع الليلي: نفس كحلي الموقع وذهبه ---------- */

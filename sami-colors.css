@@ -4,7 +4,7 @@
 .sc-head{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid #ece5d6!important}
 .sc-panel img.sc-face{display:block!important;width:72px!important;height:72px!important;border-radius:16px!important;object-fit:cover!important;flex:0 0 auto!important;border:1px solid #e2dccb!important}
 .sc-head b{display:block!important;font-size:20px!important;font-weight:800!important;line-height:1.35!important;color:#14202b!important}
-.sc-head small{display:block!important;font-size:13px!important;color:#5d6470!important;margin-top:2px!important}
+.sc-head small{display:block!important;font-size:16px!important;color:#5d6470!important;margin-top:2px!important}
 
 /* ===== نص فاتح على الأسطح الغامقة (طبقة موحّدة) =====
    البالِت بيستخدم خلفيات كحلي/تيل (#003274 · #0e7490 · #16202C · #0B1524) في الهيدر وشريط العنوان

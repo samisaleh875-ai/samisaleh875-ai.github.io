@@ -31,7 +31,7 @@ input[type=text]{font:inherit;font-size:19px;padding:10px 12px;border-radius:12p
 .juz label{display:flex;align-items:center;justify-content:center;gap:4px;font-size:16px;background:#f7fbfd;border:1px solid var(--line);border-radius:10px;padding:6px 2px;cursor:pointer}
 .juz input{width:20px;height:20px;accent-color:#0e7490}
 .juz label.done{background:#e8f7ee;border-color:#9fd3c7}
-.linkbox{width:100%;box-sizing:border-box;font-size:15px;padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#274551;word-break:break-all;direction:ltr;text-align:left}
+.linkbox{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#274551;word-break:break-all;direction:ltr;text-align:left}
 footer.jfoot{margin-top:26px;padding:22px 14px 30px;text-align:center;font-size:16px;color:var(--muted);border-top:1px solid var(--line)}
 footer.jfoot a{color:var(--brand)}
 @media(max-width:420px){body{font-size:20px}h1{font-size:29px}.juz{grid-template-columns:repeat(4,1fr)}}
@@ -161,7 +161,7 @@ footer.jfoot a{color:var(--brand)}
       var el=document.createElement('div'); el.className='member';
       var cnt=(p.done||[]).length;
       el.innerHTML='<div class="mhead"><div class="mname">'+p.name+'</div>'+
-        '<div class="meta">خلص '+words(cnt)+' من تلاتين · <button class="btn" type="button" data-del="'+i+'" style="padding:4px 10px;font-size:15px">امسح الاسم</button></div></div>';
+        '<div class="meta">خلص '+words(cnt)+' من تلاتين · <button class="btn" type="button" data-del="'+i+'" style="padding:4px 10px;font-size:16px">امسح الاسم</button></div></div>';
       var grid=document.createElement('div'); grid.className='juz';
       for(var j=1;j<=30;j++){
         var lab=document.createElement('label');

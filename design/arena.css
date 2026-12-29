@@ -29,7 +29,7 @@ html[data-jn-ds] .jn-arena:after{
 html[data-jn-ds] .jn-arena-copy{position:relative;z-index:2;min-width:0}
 html[data-jn-ds] .jn-arena-kicker{
   display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;
-  color:#e6c982;font-size:14px;font-weight:600;letter-spacing:.02em;
+  color:#e6c982;font-size:16px;font-weight:600;letter-spacing:.02em;
 }
 html[data-jn-ds] .jn-arena-kicker:before{
   content:"";width:8px;height:8px;border-radius:50%;background:#e6c982;
@@ -84,7 +84,7 @@ html[data-jn-ds] .jn-arena-art-caption{
   font-size:clamp(16px,2vw,21px);font-weight:600;line-height:1.6;
   text-shadow:0 2px 12px rgba(0,0,0,.7);
 }
-html[data-jn-ds] .jn-arena-art-caption small{display:block;margin-top:3px;color:#e8d3a2;font-size:13px;font-weight:400}
+html[data-jn-ds] .jn-arena-art-caption small{display:block;margin-top:3px;color:#e8d3a2;font-size:16px;font-weight:400}
 html[data-jn-ds] .jn-arena-orbit{
   position:absolute;z-index:2;top:12%;inset-inline-start:10%;width:86px;height:86px;
   border:1px solid rgba(235,211,159,.55);border-radius:50%;
@@ -187,7 +187,7 @@ html[data-jn-ds] .jn-mosque{
   }
   html[data-jn-ds] .navwrap .wrap{padding-inline:10px}
   html[data-jn-ds] .nav{justify-content:flex-start!important;gap:6px!important}
-  html[data-jn-ds] .nav a{padding-inline:12px!important;font-size:15px!important}
+  html[data-jn-ds] .nav a{padding-inline:12px!important;font-size:16px!important}
 }
 @media(prefers-reduced-motion:reduce){
   html[data-jn-ds] .jn-mosque{scroll-behavior:auto}

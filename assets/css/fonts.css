@@ -53,5 +53,5 @@ html[data-site-font] :is(p,li,dd,dt,blockquote,figcaption,summary,td,th,h1,h2,h3
 .jn-fontrow:hover{background:#f6f2e8}
 .jn-fontrow[aria-pressed="true"]{border-color:#0b2035;box-shadow:0 0 0 2px rgba(11,32,53,.15)}
 .jn-fontrow .jn-fname{font-size:19px;line-height:1.5}
-.jn-fontrow .jn-flabel{font-size:13px;opacity:.65;margin-inline-start:8px}
-.jn-fontx{display:block;margin:8px auto 0;border:0;background:transparent;font-size:15px;color:#4a6570;cursor:pointer;padding:8px}
+.jn-fontrow .jn-flabel{font-size:16px;opacity:.65;margin-inline-start:8px}
+.jn-fontx{display:block;margin:8px auto 0;border:0;background:transparent;font-size:16px;color:#4a6570;cursor:pointer;padding:8px}

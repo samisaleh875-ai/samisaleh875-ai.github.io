@@ -66,8 +66,8 @@ html[data-night="1"] header.hdr #nightBtn .ico-sun{display:block}
   header.hdr{padding:7px 8px;gap:6px;min-height:56px}
   header.hdr .sh-brand{gap:7px}
   header.hdr .sh-brand img{width:32px!important;height:32px!important;min-width:32px!important;border-radius:9px!important}
-  header.hdr .sh-brand b{font-size:15px!important}
-  header.hdr .hdrh1>span{font-size:15px}
+  header.hdr .sh-brand b{font-size:16px!important}
+  header.hdr .hdrh1>span{font-size:16px}
   header.hdr .sh-tools{gap:4px}
   html body header.hdr .sh-tools>*{
     width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;border-radius:10px!important;
@@ -75,7 +75,7 @@ html[data-night="1"] header.hdr #nightBtn .ico-sun{display:block}
   html body header.hdr .sh-tools svg{width:19px!important;height:19px!important}
 }
 @media (max-width:360px){
-  header.hdr .sh-brand b{font-size:14px!important}
+  header.hdr .sh-brand b{font-size:16px!important}
   header.hdr .sh-brand img{width:30px!important;height:30px!important;min-width:30px!important}
   html body header.hdr .sh-tools>*{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
   header.hdr .sh-tools{gap:3px}
@@ -152,10 +152,10 @@ html[data-night="1"] .aCounts{color:#8fa3ad}
 .aCounts[hidden]{display:none!important}
 
 /* حزمة أوفلاين: تنزيل النصوص للجهاز + مؤشر بدون نت (٢٥ ديسمبر ٢٠٢٦) */
-.opstat{display:block;font-size:13px;line-height:1.6;opacity:.78;margin-top:6px}
+.opstat{display:block;font-size:16px;line-height:1.6;opacity:.78;margin-top:6px}
 .opbar{height:6px;border-radius:6px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:8px}
 .opbar[hidden]{display:none}
 .opbar i{display:block;height:100%;width:0;background:var(--gold,#c9a24a);transition:width .2s ease}
 .seg button.opBtn.saved{opacity:.8}
-#opOff{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:rgba(12,26,42,.96);color:#e8dcc0;border:1px solid rgba(201,162,74,.45);border-radius:999px;padding:6px 14px;font-size:13px;pointer-events:none}
+#opOff{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:rgba(12,26,42,.96);color:#e8dcc0;border:1px solid rgba(201,162,74,.45);border-radius:999px;padding:6px 14px;font-size:16px;pointer-events:none}
 #opOff[hidden]{display:none}

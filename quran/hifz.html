@@ -18,7 +18,7 @@ h1{font-size:26px;color:#0e7490;margin:6px 0 4px}
 .a b{color:#0e7490;font-size:17px;font-weight:700;margin:0 4px}
 .nav2{display:flex;justify-content:space-between;gap:10px;margin:22px 0;font-size:17px}
 .nav2 a{color:#0b5f7a;text-decoration:none;border:1px solid #cfe3ea;border-radius:10px;padding:10px 14px;background:#fff}
-footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
+footer{margin:18px 0 8px;font-size:16px;color:#4a6572;text-align:center}
 @media(min-width:900px){.a{font-size:23px}}@media(max-width:480px){body{font-size:20px;line-height:2;font-weight:600}.wrap{padding:10px}h1{font-size:22px}.bis{font-size:21px}}[id^="a"]{scroll-margin-top:74px}p.a,.a{font-family:'JNaskh','Noto Naskh Arabic',Amiri,'Traditional Arabic',serif}p.bsm{text-align:center;font-size:1.02em;margin:.2em 0 1.1em;opacity:.95}</style><link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261224a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css?v=20261229d">
 </head><body><div class="wrap">
@@ -28,24 +28,24 @@ footer{margin:18px 0 8px;font-size:15px;color:#4a6572;text-align:center}
 <main>
 <div style="background:#fff;border:1px solid #e3edf1;border-radius:16px;padding:14px;margin:14px 0">
   <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <label style="flex:1 1 180px;font-size:15px;color:#5b7784">السورة
+    <label style="flex:1 1 180px;font-size:16px;color:#5b7784">السورة
       <select id="su" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:17px;background:#fff;color:#12313a"></select>
     </label>
-    <label style="flex:0 1 110px;font-size:15px;color:#5b7784">من الآية
+    <label style="flex:0 1 110px;font-size:16px;color:#5b7784">من الآية
       <input id="from" type="number" min="1" value="1" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:17px">
     </label>
-    <label style="flex:0 1 110px;font-size:15px;color:#5b7784">إلى الآية
+    <label style="flex:0 1 110px;font-size:16px;color:#5b7784">إلى الآية
       <input id="to" type="number" min="1" value="7" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:17px">
     </label>
   </div>
-  <label style="display:block;margin-top:10px;font-size:15px;color:#5b7784">عدد مرات تكرار الآية عند الاستماع
+  <label style="display:block;margin-top:10px;font-size:16px;color:#5b7784">عدد مرات تكرار الآية عند الاستماع
     <select id="rep" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:16px;background:#fff;color:#12313a">
       <option value="1">مرة واحدة</option><option value="3" selected>٣ مرات</option><option value="5">٥ مرات</option>
     </select>
   </label>
   <button id="go" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#8a6a2a;color:#fff;font-size:17px;font-weight:700;cursor:pointer">ابدأ</button>
 </div>
-<div id="prog" style="font-size:15px;color:#5b7784;margin:6px 0 12px"></div>
+<div id="prog" style="font-size:16px;color:#5b7784;margin:6px 0 12px"></div>
 <div id="out" aria-live="polite"></div>
 </main>
 <script>
@@ -84,11 +84,11 @@ function render(){
       card.style.cssText='background:#fff;border:1px solid #e3edf1;border-radius:16px;padding:12px;margin:10px 0';
       var head=el('div');
       head.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:8px';
-      var num=el('b',null,'الآية '+ar(v.a)); num.style.cssText='color:#8a6a2a;font-size:15px';
+      var num=el('b',null,'الآية '+ar(v.a)); num.style.cssText='color:#8a6a2a;font-size:16px';
       var btn=el('button',null,'أظهر'); btn.type='button';
-      btn.style.cssText='margin-inline-start:auto;padding:8px 14px;border:1px solid #cfe0e6;border-radius:10px;background:#fff;color:#12313a;font-size:15px;cursor:pointer';
+      btn.style.cssText='margin-inline-start:auto;padding:8px 14px;border:1px solid #cfe0e6;border-radius:10px;background:#fff;color:#12313a;font-size:16px;cursor:pointer';
       var chk=el('button',null,ok?'✓ حفظتها':'أسجّل حفظها'); chk.type='button';
-      chk.style.cssText='padding:8px 14px;border:1px solid '+(ok?'#8a6a2a':'#cfe0e6')+';border-radius:10px;background:'+(ok?'#8a6a2a':'#fff')+';color:'+(ok?'#fff':'#12313a')+';font-size:15px;cursor:pointer';
+      chk.style.cssText='padding:8px 14px;border:1px solid '+(ok?'#8a6a2a':'#cfe0e6')+';border-radius:10px;background:'+(ok?'#8a6a2a':'#fff')+';color:'+(ok?'#fff':'#12313a')+';font-size:16px;cursor:pointer';
       var txt=el('div',null,v.text);
       txt.style.cssText='font-size:21px;line-height:2.1;filter:blur(7px);transition:filter .18s;user-select:none';
       btn.addEventListener('click',function(){
@@ -104,7 +104,7 @@ function render(){
         updateProg();
       });
       var lst=el('button',null,'استمع'); lst.type='button';
-      lst.style.cssText='padding:8px 14px;border:1px solid #cfe0e6;border-radius:10px;background:#f6fbfc;color:#12313a;font-size:15px;cursor:pointer';
+      lst.style.cssText='padding:8px 14px;border:1px solid #cfe0e6;border-radius:10px;background:#f6fbfc;color:#12313a;font-size:16px;cursor:pointer';
       lst.addEventListener('click',function(){ playVerse(v.s,v.a,lst); });
       head.appendChild(num); head.appendChild(lst); head.appendChild(btn); head.appendChild(chk);
       card.appendChild(head); card.appendChild(txt);
