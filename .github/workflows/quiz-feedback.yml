@@ -1,0 +1,70 @@
+name: quiz-feedback
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: تصحيح تحت كل سؤال بعد التسليم
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob
+
+          CSS = ('<style id="qz-fb-css">.fbx{font-size:15px;color:#4a6570;margin:8px 0 0}'
+                 '.okx{color:#0a5b73}.badx{color:#8a4a4a;text-decoration:line-through}</style>')
+
+          OLD_TAIL = ("   var o=load(); o[key]=ok; save(o);\n"
+                      "   res.textContent='نتيجتك: '+ar(ok)+' من '+ar(ans.length)+' — حُفظت على جهازك.';")
+
+          NEW_TAIL = OLD_TAIL + """
+             ans.forEach(function(a,i){
+               var q=f.querySelector('input[name="q'+i+'"]');
+               if(!q) return;
+               q=q.closest('.q'); if(!q) return;
+               var old=q.querySelector('.fbx'); if(old) old.remove();
+               q.querySelectorAll('label').forEach(function(l){l.classList.remove('okx','badx')});
+               var ch=f.querySelector('input[name="q'+i+'"]:checked');
+               var co=f.querySelector('input[name="q'+i+'"][value="'+a+'"]');
+               if(co) co.parentNode.classList.add('okx');
+               if(ch && +ch.value!==a) ch.parentNode.classList.add('badx');
+               var p=document.createElement('p'); p.className='fbx';
+               p.textContent='الصح: '+(co?co.parentNode.textContent.trim():'');
+               q.appendChild(p);
+             });"""
+
+          INTRO_OLD = 'وتُحفظ نتيجتك على جهازك.'
+          INTRO_NEW = 'وتُحفظ نتيجتك على جهازك. وبعد التسليم يظهر تحت كل سؤال جوابه الصح.'
+
+          files = sorted(glob.glob('tajweed/*.html'))
+          done = 0
+          for p in files:
+              s = open(p, encoding='utf-8').read()
+              if 'id="quiz"' not in s or 'jnq_tajweed_v1' not in s:
+                  continue
+              o = s
+              if 'qz-fb-css' not in s:
+                  s = s.replace('</p></form></section>', '</p></form></section>' + CSS, 1)
+              s = s.replace(INTRO_OLD, INTRO_NEW)
+              if OLD_TAIL in s and 'الصح: ' not in s:
+                  s = s.replace(OLD_TAIL, NEW_TAIL, 1)
+              if s != o:
+                  open(p, 'w', encoding='utf-8').write(s)
+                  done += 1
+                  print('patched', p)
+              else:
+                  print('no change', p)
+          print('total patched:', done)
+          PY
+      - name: دفع التغيير
+        run: |
+          set -euo pipefail
+          git config user.name "sami-bot"
+          git config user.email "sami-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغييرات"; exit 0; fi
+          git commit -m "التجويد: تصحيح ظاهر تحت كل سؤال بعد التسليم (٧ أبواب)"
+          git push
