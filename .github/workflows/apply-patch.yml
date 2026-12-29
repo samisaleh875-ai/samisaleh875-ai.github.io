@@ -61,3 +61,7 @@ jobs:
             git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
           done
           if [ "$ok" != "1" ]; then echo "::error::push failed after 5 attempts"; exit 1; fi
+      - name: تشغيل النشر
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY"
