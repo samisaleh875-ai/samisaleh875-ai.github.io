@@ -2,24 +2,24 @@
    التطبيق اختياري: بيشتغل بس لما الزائر يختار خط من زر «أ» في الشريط.
    نص المصحف (.jqt) بيفضل على خط المصحف دايمًا. */
 
-@font-face{font-family:'Amiri';src:url('/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Amiri';src:url('/fonts/amiri-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Scheherazade New';src:url('/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Scheherazade New';src:url('/fonts/scheherazade-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Lateef';src:url('/fonts/lateef-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Lateef';src:url('/fonts/lateef-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Cairo';src:url('/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Cairo';src:url('/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Tajawal';src:url('/fonts/tajawal-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Tajawal';src:url('/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Almarai';src:url('/fonts/almarai-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Almarai';src:url('/fonts/almarai-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/noto-kufi-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/noto-kufi-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Reem Kufi';src:url('/fonts/reem-kufi-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Reem Kufi';src:url('/fonts/reem-kufi-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/fonts/amiri-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/fonts/amiri-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/fonts/scheherazade-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/fonts/scheherazade-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Lateef';src:url('/fonts/lateef-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lateef';src:url('/fonts/lateef-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/fonts/cairo-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/fonts/cairo-600.woff2?v=20261229') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/fonts/tajawal-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/fonts/tajawal-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Almarai';src:url('/fonts/almarai-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Almarai';src:url('/fonts/almarai-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/noto-kufi-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/noto-kufi-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Reem Kufi';src:url('/fonts/reem-kufi-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Reem Kufi';src:url('/fonts/reem-kufi-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-400.woff2?v=20261229') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-700.woff2?v=20261229') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
 html[data-site-font="amiri"]{--site-font-stack:'Amiri',"Segoe UI",Tahoma,system-ui,sans-serif}
 html[data-site-font="scheherazade"]{--site-font-stack:'Scheherazade New',"Segoe UI",Tahoma,system-ui,sans-serif}
