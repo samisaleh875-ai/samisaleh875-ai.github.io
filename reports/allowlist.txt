@@ -500,3 +500,5 @@ assets/css/quran-audio.css
 en/radio/
 radio/
 .github/workflows/seo-meta.yml
+maqalat/
+sections/index.html
