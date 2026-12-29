@@ -507,7 +507,91 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
  .dgl{font-size:.82rem}
 }
 </style>
-<style id="fs-fix-20261228">/* ٢٨ ديسمبر ٢٠٢٦: رفع الخطوط اللي كانت أصغر من الحد المقروء (١٠٫٢-١١٫٨ بكسل) */.jnd-t .n{font-size:.82rem}.jnd-t .p{font-size:.8rem}.lbl{font-size:.82rem}.cd,.cd.g{font-size:.82rem}small{font-size:.8rem}</style><style id="fs-fix2-20261228">/* ٢٨ ديسمبر: آخر ٣ عناصر كانت أصغر من ١٢ بكسل */.bt small,.hero small,small{font-size:.8rem!important}.cwL .lbl,.cwR .lbl,.lbl{font-size:.8rem!important}#jndSrc,.psrc{font-size:.8rem!important}</style></head>
+<style id="fs-fix-20261228">/* ٢٨ ديسمبر ٢٠٢٦: رفع الخطوط اللي كانت أصغر من الحد المقروء (١٠٫٢-١١٫٨ بكسل) */.jnd-t .n{font-size:.82rem}.jnd-t .p{font-size:.8rem}.lbl{font-size:.82rem}.cd,.cd.g{font-size:.82rem}small{font-size:.8rem}</style><style id="fs-fix2-20261228">/* ٢٨ ديسمبر: آخر ٣ عناصر كانت أصغر من ١٢ بكسل */.bt small,.hero small,small{font-size:.8rem!important}.cwL .lbl,.cwR .lbl,.lbl{font-size:.8rem!important}#jndSrc,.psrc{font-size:.8rem!important}</style><style id="jn-tasbih-hero">
+/* ===== مسبحة الرئيسية — ٢٩ ديسمبر ٢٠٢٦ ===== */
+.hero.hero{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important;
+  gap:16px 22px!important;align-items:start!important;margin:14px 0 0!important}
+.hero.hero>.hero-img{grid-column:1/-1!important;grid-row:1!important}
+.hero.hero>.hero-copy{grid-column:1!important;grid-row:2!important;margin:0!important}
+.hero.hero>.jn-tasbih{grid-column:2!important;grid-row:2!important;margin:0!important}
+@media(max-width:899px){
+  .hero.hero{grid-template-columns:1fr!important}
+  .hero.hero>.hero-img{grid-column:1!important;grid-row:1!important}
+  .hero.hero>.jn-tasbih{grid-column:1!important;grid-row:2!important}
+  .hero.hero>.hero-copy{grid-column:1!important;grid-row:3!important}
+}
+
+.jn-tasbih{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;
+  width:100%;box-sizing:border-box;padding:14px 16px 15px;
+  border:1px solid var(--line2);border-radius:20px;background:var(--card);box-shadow:var(--sh),var(--glow);
+  font-family:"Jannat Text","Segoe UI",Tahoma,sans-serif;color:var(--ink)}
+.jn-tb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-wrap:wrap}
+.jn-tb-title{display:inline-flex;align-items:center;gap:7px;font-family:"Jannat Display",serif;
+  font-weight:700;font-size:1.02rem;color:var(--gold2);letter-spacing:0}
+.jn-tb-title svg{width:19px;height:19px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.6}
+.jn-tb-tg{display:inline-flex;gap:6px}
+.jn-tb-chip{min-height:40px;min-width:52px;padding:0 12px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(233,196,111,.06);color:var(--muted);
+  font-family:"Jannat Display",serif;font-weight:700;font-size:1rem;line-height:1;
+  -webkit-tap-highlight-color:transparent}
+.jn-tb-chip[aria-pressed="true"]{border-color:var(--line2);background:rgba(233,196,111,.20);color:var(--gold2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.jn-tb-dhikr{font-family:"Jannat Display",serif;font-weight:700;text-align:center;
+  font-size:clamp(1.12rem,1.5vw,1.4rem);line-height:1.65;color:var(--gold2);min-height:1.65em;
+  text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.jn-tb-bead{position:relative;display:grid;place-items:center;width:196px;height:196px;padding:0;
+  border-radius:50%;cursor:pointer;border:1px solid var(--line2);touch-action:manipulation;
+  background:radial-gradient(circle at 50% 32%,#143761 0%,#0a2144 56%,#05142c 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.10),inset 0 -14px 30px -16px rgba(0,0,0,.9),0 18px 34px -22px rgba(0,0,0,.95);
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+  transition:transform .08s ease,box-shadow .18s ease}
+.jn-tb-bead:active{transform:scale(.975)}
+.jn-tb-bead:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.jn-tb-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.jn-tb-ring-bg{fill:none;stroke:rgba(233,196,111,.16);stroke-width:5}
+.jn-tb-ring-fg{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .18s ease}
+.jn-tb-count{position:relative;font-family:"Jannat Display",serif;font-weight:700;font-size:4rem;
+  line-height:1;color:var(--gold2);text-shadow:0 2px 14px rgba(233,196,111,.35)}
+.jn-tb-rem{position:relative;font-size:.84rem;line-height:1.4;color:var(--muted);margin-top:3px}
+.jn-tb-bead.jn-tb-hit{animation:jnTbHit .7s ease}
+@keyframes jnTbHit{
+  0%{box-shadow:0 0 0 0 rgba(233,196,111,.55),inset 0 2px 0 rgba(255,255,255,.10)}
+  60%{box-shadow:0 0 0 16px rgba(233,196,111,0),inset 0 2px 0 rgba(255,255,255,.10)}
+  100%{box-shadow:0 0 0 0 rgba(233,196,111,0),inset 0 2px 0 rgba(255,255,255,.10)}
+}
+.jn-tb-acts{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;width:100%}
+.jn-tb-btn{min-height:40px;padding:0 13px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line2);background:rgba(233,196,111,.12);color:var(--gold2);
+  font-family:inherit;font-weight:700;font-size:.9rem;line-height:1;
+  -webkit-tap-highlight-color:transparent;transition:background .15s ease}
+.jn-tb-btn:hover{background:rgba(233,196,111,.22)}
+.jn-tb-ghost{border-color:var(--line);background:transparent;color:var(--muted)}
+.jn-tb-ghost:hover{background:rgba(233,196,111,.10);color:var(--gold2)}
+.jn-tb-snd{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.jn-tb-snd[aria-pressed="true"]{color:var(--gold2);border-color:var(--line2)}
+.jn-tb-snd svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.jn-tb-snd svg .jn-tb-x{display:none}
+.jn-tb-snd[aria-pressed="false"] svg .jn-tb-x{display:block}
+@media(max-width:899px){
+  .jn-tb-bead{width:210px;height:210px}
+  .jn-tb-count{font-size:4.5rem}
+  .jn-tb-dhikr{font-size:1.3rem}
+  .jn-tb-acts{gap:8px}
+  .jn-tb-btn{flex:1 1 auto;min-width:0}
+}
+@media(max-width:420px){
+  .jn-tasbih{padding:12px 12px 13px;gap:8px}
+  .jn-tb-bead{width:196px;height:196px}
+  .jn-tb-count{font-size:4.1rem}
+  .jn-tb-btn{font-size:.85rem;padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .jn-tb-bead.jn-tb-hit{animation:none}
+  .jn-tb-bead,.jn-tb-ring-fg{transition:none}
+}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.7 12 4l8 6.7V19a1.6 1.6 0 0 1-1.6 1.6h-3.9v-5.9H9.5v5.9H5.6A1.6 1.6 0 0 1 4 19z"/></symbol>
@@ -600,6 +684,127 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
 
 <section class="hero">
  <img class="hero-img" src="https://samisaleh875-ai.github.io/hero/jannat-hero-20261228.jpg" width="2172" height="724" alt="مسجدٌ في الليل وهلالٌ في السماء" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto;max-height:none;object-fit:fill">
+  <div class="jn-tasbih" id="jnTasbih">
+   <div class="jn-tb-head">
+    <span class="jn-tb-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v2.2M12 18.2v2.2M3.6 12h2.2M18.2 12h2.2"/><circle cx="12" cy="12" r="3.1"/></svg>المسبحة</span>
+    <div class="jn-tb-tg" role="group" aria-label="هدف العدّ">
+     <button type="button" class="jn-tb-chip" data-t="33" aria-pressed="true">٣٣</button>
+     <button type="button" class="jn-tb-chip" data-t="99" aria-pressed="false">٩٩</button>
+     <button type="button" class="jn-tb-chip" data-t="100" aria-pressed="false">١٠٠</button>
+    </div>
+   </div>
+   <div class="jn-tb-dhikr" id="jnTbDhikr">سُبْحَانَ اللَّهِ</div>
+   <button type="button" class="jn-tb-bead" id="jnTbBead" aria-label="اضغط للتسبيح">
+    <svg class="jn-tb-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="jn-tb-ring-bg" cx="60" cy="60" r="54"/><circle class="jn-tb-ring-fg" id="jnTbRing" cx="60" cy="60" r="54"/></svg>
+    <span class="jn-tb-count" id="jnTbCount" aria-live="polite" aria-atomic="true">٠</span>
+    <span class="jn-tb-rem" id="jnTbRem">الباقي ٣٣</span>
+   </button>
+   <div class="jn-tb-acts">
+    <button type="button" class="jn-tb-btn" id="jnTbNext">الذكر اللي بعده</button>
+    <button type="button" class="jn-tb-btn jn-tb-ghost" id="jnTbUndo">تراجع</button>
+    <button type="button" class="jn-tb-btn jn-tb-ghost" id="jnTbReset">تصفير</button>
+    <button type="button" class="jn-tb-snd" id="jnTbSnd" aria-pressed="true" aria-label="الصوت: مفتوح" title="الصوت">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3l4-3.4v11.8l-4-3.4h-3z"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8M18 6.2a8 8 0 0 1 0 11.6"/><path class="jn-tb-x" d="M4.4 4.4l15.2 15.2"/></svg>
+    </button>
+   </div>
+  </div>
+<script id="jn-tasbih-js">
+(function(){
+ var D=[{"t": "سُبْحَانَ اللَّهِ", "l": "سبحان الله"}, {"t": "الْحَمْدُ لِلَّهِ", "l": "الحمد لله"}, {"t": "اللَّهُ أَكْبَرُ", "l": "الله أكبر"}, {"t": "لَا إِلَٰهَ إِلَّا اللَّهُ", "l": "لا إله إلا الله"}, {"t": "أَسْتَغْفِرُ اللَّهَ", "l": "أستغفر الله"}, {"t": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "l": "لا حول ولا قوة إلا بالله"}];
+ var KEY="jn_tasbih_v1", W=[0,0,0,0,0,0], d=0, t=33, SND=true, C=339.3;
+ function G(id){return document.getElementById(id)}
+ var dhikrEl=G("jnTbDhikr"), countEl=G("jnTbCount"), remEl=G("jnTbRem"),
+     bead=G("jnTbBead"), ring=G("jnTbRing"), sndBtn=G("jnTbSnd");
+ if(!dhikrEl||!bead) return;
+ function ar(x){return String(x).replace(/[0-9]/g,function(n){return "٠١٢٣٤٥٦٧٨٩"[n]})}
+ try{
+  var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s){
+   if(typeof s.d==="number"&&D[s.d]) d=s.d;
+   if(s.t===33||s.t===99||s.t===100) t=s.t;
+   if(s.w&&s.w.length===D.length) W=s.w.map(function(x){var v=Math.round(+x);return v>0?v:0});
+   if(s.s===0) SND=false;
+  }
+ }catch(e){}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({d:d,t:t,w:W,s:SND?1:0}))}catch(e){}}
+ function chips(){
+  var bs=document.querySelectorAll(".jn-tb-chip");
+  for(var i=0;i<bs.length;i++){bs[i].setAttribute("aria-pressed",(+bs[i].getAttribute("data-t")===t)?"true":"false")}
+ }
+ function render(){
+  var n=W[d], p=n%t;
+  dhikrEl.textContent=D[d].t;
+  countEl.textContent=ar(n);
+  remEl.textContent="الباقي "+ar(p===0?t:t-p);
+  ring.style.strokeDashoffset=String(C*(1-p/t));
+  chips();
+ }
+ function beep(freq,dur,vol,type){
+  if(!SND) return;
+  try{
+   var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
+   if(!beep.ac) beep.ac=new Ctx();
+   var ac=beep.ac; if(ac.state==="suspended"){ac.resume()}
+   var o=ac.createOscillator(), g=ac.createGain();
+   o.type=type||"triangle"; o.frequency.value=freq;
+   g.gain.setValueAtTime(0,ac.currentTime);
+   g.gain.linearRampToValueAtTime(vol,ac.currentTime+0.006);
+   g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+dur);
+   o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+dur+0.03);
+  }catch(e){}
+ }
+ function buzz(p){ if(navigator.vibrate){try{navigator.vibrate(p)}catch(e){}} }
+ function inc(){
+  W[d]=W[d]+1;
+  var p=W[d]%t;
+  save(); render();
+  if(p===0){
+   buzz([40,40,120]);
+   bead.classList.remove("jn-tb-hit");
+   void bead.offsetWidth;
+   bead.classList.add("jn-tb-hit");
+   setTimeout(function(){bead.classList.remove("jn-tb-hit")},760);
+   beep(660,0.13,0.14,"sine"); setTimeout(function(){beep(880,0.2,0.12,"sine")},130);
+  }else{
+   buzz(18);
+   beep(392+((d*7)%120),0.05,0.12,"triangle");
+  }
+ }
+ if(window.PointerEvent){
+  bead.addEventListener("pointerdown",function(e){ if(e.button&&e.button!==0) return; e.preventDefault(); inc(); });
+ }else{
+  bead.addEventListener("click",inc);
+ }
+ bead.addEventListener("keydown",function(e){
+  if(e.key===" "||e.key==="Enter"||e.key==="Spacebar"){e.preventDefault(); inc()}
+ });
+ G("jnTbUndo").addEventListener("click",function(){
+  if(W[d]>0) W[d]=W[d]-1; save(); render(); beep(300,0.04,0.09,"triangle");
+ });
+ G("jnTbReset").addEventListener("click",function(){
+  if(W[d] && !window.confirm("تصفير العدّ؟ العدد الحالي "+ar(W[d])+" هيرجع صفر.")) return;
+  W[d]=0; save(); render(); beep(300,0.05,0.1,"sine");
+ });
+ G("jnTbNext").addEventListener("click",function(){
+  d=(d+1)%D.length; save(); render(); beep(494,0.05,0.1,"triangle");
+ });
+ var chipsEl=document.querySelectorAll(".jn-tb-chip");
+ for(var i=0;i<chipsEl.length;i++){
+  chipsEl[i].addEventListener("click",function(){
+   var v=+this.getAttribute("data-t");
+   if(v!==t){t=v; save(); render(); beep(523,0.05,0.1,"sine")}
+  });
+ }
+ function paintSnd(){
+  sndBtn.setAttribute("aria-pressed",SND?"true":"false");
+  sndBtn.setAttribute("aria-label","الصوت: "+(SND?"مفتوح":"مقفول"));
+ }
+ sndBtn.addEventListener("click",function(){
+  SND=!SND; save(); paintSnd(); if(SND) beep(523,0.05,0.1,"sine");
+ });
+ paintSnd(); render();
+})();
+</script>
  <div class="hero-copy">
   <span class="kicker"><i aria-hidden="true"></i> موسوعةٌ إسلاميةٌ شاملة</span>
   <h1><span class="g">جَنَّةُ القُرءَانِ</span><span class="sub">كلُّ أبوابِ العلمِ الشرعيِّ في منظومةٍ واحدة</span></h1>
