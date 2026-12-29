@@ -673,7 +673,7 @@ var darkCss=''
     function loadCss() {
       if (document.getElementById(STYLE_ID)) return;
       var l = document.createElement('link');
-      l.id = STYLE_ID; l.rel = 'stylesheet'; l.href = '/assets/css/fonts.css?v=20261228a';
+      l.id = STYLE_ID; l.rel = 'stylesheet'; l.href = '/assets/css/fonts.css?v=20261229a';
       document.head.appendChild(l);
     }
     function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
