@@ -1,0 +1,126 @@
+name: i18n-v2
+
+# تركيب lang.js الجديد (v2) وترقية ?v=1 إلى ?v=2 في الصفحتين، ثم التحقق على الحيّة ومسح نفسه.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/i18n-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  v2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: تركيب lang.js وترقية الإصدار
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          B64 = "LyogSmFubmF0IGxhbmd1YWdlIHN3aXRjaDogdHJhbnNsYXRlcyBVSSB0ZXh0IGZyb20gL2kxOG4vdWkuPGxhbmc+Lmpzb24KICAgVXNhZ2U6ID9sYW5nPWVuIG9yIHBpY2sgZnJvbSB0aGUgbGFuZ3VhZ2UgaWNvbiAoc2F2ZWQgaW4gdGhlIGJyb3dzZXIpLgoKICAgTWFwIHNvdXJjZTogL2kxOG4vdWkuYXIuanNvbiAoa2V5IC0+IEFyYWJpYyB0ZXh0KSBhbmQgL2kxOG4vdWkuPGxhbmc+Lmpzb24KICAgKHNhbWUga2V5IC0+IHRyYW5zbGF0ZWQgdGV4dCkuIE9ubHkgdGhlc2UgdHdvIGZpbGVzIGFyZSByZXF1ZXN0ZWQuCiAgIElmIGVpdGhlciBmaWxlIGlzIG1pc3NpbmcgKDQwNCkgb3IgZW1wdHksIHRoZSBwYWdlIHN0YXlzIEFyYWJpYyBhcyBpdCBpcy4gKi8KKGZ1bmN0aW9uICgpIHsKICAndXNlIHN0cmljdCc7CgogIHZhciBSVEwgPSB7IGFyOiAxLCB1cjogMSwgZmE6IDEsIGhlOiAxIH07CiAgdmFyIFNVUFBPUlRFRCA9IFsnYXInLCdlbicsJ2ZyJywnZXMnLCdkZScsJ3J1JywndHInLCd1cicsJ2lkJywnZmEnLCd6aCcsJ3B0JywnYm4nLCdoaScsJ21zJywnaXQnLCdqYScsJ2tvJywnbmwnLCdzdicsJ3N3J107CgogIGZ1bmN0aW9uIHFzKG5hbWUpIHsKICAgIHZhciBtID0gbmV3IFJlZ0V4cCgnWz8mXScgKyBuYW1lICsgJz0oW14mXSopJykuZXhlYyhsb2NhdGlvbi5zZWFyY2gpOwogICAgcmV0dXJuIG0gPyBkZWNvZGVVUklDb21wb25lbnQobVsxXSkgOiBudWxsOwogIH0KCiAgdmFyIGxhbmcgPSBxcygnbGFuZycpIHx8IGxvY2FsU3RvcmFnZS5nZXRJdGVtKCdqYW5uYXQubGFuZycpIHx8ICdhcic7CiAgaWYgKFNVUFBPUlRFRC5pbmRleE9mKGxhbmcpIDwgMCkgbGFuZyA9ICdhcic7CiAgaWYgKHFzKCdsYW5nJykpIHsgdHJ5IHsgbG9jYWxTdG9yYWdlLnNldEl0ZW0oJ2phbm5hdC5sYW5nJywgbGFuZyk7IH0gY2F0Y2ggKGUpIHt9IH0KICB3aW5kb3cuX19qbkxhbmcgPSBsYW5nOwoKICBpZiAobGFuZyA9PT0gJ2FyJykgeyBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuc2V0QXR0cmlidXRlKCdkYXRhLWpuLWxhbmcnLCAnYXInKTsgcmV0dXJuOyB9CgogIGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5sYW5nID0gbGFuZzsKICBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuZGlyID0gUlRMW2xhbmddID8gJ3J0bCcgOiAnbHRyJzsKICBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuc2V0QXR0cmlidXRlKCdkYXRhLWpuLWxhbmcnLCBsYW5nKTsKCiAgLyogQXJhYmljIGxldHRlcnMgb25seS4gU3RyaW5ncyB0aGF0IGFyZSBkaWdpdHMgb3IgcHVuY3R1YXRpb24gb25seSAo2aPZo9iMINmp2anYjCDZodmg2aApCiAgICAgYXJlIG5ldmVyIHRyYW5zbGF0ZWQsIHNvIEFyYWJpYy1JbmRpYyBudW1iZXJzIHN0YXkgZXhhY3RseSBhcyB0aGV5IGFyZS4gKi8KICB2YXIgQVJfTEVUVEVSID0gL1tcdTA2MjEtXHUwNjRBXHUwNjcxLVx1MDZEM1x1MDZGQS1cdTA2RkZdLzsKICB2YXIgU0tJUF9UQUdTID0geyBTQ1JJUFQ6IDEsIFNUWUxFOiAxLCBOT1NDUklQVDogMSwgVEVYVEFSRUE6IDEgfTsKICB2YXIgQVRUUlMgPSBbJ3RpdGxlJywgJ2FyaWEtbGFiZWwnLCAncGxhY2Vob2xkZXInLCAnYWx0J107CgogIHZhciBwYWlycyA9IG51bGw7CgogIGZ1bmN0aW9uIGJ1aWxkUGFpcnMoYXIsIHRndCkgewogICAgdmFyIG91dCA9IFtdLCBrLCBhLCB0OwogICAgaWYgKCFhciB8fCAhdGd0KSByZXR1cm4gb3V0OwogICAgZm9yIChrIGluIGFyKSB7CiAgICAgIGlmICghT2JqZWN0LnByb3RvdHlwZS5oYXNPd25Qcm9wZXJ0eS5jYWxsKGFyLCBrKSkgY29udGludWU7CiAgICAgIGEgPSBhcltrXTsKICAgICAgdCA9IHRndFtrXTsKICAgICAgaWYgKHR5cGVvZiBhICE9PSAnc3RyaW5nJyB8fCB0eXBlb2YgdCAhPT0gJ3N0cmluZycpIGNvbnRpbnVlOwogICAgICBhID0gYS5yZXBsYWNlKC9eXHMrfFxzKyQvZywgJycpOwogICAgICB0ID0gdC5yZXBsYWNlKC9eXHMrfFxzKyQvZywgJycpOwogICAgICBpZiAoIWEgfHwgIXQgfHwgYSA9PT0gdCkgY29udGludWU7CiAgICAgIGlmICghQVJfTEVUVEVSLnRlc3QoYSkpIGNvbnRpbnVlOwogICAgICBvdXQucHVzaChbYSwgdF0pOwogICAgfQogICAgLyogbG9uZ2VzdCBzb3VyY2UgZmlyc3Q6ICLZhdmI2KfZgtmK2Kog2KfZhNi12YTYp9ipINmI2KfZhNiq2YLZiNmK2YUiIGJlZm9yZSAi2YXZiNin2YLZitiqINin2YTYtdmE2KfYqSIgKi8KICAgIG91dC5zb3J0KGZ1bmN0aW9uICh4LCB5KSB7IHJldHVybiB5WzBdLmxlbmd0aCAtIHhbMF0ubGVuZ3RoOyB9KTsKICAgIHJldHVybiBvdXQ7CiAgfQoKICBmdW5jdGlvbiBhcHBseSh0ZXh0KSB7CiAgICB2YXIgaSwgcCwgb3V0ID0gdGV4dDsKICAgIGZvciAoaSA9IDA7IGkgPCBwYWlycy5sZW5ndGg7IGkrKykgewogICAgICBwID0gcGFpcnNbaV07CiAgICAgIGlmIChvdXQuaW5kZXhPZihwWzBdKSA+IC0xKSBvdXQgPSBvdXQuc3BsaXQocFswXSkuam9pbihwWzFdKTsKICAgIH0KICAgIHJldHVybiBvdXQ7CiAgfQoKICBmdW5jdGlvbiB0cmFuc2xhdGVBdHRycyhyb290KSB7CiAgICB2YXIgaSwgYXYsIG52OwogICAgZm9yIChpID0gMDsgaSA8IEFUVFJTLmxlbmd0aDsgaSsrKSB7CiAgICAgIEFycmF5LnByb3RvdHlwZS5mb3JFYWNoLmNhbGwocm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdbJyArIEFUVFJTW2ldICsgJ10nKSwgZnVuY3Rpb24gKGVsKSB7CiAgICAgICAgYXYgPSBlbC5nZXRBdHRyaWJ1dGUoQVRUUlNbaV0pOwogICAgICAgIGlmICghYXYgfHwgIUFSX0xFVFRFUi50ZXN0KGF2KSkgcmV0dXJuOwogICAgICAgIG52ID0gYXBwbHkoYXYpOwogICAgICAgIGlmIChudiAhPT0gYXYpIGVsLnNldEF0dHJpYnV0ZShBVFRSU1tpXSwgbnYpOwogICAgICB9KTsKICAgIH0KICB9CgogIGZ1bmN0aW9uIHRyYW5zbGF0ZShyb290KSB7CiAgICBpZiAoIXBhaXJzIHx8ICFwYWlycy5sZW5ndGggfHwgIXJvb3QgfHwgIXJvb3Qubm9kZVR5cGUpIHJldHVybjsKICAgIHZhciB3YWxrZXIgPSBkb2N1bWVudC5jcmVhdGVUcmVlV2Fsa2VyKHJvb3QsIE5vZGVGaWx0ZXIuU0hPV19URVhULCBudWxsLCBmYWxzZSk7CiAgICB2YXIgbiwgdiwgbnYsIHBhcmVudDsKICAgIHdoaWxlICgobiA9IHdhbGtlci5uZXh0Tm9kZSgpKSkgewogICAgICB2ID0gbi5ub2RlVmFsdWU7CiAgICAgIGlmICghdiB8fCAhQVJfTEVUVEVSLnRlc3QodikpIGNvbnRpbnVlOwogICAgICBwYXJlbnQgPSBuLnBhcmVudE5vZGU7CiAgICAgIGlmIChwYXJlbnQgJiYgcGFyZW50Lm5vZGVOYW1lICYmIFNLSVBfVEFHU1twYXJlbnQubm9kZU5hbWVdKSBjb250aW51ZTsKICAgICAgbnYgPSBhcHBseSh2KTsKICAgICAgaWYgKG52ICE9PSB2KSBuLm5vZGVWYWx1ZSA9IG52OwogICAgfQogICAgdHJhbnNsYXRlQXR0cnMocm9vdCk7CiAgfQoKICAvKiB0aGUgY2xvY2ssIHRoZSBjb3VudGRvd24gYW5kIHRoZSBjb3VudGVyIHJld3JpdGUgdGV4dCBldmVyeSBzZWNvbmQgKi8KICB2YXIgcGVuZGluZyA9IG51bGw7CiAgZnVuY3Rpb24gc2NoZWR1bGUoKSB7CiAgICBpZiAocGVuZGluZykgcmV0dXJuOwogICAgcGVuZGluZyA9IHNldFRpbWVvdXQoZnVuY3Rpb24gKCkgeyBwZW5kaW5nID0gbnVsbDsgdHJhbnNsYXRlKGRvY3VtZW50LmJvZHkpOyB9LCA4MCk7CiAgfQoKICBmdW5jdGlvbiBnZXRKU09OKHVybCkgewogICAgcmV0dXJuIGZldGNoKHVybCwgeyBjYWNoZTogJ25vLWNhY2hlJyB9KQogICAgICAudGhlbihmdW5jdGlvbiAocikgeyByZXR1cm4gci5vayA/IHIuanNvbigpIDogbnVsbDsgfSkKICAgICAgLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIG51bGw7IH0pOwogIH0KCiAgUHJvbWlzZS5hbGwoW2dldEpTT04oJy9pMThuL3VpLmFyLmpzb24nKSwgZ2V0SlNPTignL2kxOG4vdWkuJyArIGxhbmcgKyAnLmpzb24nKV0pCiAgICAudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgIHBhaXJzID0gYnVpbGRQYWlycyhyZXNbMF0sIHJlc1sxXSk7CiAgICAgIGlmICghcGFpcnMubGVuZ3RoKSByZXR1cm47ICAgICAgICAgICAgICAvKiA0MDQgLyBlbXB0eTogcGFnZSBzdGF5cyBBcmFiaWMsIG5vdGhpbmcgYnJlYWtzICovCiAgICAgIHRyYW5zbGF0ZShkb2N1bWVudC5ib2R5KTsKICAgICAgaWYgKHdpbmRvdy5NdXRhdGlvbk9ic2VydmVyKSB7CiAgICAgICAgdmFyIG1vID0gbmV3IE11dGF0aW9uT2JzZXJ2ZXIoc2NoZWR1bGUpOwogICAgICAgIG1vLm9ic2VydmUoZG9jdW1lbnQuYm9keSwgeyBjaGlsZExpc3Q6IHRydWUsIHN1YnRyZWU6IHRydWUsIGNoYXJhY3RlckRhdGE6IHRydWUgfSk7CiAgICAgIH0KICAgIH0pCiAgICAuY2F0Y2goZnVuY3Rpb24gKCkge30pOwp9KSgpOwo="
+          data = base64.b64decode(B64)
+          open('i18n/lang.js', 'wb').write(data)
+          got = hashlib.sha256(data).hexdigest()
+          print('lang.js bytes', len(data), 'sha', got)
+          assert got == "516932b3d5d8763c53136240da5d866b8cf76f337a4d4b8842191e64a4f57564", 'lang.js sha mismatch'
+          for p in ('index.html', 'en/index.html'):
+              s = open(p, encoding='utf-8').read()
+              n1 = s.count('/i18n/lang.js?v=1')
+              assert n1 == 1, (p, 'v=1 count', n1)
+              s = s.replace('/i18n/lang.js?v=1', '/i18n/lang.js?v=2')
+              open(p, 'w', encoding='utf-8').write(s)
+              t = open(p, encoding='utf-8').read()
+              assert t.count('/i18n/lang.js?v=2') == 1, (p, 'v=2 missing')
+              assert '/i18n/lang.js?v=1' not in t, (p, 'v=1 left')
+              print(p, 'v=2 ok', len(t.encode()))
+          PY
+
+      - name: الدفع
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغييرات"; exit 0; fi
+          git commit -m "i18n: lang.js v2 (key-based) + cache-bust to v=2 on home pages"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push; then ok=1; break; fi
+            echo "push failed, attempt $i — rebasing"
+            git pull --rebase --autostash origin main || true
+          done
+          if [ "$ok" != "1" ]; then echo "::error::push failed"; exit 1; fi
+
+      - name: النشر
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          sleep 20
+          gh workflow run pages.yml --ref main
+          for i in $(seq 1 40); do
+            st=$(gh run list --workflow=pages.yml --limit 1 --json status --jq '.[0].status' 2>/dev/null || echo unknown)
+            echo "pages: $st"
+            [ "$st" = "completed" ] && break
+            sleep 15
+          done
+
+      - name: التحقق على الحيّة
+        run: |
+          python3 - <<'PY'
+          import hashlib, time, urllib.request, json
+          BASE = 'https://samisaleh875-ai.github.io'
+          WANT = "516932b3d5d8763c53136240da5d866b8cf76f337a4d4b8842191e64a4f57564"
+          LANGS = 'en fr es de ru tr ur id fa sv zh pt bn hi ms it ja ko nl sw'.split()
+          def get(u):
+              req = urllib.request.Request(u + ('&' if '?' in u else '?') + 'cb=%d' % time.time(),
+                                           headers={'Cache-Control': 'no-cache'})
+              with urllib.request.urlopen(req, timeout=40) as r:
+                  return r.status, r.read()
+          ok = False
+          for attempt in range(1, 11):
+              time.sleep(25)
+              try:
+                  st, body = get(BASE + '/i18n/lang.js')
+                  sha = hashlib.sha256(body).hexdigest()
+              except Exception as e:
+                  st, sha = str(e), '-'
+              codes = {}
+              for l in LANGS:
+                  try:
+                      s2, b2 = get(BASE + '/i18n/ui.%s.json' % l)
+                      json.loads(b2.decode('utf-8'))
+                      codes[l] = s2
+                  except Exception:
+                      codes[l] = 'ERR'
+              good = sum(1 for v in codes.values() if v == 200)
+              print('محاولة', attempt, '| lang.js', st, 'sha ok' if sha == WANT else 'sha OLD',
+                    '| ui 200:', good, '/ 20')
+              if sha == WANT and good == 20:
+                  ok = True
+                  break
+          if not ok:
+              raise SystemExit('FAIL: الحية لسه مش محدّثة')
+          print('lang.js v2 + 20 ملف على الحيّة ✓')
+          PY
+
+      - name: مسح الوركفلو نفسه
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          git rm -q --ignore-unmatch .github/workflows/i18n-v2.yml
+          git commit -m "مسح وركفلو i18n-v2 بعد التنفيذ"
+          for i in 1 2 3; do
+            if git push; then echo "تم المسح"; exit 0; fi
+            git pull --rebase --autostash origin main || true
+          done
+          echo "::error::مسح الوركفلو فشل"; exit 1
