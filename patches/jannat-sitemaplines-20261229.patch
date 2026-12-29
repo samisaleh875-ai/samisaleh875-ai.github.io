@@ -1,0 +1,10 @@
+diff --git a/sitemap-index.xml b/sitemap-index.xml
+index a74a225..601965e 100755
+--- a/sitemap-index.xml
++++ b/sitemap-index.xml
+@@ -14,4 +14,5 @@
+   <sitemap><loc>https://samisaleh875-ai.github.io/bawsala-tools/sitemap.xml</loc></sitemap>
+   <sitemap><loc>https://samisaleh875-ai.github.io/sami-apps/sitemap.xml</loc></sitemap>
+   <sitemap><loc>https://samisaleh875-ai.github.io/sitemap-ma3alim.xml</loc></sitemap>
++  <sitemap><loc>https://samisaleh875-ai.github.io/sitemap-taqweem.xml</loc></sitemap>
+ </sitemapindex>
