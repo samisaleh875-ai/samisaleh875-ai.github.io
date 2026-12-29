@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1">
-<head><meta name="jn-build" content="20261224-0055">
+<head><meta name="build" content="20261229-063214-dc1fd6a"><meta name="jn-build" content="20261224-0055">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المفضلة | جنة القرءان</title>
-<meta name="description" content="أقسامك المفضلة في جنة القرءان محفوظة على جهازك، تفتحها في أي وقت.">
+<title>المفضلة</title>
+<meta name="description" content="كل ما حفظته من أقسام وآيات وملاحظات، مع تصدير ملف واحد ونقل بكود ومسح بتأكيد.">
 <link rel="icon" href="/brand/jannat-v1/icon-192.png?v=20261229d">
 <link rel="stylesheet" href="/brand/jannat-live/sub.css?v=20261229d">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/favorites/">
@@ -14,71 +14,26 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
-</head>
-<body>
-<header class="topbar"><div class="wrap bar">
-  <h1>المفضلة</h1>
-  <a class="home" href="/">&rarr; الرئيسية</a>
-</div></header>
-<main class="wrap">
-  <h2>أقسامك المفضّلة <span class="jqf-count" id="favSecCount"></span></h2>
-  <p class="lead">تُحفظ المفضلة على جهازك وحده، بلا حساب ولا تسجيل. أضف قسمًا من <a href="/sections/" style="color:#e2c176;font-weight:700">فهرس الأقسام</a> بالضغط على النجمة بجواره.</p>
-  <div class="grid" id="favGrid" aria-live="polite"></div>
-  <p class="lead" id="emptyMsg" style="display:none">لم تُضف شيئًا بعد. ابدأ من فهرس الأقسام واختر ما تحب أن تجده سريعًا.</p>
-  <p class="lead" id="clearWrap" style="display:none"></p>
-
-  <style id="jqf-css">
-  .jqf-wrap{--jqf-ink:#0b2035;--jqf-muted:#41586d;--jqf-line:#c6d7e6;--jqf-page:#fff;--jqf-soft:#eef4fa;--jqf-gold:#7d5510;--jqf-goldbg:#fdf4e0}
-  html[data-jn-dark="1"] .jqf-wrap,html[data-jn-theme="dark"] .jqf-wrap{--jqf-ink:#e8f0f8;--jqf-muted:#a8bacd;--jqf-line:#2f3f4f;--jqf-page:#131f2c;--jqf-soft:#182535;--jqf-gold:#e4c778;--jqf-goldbg:#1c2734}
-  .jqf-wrap h2{color:var(--jqf-ink)}
-  .jqf-wrap .jqf-lead{color:var(--jqf-muted)}
-  .jqf-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-  .jqf-tools input[type=search]{flex:1 1 220px;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--jqf-line);border-radius:11px;background:var(--jqf-page);color:var(--jqf-ink);font:inherit;font-size:16px}
-  .jqf-btn{min-height:44px;padding:8px 14px;border:1px solid var(--jqf-line);border-radius:11px;background:var(--jqf-page);color:var(--jqf-ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-  .jqf-btn.pri{background:var(--jqf-gold);border-color:var(--jqf-gold);color:#fff}
-  html[data-jn-dark="1"] .jqf-btn.pri,html[data-jn-theme="dark"] .jqf-btn.pri{color:#131f2c}
-  .jqf-btn:focus-visible,.jqf-tools input:focus-visible,.jqf-wrap textarea:focus-visible{outline:3px solid var(--jqf-gold);outline-offset:2px}
-  .jqf-list{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 22px}
-  .jqf-i{position:relative;display:block;padding:11px 46px 11px 14px;border:1px solid var(--jqf-line);border-radius:12px;background:var(--jqf-page);color:var(--jqf-ink);text-decoration:none;overflow-wrap:break-word}
-  .jqf-i:hover{border-color:var(--jqf-gold)}
-  .jqf-t{display:block;font-size:17px;font-weight:700;color:var(--jqf-ink)}
-  .jqf-s{display:block;margin-top:4px;font-size:16px;line-height:1.8;color:var(--jqf-muted)}
-  .jqf-del{position:absolute;inset-inline-start:6px;top:6px;width:36px;height:36px;border:1px solid var(--jqf-line);border-radius:9px;background:var(--jqf-page);color:var(--jqf-muted);font:inherit;font-size:19px;line-height:1;cursor:pointer}
-  .jqf-del:hover{border-color:#b4232a;color:#b4232a}
-  .jqf-empty{margin:0 0 22px;color:var(--jqf-muted);font-size:16.5px;line-height:1.9}
-  .jqf-wrap textarea{display:block;width:100%;box-sizing:border-box;min-height:88px;margin:0 0 10px;padding:10px;border:1px solid var(--jqf-line);border-radius:11px;background:var(--jqf-page);color:var(--jqf-ink);font:inherit;font-size:16px;line-height:1.8;resize:vertical}
-  .jqf-msg{margin:8px 0 0;font-size:16px;font-weight:600;color:var(--jqf-gold)}
-  .jqf-count{font-size:16px;font-weight:600;color:var(--jqf-muted);margin-inline-start:8px}
-  @media(min-width:760px){.jqf-list{grid-template-columns:1fr 1fr}}
-  </style>
-
-  <div class="jqf-wrap">
-    <h2>آيات محفوظة <span class="jqf-count" id="favCount"></span></h2>
-    <p class="lead jqf-lead">كل آية تضغط على ☆ تحتها في صفحة السورة. تُحفظ على جهازك وحده، وتفتح السورة على الآية بالضغط عليها.</p>
-    <div class="jqf-tools"><input type="search" id="qFav" placeholder="ابحث باسم السورة أو رقم الآية" aria-label="بحث في الآيات المحفوظة"><button type="button" class="jqf-btn" id="clrFav">امسح كل الآيات</button></div>
-    <div class="jqf-list" id="favList" aria-live="polite"></div>
-    <p class="jqf-empty" id="favEmpty">لا توجد آيات محفوظة بعد. افتح أي سورة واضغط ☆ تحت الآية.</p>
-
-    <h2>ملاحظاتي على الآيات <span class="jqf-count" id="noteCount"></span></h2>
-    <p class="lead jqf-lead">الملاحظات التي كتبتها تحت الآيات في صفحة السورة.</p>
-    <div class="jqf-tools"><input type="search" id="qNote" placeholder="ابحث في الملاحظات" aria-label="بحث في الملاحظات"><button type="button" class="jqf-btn" id="clrNote">امسح كل الملاحظات</button></div>
-    <div class="jqf-list" id="noteList" aria-live="polite"></div>
-    <p class="jqf-empty" id="noteEmpty">لا توجد ملاحظات بعد. اضغط «ملاحظة» تحت أي آية واكتب ما تريد.</p>
-
-    <h2>نقل المحفوظ إلى جهاز آخر</h2>
-    <p class="lead jqf-lead">بلا حساب ولا تسجيل: نزّل ملفًا أو انسخ كودًا، وفي الجهاز الآخر الصق الكود أو اختر الملف.</p>
-    <div class="jqf-tools">
-      <button type="button" class="jqf-btn pri" id="expFile">تنزيل ملف</button>
-      <button type="button" class="jqf-btn" id="expCode">نسخ كود</button>
-      <button type="button" class="jqf-btn" id="impGo">استيراد من الكود</button>
-      <label class="jqf-btn" for="impFile" style="display:inline-flex;align-items:center">استيراد من ملف</label>
-      <input type="file" id="impFile" accept=".json,application/json" style="display:none">
-    </div>
-    <textarea id="impBox" rows="3" placeholder="الصق الكود هنا" aria-label="كود المحفوظ"></textarea>
-    <p class="jqf-msg" id="impMsg" role="status"></p>
-  </div>
-</main>
-<footer class="foot"><div class="wrap">
+<meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><style>
+.vw{max-width:100%;box-sizing:border-box;padding:0 2px}
+.vw *{box-sizing:border-box}
+.vc{background:#fff;border:1px solid #dbe7ea;border-radius:18px;padding:16px;margin:14px 0;max-width:100%}
+.vc h2{font-size:21px;color:#0a5b73;margin:0 0 8px}
+.vc p{font-size:17px;line-height:1.9;margin:8px 0}
+.vbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid #0e7490;background:#fff;color:#0e7490;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;margin:8px 6px 0 0}
+.vbtn.solid{background:#0e7490;color:#fff}
+.vbtn.danger{border-color:#b91c1c;color:#b91c1c}
+.vitem{border:1px solid #dbe7ea;border-radius:14px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.vitem .t{font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.vitem .a{display:flex;gap:6px;flex-shrink:0}
+.vmini{min-height:36px;padding:4px 8px;font-size:14px;border-radius:10px;border:1px solid #cfe3ea;background:#fff;color:#0e7490;cursor:pointer}
+.vmeta{font-size:14px;color:#5b7178;line-height:1.9}
+.vempty{color:#5b7178;font-size:16px}
+.vcnt{font-size:15px;font-weight:800;color:#0a5b73}
+.vnote{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px;font-size:16px;line-height:1.8}
+.vinput{width:100%;max-width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #d8e3e6;border-radius:12px}
+</style>
+</head><body><div class="wrap"><div class="vw"><div class="vc"><h2>المفضلة</h2><p>كل ما حفظته على جهازك: أقسام وآيات وملاحظات. كل شيء يُحفظ هنا وحدك، ولا يُرسل إلى أي خادم.</p><p><label for="q" class="vmeta">ابحث في المحفوظ</label><input class="vinput" id="q" type="search" placeholder="اكتب كلمة من المحفوظ…"></p><div class="vnote">لا يوجد حساب، ولا إرسال بيانات. النقل إلى جهاز آخر يكون بملف أو بكود، وأنت وحدك من ينقله.</div></div><div class="vc"><h2>أقسام محفوظة <span class="vcnt" id="c-sec">٠</span></h2><div id="sec"></div></div><div class="vc"><h2>آيات محفوظة <span class="vcnt" id="c-aya">٠</span></h2><div id="aya"></div></div><div class="vc"><h2>ملاحظات <span class="vcnt" id="c-not">٠</span></h2><div id="not"></div></div><div class="vc"><h2>نقل المحفوظ</h2><button class="vbtn solid" type="button" id="exp">تصدير كل المحفوظ ملفًا</button><button class="vbtn" type="button" id="code">انسخ كود النقل</button><button class="vbtn" type="button" id="imp">استيراد من ملف</button><input id="impfile" type="file" accept=".json" style="position:absolute;width:1px;height:1px;opacity:0"><button class="vbtn danger" type="button" id="clr">امسح كل المحفوظ</button><p id="msg" class="vmeta"></p><p class="vmeta">الكود نص طويل يحتوي المحفوظ كله؛ انسخه والصقه في الجهاز الآخر في نفس الخانة بعد زر «استيراد من ملف» أو احفظ الملف وانقله.</p></div><div class="vc"><h2>روابط نافعة</h2><a class="vbtn" href="/quran/1">فهرس السور</a><a class="vbtn" href="/sections/">الأقسام</a><a class="vbtn" href="/tafsir/">التفسير</a></div></div></div><footer class="foot"><div class="wrap">
   <a href="/">الرئيسية</a> · <a href="/sections/">فهرس الأقسام</a> · · 
 </div><style id="flinks-css">.flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="https://samisaleh875-ai.github.io/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk?v=20261229">تطبيق الأندرويد</a></nav></footer>
 <script>
@@ -164,128 +119,77 @@
 })();
 </script>
 <link rel="stylesheet" href="/janna-theme.css?v=20261221b"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=20261229c" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script>try{if(navigator.serviceWorker){addEventListener('load',function(){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}})}}catch(e){}</script>
-<script src="/js/build-check.js?v=2" defer></script>
 
-<script>
-(function(){
-  var SURAHS = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
-  var FK='jq_ayah_favs', NK='jq_ayah_notes';
-  var D='٠١٢٣٤٥٦٧٨٩';
-  function ar(x){return String(x).replace(/[0-9]/g,function(c){return D[+c]})}
-  function rd(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
-  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-  function nameOf(s){return SURAHS[s-1]||('سورة '+ar(s))}
-  function b64(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_')}
-  function unb64(t){t=String(t).trim().replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))}
-  function msg(t){var e=document.getElementById('impMsg');e.textContent=t;}
-
-  function renderFavs(){
-    var q=(document.getElementById('qFav').value||'').trim();
-    var L=rd(FK).filter(function(x){return x&&x.s&&x.n}).sort(function(a,b){return a.s-b.s||a.n-b.n});
-    var box=document.getElementById('favList'), em=document.getElementById('favEmpty');
-    document.getElementById('favCount').textContent = L.length? '· '+ar(L.length) : '';
-    var rows=L.filter(function(x){return !q || nameOf(x.s).indexOf(q)>-1 || String(x.n)===q || ar(x.n).indexOf(q)>-1});
-    box.innerHTML = rows.map(function(x){
-      return '<a class="jqf-i" href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">سورة '+esc(nameOf(x.s))+' · الآية '+ar(x.n)+'</span><span class="jqf-s">افتح الآية في المصحف</span></a>'+
-             '<button type="button" class="jqf-del" data-k="f:'+x.s+':'+x.n+'" aria-label="احذف الآية '+ar(x.n)+' من المفضلة">×</button>';
-    }).join('');
-    em.style.display = (L.length && rows.length) ? 'none' : 'block';
-    em.textContent = L.length ? 'لا توجد نتيجة للبحث.' : 'لا توجد آيات محفوظة بعد. افتح أي سورة واضغط ☆ تحت الآية.';
-  }
-  function renderNotes(){
-    var q=(document.getElementById('qNote').value||'').trim();
-    var L=rd(NK).filter(function(x){return x&&x.s&&x.n&&x.x}).sort(function(a,b){return b.t-a.t});
-    var box=document.getElementById('noteList'), em=document.getElementById('noteEmpty');
-    document.getElementById('noteCount').textContent = L.length? '· '+ar(L.length) : '';
-    var rows=L.filter(function(x){return !q || x.x.indexOf(q)>-1 || nameOf(x.s).indexOf(q)>-1});
-    box.innerHTML = rows.map(function(x){
-      return '<a class="jqf-i" href="/quran/'+x.s+'#a'+x.n+'"><span class="jqf-t">سورة '+esc(nameOf(x.s))+' · الآية '+ar(x.n)+'</span><span class="jqf-s">'+esc(x.x)+'</span></a>'+
-             '<button type="button" class="jqf-del" data-k="n:'+x.s+':'+x.n+'" aria-label="احذف الملاحظة">×</button>';
-    }).join('');
-    em.style.display = (L.length && rows.length) ? 'none' : 'block';
-    em.textContent = L.length ? 'لا توجد نتيجة للبحث.' : 'لا توجد ملاحظات بعد. اضغط «ملاحظة» تحت أي آية واكتب ما تريد.';
-  }
-  function del(k){
-    var p=k.split(':'), t=p[0], s=+p[1], n=+p[2];
-    if(t==='f') wr(FK, rd(FK).filter(function(x){return !(+x.s===s && +x.n===n)}));
-    else wr(NK, rd(NK).filter(function(x){return !(+x.s===s && +x.n===n)}));
-    renderFavs(); renderNotes();
-  }
-  document.addEventListener('click', function(e){
-    var b=e.target.closest ? e.target.closest('.jqf-del') : null;
-    if(b){ e.preventDefault(); del(b.getAttribute('data-k')); }
-  });
-  document.getElementById('qFav').addEventListener('input', renderFavs);
-  document.getElementById('qNote').addEventListener('input', renderNotes);
-
-  function payload(){ return { v:2, app:'jannat-favorites', at:new Date().toISOString(), sections:(window.__jnSections?__jnSections.read():[]), favs:rd(FK), notes:rd(NK) }; }
-  document.getElementById('expFile').addEventListener('click', function(){
-    var b=new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'});
-    var a=document.createElement('a'); a.href=URL.createObjectURL(b);
-    a.download='jannat-ayats-'+new Date().toISOString().slice(0,10)+'.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    msg('نزّل الملف. انقله إلى الجهاز الآخر واستورده من «استيراد من ملف».');
-  });
-  document.getElementById('expCode').addEventListener('click', function(){
-    var code=b64(payload());
-    var ta=document.getElementById('impBox'); ta.value=code; ta.select();
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){msg('اتنسخ الكود. الصقه في الجهاز الآخر.')},function(){msg('الكود جاهز في الصندوق — انسخه يدويًا.')}); }
-    else { try{document.execCommand('copy')}catch(e){} msg('الكود جاهز في الصندوق — انسخه يدويًا.'); }
-  });
-  function merge(data){
-    if(!data || (!data.favs && !data.notes && !data.sections)) throw new Error('bad');
-    var F=rd(FK), N=rd(NK);
-    (data.favs||[]).forEach(function(x){ if(x&&x.s&&x.n && !F.some(function(y){return +y.s===+x.s && +y.n===+x.n})) F.push({s:+x.s,n:+x.n,t:x.t||Date.now()}); });
-    (data.notes||[]).forEach(function(x){
-      if(!x||!x.s||!x.n||!x.x) return;
-      var i=-1; N.forEach(function(y,j){ if(+y.s===+x.s && +y.n===+x.n) i=j; });
-      if(i<0) N.push({s:+x.s,n:+x.n,x:String(x.x),t:x.t||Date.now()});
-      else if((x.t||0) > (N[i].t||0)) N[i]={s:+x.s,n:+x.n,x:String(x.x),t:x.t||Date.now()};
-    });
-    wr(FK,F); wr(NK,N); renderFavs(); renderNotes();
-    var addSec = 0;
-    if (Array.isArray(data.sections) && window.__jnSections){
-      var S = __jnSections.read();
-      data.sections.forEach(function(x){
-        if (!x || !x.href) return;
-        if (!S.some(function(y){ return y.href === x.href; })){
-          S.push({ href: String(x.href), name: String(x.name || ""), desc: String(x.desc || "") });
-          addSec++;
-        }
-      });
-      __jnSections.write(S);
-      if (__jnSections.render) __jnSections.render();
-    }
-    msg('تم الاستيراد: '+ar(F.length)+' آية محفوظة و'+ar(N.length)+' ملاحظة و'+ar(addSec)+' قسمًا في المفضلة على الجهاز.');
-  }
-  document.getElementById('impGo').addEventListener('click', function(){
-    var v=document.getElementById('impBox').value.trim();
-    if(!v){ msg('الصق الكود أولًا.'); return; }
-    try{ merge(unb64(v)); }catch(e){ try{ merge(JSON.parse(v)); }catch(e2){ msg('الكود غير مقروء. جرّب ملف التصدير بدلًا من الكود.'); } }
-  });
-  document.getElementById('impFile').addEventListener('change', function(){
-    var f=this.files && this.files[0]; if(!f) return;
-    var r=new FileReader();
-    r.onload=function(){ try{ merge(JSON.parse(r.result)); }catch(e){ msg('الملف ليس ملف تصدير صحيحًا.'); } };
-    r.readAsText(f);
-  });
-  function clearList(key, what, after){
-    var cur = rd(key);
-    if (!cur.length){ after(); return; }
-    if (!window.confirm("هل تريد مسح " + cur.length + " " + what + "؟ يمكنك التراجع بعد المسح.")) return;
-    wr(key, []);
-    var prev = cur;
-    after();
-    var m = document.getElementById('impMsg');
-    m.innerHTML = '<span>تم المسح.</span> <button type="button" class="jqf-btn" id="undoList">تراجع</button>';
-    var b = document.getElementById('undoList');
-    if (b) b.onclick = function(){ wr(key, prev); after(); m.textContent = 'تم التراجع.'; };
-  }
-  document.getElementById('clrFav').addEventListener('click', function(){ clearList(FK, 'آية محفوظة', function(){ renderFavs(); }); });
-  document.getElementById('clrNote').addEventListener('click', function(){ clearList(NK, 'ملاحظة', function(){ renderNotes(); }); });
-  renderFavs(); renderNotes();
-})();
-</script>
-</body>
+<script src="../fresh-check.js" defer></script></body>
 </html>
+<script>(function(){
+var KEYS={sec:['jn_fav_sections','sami_fav_sections','jn_favs_sections'],aya:['jq_ayah_favs'],not:['jq_ayah_notes']};
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function read(k){try{var v=localStorage.getItem(k);if(!v)return null;var p=JSON.parse(v);return Array.isArray(p)?p:null;}catch(e){return null;}}
+function readAny(list){for(var i=0;i<list.length;i++){var v=read(list[i]);if(v)return {key:list[i],arr:v};}return {key:list[0],arr:[]};}
+function save(k,arr){try{localStorage.setItem(k,JSON.stringify(arr));}catch(e){}}
+function label(x){
+ if(typeof x==='string')return x;
+ if(x&&typeof x==='object'){
+  if(x.text)return x.text;
+  if(x.title)return x.title;
+  if(x.note)return x.note;
+  if(x.surah&&x.ayah)return 'سورة '+x.surah+' — الآية '+x.ayah;
+  return JSON.stringify(x);
+ }
+ return String(x);
+}
+function render(){
+ var q=(document.getElementById('q').value||'').trim();
+ [['sec','c-sec'],['aya','c-aya'],['not','c-not']].forEach(function(pair){
+  var box=document.getElementById(pair[0]);var d=readAny(KEYS[pair[0]]);
+  var arr=d.arr;box.innerHTML='';
+  var shown=0;
+  arr.forEach(function(item,idx){
+   var t=label(item);
+   if(q && t.indexOf(q)===-1)return; shown++;
+   var row=document.createElement('div');row.className='vitem';
+   var sp=document.createElement('div');sp.className='t';sp.textContent=t;
+   var ac=document.createElement('div');ac.className='a';
+   var up=document.createElement('button');up.className='vmini';up.type='button';up.textContent='▲';
+   up.onclick=function(){if(idx>0){var a=arr.slice();var t2=a[idx-1];a[idx-1]=a[idx];a[idx]=t2;save(d.key,a);render();}};
+   var dn=document.createElement('button');dn.className='vmini';dn.type='button';dn.textContent='▼';
+   dn.onclick=function(){if(idx<arr.length-1){var a=arr.slice();var t2=a[idx+1];a[idx+1]=a[idx];a[idx]=t2;save(d.key,a);render();}};
+   var rm=document.createElement('button');rm.className='vmini';rm.type='button';rm.textContent='حذف';
+   rm.onclick=function(){var a=arr.slice();a.splice(idx,1);save(d.key,a);render();};
+   ac.appendChild(up);ac.appendChild(dn);ac.appendChild(rm);
+   row.appendChild(sp);row.appendChild(ac);box.appendChild(row);
+  });
+  if(!shown){var e=document.createElement('p');e.className='vempty';e.textContent=(q?'لا نتيجة في هذا النوع.':'لا شيء محفوظ بعد.');box.appendChild(e);}
+  document.getElementById(pair[1]).textContent=ar(arr.length);
+ });
+}
+function all(){var o={};for(var k in KEYS){var d=readAny(KEYS[k]);if(d.arr.length)o[d.key]=d.arr;}return o;}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('exp').addEventListener('click',function(){
+ var blob=new Blob([JSON.stringify(all(),null,1)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jannat-favorites.json';a.click();
+ document.getElementById('msg').textContent='تم تنزيل الملف على جهازك.';
+});
+document.getElementById('code').addEventListener('click',function(){
+ var s=btoa(unescape(encodeURIComponent(JSON.stringify(all()))));
+ var el=document.createElement('textarea');el.value=s;document.body.appendChild(el);el.select();
+ try{document.execCommand('copy');document.getElementById('msg').textContent='تم نسخ كود النقل. الصقه في الجهاز الآخر بالاستيراد من ملف (احفظه ملف .txt أولًا).';}catch(e){document.getElementById('msg').textContent='انسخ الكود يدويًا: '+s.slice(0,40)+'…';}
+ document.body.removeChild(el);
+});
+document.getElementById('imp').addEventListener('click',function(){document.getElementById('impfile').click();});
+document.getElementById('impfile').addEventListener('change',function(){
+ var f=this.files&&this.files[0];if(!f)return;var fr=new FileReader();
+ fr.onload=function(){try{var d=JSON.parse(fr.result);var n=0;
+  for(var k in d){if(Array.isArray(d[k])){save(k,d[k]);n+=d[k].length;}}
+  document.getElementById('msg').textContent='تم استيراد '+ar(n)+' عنصرًا.';render();
+ }catch(e){document.getElementById('msg').textContent='تعذّر قراءة الملف: تأكد أنه ملف JSON صادر من هذه الصفحة.';}};
+ fr.readAsText(f);this.value='';
+});
+document.getElementById('clr').addEventListener('click',function(){
+ if(!confirm('هل تمسح كل المحفوظ من هذا الجهاز؟ لا يمكن الرجوع بعد المسح.'))return;
+ for(var k in KEYS){KEYS[k].forEach(function(key){try{localStorage.removeItem(key);}catch(e){}});}
+ document.getElementById('msg').textContent='تم مسح كل المحفوظ من هذا الجهاز.';render();
+});
+render();
+})();</script>
