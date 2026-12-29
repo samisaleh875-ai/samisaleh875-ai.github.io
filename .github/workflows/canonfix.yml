@@ -16,6 +16,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import io, os, re, sys, collections
+          from urllib.parse import unquote
           BASE = 'https://samisaleh875-ai.github.io'
           files = []
           for dp, dn, fn in os.walk('.'):
@@ -29,6 +30,7 @@ jobs:
                   return None  # external / sister site
               p = url[len(BASE):]
               p = p.split('#')[0].split('?')[0]
+              p = unquote(p)
               if p in ('', '/'):
                   return True
               if p in existing:
