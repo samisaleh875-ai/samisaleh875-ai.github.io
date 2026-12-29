@@ -1,0 +1,46 @@
+name: countersfix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: counters
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, sys
+          def edit(path, pairs):
+              t = io.open(path, encoding='utf-8').read()
+              for old, new in pairs:
+                  n = t.count(old)
+                  if n != 1:
+                      print('PATTERN %d x in %s' % (n, path)); sys.exit(1)
+                  t = t.replace(old, new)
+              io.open(path, 'w', encoding='utf-8').write(t)
+              print('ok', path)
+          edit('index.html', [
+              ('if(!o)return;bump("v",o.total)', 'if(!o||window.__jnLive)return;bump("v",o.total)'),
+              ('bump("v",o.views);', 'window.__jnLive=1;bump("v",o.views);'),
+          ])
+          edit('en/index.html', [
+              ('if(!o||typeof o.views!=="number")return;', 'if(!o||typeof o.views!=="number")return;window.__jnLive=1;'),
+              ('if(o&&typeof o.total==="number")paint(o.total,o.today,o.dl);', 'if(o&&typeof o.total==="number"&&!window.__jnLive)paint(o.total,o.today,o.dl);'),
+          ])
+          PY
+          rm -f "index (5).html" || true
+          git config user.name "site-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "عداد الزوار: الـAPI هو المصدر و counters.json fallback (index + en) + مسح ملف شارد" || echo "no change"
+          git push
+      - name: dispatch pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY"
