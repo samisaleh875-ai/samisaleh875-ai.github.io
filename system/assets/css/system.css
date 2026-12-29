@@ -239,7 +239,9 @@ html[data-theme="light"] .banner .frame:before{border-color:rgba(118,86,20,.30)}
 html[data-theme="light"] .banner .frame i{color:#8a6a1f}
 .banner .veil{position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,rgba(4,11,24,.42),rgba(4,11,24,.14) 36%,rgba(4,11,24,.74))}
-html[data-theme="light"] .banner .veil{background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.28) 38%,rgba(255,255,255,.82))}
+html[data-theme="light"] .banner .veil{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 40%,rgba(255,255,255,.62))}
+html[data-theme="light"] .banner h1{text-shadow:0 1px 1px rgba(255,255,255,.95),0 6px 20px rgba(255,255,255,.85),0 0 1px rgba(120,80,0,.35)}
+html[data-theme="light"] .banner .bg{filter:saturate(1.02) contrast(1.03)}
 html[data-theme="light"] .banner .sub{color:#12203a;font-weight:600}
 html[data-theme="light"] .banner .tag{color:#5a4a1c;font-weight:600}
 .banner .frame{position:absolute;inset:10px;border:1px solid rgba(var(--accent-rgb),.40);border-radius:22px;pointer-events:none;z-index:1}
