@@ -1,0 +1,38 @@
+name: verall
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: bump
+        run: |
+          set -euo pipefail
+          NEW=20261229g
+          for f in janna-theme.css reading.css; do
+            n=$(grep -rlE "$f\\?v=" --include='*.html' . | wc -l)
+            grep -rlE "$f\\?v=" --include='*.html' . | xargs -r sed -i -E "s#$f\\?v=[0-9A-Za-z._-]+#$f?v=$NEW#g" || true
+            echo "$f -> $NEW in $n files"
+          done
+          n=$(grep -rlE 'js/jn-bar\.js\?v=' --include='*.html' . | wc -l)
+          grep -rlE 'js/jn-bar\.js\?v=' --include='*.html' . | xargs -r sed -i -E "s#js/jn-bar\.js\?v=[0-9A-Za-z._-]+#js/jn-bar.js?v=$NEW#g" || true
+          echo "jn-bar.js -> $NEW in $n files"
+          grep -rlE 'jn-fonts\.js\?v=' --include='*.js' --include='*.html' . | xargs -r sed -i -E "s#jn-fonts\.js\?v=[0-9A-Za-z._-]+#jn-fonts.js?v=$NEW#g" || true
+          grep -rlE 'fonts\.css\?v=' --include='*.js' --include='*.html' . | xargs -r sed -i -E "s#fonts\.css\?v=[0-9A-Za-z._-]+#fonts.css?v=$NEW#g" || true
+          echo "leftover old versions:"
+          grep -rlE '20261221b|20261224a|20261223-nobar' --include='*.html' . | head -5 || true
+          git config user.name "site-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "كاش: كل نسخ CSS/JS على $NEW في كل الصفحات" || echo "no change"
+          git push
+      - name: dispatch pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY"
