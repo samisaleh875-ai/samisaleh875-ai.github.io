@@ -1,0 +1,78 @@
+name: jn-audit-fix
+
+# إصلاحات الفحص التقني الخارجي (٢٩ ديسمبر ٢٠٢٦).
+# كل مرحلة كوميت صغير لوحده، وكل push بيجيب آخر main قبل ما يدفع.
+on:
+  push:
+    paths:
+      - '.github/workflows/jn-audit-fix.yml'
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "pages | meta | csp | cleanup"
+        required: true
+        default: "pages"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jn-audit-fix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: نسخة احتياطية كاملة على فرع
+        run: |
+          set -uo pipefail
+          git push origin HEAD:refs/heads/jn-audit-backup-20261229 && echo "فرع النسخة الاحتياطية اتعمل" || echo "فرع النسخة الاحتياطية موجود بالفعل"
+
+      - name: pages — اللينكات المكسورة
+        if: github.event_name == 'push' || github.event.inputs.phase == 'pages'
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/jn_audit_fix.py pages .
+          git config user.name "Instinct"; git config user.email "agent@instinct.local"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -q -m "لينكات: صفحات فهرس ناقصة كانت ٤٠٤ (ad3iya/d · khaled/b · lugha/z) + صفحة مقارنة إنجليزية"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break || sleep 15; done
+
+      - name: meta — h1 ووصف وعناوين
+        if: github.event_name == 'push' || github.event.inputs.phase == 'meta'
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/jn_audit_fix.py meta .
+          git config user.name "Instinct"; git config user.email "agent@instinct.local"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -q -m "ميتا: h1 لكل صفحة + وصف + og:title + عناوين مكررة (تفسير السعدي والأدعية)"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break || sleep 15; done
+
+      - name: csp — شيل unsafe-eval
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.phase == 'csp'
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/jn_audit_fix.py csp .
+          git config user.name "Instinct"; git config user.email "agent@instinct.local"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -q -m "أمان: شيل 'unsafe-eval' من CSP في كل الصفحات (مش مستخدم في أي سكربت)"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break || sleep 15; done
+
+      - name: cleanup — ملفات الشغل والحجم الميت
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.phase == 'cleanup'
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/jn_audit_fix.py cleanup .
+          git config user.name "Instinct"; git config user.email "agent@instinct.local"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -q -m "تنضيف: شيل ملفات الشغل (patch/tar.gz) والملفات الميتة من الريبو"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break || sleep 15; done
