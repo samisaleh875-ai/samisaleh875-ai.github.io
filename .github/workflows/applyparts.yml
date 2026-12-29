@@ -1,0 +1,27 @@
+name: applyparts
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: لزق الأجزاء وفك الباتش
+        run: |
+          set -euo pipefail
+          cat patches/jb.part0 patches/jbs1 patches/jbs2 patches/jbs3 > /tmp/b.tar.gz
+          ls -l /tmp/b.tar.gz
+          tar tzf /tmp/b.tar.gz | head -5
+          tar xzf /tmp/b.tar.gz -C .
+          rm -f "qurra/r/1 (3).html" "qurra/r/2 (3).html" "qurra/r/3 (2).html"
+          rm -f patches/jb.part0 patches/jb.part00 patches/jb.part01 patches/jb.part02 patches/jbs1 patches/jbs2 patches/jbs3
+          echo "qurra r: $(ls qurra/r/*.html 2>/dev/null | wc -l)"
+          echo "qasas dirs: $(find qasas -maxdepth 1 -mindepth 1 -type d | wc -l)"
+          echo "ayah-week imgs: $(ls ayah-week/img/* 2>/dev/null | wc -l)"
+          echo "tajweed: $(ls tajweed/*.html 2>/dev/null | wc -l)"
+          git config user.name "sami-bot"; git config user.email "sami-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "أقسام جنة: القرّاء + قصص الأنبياء + آية الأسبوع + التجويد"
+          git push
