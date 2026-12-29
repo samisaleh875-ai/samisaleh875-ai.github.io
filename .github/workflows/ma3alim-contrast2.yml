@@ -1,0 +1,40 @@
+name: ma3alim-contrast2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: headings contrast
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          CSS = ('.card h1,.card h2,.card h3,.card p,.card .sum,.card .row,.card .src{color:#0b2035}'
+                 '.card .row b,.card .src b{color:#7A5A18}'
+                 '.card .row a,.card .src a{color:#0b2035;text-decoration:underline}'
+                 '.card .place{color:#7A5A18}')
+          STYLE = '<style id="mj-ma3alim-contrast">' + CSS + '</style>'
+          files = ["ma3alim/index.html"] + sorted(glob.glob("ma3alim/*/index.html"))
+          n = 0
+          for p in files:
+              h = open(p, encoding="utf-8").read()
+              if 'id="mj-ma3alim-contrast"' in h:
+                  h2 = re.sub(r'<style id="mj-ma3alim-contrast">.*?</style>', STYLE, h, count=1, flags=re.S)
+              elif '</head>' in h:
+                  h2 = h.replace('</head>', STYLE + '</head>', 1)
+              else:
+                  h2 = h.replace('</body>', STYLE + '</body>', 1)
+              if h2 != h:
+                  open(p, 'w', encoding='utf-8').write(h2); n += 1
+          print('changed', n, 'of', len(files))
+          PY
+      - name: commit
+        run: |
+          git config user.name "janna-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "ma3alim: عناوين الكارت #0b2035 (كانت ذهبي على كريمي 1.9:1)" || echo "no changes"
+          git push
