@@ -296,6 +296,8 @@
     if (!o || !isFinite(o.lat) || !isFinite(o.lng)) return;
     var near = nearestCity(o.lat, o.lng);
     var nm = (why !== 'pick' && near && near.n) ? near.n : (o.label || (near && near.n) || DEF_LABEL);
+    /* على غير العربي: اسم مخزَّن بالعربي من زيارة قديمة ميتعرضش — بنستبدله بالإنجليزي (٢٩ ديسمبر ٢٠٢٦) */
+    if (!isArPage() && nm && AR_RE.test(nm)) nm = (near && near.n) || DEF_LABEL;
     var tz = o.tz || '';
     if (!tz && near && near.cc === 'EG') tz = 'Africa/Cairo';
     place = { label: nm, lat: +o.lat, lng: +o.lng, tz: tz, method: 5, fajr: 19.5, isha: 17.5, src: why };
