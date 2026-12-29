@@ -1,0 +1,26 @@
+name: cleanup1
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: remove
+        run: |
+          set -euo pipefail
+          git rm -r --ignore-unmatch '.github/workflows/.github' || true
+          git rm -f '.github/workflows/cleanup1.yml' || true
+          git config user.name 'site-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git commit -m 'تنضيف: شيل مجلد .github المتداخل الميت' || echo 'no change'
+          git push
+      - name: dispatch pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY"
