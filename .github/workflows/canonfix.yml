@@ -40,6 +40,8 @@ jobs:
                   return True
               if p.rstrip('/') + '/index.html' in existing:
                   return True
+              if (p.rstrip('/') + '.html') in existing:
+                  return True
               return False
           def self_url(path):
               if path == 'index.html':
