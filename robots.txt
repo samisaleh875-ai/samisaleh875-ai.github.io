@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /stats
+Disallow: /miraj/preview-
 
 Sitemap: https://samisaleh875-ai.github.io/sitemap-index.xml
