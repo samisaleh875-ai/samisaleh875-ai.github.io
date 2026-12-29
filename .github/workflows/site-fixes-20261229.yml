@@ -91,4 +91,4 @@ jobs:
           git rm -q -f quran_index.html rights_index.html || true
           git add -A
           git commit -q -m "fix: contrast of /quran/ buttons + remove U+FFFD from hadith files + complete /rights/ (Wikipedia CC BY-SA, Dar al-Ifta, the two hosted PDFs)"
-          git push
+          for n in 1 2 3 4 5; do git pull --rebase -q origin main && git push && break || sleep 8; done
