@@ -241,7 +241,7 @@ html[data-theme="light"] .banner .frame i{color:#8a6a1f}
   background:linear-gradient(180deg,rgba(4,11,24,.42),rgba(4,11,24,.14) 36%,rgba(4,11,24,.74))}
 html[data-theme="light"] .banner .veil{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 40%,rgba(255,255,255,.62))}
 html[data-theme="light"] .banner h1{text-shadow:0 1px 1px rgba(255,255,255,.95),0 6px 20px rgba(255,255,255,.85),0 0 1px rgba(120,80,0,.35)}
-html[data-theme="light"] .banner .bg{filter:saturate(1.02) contrast(1.03)}
+html[data-theme="light"] .banner .bg{filter:brightness(.72) contrast(1.1) saturate(1.06)}
 html[data-theme="light"] .banner .sub{color:#12203a;font-weight:600}
 html[data-theme="light"] .banner .tag{color:#5a4a1c;font-weight:600}
 .banner .frame{position:absolute;inset:10px;border:1px solid rgba(var(--accent-rgb),.40);border-radius:22px;pointer-events:none;z-index:1}
@@ -534,3 +534,13 @@ html[data-theme="light"] .ibtn{color:#3d2c07}
 html[data-theme="light"] .hero .aurora{display:none}
 .banner .mushaf{inset-inline-start:auto;left:2.5%}
 @media (max-width:759px){.banner .mushaf{inset-inline-start:auto;left:-3%}}
+
+html[data-theme="light"] .banner .bg{filter:brightness(.72) contrast(1.1) saturate(1.06)}
+
+/* نهاري: ستارة فاتحة متساوية على الصورة بدل الضبابة */
+html[data-theme="light"] .banner{background:linear-gradient(180deg,#f2f6fc,#dde5f1)}
+html[data-theme="light"] .banner .bg{opacity:.34;filter:none;background-blend-mode:luminosity}
+html[data-theme="light"] .banner .veil{background:linear-gradient(180deg,rgba(242,246,252,.55),rgba(242,246,252,.30) 45%,rgba(232,238,248,.62))}
+html[data-theme="light"] .banner h1{color:#b8860b;text-shadow:0 1px 0 rgba(255,255,255,.9),0 6px 18px rgba(255,255,255,.85)}
+html[data-theme="light"] .banner .sub{color:#16233c;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .banner .tag{color:#6b4f12;text-shadow:0 1px 0 rgba(255,255,255,.9)}
