@@ -837,9 +837,9 @@ section.console{width:auto;max-width:100%;margin:14px 0 16px}
  <div class="cw">
   <div class="cwL">
   <span class="lbl">الوقت الآن</span>
-  <div class="clock" id="clock">٧:٢١ م</div>
+  <div class="clock" id="clock">٧:٢٨ م</div>
   <div class="cd" id="hdate">الثلاثاء، ٢٠ رجب ١٤٤٨ هـ</div>
-  <div class="cd" id="jndNext">باقي على الفجر ٠٩:٥٩:١٤</div>
+  <div class="cd" id="jndNext">باقي على الفجر ٠٩:٥٢:٢٧</div>
   <div class="cd g" id="gdate">الثلاثاء، ٢٩ ديسمبر ٢٠٢٦</div>
   </div>
   <div class="cwR">
@@ -1568,7 +1568,7 @@ var CITIES = [
 })();
 </script>
 <script type="application/json" id="jnBake7">{"2026-12-28":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:03","Isha":"18:27","tz":"Africa/Cairo","hijri":"١٩ رجب ١٤٤٨ هـ","weekday":"الاثنين","greg":"٢٨ ديسمبر ٢٠٢٦","key":"2026-12-28"},"2026-12-29":{"Fajr":"05:21","Sunrise":"06:55","Dhuhr":"11:59","Asr":"14:45","Maghrib":"17:04","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢٠ رجب ١٤٤٨ هـ","weekday":"الثلاثاء","greg":"٢٩ ديسمبر ٢٠٢٦","key":"2026-12-29"},"2026-12-30":{"Fajr":"05:22","Sunrise":"06:55","Dhuhr":"12:00","Asr":"14:46","Maghrib":"17:05","Isha":"18:28","tz":"Africa/Cairo","hijri":"٢١ رجب ١٤٤٨ هـ","weekday":"الاربعاء","greg":"٣٠ ديسمبر ٢٠٢٦","key":"2026-12-30"},"2026-12-31":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:00","Asr":"14:46","Maghrib":"17:05","Isha":"18:29","tz":"Africa/Cairo","hijri":"٢٢ رجب ١٤٤٨ هـ","weekday":"الخميس","greg":"٣١ ديسمبر ٢٠٢٦","key":"2026-12-31"},"2027-1-1":{"Fajr":"05:22","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:47","Maghrib":"17:06","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٣ رجب ١٤٤٨ هـ","weekday":"الجمعة","greg":"٠١ يناير ٢٠٢٧","key":"2027-1-1"},"2027-1-2":{"Fajr":"05:23","Sunrise":"06:56","Dhuhr":"12:01","Asr":"14:48","Maghrib":"17:07","Isha":"18:30","tz":"Africa/Cairo","hijri":"٢٤ رجب ١٤٤٨ هـ","weekday":"السبت","greg":"٠٢ يناير ٢٠٢٧","key":"2027-1-2"},"2027-1-3":{"Fajr":"05:23","Sunrise":"06:56","Dhuhr":"12:02","Asr":"14:48","Maghrib":"17:07","Isha":"18:31","tz":"Africa/Cairo","hijri":"٢٥ رجب ١٤٤٨ هـ","weekday":"الاحد","greg":"٠٣ يناير ٢٠٢٧","key":"2027-1-3"}}</script>
-<script src="https://samisaleh875-ai.github.io/jn-time.js?v=20261227c"></script>
+<script src="jn-time.js?v=20261229p"></script>
 
 <style>
 html[data-theme="light"]{color-scheme:light;
@@ -1597,59 +1597,6 @@ b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='ligh
 </style>
 
 <style id="jn-psrc-css">.psrc{font-size:.72rem;line-height:1.7;opacity:.72;margin-top:6px;max-width:52ch}</style>
-<script id="jn-prayer-live">
-(function(){
- 'use strict';
- var AR='٠١٢٣٤٥٦٧٨٩';
- function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR.charAt(+d);});}
- function el(i){return document.getElementById(i);}
- var DESSOUQ={label:'دسوق',lat:31.13259,lng:30.64784};
- var KEY='jn_place_v1';
- function saved(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&isFinite(o.lat)&&isFinite(o.lng))return o;}catch(e){}return null;}
- function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
- function paintRows(t){
-  var box=el('jndTimes');if(!box)return;
-  ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){
-   var row=box.querySelector('[data-k="'+k+'"]');if(!row)return;
-   var v=String(t[k]||'').slice(0,5);if(!v)return;
-   var p=v.split(':'),h=parseInt(p[0],10)||0;
-   var h12=h%12||12;
-   var eh=row.querySelector('.h'),ep=row.querySelector('.p');
-   if(eh)eh.textContent=ar(h12)+':'+ar(p[1]||'00');
-   if(ep)ep.textContent=h>=12?'م':'ص';
-  });
- }
- function paintSrc(pl){
-  var e=el('jndSrc');if(!e)return;
-  e.textContent='الطريقة: الهيئة المصرية العامة للمساحة';
- }
- function paintCity(pl){var e=el('jndCity');if(e)e.textContent=pl.label;}
- function get(lat,lng,cb){
-  try{
-   var u='https://api.aladhan.com/v1/timings?latitude='+lat+'&longitude='+lng+'&method=5';
-   fetch(u,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-    if(j&&j.data&&j.data.timings)cb(j.data.timings);
-   })['catch'](function(){});
-  }catch(e){}
- }
- function go(pl){
-  paintCity(pl);paintSrc(pl);
-  get(pl.lat,pl.lng,function(t){try{paintRows(t);}catch(e){}});
- }
- var pl=saved();
- if(pl){go(pl);return;}
- if(!navigator.geolocation){pl=DESSOUQ;go(pl);return;}
- var done=false;
- try{
-  navigator.geolocation.getCurrentPosition(function(pos){
-   if(done)return;done=true;
-   var p={label:'موقعي',lat:pos.coords.latitude,lng:pos.coords.longitude,tz:'Africa/Cairo',method:5,src:'geo'};
-   save(p);go(p);
-  },function(){if(done)return;done=true;go(DESSOUQ);},{timeout:8000,maximumAge:600000});
- }catch(e){if(!done){done=true;go(DESSOUQ);}}
- setTimeout(function(){if(!done){done=true;go(DESSOUQ);}},9000);
-})();
-</script>
 
 <script src="/js/jn-fonts.js?v=20261229g" defer></script>
 <script id="jn-clock-live">
