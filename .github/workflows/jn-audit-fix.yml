@@ -55,6 +55,17 @@ jobs:
           git commit -q -m "ميتا: h1 لكل صفحة + وصف + og:title + عناوين مكررة (تفسير السعدي والأدعية)"
           for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break || sleep 15; done
 
+      - name: h1dup — h1 مكرر في ١٨ صفحة
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.phase == 'h1dup'
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/jn_audit_fix.py h1dup .
+          git config user.name "Instinct"; git config user.email "agent@instinct.local"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -q -m "SEO: h1 واحد في كل صفحة — تحويل h1 المكرر لـh2 بنفس الستايل المحسوب بالظبط"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break || sleep 15; done
+
       - name: csp — شيل unsafe-eval
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.phase == 'csp'
         run: |
