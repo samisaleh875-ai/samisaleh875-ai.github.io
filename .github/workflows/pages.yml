@@ -270,6 +270,11 @@ jobs:
                   sys.exit(0)
           PY
           python3 .github/scripts/relax_csp_for_local.py _site
+      # بلوك «الوقت الآن / الهجري / الميلادي / العدّاد» كان مكتوب بالإيد مرة واحدة وفضل ثابت،
+      # فأي قارئ من غير جافاسكريبت كان بيشوف ساعة متجمدة وتاريخ إمبارح. بيتخبز هنا كل بناء.
+      - name: تخبيز بلوك الساعة والتاريخ والعدّاد في الرئيسية
+        continue-on-error: true
+        run: python3 tools/bake_console.py _site
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -563,6 +568,11 @@ jobs:
                   print("::warning::التخبيز ما اشتغلش (%s) — الصفحة تفضل زي ما هي" % e)
                   sys.exit(0)
           PY
+      # بلوك «الوقت الآن / الهجري / الميلادي / العدّاد» كان مكتوب بالإيد مرة واحدة وفضل ثابت،
+      # فأي قارئ من غير جافاسكريبت كان بيشوف ساعة متجمدة وتاريخ إمبارح. بيتخبز هنا كل بناء.
+      - name: تخبيز بلوك الساعة والتاريخ والعدّاد في الرئيسية
+        continue-on-error: true
+        run: python3 tools/bake_console.py _site
       - uses: actions/configure-pages@v6
       - name: تنضيف سكربت تعطيل service worker القديم (بقى في fresh-check.js)
         id: swstub
