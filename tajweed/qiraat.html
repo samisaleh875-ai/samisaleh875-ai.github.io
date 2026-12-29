@@ -81,7 +81,7 @@ footer{text-align:center;font-size:16px;color:#5b7784;padding:18px 12px 26px}
 
 <h2>أمثلة من المصحف</h2>
 <div class="ex"><div class="r">ٱلفاتحة ١</div><div class="n">النص الذي تُقرأ به المصاحف اليوم برواية حفص عن عاصم</div><div class="t">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><a href="/quran/1#a1">الآية في المصحف</a> · <a href="/tafsir/1#a1">التفسير</a></div>
-<section class="qz" id="quiz"><h2>تمرين الباب</h2><p class="src">ثلاثة أسئلة، وتُحفظ نتيجتك على جهازك.</p><form id="qf"><div class="q"><p>١. راويا الإمام نافع:</p><label><input type="radio" name="q0" value="0"> قالون وورش</label><label><input type="radio" name="q0" value="1"> شعبة وحفص</label><label><input type="radio" name="q0" value="2"> الدوري والسوسي</label></div><div class="q"><p>٢. القراءة المشهورة في المصاحف المطبوعة اليوم:</p><label><input type="radio" name="q1" value="0"> حفص عن عاصم</label><label><input type="radio" name="q1" value="1"> ورش عن نافع</label><label><input type="radio" name="q1" value="2"> الدوري عن أبي عمرو</label></div><div class="q"><p>٣. عدد القراءات المتواترة المشهورة:</p><label><input type="radio" name="q2" value="0"> عشر</label><label><input type="radio" name="q2" value="1"> سبع</label><label><input type="radio" name="q2" value="2"> أربع عشرة</label></div><button type="submit">صحّح الإجابة</button><p class="res" id="res" aria-live="polite"></p></form></section><script>
+<section class="qz" id="quiz"><h2>تمرين الباب</h2><p class="src">ثلاثة أسئلة، وتُحفظ نتيجتك على جهازك. وبعد التسليم يظهر تحت كل سؤال جوابه الصح.</p><form id="qf"><div class="q"><p>١. راويا الإمام نافع:</p><label><input type="radio" name="q0" value="0"> قالون وورش</label><label><input type="radio" name="q0" value="1"> شعبة وحفص</label><label><input type="radio" name="q0" value="2"> الدوري والسوسي</label></div><div class="q"><p>٢. القراءة المشهورة في المصاحف المطبوعة اليوم:</p><label><input type="radio" name="q1" value="0"> حفص عن عاصم</label><label><input type="radio" name="q1" value="1"> ورش عن نافع</label><label><input type="radio" name="q1" value="2"> الدوري عن أبي عمرو</label></div><div class="q"><p>٣. عدد القراءات المتواترة المشهورة:</p><label><input type="radio" name="q2" value="0"> عشر</label><label><input type="radio" name="q2" value="1"> سبع</label><label><input type="radio" name="q2" value="2"> أربع عشرة</label></div><button type="submit">صحّح الإجابة</button><p class="res" id="res" aria-live="polite"></p></form></section><style id="qz-fb-css">.fbx{font-size:15px;color:#4a6570;margin:8px 0 0}.okx{color:#0a5b73}.badx{color:#8a4a4a;text-decoration:line-through}</style><script>
 (function(){
  var KEY='jnq_tajweed_v1',key='qiraat',ans=[0, 0, 0];
  var f=document.getElementById('qf'),res=document.getElementById('res');
@@ -99,6 +99,20 @@ footer{text-align:center;font-size:16px;color:#5b7784;padding:18px 12px 26px}
    if(done<ans.length){res.textContent='أجب عن الأسئلة الثلاثة كلها أولًا.';return}
    var o=load(); o[key]=ok; save(o);
    res.textContent='نتيجتك: '+ar(ok)+' من '+ar(ans.length)+' — حُفظت على جهازك.';
+   ans.forEach(function(a,i){
+     var q=f.querySelector('input[name="q'+i+'"]');
+     if(!q) return;
+     q=q.closest('.q'); if(!q) return;
+     var old=q.querySelector('.fbx'); if(old) old.remove();
+     q.querySelectorAll('label').forEach(function(l){l.classList.remove('okx','badx')});
+     var ch=f.querySelector('input[name="q'+i+'"]:checked');
+     var co=f.querySelector('input[name="q'+i+'"][value="'+a+'"]');
+     if(co) co.parentNode.classList.add('okx');
+     if(ch && +ch.value!==a) ch.parentNode.classList.add('badx');
+     var p=document.createElement('p'); p.className='fbx';
+     p.textContent='الصح: '+(co?co.parentNode.textContent.trim():'');
+     q.appendChild(p);
+   });
  });
 })();
 </script>
