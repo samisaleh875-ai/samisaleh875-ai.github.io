@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Cari dalam ensiklopedia…",
- "sys.stat.sections": "bahagian",
+ "sys.stat.sections": "bahagian utama",
  "sys.stat.surahs": "surah",
  "sys.stat.ayahs": "ayat",
  "sys.stat.langs": "bahasa",
@@ -276,5 +276,8 @@
  "sys.menu": "Menu",
  "sys.close": "Tutup",
  "sys.noresults": "Tiada bahagian dengan nama itu",
- "sys.rights": "© 2026 Sami Saleh — Hak cipta terpelihara"
+ "sys.rights": "© 2026 Sami Saleh — Hak cipta terpelihara",
+ "sys.fsplus": "Teks lebih besar",
+ "sys.fsminus": "Teks lebih kecil",
+ "sys.stat.materials": "bahan"
 }

@@ -19,6 +19,28 @@
     applyTheme(d.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
   });
 
+  /* ---------- حجم الخط ---------- */
+  var FS_MAX = 3;
+  function applyFs(n) {
+    n = Math.max(0, Math.min(FS_MAX, n | 0));
+    if (n) d.setAttribute('data-fs', String(n)); else d.removeAttribute('data-fs');
+    try { localStorage.setItem('jn.fs', String(n)); } catch (e) {}
+    return n;
+  }
+  var fs = 0;
+  try { fs = parseInt(localStorage.getItem('jn.fs') || '0', 10) || 0; } catch (e) {}
+  fs = applyFs(fs);
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute('data-fs-step')) {
+        fs = applyFs(fs + parseInt(t.getAttribute('data-fs-step'), 10));
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
   /* ---------- الهيدر عند التمرير ---------- */
   var hdr = $('#hdr'), tick = false;
   function onScroll() {

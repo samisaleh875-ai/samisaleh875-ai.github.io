@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "百科事典を検索…",
- "sys.stat.sections": "分野",
+ "sys.stat.sections": "主要分野",
  "sys.stat.surahs": "スーラ",
  "sys.stat.ayahs": "アーヤ",
  "sys.stat.langs": "言語",
@@ -276,5 +276,8 @@
  "sys.menu": "メニュー",
  "sys.close": "閉じる",
  "sys.noresults": "その名前の分野はありません",
- "sys.rights": "© 2026 Sami Saleh — 無断転載を禁じます"
+ "sys.rights": "© 2026 Sami Saleh — 無断転載を禁じます",
+ "sys.fsplus": "文字を大きく",
+ "sys.fsminus": "文字を小さく",
+ "sys.stat.materials": "項目"
 }

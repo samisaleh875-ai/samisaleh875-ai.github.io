@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Tafuta kwenye kamusi…",
- "sys.stat.sections": "milango",
+ "sys.stat.sections": "sehemu kuu",
  "sys.stat.surahs": "sura",
  "sys.stat.ayahs": "aya",
  "sys.stat.langs": "lugha",
@@ -276,5 +276,8 @@
  "sys.menu": "Menyu",
  "sys.close": "Funga",
  "sys.noresults": "Hakuna sehemu kwa jina hilo",
- "sys.rights": "© 2026 Sami Saleh — Haki zote zimehifadhiwa"
+ "sys.rights": "© 2026 Sami Saleh — Haki zote zimehifadhiwa",
+ "sys.fsplus": "Maandishi makubwa",
+ "sys.fsminus": "Maandishi madogo",
+ "sys.stat.materials": "vifungu"
 }

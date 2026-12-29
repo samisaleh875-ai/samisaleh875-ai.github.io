@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "বিশ্বকোষে খুঁজুন…",
- "sys.stat.sections": "বিভাগ",
+ "sys.stat.sections": "প্রধান বিভাগ",
  "sys.stat.surahs": "সূরা",
  "sys.stat.ayahs": "আয়াত",
  "sys.stat.langs": "ভাষা",
@@ -276,5 +276,8 @@
  "sys.menu": "মেনু",
  "sys.close": "বন্ধ করুন",
  "sys.noresults": "এই নামে কোনো বিভাগ নেই",
- "sys.rights": "© ২০২৬ Sami Saleh — সর্বস্বত্ব সংরক্ষিত"
+ "sys.rights": "© ২০২৬ Sami Saleh — সর্বস্বত্ব সংরক্ষিত",
+ "sys.fsplus": "বড় লেখা",
+ "sys.fsminus": "ছোট লেখা",
+ "sys.stat.materials": "উপকরণ"
 }

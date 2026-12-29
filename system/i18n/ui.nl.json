@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Zoek in de encyclopedie…",
- "sys.stat.sections": "onderdelen",
+ "sys.stat.sections": "hoofdonderdelen",
  "sys.stat.surahs": "soera's",
  "sys.stat.ayahs": "verzen",
  "sys.stat.langs": "talen",
@@ -276,5 +276,8 @@
  "sys.menu": "Menu",
  "sys.close": "Sluiten",
  "sys.noresults": "Geen onderdeel met die naam",
- "sys.rights": "© 2026 Sami Saleh — Alle rechten voorbehouden"
+ "sys.rights": "© 2026 Sami Saleh — Alle rechten voorbehouden",
+ "sys.fsplus": "Grotere tekst",
+ "sys.fsminus": "Kleinere tekst",
+ "sys.stat.materials": "items"
 }

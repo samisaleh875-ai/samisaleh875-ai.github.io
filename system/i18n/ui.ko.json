@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "백과사전 검색…",
- "sys.stat.sections": "개 분야",
+ "sys.stat.sections": "주요 분야",
  "sys.stat.surahs": "수라",
  "sys.stat.ayahs": "아야",
  "sys.stat.langs": "개 언어",
@@ -276,5 +276,8 @@
  "sys.menu": "메뉴",
  "sys.close": "닫기",
  "sys.noresults": "그 이름의 분야가 없습니다",
- "sys.rights": "© 2026 Sami Saleh — 모든 권리 보유"
+ "sys.rights": "© 2026 Sami Saleh — 모든 권리 보유",
+ "sys.fsplus": "글자 크게",
+ "sys.fsminus": "글자 작게",
+ "sys.stat.materials": "항목"
 }

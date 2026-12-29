@@ -405,7 +405,7 @@
  "action.tab_worship": "Worship and prayer times",
  "action.undo": "Undo",
  "action.use_my_location": "Use my location",
- "sys.stat.sections": "sections",
+ "sys.stat.sections": "main sections",
  "sys.stat.surahs": "surahs",
  "sys.stat.ayahs": "verses",
  "sys.stat.langs": "languages",
@@ -413,5 +413,8 @@
  "sys.menu": "Menu",
  "sys.close": "Close",
  "sys.noresults": "No section by that name",
- "sys.rights": "© 2026 Sami Saleh — All rights reserved"
+ "sys.rights": "© 2026 Sami Saleh — All rights reserved",
+ "sys.fsplus": "Larger text",
+ "sys.fsminus": "Smaller text",
+ "sys.stat.materials": "scientific entries"
 }

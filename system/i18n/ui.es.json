@@ -268,7 +268,7 @@
  "action.tab_worship": "Culto y horarios",
  "action.undo": "Deshacer",
  "action.use_my_location": "Usar mi ubicación",
- "sys.stat.sections": "secciones",
+ "sys.stat.sections": "secciones principales",
  "sys.stat.surahs": "suras",
  "sys.stat.ayahs": "versículos",
  "sys.stat.langs": "idiomas",
@@ -276,5 +276,8 @@
  "sys.menu": "Menú",
  "sys.close": "Cerrar",
  "sys.noresults": "Ninguna sección con ese nombre",
- "sys.rights": "© 2026 Sami Saleh — Todos los derechos reservados"
+ "sys.rights": "© 2026 Sami Saleh — Todos los derechos reservados",
+ "sys.fsplus": "Texto más grande",
+ "sys.fsminus": "Texto más pequeño",
+ "sys.stat.materials": "entradas"
 }

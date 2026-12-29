@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Поиск по энциклопедии…",
- "sys.stat.sections": "разделов",
+ "sys.stat.sections": "основных разделов",
  "sys.stat.surahs": "сур",
  "sys.stat.ayahs": "аятов",
  "sys.stat.langs": "языков",
@@ -276,5 +276,8 @@
  "sys.menu": "Меню",
  "sys.close": "Закрыть",
  "sys.noresults": "Раздела с таким названием нет",
- "sys.rights": "© 2026 Sami Saleh — Все права защищены"
+ "sys.rights": "© 2026 Sami Saleh — Все права защищены",
+ "sys.fsplus": "Крупнее шрифт",
+ "sys.fsminus": "Мельче шрифт",
+ "sys.stat.materials": "материалов"
 }

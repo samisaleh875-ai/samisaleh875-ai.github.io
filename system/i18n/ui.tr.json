@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Ansiklopedide ara…",
- "sys.stat.sections": "bölüm",
+ "sys.stat.sections": "ana bölüm",
  "sys.stat.surahs": "sure",
  "sys.stat.ayahs": "ayet",
  "sys.stat.langs": "dil",
@@ -276,5 +276,8 @@
  "sys.menu": "Menü",
  "sys.close": "Kapat",
  "sys.noresults": "Bu adda bölüm yok",
- "sys.rights": "© 2026 Sami Saleh — Tüm hakları saklıdır"
+ "sys.rights": "© 2026 Sami Saleh — Tüm hakları saklıdır",
+ "sys.fsplus": "Daha büyük yazı",
+ "sys.fsminus": "Daha küçük yazı",
+ "sys.stat.materials": "madde"
 }

@@ -404,7 +404,7 @@
  "full.197": "موسوعة الشطرنج",
  "full.199": "باقي على",
  "full.200": "ابحث في الموسوعة…",
- "sys.stat.sections": "قسمًا",
+ "sys.stat.sections": "قسمًا رئيسيًا",
  "sys.stat.surahs": "سورة",
  "sys.stat.ayahs": "آية",
  "sys.stat.langs": "لغة",
@@ -412,5 +412,8 @@
  "sys.menu": "القائمة",
  "sys.close": "إغلاق",
  "sys.noresults": "لا يوجد قسم بهذا الاسم",
- "sys.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة"
+ "sys.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
+ "sys.fsplus": "تكبير الخط",
+ "sys.fsminus": "تصغير الخط",
+ "sys.stat.materials": "مادة علمية"
 }

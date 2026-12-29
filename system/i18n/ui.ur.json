@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "انسائیکلوپیڈیا میں تلاش کریں…",
- "sys.stat.sections": "شعبے",
+ "sys.stat.sections": "بنیادی شعبے",
  "sys.stat.surahs": "سورتیں",
  "sys.stat.ayahs": "آیات",
  "sys.stat.langs": "زبانیں",
@@ -276,5 +276,8 @@
  "sys.menu": "فہرست",
  "sys.close": "بند کریں",
  "sys.noresults": "اس نام کا کوئی شعبہ نہیں",
- "sys.rights": "© 2026 سامي صالح — جملہ حقوق محفوظ ہیں"
+ "sys.rights": "© 2026 سامي صالح — جملہ حقوق محفوظ ہیں",
+ "sys.fsplus": "بڑا متن",
+ "sys.fsminus": "چھوٹا متن",
+ "sys.stat.materials": "علمی مواد"
 }

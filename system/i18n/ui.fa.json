@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "جست‌وجو در دانشنامه…",
- "sys.stat.sections": "بخش",
+ "sys.stat.sections": "بخش اصلی",
  "sys.stat.surahs": "سوره",
  "sys.stat.ayahs": "آیه",
  "sys.stat.langs": "زبان",
@@ -276,5 +276,8 @@
  "sys.menu": "منو",
  "sys.close": "بستن",
  "sys.noresults": "بخشی با این نام نیست",
- "sys.rights": "© ۲۰۲۶ سامی صالح — همه حقوق محفوظ است"
+ "sys.rights": "© ۲۰۲۶ سامی صالح — همه حقوق محفوظ است",
+ "sys.fsplus": "متن بزرگ‌تر",
+ "sys.fsminus": "متن کوچک‌تر",
+ "sys.stat.materials": "مطلب"
 }

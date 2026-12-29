@@ -268,7 +268,7 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "搜索百科全书…",
- "sys.stat.sections": "个栏目",
+ "sys.stat.sections": "个主栏目",
  "sys.stat.surahs": "章",
  "sys.stat.ayahs": "节经文",
  "sys.stat.langs": "种语言",
@@ -276,5 +276,8 @@
  "sys.menu": "菜单",
  "sys.close": "关闭",
  "sys.noresults": "没有这个名称的栏目",
- "sys.rights": "© 2026 Sami Saleh — 版权所有"
+ "sys.rights": "© 2026 Sami Saleh — 版权所有",
+ "sys.fsplus": "放大文字",
+ "sys.fsminus": "缩小文字",
+ "sys.stat.materials": "条目"
 }

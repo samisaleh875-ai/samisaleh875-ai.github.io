@@ -405,7 +405,7 @@
  "action.tab_worship": "Adoration et horaires",
  "action.undo": "Annuler",
  "action.use_my_location": "Utiliser ma position",
- "sys.stat.sections": "rubriques",
+ "sys.stat.sections": "rubriques principales",
  "sys.stat.surahs": "sourates",
  "sys.stat.ayahs": "versets",
  "sys.stat.langs": "langues",
@@ -413,5 +413,8 @@
  "sys.menu": "Menu",
  "sys.close": "Fermer",
  "sys.noresults": "Aucune rubrique de ce nom",
- "sys.rights": "© 2026 Sami Saleh — Tous droits réservés"
+ "sys.rights": "© 2026 Sami Saleh — Tous droits réservés",
+ "sys.fsplus": "Texte plus grand",
+ "sys.fsminus": "Texte plus petit",
+ "sys.stat.materials": "entrées scientifiques"
 }
