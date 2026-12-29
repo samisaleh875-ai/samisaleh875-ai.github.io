@@ -1,0 +1,36 @@
+name: i18n-boot
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: inject lang.js
+        run: |
+          python3 - <<'PY'
+          import os
+          TAG = '<script src="/i18n/lang.js?v=1" defer></script>'
+          files = ["index.html", "en/index.html"]
+          for p in files:
+              if not os.path.exists(p):
+                  print("MISSING", p); continue
+              h = open(p, encoding="utf-8").read()
+              if "/i18n/lang.js" in h:
+                  print("SKIP", p); continue
+              if "</head>" in h:
+                  h = h.replace("</head>", TAG + "</head>", 1)
+              else:
+                  h = h.replace("</body>", TAG + "</body>", 1)
+              open(p, "w", encoding="utf-8").write(h)
+              print("INJECTED", p)
+          PY
+      - name: commit
+        run: |
+          git config user.name "janna-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "i18n: language switch runtime (EN pack) on home pages" || echo "no changes"
+          git push
