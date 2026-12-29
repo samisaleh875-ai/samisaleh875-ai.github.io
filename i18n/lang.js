@@ -37,6 +37,7 @@
   var NUM_ONLY = /^[\u0660-\u0669\s:.,\u066B\u066C%+\-\u2013\u2014]*(\s*(AM|PM|am|pm|\u0635|\u0645))?$/;
   var REMAIN = /^[\u0600-\u06FF][\u0600-\u06FF\s]*[\u0660-\u0669]+$/;
   var COUNTDOWN = /^(\s*)\u0628\u0627\u0642\u064A \u0639\u0644\u0649\s+(.+?)\s+([\u0660-\u0669]{1,2}:[\u0660-\u0669]{2}(?::[\u0660-\u0669]{2})?)\s*$/;
+ var CLOCK = /^(\s*)([\u0660-\u06690-9]{1,2}:[\u0660-\u06690-9]{2}(?::[\u0660-\u06690-9]{2})?)\s*([\u0635\u0645])(\s*)$/;
   var map = {};
 
   function toLatin(s) {
@@ -61,7 +62,12 @@
           continue;
         }
         if (LATIN && REMAIN.test(t)) { n.nodeValue = toLatin(v); continue; }
-        if (LATIN && /[\u0660-\u0669]/.test(t)) {
+            var ck = CLOCK.exec(t);
+    if (ck && LATIN) {
+     n.nodeValue = ck[1] + toLatin(ck[2]) + ' ' + (ck[3] === '\u0635' ? 'AM' : 'PM') + ck[4];
+     continue;
+    }
+if (LATIN && /[\u0660-\u0669]/.test(t)) {
           if (NUM_ONLY.test(t) || !AR_LETTER.test(t)) n.nodeValue = toLatin(v);
         }
       }
