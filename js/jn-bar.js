@@ -660,7 +660,7 @@ var darkCss=''
   (function () {
     if (document.querySelector('script[data-jn-fonts-js]')) return;
     var s = document.createElement('script');
-    s.src = '/js/jn-fonts.js?v=20261229f';
+    s.src = '/js/jn-fonts.js?v=20261229g';
     s.defer = true;
     s.setAttribute('data-jn-fonts-js', '1');
     (document.head || document.documentElement).appendChild(s);
