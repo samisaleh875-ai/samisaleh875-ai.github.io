@@ -324,6 +324,62 @@ def phase_cleanup(rep):
     rep.append('اتشال %d ملف من %d' % (gone, len(paths)))
 
 
+# ---------------------------------------------------------------- h1 مكرر
+# ١٨ صفحة فيها h1 اتنين. نحوّل الزيادة h2 بكلاس بياخد نفس الستايل المحسوب بالظبط
+# (القيم مقاسة من الصفحة الحيّة بـ getComputedStyle قبل التعديل).
+H1DUP_RULES = {
+    'A': ('font-size:1.5em;font-weight:700;color:#0b2035;line-height:1.35;margin:.67em 0;padding:0;border:0', 'left'),
+    'B': ('font-size:1.5rem;font-weight:700;color:#17607e;line-height:1.35;margin:.67em 0;padding:0;border:0', 'left'),
+    'C': ('font-size:22px;font-weight:800;color:#0b2035;line-height:1.5;margin:0;padding:0;border:0;text-align:right', None),
+    'D': ('font-size:26px;font-weight:700;color:#0b2035;line-height:1.5;margin:6px 0 8px;padding:0;border:0;text-align:center', None),
+}
+H1DUP = {}
+for _p in ('contact.html', 'copyright.html', 'privacy.html', 'terms.html',
+           'cards/copyright.html', 'en/cards/copyright.html'):
+    H1DUP[_p] = ('second', 'A')
+for _p in ('app/contact.html', 'app/privacy.html'):
+    H1DUP[_p] = ('second', 'B')
+H1DUP['seera/timeline.html'] = ('second', 'D')
+for _p in ('ulum/index.html', 'ulum/naskh/index.html', 'ulum/asbab-nuzul/index.html',
+           'ulum/muhkam-mutashabih/index.html', 'ulum/gharib-quran/index.html',
+           'ulum/awwal-ma-nazal/index.html', 'ulum/jam3-quran/index.html',
+           'ulum/ijaz-bayani/index.html', 'ulum/makki-madani/index.html'):
+    H1DUP[_p] = ('first', 'C')
+
+
+def phase_h1dup(rep):
+    n = 0
+    for rel, (which, grp) in H1DUP.items():
+        p = os.path.join(ROOT, rel)
+        if not os.path.exists(p):
+            rep.append('مش موجود: %s' % rel)
+            continue
+        s = open(p, encoding='utf-8', errors='ignore').read()
+        if 'jn-h1dup' in s:
+            rep.append('اتعمل قبل كده: %s' % rel)
+            continue
+        ms = list(re.finditer(r'<h1(\s[^>]*)?>(.*?)</h1>', s, re.S | re.I))
+        if len(ms) < 2:
+            rep.append('مفيش h1 مكرر: %s' % rel)
+            continue
+        m = ms[0] if which == 'first' else ms[1]
+        attrs = (m.group(1) or '').strip()
+        inner = m.group(2)
+        decl, align = H1DUP_RULES[grp]
+        extra = ''
+        txt = re.sub(r'<[^>]+>', '', inner)
+        if align and re.search(r'[A-Za-z]', txt) and not re.search(r'[\u0600-\u06FF]', txt):
+            extra = 'text-align:%s;' % align
+        attrs = attrs.replace('class="', 'class="jn-h1dup ', 1) if 'class="' in attrs else (attrs + ' class="jn-h1dup"')
+        new = '<h2%s style="%s%s">%s</h2>' % (attrs, decl + ';', extra, inner)
+        s = s[:m.start()] + new + s[m.end():]
+        style = '<style id="jn-h1dup">h2.jn-h1dup{%s}</style>' % decl
+        s = s.replace('</head>', style + '\n</head>', 1)
+        open(p, 'w', encoding='utf-8').write(s)
+        n += 1
+    rep.append('صفحات اتعدلت: %d من %d' % (n, len(H1DUP)))
+
+
 def main():
     rep = []
     rep.append('# تقرير jn_audit_fix — المرحلة: %s' % PHASE)
@@ -333,6 +389,8 @@ def main():
         phase_meta(rep)
     elif PHASE == 'csp':
         phase_csp(rep)
+    elif PHASE == 'h1dup':
+        phase_h1dup(rep)
     elif PHASE == 'cleanup':
         phase_cleanup(rep)
     else:
