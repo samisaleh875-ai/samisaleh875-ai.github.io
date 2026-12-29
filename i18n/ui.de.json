@@ -8,7 +8,7 @@
  "full.008": "Zurücksetzen",
  "full.009": "Eine umfassende islamische Enzyklopädie",
  "full.010": "Alle Bereiche des islamischen Wissens auf einer einzigen Plattform",
- "full.011": "Der vollständige Koran, seine Auslegung, die Koranwissenschaften, Hadithe, die Prophetenbiografie, Bittgebete und Ruqya, die Bibliothek und Unterrichtseinheiten: 60 Bereiche an einem Ort, kostenlos und ohne Werbung.",
+ "full.011": "Der vollständige Koran, seine Auslegung, die Koranwissenschaften, Hadithe, die Prophetenbiografie, Bittgebete und Ruqya, die Bibliothek und Unterrichtseinheiten: 63 Bereiche an einem Ort, kostenlos und ohne Werbung.",
  "full.012": "Mit dem Koran beginnen",
  "full.013": "Bereiche durchsuchen",
  "full.014": "Koran",
@@ -36,7 +36,7 @@
  "full.036": "Stadt",
  "full.037": "Meinen Standort verwenden",
  "full.038": "Enzyklopädie",
- "full.039": "60 Bereiche der islamischen Wissenschaften, hier vollständig dargestellt und von einem Ort aus zugänglich.",
+ "full.039": "63 Bereiche der islamischen Wissenschaften, hier vollständig dargestellt und von einem Ort aus zugänglich.",
  "full.040": "Alle",
  "full.041": "Der Koran und seine Wissenschaften",
  "full.042": "Hadithe, Wissen und Geschichte",
@@ -268,5 +268,6 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Die Enzyklopädie durchsuchen…",
- "full.005": "Verbleibend"
+ "full.005": "Verbleibend",
+ "sections.favorites.desc": "Ihre Lieblingsbereiche in Jannat al-Quran werden auf Ihrem Gerät gespeichert."
 }

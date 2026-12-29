@@ -8,7 +8,7 @@
  "full.008": "Azzera",
  "full.009": "Un'enciclopedia islamica completa",
  "full.010": "Tutti i rami del sapere religioso islamico in un unico sistema",
- "full.011": "Il Corano completo, il suo tafsir, le scienze coraniche, gli hadith, la biografia del Profeta, le invocazioni e la ruqya islamica, la biblioteca e le lezioni: 60 sezioni accessibili da un unico luogo, gratuitamente e senza pubblicità.",
+ "full.011": "Il Corano completo, il suo tafsir, le scienze coraniche, gli hadith, la biografia del Profeta, le invocazioni e la ruqya islamica, la biblioteca e le lezioni: 63 sezioni accessibili da un unico luogo, gratuitamente e senza pubblicità.",
  "full.012": "Inizia dal Corano",
  "full.013": "Esplora le sezioni",
  "full.014": "Mushaf",
@@ -36,7 +36,7 @@
  "full.036": "Città",
  "full.037": "Usa la mia posizione",
  "full.038": "Enciclopedia",
- "full.039": "60 sezioni dedicate alle scienze islamiche, tutte visibili qui e accessibili da un unico luogo.",
+ "full.039": "63 sezioni dedicate alle scienze islamiche, tutte visibili qui e accessibili da un unico luogo.",
  "full.040": "Tutto",
  "full.041": "Corano e scienze coraniche",
  "full.042": "Hadith, conoscenza e storia",
@@ -268,5 +268,6 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Cerca nell'enciclopedia…",
- "full.005": "Rimanente"
+ "full.005": "Rimanente",
+ "sections.favorites.desc": "Le tue sezioni preferite in Jannat al-Quran vengono salvate sul tuo dispositivo."
 }

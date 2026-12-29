@@ -8,7 +8,7 @@
  "full.008": "Sıfırla",
  "full.009": "Kapsamlı bir İslam ansiklopedisi",
  "full.010": "İslami ilimlerin tüm alanları tek bir platformda",
- "full.011": "Kur'an-ı Kerim'in tamamı, tefsiri, Kur'an ilimleri, hadisler, Siyer, zikirler ve rukye, kütüphane ve dersler: 60 bölüm tek bir yerden, ücretsiz ve reklamsız olarak erişilebilir.",
+ "full.011": "Kur'an-ı Kerim'in tamamı, tefsiri, Kur'an ilimleri, hadisler, Siyer, zikirler ve rukye, kütüphane ve dersler: 63 bölüm tek bir yerden, ücretsiz ve reklamsız olarak erişilebilir.",
  "full.012": "Kur'an-ı Kerim ile başlayın",
  "full.013": "Bölümlere göz atın",
  "full.014": "Kur'an-ı Kerim",
@@ -36,7 +36,7 @@
  "full.036": "Şehir",
  "full.037": "Konumumu kullan",
  "full.038": "Ansiklopedi",
- "full.039": "İslami ilimlere ayrılmış 60 bölüm; hepsi burada görüntülenir ve tek bir yerden erişilebilir.",
+ "full.039": "İslami ilimlere ayrılmış 63 bölüm; hepsi burada görüntülenir ve tek bir yerden erişilebilir.",
  "full.040": "Tümü",
  "full.041": "Kur'an ve Kur'an ilimleri",
  "full.042": "Hadis, ilim ve tarih",
@@ -268,5 +268,6 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Ansiklopedide ara…",
- "full.005": "Kalan"
+ "full.005": "Kalan",
+ "sections.favorites.desc": "Jannat al-Quran'daki favori bölümleriniz cihazınızda saklanır."
 }

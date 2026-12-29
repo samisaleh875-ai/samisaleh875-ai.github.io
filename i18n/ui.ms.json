@@ -8,7 +8,7 @@
  "full.008": "Tetapkan semula",
  "full.009": "Sebuah ensiklopedia Islam yang menyeluruh",
  "full.010": "Semua cabang ilmu syariah dalam satu sistem bersepadu",
- "full.011": "Al-Quran lengkap, tafsirnya, ilmu-ilmu al-Quran, hadis, sirah, zikir dan ruqyah syariah, perpustakaan serta kuliah: 60 bahagian yang boleh diakses dari satu tempat, secara percuma dan tanpa iklan.",
+ "full.011": "Al-Quran lengkap, tafsirnya, ilmu-ilmu al-Quran, hadis, sirah, zikir dan ruqyah syariah, perpustakaan serta kuliah: 63 bahagian yang boleh diakses dari satu tempat, secara percuma dan tanpa iklan.",
  "full.012": "Mulakan dengan mushaf",
  "full.013": "Terokai bahagian",
  "full.014": "Mushaf",
@@ -36,7 +36,7 @@
  "full.036": "Bandar",
  "full.037": "Gunakan lokasi saya",
  "full.038": "Ensiklopedia",
- "full.039": "60 bahagian ilmu syariah, semuanya dipaparkan di sini dan boleh diakses dari satu tempat.",
+ "full.039": "63 bahagian ilmu syariah, semuanya dipaparkan di sini dan boleh diakses dari satu tempat.",
  "full.040": "Semua",
  "full.041": "Al-Quran dan ilmunya",
  "full.042": "Hadis, ilmu pengetahuan dan sejarah",
@@ -268,5 +268,6 @@
  "text.rights": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
  "text.sadaqa": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
  "search.placeholder": "Cari dalam ensiklopedia…",
- "full.005": "Baki"
+ "full.005": "Baki",
+ "sections.favorites.desc": "Bahagian kegemaran anda dalam Jannat al-Quran disimpan pada peranti anda."
 }
