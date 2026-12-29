@@ -1057,12 +1057,12 @@ var CITIES = [
   return fetch(SVC+"/?site="+SITE+"&t="+Date.now(),{cache:"no-store",mode:"cors"})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(o){
-    if(!o||typeof o.views!=="number")return;
+    if(!o||typeof o.views!=="number")return;window.__jnLive=1;
     paint(o.views,o.today,typeof o.downloads==="number"?o.downloads:o.dlTotal);
    }).catch(function(){});
  }
  fetch("https://samisaleh875-ai.github.io/counters.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(o){
-  if(o&&typeof o.total==="number")paint(o.total,o.today,o.dl);
+  if(o&&typeof o.total==="number"&&!window.__jnLive)paint(o.total,o.today,o.dl);
  }).catch(function(){});
  var seen=false;
  try{seen=!!sessionStorage.getItem("jn_seen");}catch(e){}

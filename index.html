@@ -1433,11 +1433,11 @@ var CITIES = [
    .then(function(r){return r.ok?r.json():null;})
    .then(function(o){
     if(!o||o.error||typeof o.views!=="number")return;
-    bump("v",o.views);bump("t",o.today);bump("d",typeof o.downloads==="number"?o.downloads:o.dlTotal);paint();
+    window.__jnLive=1;bump("v",o.views);bump("t",o.today);bump("d",typeof o.downloads==="number"?o.downloads:o.dlTotal);paint();
    }).catch(function(){});
  }
  fetch("https://samisaleh875-ai.github.io/counters.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(o){
-  if(!o)return;bump("v",o.total);bump("t",o.today);bump("d",o.dl);paint();
+  if(!o||window.__jnLive)return;bump("v",o.total);bump("t",o.today);bump("d",o.dl);paint();
  }).catch(function(){});
  var seen=false;
  try{seen=!!sessionStorage.getItem("jn_seen");}catch(e){}
