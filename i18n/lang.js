@@ -103,9 +103,12 @@
   }
 
   function apply(text) {
-    var i, p, out = text, left = text;
+    var i, p, out = text, left = text, whole = text.replace(/^\s+|\s+$/g, '');
     for (i = 0; i < pairs.length; i++) {
       p = pairs[i];
+      /* مفتاح قصير جدًا (حرف أو حرفين زي «م» و«ص») يتطابق على العقدة كلها بس،
+         عشان ما يلخبطش حروف جوه كلمات عربية تانية (اسم، ذكر، آية) */
+      if (p[0].length < 3 && whole !== p[0]) continue;
       if (out.indexOf(p[0]) > -1) {
         out = out.split(p[0]).join(p[1]);
         left = left.split(p[0]).join(' ');
