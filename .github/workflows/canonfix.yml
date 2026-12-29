@@ -15,65 +15,66 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import io, os, re, sys, collections, urllib.request, urllib.error
-          from concurrent.futures import ThreadPoolExecutor
+          import io, os, re, sys, collections
+          from urllib.parse import unquote
           BASE = 'https://samisaleh875-ai.github.io'
-          html = []
+          files = []
           for dp, dn, fn in os.walk('.'):
               dn[:] = [d for d in dn if d != '.git']
               for f in fn:
-                  if f.endswith('.html'):
-                      html.append(os.path.relpath(os.path.join(dp, f), '.').replace(chr(92), '/'))
-          pat = re.compile(r'<link[^>]*rel=["' + chr(39) + r']canonical["' + chr(39) + r'][^>]*>', re.I)
-          href = re.compile(r'href=["' + chr(39) + r']([^"' + chr(39) + r']+)["' + chr(39) + r']', re.I)
-          found = []
-          for f in html:
-              t = io.open(f, encoding='utf-8', errors='replace').read()
-              for m in pat.finditer(t):
-                  hm = href.search(m.group(0))
-                  if hm:
-                      found.append((f, m.group(0), hm.group(1)))
-          urls = sorted({u for _, _, u in found if u.startswith(BASE)})
-          def check(u):
-              try:
-                  r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'cc'}), timeout=25)
-                  return u, r.status
-              except urllib.error.HTTPError as e:
-                  return u, e.code
-              except Exception:
-                  return u, 0
-          status = {}
-          with ThreadPoolExecutor(max_workers=16) as ex:
-              for u, s in ex.map(check, urls):
-                  status[u] = s
+                  files.append(os.path.relpath(os.path.join(dp, f), '.').replace(chr(92), '/'))
+          existing = set(files)
+          html = [f for f in files if f.endswith('.html')]
+          def ok(url):
+              if not url.startswith(BASE):
+                  return True
+              p = unquote(url[len(BASE):].split('#')[0].split('?')[0]).lstrip('/')
+              if p == '':
+                  return True
+              if p in existing or p.rstrip('/') in existing:
+                  return True
+              if p.rstrip('/') + '/index.html' in existing:
+                  return True
+              if p.rstrip('/') + '.html' in existing:
+                  return True
+              return False
           def self_url(p):
               if p == 'index.html':
                   return BASE + '/'
               if p.endswith('/index.html'):
                   return BASE + '/' + p[:-10]
               return BASE + '/' + p
-          per_dir = collections.Counter()
+          pat = re.compile(r'<link[^>]*rel=["' + chr(39) + r']canonical["' + chr(39) + r'][^>]*>', re.I)
+          href = re.compile(r'href=["' + chr(39) + r']([^"' + chr(39) + r']+)["' + chr(39) + r']', re.I)
+          per = collections.Counter()
           total = 0
-          for f, tag, url in found:
-              if not url.startswith(BASE) or status.get(url) != 404:
-                  continue
-              t = io.open(f, encoding='utf-8').read()
-              if tag in t:
-                  io.open(f, 'w', encoding='utf-8').write(t.replace(tag, tag.replace(url, self_url(f), 1), 1))
+          for f in html:
+              t = io.open(f, encoding='utf-8', errors='replace').read()
+              out = t
+              for m in pat.finditer(t):
+                  hm = href.search(m.group(0))
+                  if not hm:
+                      continue
+                  u = hm.group(1)
+                  if ok(u):
+                      continue
+                  out = out.replace(m.group(0), m.group(0).replace(u, self_url(f), 1), 1)
                   total += 1
-                  per_dir[f.split('/')[0]] += 1
+                  per[f.split('/')[0] if '/' in f else '(root)'] += 1
+              if out != t:
+                  io.open(f, 'w', encoding='utf-8').write(out)
           print('lines:', total)
-          for k, v in per_dir.most_common():
+          for k, v in per.most_common():
               print('  ', k, v)
-          if total != 56:
-              print('::error::MISMATCH expected 56 got %d' % total)
+          if total != 58:
+              print('::error::MISMATCH expected 58 got %d' % total)
               sys.exit(1)
-          print('MATCH 56')
+          print('MATCH 58')
           PY
           git config user.name 'site-bot'
           git config user.email 'bot@users.noreply.github.com'
           git add -A
-          git commit -m 'SEO: canonical self بدل مسار ٤٠٤ — ٥٠ كتب + ٦ مسار الأسرة' || echo 'no change'
+          git commit -m 'SEO: canonical self بدل مسار ٤٠٤ (٥٠ كتب + ٦ مسار الأسرة + ٢)' || echo 'no change'
           git push
       - name: dispatch pages
         env:
