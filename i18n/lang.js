@@ -35,6 +35,7 @@
   /* لغة لاتينية: الأرقام تتحول لاتيني. العربي والأردية والفارسية تفضل عربي-هندي. */
   var LATIN = !(lang === 'ar' || lang === 'ur' || lang === 'fa');
   var NUM_ONLY = /^[\u0660-\u0669\s:.,\u066B\u066C%+\-\u2013\u2014]*(\s*(AM|PM|am|pm|\u0635|\u0645))?$/;
+  var REMAIN = /^[\u0600-\u06FF][\u0600-\u06FF\s]*[\u0660-\u0669]+$/;
   var COUNTDOWN = /^(\s*)\u0628\u0627\u0642\u064A \u0639\u0644\u0649\s+(.+?)\s+([\u0660-\u0669]{1,2}:[\u0660-\u0669]{2}(?::[\u0660-\u0669]{2})?)\s*$/;
   var map = {};
 
@@ -59,6 +60,7 @@
           n.nodeValue = m[1] + map['\u0628\u0627\u0642\u064A \u0639\u0644\u0649'] + ' ' + nm + ' ' + toLatin(m[3]);
           continue;
         }
+        if (LATIN && REMAIN.test(t)) { n.nodeValue = toLatin(v); continue; }
         if (LATIN && /[\u0660-\u0669]/.test(t)) {
           if (NUM_ONLY.test(t) || !AR_LETTER.test(t)) n.nodeValue = toLatin(v);
         }
@@ -67,9 +69,11 @@
   }
 
   var pairs = null;
+  var shortMap = {};   /* مفاتيح ١-٢ حرف: تتطبق بس لو العقدة كلها هي المفتاح */
 
   function buildPairs(ar, tgt) {
     var out = [], k, a, t;
+    shortMap = {};
     if (!ar || !tgt) return out;
     for (k in ar) {
       if (!Object.prototype.hasOwnProperty.call(ar, k)) continue;
@@ -80,6 +84,7 @@
       t = t.replace(/^\s+|\s+$/g, '');
       if (!a || !t || a === t) continue;
       if (!AR_LETTER.test(a)) continue;
+      if (a.length < 3) { shortMap[a] = t; continue; }
       out.push([a, t]);
     }
     /* حقوق النشر: نستخدم ترجمة full.194 (الاسم عربي جوه الترجمة) بدل المفتاح القديم */
@@ -103,12 +108,10 @@
   }
 
   function apply(text) {
-    var i, p, out = text, left = text, whole = text.replace(/^\s+|\s+$/g, '');
+    var i, p, out = text, left = text;
+    if (shortMap[text]) return shortMap[text];
     for (i = 0; i < pairs.length; i++) {
       p = pairs[i];
-      /* مفتاح قصير جدًا (حرف أو حرفين زي «م» و«ص») يتطابق على العقدة كلها بس،
-         عشان ما يلخبطش حروف جوه كلمات عربية تانية (اسم، ذكر، آية) */
-      if (p[0].length < 3 && whole !== p[0]) continue;
       if (out.indexOf(p[0]) > -1) {
         out = out.split(p[0]).join(p[1]);
         left = left.split(p[0]).join(' ');
