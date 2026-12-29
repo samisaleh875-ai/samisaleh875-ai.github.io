@@ -1,0 +1,28 @@
+name: fontsfix
+
+# ياخد js/jn-bar.js من فرع الخطوط (اللي فيه تحميل jn-fonts.js) ويحطه على main،
+# ويشيل نسخ الملفات المكررة اللي واجهة الرفع عملتها (jn-bar (1).js …).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: جلب jn-bar.js من الفرع وتنضيف المكرر
+        run: |
+          set -euo pipefail
+          git fetch origin fonts-picker-20261229
+          git checkout origin/fonts-picker-20261229 -- js/jn-bar.js
+          git rm -f js/*\(*\).js 2>/dev/null || true
+          echo "بعد التنضيف:"; ls js | grep -i 'jn-' | head
+          git config user.name "sami-bot"
+          git config user.email "sami-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغيير"; else git commit -m "خطوط: jn-bar.js يحمّل jn-fonts.js على الصفحات الداخلية + شيل الملفات المكررة"; git push; fi
