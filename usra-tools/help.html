@@ -151,12 +151,13 @@ function ar(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤�
 function rows(){try{return JSON.parse(localStorage.getItem(K)||'[]')||[];}catch(e){return [];}}
 function save(r){try{localStorage.setItem(K,JSON.stringify(r));}catch(e){}}
 function paint(){
- var tb=document.getElementById('tbody');if(!tb)return;var r=rows();tb.innerHTML='';
+ var box=document.getElementById('rows');if(!box)return;var r=rows();box.innerHTML='';
  var emp=document.getElementById('empty');if(emp)emp.style.display=r.length?'none':'block';
- r.forEach(function(x,i){var tr=document.createElement('tr');
-  (window.COLS||[]).forEach(function(c){var td=document.createElement('td');td.textContent=x[c.k]||'';tr.appendChild(td);});
-  var td=document.createElement('td');var b=document.createElement('button');b.type='button';b.className='tbtn danger';b.textContent='حذف';
-  b.onclick=function(){var rr=rows();rr.splice(i,1);save(rr);paint();};td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);});
+ r.forEach(function(x,i){var d=document.createElement('div');d.className='tcard';
+  (window.FIELDS||[]).forEach(function(f){var p=document.createElement('div');p.style.fontSize='15px';p.style.lineHeight='1.9';
+   p.textContent=(window.LABELS&&window.LABELS[f.k]?window.LABELS[f.k]:f.k)+': '+(x[f.k]||'—');d.appendChild(p);});
+  var b=document.createElement('button');b.type='button';b.className='tbtn danger';b.textContent='حذف';
+  b.onclick=function(){var rr=rows();rr.splice(i,1);save(rr);paint();};d.appendChild(b);box.appendChild(d);});
  var cnt=document.getElementById('cnt');if(cnt)cnt.textContent=r.length?(ar(r.length)+' صفًا'):'';
 }
 document.addEventListener('DOMContentLoaded',function(){
