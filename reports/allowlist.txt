@@ -502,3 +502,4 @@ radio/
 .github/workflows/seo-meta.yml
 maqalat/
 sections/index.html
+en/maqalat/
