@@ -1,0 +1,23 @@
+name: restore-home
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: restore index.html from 28 Dec
+        run: git checkout 2294dcc316d54a34ed6e07537855de428989254d -- index.html
+      - name: footer fixes on 7 pages
+        run: python3 tools/footer_fix2.py
+      - name: commit
+        run: |
+          git config user.name "janna-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "الرئيسية: رجوع لترتيب ٢٨ ديسمبر (٨٣ كارت) + فوتر بعرض الصفحة وتباين صح على ٧ صفحات" || echo "no changes"
+          git push
