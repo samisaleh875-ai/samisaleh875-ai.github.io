@@ -585,7 +585,7 @@ var darkCss=''
     '/privacy/': '/en/privacy/', '/terms/': '/en/terms/', '/copyright/': '/en/copyright/',
     '/apps/': '/en/apps/', '/charity/': '/en/charity/', '/heritage/': '/en/heritage/',
     '/kids/': '/en/kids/', '/prayer-times/': '/en/prayer-times/', '/quran/': '/en/quran/',
-    '/tools/': '/en/tools/'
+    '/tools/': '/en/tools/', '/maqalat/': '/en/maqalat/'
   };
   var EN2AR = {};
   for (var k in AR2EN) { if (AR2EN.hasOwnProperty(k)) { EN2AR[AR2EN[k]] = k; } }
