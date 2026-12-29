@@ -8,12 +8,15 @@
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  /* لغة الصفحة: العربي زي ما هو بالظبط، وأي لغة تانية تاخد الاسم الإنجليزي (٢٩ ديسمبر ٢٠٢٦) */
+  function isArPage() { try { return /^ar/i.test(document.documentElement.getAttribute('lang') || 'ar'); } catch (e) { return true; } }
+  var DEF_LABEL = isArPage() ? 'مكانك' : 'Your location';
   var H = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
   var G = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var NM = { Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
   var ORD = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-  var DEFAULT = { label: 'مكانك', lat: 31.13259, lng: 30.64784, tz: 'Africa/Cairo', method: 5, fajr: 19.5, isha: 17.5 };
+  var DEFAULT = { label: DEF_LABEL, lat: 31.13259, lng: 30.64784, tz: 'Africa/Cairo', method: 5, fajr: 19.5, isha: 17.5 };
   var place = { label: DEFAULT.label, lat: DEFAULT.lat, lng: DEFAULT.lng, tz: DEFAULT.tz, method: 5, src: 'default' };
   var PLACE_KEY = 'jn_place_v1';
   var CACHE = 'jn_prayer_cache_v1';
@@ -275,7 +278,7 @@
       for (i = 0; i < L.length; i++) {
         if (!isFinite(+L[i][2]) || !isFinite(+L[i][3])) continue;
         d = Math.abs(+L[i][2] - lat) + Math.abs(+L[i][3] - lng);
-        if (d < bd) { bd = d; best = L[i][0]; cc = L[i][5] || ''; }
+        if (d < bd) { bd = d; best = isArPage() ? L[i][0] : (L[i][1] || L[i][0]); cc = L[i][5] || ''; }
       }
       if (best && bd < 1.2) return { n: best, cc: cc };
     } catch (e) { }
@@ -292,7 +295,7 @@
   function setPlace(o, why) {
     if (!o || !isFinite(o.lat) || !isFinite(o.lng)) return;
     var near = nearestCity(o.lat, o.lng);
-    var nm = (why !== 'pick' && near && near.n) ? near.n : (o.label || (near && near.n) || (why === 'default' ? 'مكانك' : 'مكانك'));
+    var nm = (why !== 'pick' && near && near.n) ? near.n : (o.label || (near && near.n) || DEF_LABEL);
     var tz = o.tz || '';
     if (!tz && near && near.cc === 'EG') tz = 'Africa/Cairo';
     place = { label: nm, lat: +o.lat, lng: +o.lng, tz: tz, method: 5, fajr: 19.5, isha: 17.5, src: why };
@@ -345,6 +348,7 @@
     } catch (e) { cb(name); }
   }
   function arabicize() {
+    if (!isArPage()) return;
     if (!place.label || AR_RE.test(place.label)) return;
     var was = place.label;
     arabicName(place.label, place.lat, place.lng, function (nm) {
