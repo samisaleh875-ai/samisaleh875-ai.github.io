@@ -274,13 +274,13 @@
   function nearestCityName(lat, lng) { var r = nearestCity(lat, lng); return r ? r.n : ''; }
   function nearestCity(lat, lng) {
     try {
-      var L = window.CITIES || [], best = '', cc = '', bd = 1e9, i, d;
+      var L = window.CITIES || [], best = '', bestAr = '', cc = '', bd = 1e9, i, d;
       for (i = 0; i < L.length; i++) {
         if (!isFinite(+L[i][2]) || !isFinite(+L[i][3])) continue;
         d = Math.abs(+L[i][2] - lat) + Math.abs(+L[i][3] - lng);
-        if (d < bd) { bd = d; best = isArPage() ? L[i][0] : (L[i][1] || L[i][0]); cc = L[i][5] || ''; }
+        if (d < bd) { bd = d; bestAr = L[i][0]; best = isArPage() ? L[i][0] : (L[i][1] || L[i][0]); cc = L[i][5] || ''; }
       }
-      if (best && bd < 1.2) return { n: best, cc: cc };
+      if (best && bd < 1.2) return { n: best, ar: bestAr, cc: cc };
     } catch (e) { }
     return '';
   }
@@ -298,13 +298,15 @@
     var nm = (why !== 'pick' && near && near.n) ? near.n : (o.label || (near && near.n) || DEF_LABEL);
     /* على غير العربي: اسم مخزَّن بالعربي من زيارة قديمة ميتعرضش — بنستبدله بالإنجليزي (٢٩ ديسمبر ٢٠٢٦) */
     if (!isArPage() && nm && AR_RE.test(nm)) nm = (near && near.n) || DEF_LABEL;
+    /* اللي بيتخزَّن للصفحات التانية يفضل بالعربي لو عارفينه، عشان الموقع العربي ميتلوّنش بالإنجليزي (٢٩ ديسمبر ٢٠٢٦) */
+    var storeLabel = (!isArPage() && near && near.ar) ? near.ar : nm;
     var tz = o.tz || '';
     if (!tz && near && near.cc === 'EG') tz = 'Africa/Cairo';
     place = { label: nm, lat: +o.lat, lng: +o.lng, tz: tz, method: 5, fajr: 19.5, isha: 17.5, src: why };
-    if (why !== 'pick') { try { localStorage.setItem(PLACE_KEY, JSON.stringify({ label: nm, lat: place.lat, lng: place.lng, tz: place.tz, t: Date.now() })); } catch (e) { } }
-    try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: place.label, lat: place.lat, lng: place.lng, method: 5, gps: why === 'geo', src: why })); } catch (e) { }
+    if (why !== 'pick') { try { localStorage.setItem(PLACE_KEY, JSON.stringify({ label: storeLabel, lat: place.lat, lng: place.lng, tz: place.tz, t: Date.now() })); } catch (e) { } }
+    try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: storeLabel, lat: place.lat, lng: place.lng, method: 5, gps: why === 'geo', src: why })); } catch (e) { }
     try { if (window.__jnSetLoc) window.__jnSetLoc({ label: place.label, lat: place.lat, lng: place.lng }); } catch (e) { }
-    try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: place.label, lat: place.lat, lng: place.lng, method: 5, gps: why === 'geo', src: why })); } catch (e) { }
+    try { localStorage.setItem('jq_prayer_loc', JSON.stringify({ label: storeLabel, lat: place.lat, lng: place.lng, method: 5, gps: why === 'geo', src: why })); } catch (e) { }
     resetTimes();
     txt('pCityLbl', place.label);
     txt('jndCity', place.label);
