@@ -1,0 +1,45 @@
+name: csstext
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: fix
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, sys
+          css = 'assets/css/fonts.css'
+          t = io.open(css, encoding='utf-8').read()
+          extra = 'html body .jn-fontsheet p.jn-fhint{margin:10px 2px 14px;font-size:14.5px;line-height:1.85;color:#d6e4f5!important}\n'
+          if 'html body .jn-fontsheet p.jn-fhint' not in t:
+              t = t + '\n' + extra
+              io.open(css, 'w', encoding='utf-8').write(t)
+              print('css rule added')
+          def edit(path, old, new):
+              s = io.open(path, encoding='utf-8').read()
+              n = s.count(old)
+              if n < 1:
+                  print('MISSING in', path); sys.exit(1)
+              io.open(path, 'w', encoding='utf-8').write(s.replace(old, new))
+              print(path, n, 'x')
+          edit('js/jn-fonts.js', 'fonts.css?v=20261229d', 'fonts.css?v=20261229e')
+          edit('js/jn-bar.js', 'jn-fonts.js?v=20261229d', 'jn-fonts.js?v=20261229e')
+          PY
+          grep -rlE 'js/jn-bar\.js\?v=' --include='*.html' . | xargs -r sed -i -E "s#js/jn-bar\.js\?v=[0-9A-Za-z._-]+#js/jn-bar.js?v=20261229e#g" || true
+          git config user.name "site-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "بانل الخطوط: سطر الشرح يبان فوق الكحلي + كاش 20261229e" || echo "no change"
+          git push
+      - name: dispatch pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY"
