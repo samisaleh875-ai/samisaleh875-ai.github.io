@@ -1,0 +1,127 @@
+name: cleanup-jannat-stubs
+# One-shot: delete the 303 redirect pages listed in patches/jannat-delete-list.json, delete the
+# extra retired paths, drop noindex on the three real pages, and repoint internal links.
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-jannat-stubs.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: run
+        run: |
+          set -eu
+          python3 - <<'PYEOF'
+          import json, pathlib, re, posixpath, shutil
+          from urllib.parse import urljoin, urlsplit
+
+          HOST = 'https://samisaleh875-ai.github.io'
+          data = json.load(open('patches/jannat-delete-list.json', encoding='utf-8'))
+          stubs = data['stubs']
+          never = set(data.get('never_touch') or [])
+
+          def to_path(dest):
+              p = urlsplit(dest)
+              if p.netloc == 'samisaleh875-ai.github.io':
+                  return p.path + (('#' + p.fragment) if p.fragment else '')
+              if not p.scheme:
+                  return dest
+              return dest
+
+          mapping = {}
+          removed = 0
+          for rel, dest in stubs.items():
+              if rel in never:
+                  continue
+              f = pathlib.Path(rel)
+              if f.exists():
+                  f.unlink(); removed += 1
+              url = '/' + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+              mapping[url] = to_path(dest)
+              mapping['/' + rel] = to_path(dest)
+          print('stub files removed:', removed)
+
+          extra_removed = 0
+          for rel in data['delete_extra']:
+              p = pathlib.Path(rel.rstrip('/'))
+              if p.is_dir():
+                  shutil.rmtree(p); extra_removed += 1
+              elif p.exists():
+                  p.unlink(); extra_removed += 1
+          print('extra paths removed:', extra_removed)
+
+          un = 0
+          for rel in data['unindex']:
+              p = pathlib.Path(rel)
+              if not p.exists():
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              t = re.sub(r'\s*<meta[^>]+name=["\']robots["\'][^>]*>', '', s, flags=re.I)
+              if t != s:
+                  p.write_text(t, encoding='utf-8', errors='surrogateescape'); un += 1
+          print('noindex removed:', un)
+
+          ATTR = re.compile(r'(\b(?:href|src|action)\s*=\s*["\'])([^"\']+)(["\'])', re.I)
+          changed = 0
+          files = 0
+          for p in list(pathlib.Path('.').rglob('*')):
+              if not p.is_file() or '.git' in p.parts:
+                  continue
+              if p.suffix.lower() not in ('.html', '.htm', '.js', '.json', '.xml', '.css', '.txt'):
+                  continue
+              if str(p).startswith('patches/'):
+                  continue
+              try:
+                  s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              except Exception:
+                  continue
+              rel = p.as_posix()
+              base = HOST + '/' + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+              o = s
+              def repl(m):
+                  global changed
+                  raw = m.group(2)
+                  if raw.startswith(('#', 'mailto:', 'tel:', 'javascript:', 'data:')):
+                      return m.group(0)
+                  parts = urlsplit(raw)
+                  if parts.scheme and parts.netloc != 'samisaleh875-ai.github.io':
+                      return m.group(0)
+                  frag = ('#' + parts.fragment) if parts.fragment else ''
+                  jp = urlsplit(urljoin(base, raw))
+                  if jp.path not in mapping:
+                      return m.group(0)
+                  tgt = mapping[jp.path]
+                  changed += 1
+                  if tgt.startswith('http'):
+                      return m.group(1) + tgt + m.group(3)
+                  tp = urlsplit(tgt)
+                  new = tp.path
+                  if raw.startswith('/'):
+                      out = new
+                  else:
+                      bd = posixpath.dirname(urlsplit(base).path) or '/'
+                      out = posixpath.relpath(new, bd)
+                      if new.endswith('/') and not out.endswith('/'):
+                          out += '/'
+                  if tp.fragment:
+                      out += '#' + tp.fragment
+                  if frag:
+                      out += frag
+                  return m.group(1) + out + m.group(3)
+              s = ATTR.sub(repl, s)
+              if s != o:
+                  p.write_text(s, encoding='utf-8', errors='surrogateescape'); files += 1
+          print('internal links repointed:', changed, 'in', files, 'files')
+          PYEOF
+          git config user.name 'instinct-cleanup'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git commit -m 'cleanup: delete 303 redirect pages + retired paths, unindex 3 real pages, repoint links'
+          git push origin HEAD:refs/heads/main
