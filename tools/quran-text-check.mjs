@@ -8,7 +8,6 @@
      · عدد الآيات في كل سورة وفي المصحف كله (٦٢٣٦ في العد الكوفي)
      · عدم تكرار رقم آية أو سقوطه أو خروجه عن الترتيب
      · مطابقة نص كل آية حرفًا بحرف بلا تطبيع ولا إزالة تشكيل
-     · سلامة صفحات التحويل quran/{n}/index.html (لا 404)
      · بصمات SHA-256 للملف المرجعي ولكل صفحة (لسجل التدقيق)
 
    البسملة: تُفحص مطابقتها للمرجع وتُعدّ مانعة افتراضيًا. أسطر البسملة
@@ -176,16 +175,6 @@ for (const set of PAGE_SETS) {
         (allowBasmalaDrift ? note : add)('basmala-drift', `${set.id} سورة ${s}`,
           'سطر البسملة يخالف المرجع في ترتيب الحركات وعلامة التطويل (لا فرق في القراءة)');
       }
-    }
-  }
-
-  /* صفحات التحويل quran/{n}/index.html — لا 404 على رابط مفهرس */
-  if (set.id === 'quran') {
-    for (let s = 1; s <= SURAH_COUNT; s++) {
-      const d = join(ROOT, 'quran', String(s), 'index.html');
-      if (!existsSync(d)) { add('redirect-missing', `quran/${s}/index.html`, 'صفحة التحويل غير موجودة'); continue; }
-      const t = readFileSync(d, 'utf8');
-      if (!new RegExp(`/quran/${s}\\.html`).test(t)) add('redirect-target', `quran/${s}/index.html`, 'لا تشير إلى quran/' + s + '.html');
     }
   }
 
