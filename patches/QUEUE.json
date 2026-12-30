@@ -1,9 +1,0 @@
-{
-  "extract_path": "patches/sysv14.7-final.tar.gz",
-  "target_dir": "system/",
-  "archive_root": "system/",
-  "remove_paths": [],
-  "message": "system v14.7 final: نظام جَنَّة الجديد (بانر موبايل مخصوص + كل صفحات system)",
-  "replaces": "كل الملفات تحت system/ بنفس المسارات",
-  "deletes": "مفيش حذف"
-}

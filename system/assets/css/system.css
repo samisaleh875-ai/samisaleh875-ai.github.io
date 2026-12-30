@@ -779,16 +779,16 @@ footer .wrap{display:flex;flex-direction:column}
 .hero .hero-search form{margin-top:12px;max-width:660px}
 .hero .hero-stats{margin-top:12px;gap:12px}
 @media(max-width:700px){
- .hero .hero-stage{padding-bottom:0}
- .hero .hero-photo{aspect-ratio:auto;height:calc(100vw * .42);background-size:cover;background-position:14% center}
- .hero .hero-photo::after{display:none}
- .hero .hero-stage .hero-search{position:static;padding:6px 14px 0;bottom:auto}
- .hero .hero-copy{position:static;padding:16px 14px 6px;gap:0}
- .hero .hero-emblem{height:clamp(26px,9vw,44px);margin-bottom:6px}
- .hero .hero-copy .title{font-size:clamp(26px,8.6vw,42px)}
- .hero .hero-copy .sub{font-size:clamp(13px,3.6vw,18px);margin-top:4px}
- .hero .hero-copy .orn{width:62%;margin:9px 0}
- .hero .hero-copy .tag{font-size:clamp(11px,3.1vw,15px)}
+ .hero .hero-stage{padding-bottom:0;background:url(../img/jannat-hero-mob.png) center bottom/cover no-repeat;aspect-ratio:780/580;min-height:290px;overflow:hidden}
+ .hero .hero-photo{display:none!important}
+ .hero .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:18px 14px 86px;gap:0;z-index:2}
+ .hero .hero-emblem{height:clamp(30px,10vw,46px);margin:0 0 8px}
+ .hero .hero-copy .title{font-size:clamp(28px,9vw,42px);line-height:1.12}
+ .hero .hero-copy .sub{font-size:clamp(13px,3.6vw,17px);margin:5px 0 0}
+ .hero .hero-copy .orn{width:62%;margin:10px 0}
+ .hero .hero-copy .tag{font-size:clamp(11px,3.2vw,15px)}
+ .hero .hero-stage .hero-search{position:absolute;left:12px;right:12px;bottom:14px;width:auto;margin:0;padding:0;z-index:4}
+ .hero .hero-stage .hero-search form{width:100%}
  .hero .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-items:center}
  .hero .hero-stats .stat{width:100%;justify-content:center}
 }
