@@ -98,9 +98,9 @@
     ['/contact/', 'اتصل بنا']
   ];
   var NET = [
-    ['https://miraj-7ng.pages.dev/', 'مِعراج'],
+    ['https://samisaleh875-ai.github.io/miraj/', 'مِعراج'],
     ['https://samisaleh875-ai.github.io/shuyukh/', 'موسوعة الشيوخ'],
-    ['https://mawso3at-alshatranj.pages.dev/', 'موسوعة الشطرنج'],
+    ['https://samisaleh875-ai.github.io/shatranj/', 'موسوعة الشطرنج'],
     ['https://samisaleh875-ai.github.io/apps.html', 'تطبيقاتي']
   ];
 
