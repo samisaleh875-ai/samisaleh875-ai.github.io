@@ -394,3 +394,9 @@ html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-drawer .jn-dr-head {
  .hdr .brand .wm b{font-size:15px!important}
  .hdr .brand .mark{width:26px!important;height:26px!important}
 }
+
+/* ---------- ٣١ ديسمبر: شريط التنقّل على ٣٦٠ — زرار «المشهد الحي» كان بيطلع بره الشمال ---------- */
+@media(max-width:420px){
+  #jnBar{gap:2px!important;padding:0 3px!important}
+  #jnBar .jn-scene-toggle{padding:0 5px!important;min-width:30px!important}
+}

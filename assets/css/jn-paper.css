@@ -106,3 +106,11 @@ html[data-rd="1"] .hz-card{
 }
 html[data-rd="1"] .hz-text{font-size:26px !important;line-height:2.15 !important;color:#12202e !important}
 @media(max-width:480px){html[data-rd="1"] .hz-text{font-size:23px !important;line-height:2.1 !important}}
+
+/* ---------- ٣١ ديسمبر: شريط التنقّل على ٣٦٠ ----------
+   زرار «المشهد الحي» (#jnSceneToggle) كان بيطلع بره الشمال بـ٧px على صفحات السور
+   لما المشغّل بيضيف زراره للشريط. المسافات والبادينج بيصغّروا بدل ما الزرار يتقطع. */
+@media(max-width:420px){
+  #jnBar{gap:2px!important;padding:0 3px!important}
+  #jnBar .jn-scene-toggle{padding:0 5px!important;min-width:30px!important}
+}
