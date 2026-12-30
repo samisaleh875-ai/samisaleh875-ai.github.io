@@ -163,7 +163,7 @@ html.bm{--fs:31px}
       <div class="view" id="v-tafsir">
         <div class="tafsir">
           <article class="pane"><h3>نص الآية</h3><div class="qtext" id="tAyah" style="font-size:24px"></div><p class="src" id="tRef">—</p>
-            <div class="acts"><button class="btn" type="button" id="tPrev">السابقة</button><button class="btn" type="button" id="tNext">التالية</button></div></article>
+            <div class="acts"><button class="btn gold" type="button" id="tPlay">▶ استمع للآية</button><button class="btn" type="button" id="tPrev">السابقة</button><button class="btn" type="button" id="tNext">التالية</button></div></article>
           <article class="pane"><h3>التفسير — الميسر</h3><p id="tBody">…</p>
             <p class="src">المصدر: «الميسر في تفسير القرآن الكريم»، بإذن مركز تفسير للدراسات القرآنية (QuranEnc).</p></article>
         </div>
@@ -179,13 +179,15 @@ html.bm{--fs:31px}
       <div class="view" id="v-audio">
         <div class="trans">
           <div class="audio-head"><div class="audio-ico">♫</div><div><h3 style="margin:0;color:#0b1b2c">القراءة مع الاستماع</h3>
-            <p class="src" style="margin:2px 0 0">تُشغّل الآيات متتابعة من ملفات everyayah.com، ولا تشغيل تلقائي.</p></div></div>
+            <p class="src" style="margin:2px 0 0">تُشغّل الآيات متتابعة من ملفات everyayah.com، ولا تشغيل تلقائي. الكلمة التي تُتلى تُضاء مع الصوت.</p></div></div>
           <div class="row" style="margin-bottom:12px">
             <label for="reciter">القارئ</label>
             <select id="reciter">
-              <option value="Husary_128kbps">محمود خليل الحصري</option>
-              <option value="Alafasy_128kbps">مشاري العفاسي</option>
-              <option value="Minshawy_Murattal_128kbps">محمد صديق المنشاوي (مرتل)</option>
+              <option value="Husary_128kbps" data-wt="1">محمود خليل الحصري — تظليل الكلمات</option>
+              <option value="Minshawy_Murattal_128kbps" data-wt="1">محمد صديق المنشاوي (مرتل) — تظليل الكلمات</option>
+              <option value="Abdul_Basit_Murattal_192kbps" data-wt="1">عبد الباسط عبد الصمد (مرتل) — تظليل الكلمات</option>
+              <option value="MaherAlMuaiqly128kbps" data-wt="1">ماهر المعيقلي — تظليل الكلمات</option>
+              <option value="Alafasy_128kbps">مشاري العفاسي — بلا تظليل</option>
             </select>
             <button class="btn dark" type="button" id="play">▶ تشغيل</button>
             <button class="btn" type="button" id="stop">إيقاف</button>
@@ -205,6 +207,7 @@ html.bm{--fs:31px}
 </div>
 
 
+<script src="/js/jn-wordtime.js"></script>
 <script>
 (function(){
 'use strict';
@@ -274,7 +277,7 @@ function transFor(s,a){
 
 /* ---------- الرسم ---------- */
 function ayahSpan(t,a){
-  return '<span class="ayah">'+t+'<span class="ayah-end">۝'+ar(a)+'</span></span> ';
+  return '<span class="ayah" data-a="'+a+'">'+t+'<span class="ayah-end">۝'+ar(a)+'</span></span> ';
 }
 function renderAll(){
   var A=state.ayat;
@@ -282,7 +285,7 @@ function renderAll(){
   var h=''; for(var i=0;i<A.length;i++){ h+=ayahSpan(A[i].t,A[i].a); }
   $('mText').innerHTML=h;
   /* ٢ متصل */
-  var c=''; for(var j=0;j<A.length;j++){ c+=A[j].t+' <span class="ayah-end">﴿'+ar(A[j].a)+'﴾</span> '; }
+  var c=''; for(var j=0;j<A.length;j++){ c+='<span class="ayah" data-a="'+A[j].a+'">'+A[j].t+' <span class="ayah-end">﴿'+ar(A[j].a)+'﴾</span></span> '; }
   $('cText').innerHTML=c;
   /* ٣ آية بآية */
   var cards='';
@@ -328,9 +331,34 @@ function renderTrans(){
 function renderAudio(){
   var A=state.ayat; if(!A.length) return;
   var v=A[state.auIdx] || A[0];
-  $('auAyah').textContent = v.t+' ۝'+ar(v.a);
+  var el=$('auAyah');
+  el.textContent = v.t;
+  var end=document.createElement('span');
+  end.className='ayah-end'; end.textContent=' ۝'+ar(v.a);
+  el.appendChild(end);
   $('aStat').textContent = 'الآية '+ar(state.auIdx+1)+' من '+ar(A.length);
   $('prog').style.width = (A.length? Math.round((state.auIdx)/A.length*100):0)+'%';
+}
+
+/* ---------- التفسير بنقرة، ورابط مشاركة للحالة ---------- */
+function idxOfAyah(n){ var A=state.ayat; for(var i=0;i<A.length;i++){ if(A[i].a===n) return i; } return 0; }
+function openTafsir(n){
+  state.tIdx=idxOfAyah(n);
+  setMode('tafsir');
+  syncURL();
+  var p=document.querySelector('.panel');
+  if(p && p.scrollIntoView){ try{ p.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){ p.scrollIntoView(); } }
+}
+function syncURL(){
+  if(!state.ayat.length) return;
+  var v=state.mode, a=null, q='?s='+state.s;
+  if(v==='tafsir') a=state.ayat[state.tIdx] && state.ayat[state.tIdx].a;
+  else if(v==='audio') a=state.ayat[state.auIdx] && state.ayat[state.auIdx].a;
+  else if(v==='translation') a=state.ayat[state.trIdx] && state.ayat[state.trIdx].a;
+  else if(v==='memorize') a=state.ayat[state.mem] && state.ayat[state.mem].a;
+  if(v && v!=='mushaf') q+='&v='+v;
+  if(a) q+='&a='+a;
+  try{ if(location.search!==q) history.replaceState(null,'',location.pathname+q); }catch(e){}
 }
 
 /* ---------- الأنماط ---------- */
@@ -341,7 +369,7 @@ function setMode(m, quiet){
   var views=document.querySelectorAll('.view');
   for(var j=0;j<views.length;j++){ views[j].className = views[j].id==='v-'+m ? 'view on':'view'; }
   $('status').textContent='النمط: '+(MODE_NAMES[m]||m);
-  if(!quiet) store(MODE_KEY,m);
+  if(!quiet){ store(MODE_KEY,m); syncURL(); }
   if(m==='tafsir') renderTafsir();
   if(m==='translation') renderTrans();
   if(m==='audio') renderAudio();
@@ -352,13 +380,15 @@ function playAyah(a){
   var rec=$('reciter').value;
   var url='https://everyayah.com/data/'+rec+'/'+pad3(state.s)+pad3(a)+'.mp3';
   if(state.audio){ state.audio.pause(); state.audio=null; }
+  if(state.hl){ state.hl.stop(); state.hl=null; }
+  state.auIdx = Math.max(0, a-1);
+  renderAudio();
   var au=new Audio(url);
   state.audio=au;
   au.onended=function(){ if(state.playing){ state.auIdx=Math.min(state.auIdx+1,state.ayat.length-1); renderAudio(); playAyah(state.ayat[state.auIdx].a); } };
   au.onerror=function(){ state.playing=false; $('aStat').textContent='تعذّر تشغيل التلاوة من المصدر'; };
-  au.play().then(function(){ state.playing=true; }).catch(function(){ state.playing=false; $('aStat').textContent='المتصفح منع التشغيل — اضغط تشغيل مرة أخرى'; });
-  state.auIdx = Math.max(0, a-1);
-  renderAudio();
+  au.play().then(function(){ state.playing=true; syncURL(); }).catch(function(){ state.playing=false; $('aStat').textContent='المتصفح منع التشغيل — اضغط تشغيل مرة أخرى'; });
+  state.hl = JNW.attach(au, $('auAyah'), rec, state.s, a);
 }
 
 /* ---------- أحداث ---------- */
@@ -379,15 +409,22 @@ $('mark').addEventListener('click', function(){
 });
 $('reveal').addEventListener('click', function(){ state.shown=true; renderMem(); });
 $('hideBtn').addEventListener('click', function(){ state.shown=false; renderMem(); });
-$('prevA').addEventListener('click', function(){ state.mem=Math.max(0,state.mem-1); state.shown=false; renderMem(); });
-$('nextA').addEventListener('click', function(){ state.mem=Math.min(state.ayat.length-1,state.mem+1); state.shown=false; renderMem(); });
-$('tPrev').addEventListener('click', function(){ state.tIdx=Math.max(0,state.tIdx-1); renderTafsir(); });
-$('tNext').addEventListener('click', function(){ state.tIdx=Math.min(state.ayat.length-1,state.tIdx+1); renderTafsir(); });
-$('trPrev').addEventListener('click', function(){ state.trIdx=Math.max(0,state.trIdx-1); renderTrans(); });
-$('trNext').addEventListener('click', function(){ state.trIdx=Math.min(state.ayat.length-1,state.trIdx+1); renderTrans(); });
+$('prevA').addEventListener('click', function(){ state.mem=Math.max(0,state.mem-1); state.shown=false; renderMem(); syncURL(); });
+$('nextA').addEventListener('click', function(){ state.mem=Math.min(state.ayat.length-1,state.mem+1); state.shown=false; renderMem(); syncURL(); });
+$('tPrev').addEventListener('click', function(){ state.tIdx=Math.max(0,state.tIdx-1); renderTafsir(); syncURL(); });
+$('tNext').addEventListener('click', function(){ state.tIdx=Math.min(state.ayat.length-1,state.tIdx+1); renderTafsir(); syncURL(); });
+$('tPlay').addEventListener('click', function(){ var v=state.ayat[state.tIdx]; if(!v) return; setMode('audio'); state.playing=true; playAyah(v.a); });
+$('trPrev').addEventListener('click', function(){ state.trIdx=Math.max(0,state.trIdx-1); renderTrans(); syncURL(); });
+$('trNext').addEventListener('click', function(){ state.trIdx=Math.min(state.ayat.length-1,state.trIdx+1); renderTrans(); syncURL(); });
 $('play').addEventListener('click', function(){ state.playing=true; playAyah(state.ayat[state.auIdx]?state.ayat[state.auIdx].a:1); });
 $('stop').addEventListener('click', function(){ state.playing=false; if(state.audio){ state.audio.pause(); state.audio=null; } $('aStat').textContent='متوقف'; });
 document.addEventListener('click', function(e){
+  var t=e.target;
+  if(t && t.closest && !t.closest('button') && !t.closest('a') && !t.closest('select')){
+    var sp=t.closest('.ayah');
+    var n=sp ? +sp.getAttribute('data-a') : 0;
+    if(n){ openTafsir(n); return; }
+  }
   var b=e.target;
   if(!b || !b.getAttribute) return;
   var act=b.getAttribute('data-act');
@@ -414,9 +451,22 @@ document.addEventListener('click', function(e){
   var start=1;
   var q=location.search.match(/[?&]s=(\d+)/); if(q) start=Math.min(114,Math.max(1,+q[1]));
   var qv=location.search.match(/[?&]v=([a-z]+)/); if(qv && MODE_NAMES[qv[1]]) state.mode=qv[1];
+  var qa=location.search.match(/[?&]a=(\d+)/);
   var pos=read(POS_KEY); if(!q && pos){ start=Math.min(114,Math.max(1,parseInt(pos,10)||1)); }
   setMode(state.mode, true);
-  loadSurah(start).then(function(){ setMode(state.mode, true); });
+  loadSurah(start).then(function(){
+    if(qa){
+      var n=Math.max(1,parseInt(qa[1],10)||1), i=idxOfAyah(n);
+      state.tIdx=i; state.auIdx=i; state.trIdx=i; state.mem=i;
+      if(state.mode==='tafsir') renderTafsir();
+      else if(state.mode==='audio') renderAudio();
+      else if(state.mode==='translation') renderTrans();
+      else if(state.mode==='memorize') renderMem();
+      var el=document.querySelector('.view.on .ayah[data-a="'+n+'"]');
+      if(el && el.scrollIntoView){ try{ el.scrollIntoView({block:'center'}); }catch(e){} }
+    }
+    setMode(state.mode, true);
+  });
 })();
 })();
 </script>
