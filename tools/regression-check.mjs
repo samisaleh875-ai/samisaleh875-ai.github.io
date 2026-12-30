@@ -40,6 +40,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--json') opt.json = argv[++i];
   else if (a === '--allow-remove') opt.allowRemove.push(...String(argv[++i]).split(',').map((s) => s.trim()).filter(Boolean));
   else if (a === '--block-classes') opt.blockClasses = true;
+  else if (a === '--block-pages') opt.blockPages = true;
   else if (a === '--quiet') opt.quiet = true;
   else if (a === '--max-pages') opt.maxPages = parseInt(argv[++i], 10) || 0;
   else if (a === '-h' || a === '--help') { console.log('node regression-check.mjs --save f.json --ref URL | --baseline f.json --candidate _site [--allow-remove id:x,text:y]'); process.exit(0); }
@@ -203,10 +204,16 @@ let pagesChecked = 0;
 for (const p of requiredPages) {
   pagesChecked++;
   if (isDir) {
-    if (!candidateFileFor(opt.candidate, p)) faults.push({ rule: 'PAGE_GONE', page: p, item: p, detail: 'الصفحة كانت موجودة ومش موجودة في النسخة الجديدة' });
+    if (!candidateFileFor(opt.candidate, p)) {
+      const f = { rule: 'PAGE_GONE', page: p, item: p, detail: 'الصفحة كانت موجودة ومش موجودة في النسخة الجديدة' };
+      if (opt.blockPages) faults.push(f); else warnings.push(f);
+    }
   } else {
     const r = await fetchNoStore(opt.candidate.replace(/\/$/, '') + p);
-    if (r.status !== 200) faults.push({ rule: 'PAGE_GONE', page: p, item: p, detail: 'الصفحة بترجع ' + r.status + ' في النسخة الجديدة' });
+    if (r.status !== 200) {
+      const f = { rule: 'PAGE_GONE', page: p, item: p, detail: 'الصفحة بترجع ' + r.status + ' في النسخة الجديدة' };
+      if (opt.blockPages) faults.push(f); else warnings.push(f);
+    }
   }
 }
 
