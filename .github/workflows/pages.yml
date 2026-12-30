@@ -839,16 +839,27 @@ jobs:
         with:
           python-version: '3.12'
       - name: تنزيل النسخة اللي اتنشرت
+        id: dl
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: github-pages
           path: pages-artifact
+      # لو اسم الـartifact اتغيّر أو التنزيل وقع، بنفحص من الشجرة بدل ما نرجّع
+      # الموقع لورا بسبب مشكلة في الأداة مش في الموقع.
       - name: فك النسخة
         run: |
           set -euo pipefail
           mkdir -p _site
-          tar -xf pages-artifact/artifact.tar -C _site
-          echo "صفحات في النسخة: $(find _site -name '*.html' | wc -l)"
+          if [ -f pages-artifact/artifact.tar ]; then
+            tar -xf pages-artifact/artifact.tar -C _site
+          else
+            echo "::warning::مفيش artifact — قايمة الروابط هتتاخد من الشجرة (شويخ ممكن تنقص)."
+            rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '_shuyukh_src' ./ _site/
+          fi
+          N=$(find _site -name '*.html' | wc -l)
+          echo "صفحات هتتفحص: $N"
+          if [ "$N" -lt 100 ]; then echo "::error::النسخة فيها $N صفحة بس — مش هحكم على الموقع من نسخة ناقصة"; exit 1; fi
       - name: كل رابط حي — ٢٠٠ ومش فاضي
         run: |
           python3 .github/scripts/jguard.py live \
