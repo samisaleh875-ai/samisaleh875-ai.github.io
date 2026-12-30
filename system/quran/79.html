@@ -129,7 +129,65 @@ html[data-sys] body .page-body .srow .sm bdi{color:#5c6b80!important}
 html[data-sys] body .page-body :is(.sgrid,.grid) > li > a.srow{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;text-align:right!important}
 html[data-sys] body .page-body .srow{direction:rtl!important}
 </style>
-<meta name="description" content="سورة النازعات: 46 آية، مكية، بالرسم العثماني مع فهرس السور وروابط السورة السابقة والتالية."></head>
+<style id="v15x">/* ===== v15.3: إصلاحات الموبايل + الهيدر + لوحة اللغات ===== */
+/* الهيدر: أيقونات اللغات والألوان ظاهرة وبنفس الحجم */
+.hdr .ibtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto}
+.hdr .ibtn .ico,.hdr .lang-btn .ico{width:18px!important;height:18px!important;min-width:18px!important;display:block!important;color:inherit!important;stroke:currentColor}
+.hdr .lang-btn{width:auto!important;padding:0 12px!important;gap:6px!important;display:inline-flex!important;align-items:center!important}
+.hdr .lang-btn .lang-t{display:inline-block!important}
+.hdr #c-open{display:inline-flex!important}
+@media(max-width:760px){
+ .hdr .lang-btn .lang-t{display:none!important}
+ .hdr .lang-btn{padding:0 9px!important}
+ .hdr .ibtn{width:32px!important;height:32px!important}
+}
+/* الموبايل: صفحة واحدة عمودية، مفيش خروج نص برّا الكروت */
+@media(max-width:760px){
+ html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:1fr!important;gap:10px!important}
+ html[data-sys] body .page-body .sura-stats{grid-template-columns:repeat(2,1fr)!important}
+}
+html[data-sys] body .page-body :is(.sgrid,.grid)>li>a,
+html[data-sys] body .page-body :is(.card,.box,.panel,.tile,.pcard,.app-surface,.zk,.bab){
+ min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+html[data-sys] body .page-body .srow{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html[data-sys] body .page-body .srow .sm{min-width:0!important;flex:1 1 auto!important;overflow:hidden}
+html[data-sys] body .page-body .srow .sm :is(b,small,span){white-space:normal!important;overflow-wrap:anywhere!important}
+html[data-sys] body .page-body .srow .sn{flex:0 0 auto!important;max-width:46px!important;overflow:hidden}
+html[data-sys] body .page-body table{table-layout:fixed!important;width:100%!important;max-width:100%!important}
+html[data-sys] body .page-body :is(td,th){overflow-wrap:anywhere!important;word-break:break-word}
+html[data-sys] body .page-body :is(img,video,iframe,object,embed,svg){max-width:100%!important}
+html[data-sys] body .page-body :is(p,li,div,span,b,strong,small,h1,h2,h3,h4,a){overflow-wrap:anywhere}
+/* لوحة اللغات: كحلي على كريمي */
+.sheet .panel{background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.6)!important}
+.sheet .panel .phead h2{color:#0d2b4e!important}
+.sheet .panel .ibtn.x{background:#f3e7cd!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.5)!important}
+.langs a{color:#0d2b4e!important;background:#fffdf7!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:12px;font-weight:700;padding:12px 14px;text-align:center;display:block}
+.langs a[aria-current],.langs a.on,.langs a.is-active{background:#f3e7cd!important;border:2px solid #c9a227!important;color:#0d2b4e!important;font-weight:800}
+.langs a:hover{border-color:#c9a227!important;background:#fdf3dd!important}
+.pals .pal{color:#0d2b4e!important;background:#fffdf7!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:12px;font-weight:700}
+/* كروت الأقسام اللي ملهاش صورة: أيقونة ذهبية على كحلي */
+.card .cimg.nopic{display:flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(180deg,#0d2b4e,#071527)!important}
+.card .cimg.nopic::before{content:none!important}
+.card .cimg.nopic .ico{width:46px;height:46px;color:#d8b25c}
+
+/* ===== v15.4: هوامش الصفحات الداخلية + شبكة الرئيسية + لغات CJK ===== */
+html[data-sys] body .page-body{padding:22px 16px 46px!important;max-width:1240px!important;margin:0 auto!important;box-sizing:border-box!important}
+html[data-sys] body .page-body > *{max-width:100%}
+/* الرئيسية: ٥ في الصف على الشاشة الكبيرة، ٢ على الموبايل */
+main#sections .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important}
+@media(max-width:1180px){main#sections .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:940px){main#sections .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ main#sections .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ main#sections .card .cbody b{font-size:.92rem!important}
+ main#sections .card .cbody small{font-size:.72rem!important}
+ main#sections .card .cbtn{padding:6px 10px!important;font-size:.72rem!important}
+}
+/* أسماء اللغات اللي مش في خط عربي */
+.langs a[lang="ko"],.langs a[lang="ja"],.langs a[lang="zh"],.langs a[lang="bn"],.langs a[lang="hi"]{font-family:system-ui,"Noto Sans","Noto Sans CJK SC","Noto Sans Devanagari",sans-serif!important}
+</style>
+<meta name="description" content="سورة النازعات: 46 آية، مكية، بالرسم العثماني مع فهرس السور وروابط السورة السابقة والتالية."><style id="kr">.langs a[lang="ko"]{font-family:"KRSub","Noto Sans KR",system-ui,sans-serif!important}</style>
+</head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
 <symbol id="i-fs-plus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M17.2 9.5v7M13.7 13h7"/></symbol>
@@ -204,40 +262,10 @@ html[data-sys] body .page-body .srow{direction:rtl!important}
    <a href="/system/maktaba/">المكتبة</a>
    <a href="/system/#top">التطبيق</a>
   </nav>
-  <div class="tools">
-   <button class="ibtn" id="u-btn" type="button" aria-label="حسابي" title="حسابي"><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg></button>
-   <button class="ibtn" id="c-open" type="button" aria-label="ألوان الموقع" title="ألوان الموقع"><img class="ibtn-img" src="/system/assets/img/jannat-emblem.png" alt="" aria-hidden="true"></button>
-   <button class="ibtn lang-btn" id="l-open" type="button" aria-label="كل اللغات ومترجموها" title="كل اللغات ومترجموها"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang-t">العربية</span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></button>
-   <button class="ibtn" id="inst" type="button" aria-label="ثبّت التطبيق" title="ثبّت التطبيق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg></button>
-   <button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ico" aria-hidden="true" id="t-ico"><use href="#i-moon"/></svg></button>
-   <button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
-   <button class="ibtn" id="fs-up" type="button" aria-label="تكبير الخط" title="تكبير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-plus"/></svg></button>
-   <button class="ibtn" id="fs-down" type="button" aria-label="تصغير الخط" title="تصغير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-minus"/></svg></button>
-   <button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
-  </div>
+  <div class="tools"><button class="ibtn" id="u-btn" type="button" aria-label="حسابي" title="حسابي"><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg></button><button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ico" aria-hidden="true" id="t-ico"><use href="#i-moon"/></svg></button><button class="ibtn" id="c-open" type="button" aria-label="ألوان الموقع" title="ألوان الموقع"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><circle cx="8.9" cy="10.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="8.3" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.1" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg></button><button class="ibtn lang-btn" id="l-open" type="button" aria-label="كل اللغات ومترجموها" title="كل اللغات ومترجموها"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang-t">العربية</span></button><button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button><button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="ibtn" id="inst" type="button" aria-label="ثبّت التطبيق" title="ثبّت التطبيق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg></button><button class="ibtn" id="fs-up" type="button" aria-label="تكبير الخط" title="تكبير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-plus"/></svg></button><button class="ibtn" id="fs-down" type="button" aria-label="تصغير الخط" title="تصغير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-minus"/></svg></button></div>
  </div>
-</header><main class="page-main" id="main"><div class="pband"><div class="wrap"><nav class="pcrumb" aria-label="مسار"><a href="/system/">الرئيسية</a><span>›</span><b>سورة النازعات</b></nav><h1 class="ptitle">سورة النازعات</h1><p class="pdesc">مكية · 46 آية · الرسم العثماني</p></div></div><div class="wrap page-body"><div class="pcard sura-meta"><div class="sura-stats"><div><small>رقم السورة</small><b>79</b></div><div><small>الاسم</small><b>النازعات</b></div><div><small>النوع</small><b>مكية</b></div><div><small>عدد الآيات</small><b>46</b></div></div></div><h2 class="sh2">نص السورة بالرسم العثماني</h2><div class="pcard sura-text"><p class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p><p class="a" data-script="uthmani" id="a1">وَٱلنَّـٰزِعَـٰتِ غَرْقًا <b>١</b></p><p class="a" data-script="uthmani" id="a2">وَٱلنَّـٰشِطَـٰتِ نَشْطًا <b>٢</b></p><p class="a" data-script="uthmani" id="a3">وَٱلسَّـٰبِحَـٰتِ سَبْحًا <b>٣</b></p><p class="a" data-script="uthmani" id="a4">فَٱلسَّـٰبِقَـٰتِ سَبْقًا <b>٤</b></p><p class="a" data-script="uthmani" id="a5">فَٱلْمُدَبِّرَٰتِ أَمْرًا <b>٥</b></p><p class="a" data-script="uthmani" id="a6">يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ <b>٦</b></p><p class="a" data-script="uthmani" id="a7">تَتْبَعُهَا ٱلرَّادِفَةُ <b>٧</b></p><p class="a" data-script="uthmani" id="a8">قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ <b>٨</b></p><p class="a" data-script="uthmani" id="a9">أَبْصَـٰرُهَا خَـٰشِعَةٌ <b>٩</b></p><p class="a" data-script="uthmani" id="a10">يَقُولُونَ أَءِنَّا لَمَرْدُودُونَ فِى ٱلْحَافِرَةِ <b>١٠</b></p><p class="a" data-script="uthmani" id="a11">أَءِذَا كُنَّا عِظَـٰمًا نَّخِرَةً <b>١١</b></p><p class="a" data-script="uthmani" id="a12">قَالُوا۟ تِلْكَ إِذًا كَرَّةٌ خَاسِرَةٌ <b>١٢</b></p><p class="a" data-script="uthmani" id="a13">فَإِنَّمَا هِىَ زَجْرَةٌ وَٰحِدَةٌ <b>١٣</b></p><p class="a" data-script="uthmani" id="a14">فَإِذَا هُم بِٱلسَّاهِرَةِ <b>١٤</b></p><p class="a" data-script="uthmani" id="a15">هَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ <b>١٥</b></p><p class="a" data-script="uthmani" id="a16">إِذْ نَادَىٰهُ رَبُّهُۥ بِٱلْوَادِ ٱلْمُقَدَّسِ طُوًى <b>١٦</b></p><p class="a" data-script="uthmani" id="a17">ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ <b>١٧</b></p><p class="a" data-script="uthmani" id="a18">فَقُلْ هَل لَّكَ إِلَىٰٓ أَن تَزَكَّىٰ <b>١٨</b></p><p class="a" data-script="uthmani" id="a19">وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ <b>١٩</b></p><p class="a" data-script="uthmani" id="a20">فَأَرَىٰهُ ٱلْـَٔايَةَ ٱلْكُبْرَىٰ <b>٢٠</b></p><p class="a" data-script="uthmani" id="a21">فَكَذَّبَ وَعَصَىٰ <b>٢١</b></p><p class="a" data-script="uthmani" id="a22">ثُمَّ أَدْبَرَ يَسْعَىٰ <b>٢٢</b></p><p class="a" data-script="uthmani" id="a23">فَحَشَرَ فَنَادَىٰ <b>٢٣</b></p><p class="a" data-script="uthmani" id="a24">فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ <b>٢٤</b></p><p class="a" data-script="uthmani" id="a25">فَأَخَذَهُ ٱللَّهُ نَكَالَ ٱلْـَٔاخِرَةِ وَٱلْأُولَىٰٓ <b>٢٥</b></p><p class="a" data-script="uthmani" id="a26">إِنَّ فِى ذَٰلِكَ لَعِبْرَةً لِّمَن يَخْشَىٰٓ <b>٢٦</b></p><p class="a" data-script="uthmani" id="a27">ءَأَنتُمْ أَشَدُّ خَلْقًا أَمِ ٱلسَّمَآءُ ۚ بَنَىٰهَا <b>٢٧</b></p><p class="a" data-script="uthmani" id="a28">رَفَعَ سَمْكَهَا فَسَوَّىٰهَا <b>٢٨</b></p><p class="a" data-script="uthmani" id="a29">وَأَغْطَشَ لَيْلَهَا وَأَخْرَجَ ضُحَىٰهَا <b>٢٩</b></p><p class="a" data-script="uthmani" id="a30">وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ <b>٣٠</b></p><p class="a" data-script="uthmani" id="a31">أَخْرَجَ مِنْهَا مَآءَهَا وَمَرْعَىٰهَا <b>٣١</b></p><p class="a" data-script="uthmani" id="a32">وَٱلْجِبَالَ أَرْسَىٰهَا <b>٣٢</b></p><p class="a" data-script="uthmani" id="a33">مَتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ <b>٣٣</b></p><p class="a" data-script="uthmani" id="a34">فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلْكُبْرَىٰ <b>٣٤</b></p><p class="a" data-script="uthmani" id="a35">يَوْمَ يَتَذَكَّرُ ٱلْإِنسَـٰنُ مَا سَعَىٰ <b>٣٥</b></p><p class="a" data-script="uthmani" id="a36">وَبُرِّزَتِ ٱلْجَحِيمُ لِمَن يَرَىٰ <b>٣٦</b></p><p class="a" data-script="uthmani" id="a37">فَأَمَّا مَن طَغَىٰ <b>٣٧</b></p><p class="a" data-script="uthmani" id="a38">وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا <b>٣٨</b></p><p class="a" data-script="uthmani" id="a39">فَإِنَّ ٱلْجَحِيمَ هِىَ ٱلْمَأْوَىٰ <b>٣٩</b></p><p class="a" data-script="uthmani" id="a40">وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِۦ وَنَهَى ٱلنَّفْسَ عَنِ ٱلْهَوَىٰ <b>٤٠</b></p><p class="a" data-script="uthmani" id="a41">فَإِنَّ ٱلْجَنَّةَ هِىَ ٱلْمَأْوَىٰ <b>٤١</b></p><p class="a" data-script="uthmani" id="a42">يَسْـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا <b>٤٢</b></p><p class="a" data-script="uthmani" id="a43">فِيمَ أَنتَ مِن ذِكْرَىٰهَآ <b>٤٣</b></p><p class="a" data-script="uthmani" id="a44">إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ <b>٤٤</b></p><p class="a" data-script="uthmani" id="a45">إِنَّمَآ أَنتَ مُنذِرُ مَن يَخْشَىٰهَا <b>٤٥</b></p><p class="a" data-script="uthmani" id="a46">كَأَنَّهُمْ يَوْمَ يَرَوْنَهَا لَمْ يَلْبَثُوٓا۟ إِلَّا عَشِيَّةً أَوْ ضُحَىٰهَا <b>٤٦</b></p></div><nav class="sura-nav"><a href="/system/quran/78.html">→ السورة السابقة</a><a href="/system/quran/">فهرس السور</a><a href="/system/quran/80.html">السورة التالية ←</a></nav></div></main><footer>
- <div class="wrap">
-  
-  <p class="copy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
-  <div class="fgrid fgrid2">
-  <a class="flink-big" href="https://samisaleh875-ai.github.io/apps/">تطبيقاتي</a>
-  <span class="fdot" aria-hidden="true">·</span>
-  <a class="flink-big" href="https://rawabti.pages.dev/">كل روابطي</a>
- </div>
-  <nav class="flinks" aria-label="روابط الموقع">
-  <span class="foot-plain">حقوق الملكية</span>
-  <a href="/system/privacy.html">سياسة الخصوصية</a>
-  <a href="/system/terms.html">الشروط والأحكام</a>
-  <a href="/system/contact.html">التواصل</a>
-  </nav>
-  <div class="counters" id="counters">
-   <span class="ctr"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><b id="ctr-visits">—</b> زائر</span>
-   <span class="ctr-sep" aria-hidden="true"></span>
-   <span class="ctr"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><b id="ctr-dl">—</b> تحميل</span>
-  </div>
- </div>
-</footer>
+</header><main class="page-main" id="main"><div class="pband"><div class="wrap"><nav class="pcrumb" aria-label="مسار"><a href="/system/">الرئيسية</a><span>›</span><b>سورة النازعات</b></nav><h1 class="ptitle">سورة النازعات</h1><p class="pdesc">مكية · 46 آية · الرسم العثماني</p></div></div><div class="wrap page-body"><div class="pcard sura-meta"><div class="sura-stats"><div><small>رقم السورة</small><b>79</b></div><div><small>الاسم</small><b>النازعات</b></div><div><small>النوع</small><b>مكية</b></div><div><small>عدد الآيات</small><b>46</b></div></div></div><h2 class="sh2">نص السورة بالرسم العثماني</h2><div class="pcard sura-text"><p class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p><p class="a" data-script="uthmani" id="a1">وَٱلنَّـٰزِعَـٰتِ غَرْقًا <b>١</b></p><p class="a" data-script="uthmani" id="a2">وَٱلنَّـٰشِطَـٰتِ نَشْطًا <b>٢</b></p><p class="a" data-script="uthmani" id="a3">وَٱلسَّـٰبِحَـٰتِ سَبْحًا <b>٣</b></p><p class="a" data-script="uthmani" id="a4">فَٱلسَّـٰبِقَـٰتِ سَبْقًا <b>٤</b></p><p class="a" data-script="uthmani" id="a5">فَٱلْمُدَبِّرَٰتِ أَمْرًا <b>٥</b></p><p class="a" data-script="uthmani" id="a6">يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ <b>٦</b></p><p class="a" data-script="uthmani" id="a7">تَتْبَعُهَا ٱلرَّادِفَةُ <b>٧</b></p><p class="a" data-script="uthmani" id="a8">قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ <b>٨</b></p><p class="a" data-script="uthmani" id="a9">أَبْصَـٰرُهَا خَـٰشِعَةٌ <b>٩</b></p><p class="a" data-script="uthmani" id="a10">يَقُولُونَ أَءِنَّا لَمَرْدُودُونَ فِى ٱلْحَافِرَةِ <b>١٠</b></p><p class="a" data-script="uthmani" id="a11">أَءِذَا كُنَّا عِظَـٰمًا نَّخِرَةً <b>١١</b></p><p class="a" data-script="uthmani" id="a12">قَالُوا۟ تِلْكَ إِذًا كَرَّةٌ خَاسِرَةٌ <b>١٢</b></p><p class="a" data-script="uthmani" id="a13">فَإِنَّمَا هِىَ زَجْرَةٌ وَٰحِدَةٌ <b>١٣</b></p><p class="a" data-script="uthmani" id="a14">فَإِذَا هُم بِٱلسَّاهِرَةِ <b>١٤</b></p><p class="a" data-script="uthmani" id="a15">هَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ <b>١٥</b></p><p class="a" data-script="uthmani" id="a16">إِذْ نَادَىٰهُ رَبُّهُۥ بِٱلْوَادِ ٱلْمُقَدَّسِ طُوًى <b>١٦</b></p><p class="a" data-script="uthmani" id="a17">ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ <b>١٧</b></p><p class="a" data-script="uthmani" id="a18">فَقُلْ هَل لَّكَ إِلَىٰٓ أَن تَزَكَّىٰ <b>١٨</b></p><p class="a" data-script="uthmani" id="a19">وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ <b>١٩</b></p><p class="a" data-script="uthmani" id="a20">فَأَرَىٰهُ ٱلْـَٔايَةَ ٱلْكُبْرَىٰ <b>٢٠</b></p><p class="a" data-script="uthmani" id="a21">فَكَذَّبَ وَعَصَىٰ <b>٢١</b></p><p class="a" data-script="uthmani" id="a22">ثُمَّ أَدْبَرَ يَسْعَىٰ <b>٢٢</b></p><p class="a" data-script="uthmani" id="a23">فَحَشَرَ فَنَادَىٰ <b>٢٣</b></p><p class="a" data-script="uthmani" id="a24">فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ <b>٢٤</b></p><p class="a" data-script="uthmani" id="a25">فَأَخَذَهُ ٱللَّهُ نَكَالَ ٱلْـَٔاخِرَةِ وَٱلْأُولَىٰٓ <b>٢٥</b></p><p class="a" data-script="uthmani" id="a26">إِنَّ فِى ذَٰلِكَ لَعِبْرَةً لِّمَن يَخْشَىٰٓ <b>٢٦</b></p><p class="a" data-script="uthmani" id="a27">ءَأَنتُمْ أَشَدُّ خَلْقًا أَمِ ٱلسَّمَآءُ ۚ بَنَىٰهَا <b>٢٧</b></p><p class="a" data-script="uthmani" id="a28">رَفَعَ سَمْكَهَا فَسَوَّىٰهَا <b>٢٨</b></p><p class="a" data-script="uthmani" id="a29">وَأَغْطَشَ لَيْلَهَا وَأَخْرَجَ ضُحَىٰهَا <b>٢٩</b></p><p class="a" data-script="uthmani" id="a30">وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ <b>٣٠</b></p><p class="a" data-script="uthmani" id="a31">أَخْرَجَ مِنْهَا مَآءَهَا وَمَرْعَىٰهَا <b>٣١</b></p><p class="a" data-script="uthmani" id="a32">وَٱلْجِبَالَ أَرْسَىٰهَا <b>٣٢</b></p><p class="a" data-script="uthmani" id="a33">مَتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ <b>٣٣</b></p><p class="a" data-script="uthmani" id="a34">فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلْكُبْرَىٰ <b>٣٤</b></p><p class="a" data-script="uthmani" id="a35">يَوْمَ يَتَذَكَّرُ ٱلْإِنسَـٰنُ مَا سَعَىٰ <b>٣٥</b></p><p class="a" data-script="uthmani" id="a36">وَبُرِّزَتِ ٱلْجَحِيمُ لِمَن يَرَىٰ <b>٣٦</b></p><p class="a" data-script="uthmani" id="a37">فَأَمَّا مَن طَغَىٰ <b>٣٧</b></p><p class="a" data-script="uthmani" id="a38">وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا <b>٣٨</b></p><p class="a" data-script="uthmani" id="a39">فَإِنَّ ٱلْجَحِيمَ هِىَ ٱلْمَأْوَىٰ <b>٣٩</b></p><p class="a" data-script="uthmani" id="a40">وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِۦ وَنَهَى ٱلنَّفْسَ عَنِ ٱلْهَوَىٰ <b>٤٠</b></p><p class="a" data-script="uthmani" id="a41">فَإِنَّ ٱلْجَنَّةَ هِىَ ٱلْمَأْوَىٰ <b>٤١</b></p><p class="a" data-script="uthmani" id="a42">يَسْـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا <b>٤٢</b></p><p class="a" data-script="uthmani" id="a43">فِيمَ أَنتَ مِن ذِكْرَىٰهَآ <b>٤٣</b></p><p class="a" data-script="uthmani" id="a44">إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ <b>٤٤</b></p><p class="a" data-script="uthmani" id="a45">إِنَّمَآ أَنتَ مُنذِرُ مَن يَخْشَىٰهَا <b>٤٥</b></p><p class="a" data-script="uthmani" id="a46">كَأَنَّهُمْ يَوْمَ يَرَوْنَهَا لَمْ يَلْبَثُوٓا۟ إِلَّا عَشِيَّةً أَوْ ضُحَىٰهَا <b>٤٦</b></p></div><nav class="sura-nav"><a href="/system/quran/78.html">→ السورة السابقة</a><a href="/system/quran/">فهرس السور</a><a href="/system/quran/80.html">السورة التالية ←</a></nav></div></main>
+
 
 
 
