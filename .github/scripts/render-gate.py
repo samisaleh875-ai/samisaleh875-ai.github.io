@@ -376,6 +376,10 @@ def page_exists(site_dir, url):
     return os.path.isfile(os.path.join(site_dir, rel))
 
 
+# لو الدفعة فيها CSS أو JS، أي صفحة ممكن تكون اتكسرت — دي عيّنة من كل نوع صفحة.
+CANARY = ["/", "/quran/", "/quran/1.html", "/hadith/", "/adhkar/", "/kids/", "/app/", "/about/"]
+
+
 def pick_pages(site_dir, changed, explicit, max_pages):
     urls, seen = [], set()
 
@@ -392,6 +396,11 @@ def pick_pages(site_dir, changed, explicit, max_pages):
         add(u if u.startswith("/") else "/" + u)
     for p in changed or []:
         add(repo_path_to_url(p))
+    # تغيير في ملف مشترك (ستايل/سكربت/بيانات) بيأثر على كل الصفحات،
+    # والرئيسية لوحدها مش هتكشفه. بنقيس عيّنة من كل نوع صفحة.
+    if any(str(p).endswith((".css", ".js", ".json")) for p in (changed or [])):
+        for u in CANARY:
+            add(u)
 
     if len(urls) > max_pages:
         head = urls[:1]
