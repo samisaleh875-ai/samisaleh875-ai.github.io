@@ -213,9 +213,53 @@ function resBox(r,kind,q){
   box.appendChild(head); box.appendChild(body);
   return box;
 }
+function refCard(s,a,scope){
+  msg('جارٍ تجهيز الآية…');
+  var jobs=[load(), scope==='en'?Promise.resolve(null):loadTaf(), scope==='tafsir'?Promise.resolve(null):loadEn()];
+  Promise.all(jobs).then(function(r){
+    var vs=r[0], taf=r[1], en=r[2];
+    var v=null; for(var i=0;i<vs.length;i++){ if(vs[i].s===s&&vs[i].a===a){ v=vs[i]; break; } }
+    var nodes=[];
+    var h=el('p',null,'سورة '+surahName(s)+' — الآية '+ar(a));
+    h.style.cssText='font-weight:700;color:#12313a;margin:6px 0 10px;font-size:19px';
+    nodes.push(h);
+    if(v){
+      var vb=el('div',null,v.text);
+      vb.style.cssText='background:#fffdf7;border:1px solid #e2d9c2;border-radius:14px;padding:14px;font-size:24px;line-height:2.1;color:#12202e;margin:0 0 12px';
+      nodes.push(vb);
+    }
+    var links=el('div'); links.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px';
+    function mk(href,txt){ var a1=el('a',null,txt); a1.href=href;
+      a1.style.cssText='padding:11px 15px;border-radius:12px;background:#8a6a2a;color:#fff;text-decoration:none;font-weight:700;font-size:16px'; return a1; }
+    links.appendChild(mk('/quran/reader/?s='+s+'&v=tafsir&a='+a,'افتح الآية وتفسيرها'));
+    links.appendChild(mk('/quran/'+s+'.html#a'+a,'اقرأ في السورة'));
+    nodes.push(links);
+    if(taf){
+      var t=null; for(var j=0;j<taf.length;j++){ if(taf[j].s===s&&taf[j].a===a){ t=taf[j].text; break; } }
+      if(t){
+        var th=el('p',null,'التفسير — الميسر'); th.style.cssText='font-weight:700;color:#8a6a2a;margin:14px 0 6px;font-size:17px';
+        var tb=el('p',null,t); tb.style.cssText='font-size:18px;line-height:2;color:#22384a;margin:0 0 12px';
+        nodes.push(th); nodes.push(tb);
+      }
+    }
+    if(en){
+      var e=null; for(var k=0;k<en.length;k++){ if(en[k].s===s&&en[k].a===a){ e=en[k].text; break; } }
+      if(e){
+        var eh=el('p',null,'الترجمة — Pickthall'); eh.style.cssText='font-weight:700;color:#8a6a2a;margin:14px 0 6px;font-size:17px';
+        var eb=el('div',null,e); eb.setAttribute('dir','ltr');
+        eb.style.cssText='text-align:left;font-size:18px;line-height:1.9;color:#22384a;margin:0 0 12px';
+        nodes.push(eh); nodes.push(eb);
+      }
+    }
+    show(nodes);
+    document.title='سورة '+surahName(s)+' — الآية '+ar(a)+' | جنة القرءان';
+  }).catch(function(){ msg('تعذّر تجهيز الآية. جرّب تحديث الصفحة.'); });
+}
 function runSources(qRaw, scope){
   var q=(qRaw||'').trim();
   if(!q){ clear(); return; }
+  var rf=parseRef(q);
+  if(rf && rf.s>=1 && rf.s<=114 && rf.a>=1){ refCard(rf.s, rf.a, scope); return; }
   var qa=norm(q), qe=normEn(q);
   if(qa.length<2 && qe.length<2){ msg('اكتب حرفين على الأقل.'); return; }
   var jobs=[];
@@ -281,7 +325,11 @@ function run(qRaw){
         var cnt=0; for(var k=0;k<vs.length;k++) if(vs[k].s===ref.s) cnt++;
         msg('مفيش آية بالرقم ده. سورة '+surahName(ref.s)+' عدد آياتها '+ar(cnt)+'.'); return;
       }
-      show([linkFor(v.s,v.a), verseBox(v.text)]); return;
+      var lk=linkFor(v.s,v.a);
+      var ta=el('a',null,'افتح الآية وتفسيرها');
+      ta.href='/quran/reader/?s='+v.s+'&v=tafsir&a='+v.a;
+      ta.style.cssText='display:inline-block;margin:6px 0 0;padding:11px 15px;border-radius:12px;background:#8a6a2a;color:#fff;text-decoration:none;font-weight:700;font-size:16px';
+      show([lk, verseBox(v.text), ta]); return;
     }
     var onlyKey=nameKey(q);
     var pre=[];
