@@ -1,0 +1,39 @@
+name: app-151c
+on:
+  push:
+    paths:
+      - '.github/workflows/app-151c.yml'
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: publish 1.5.1
+        run: |
+          set -uxo pipefail
+          ls -la app/ || true
+          if [ -f app/quran-qibla-86.apk ]; then
+            rm -f app/quran-qibla.apk
+            mv -f app/quran-qibla-86.apk app/quran-qibla.apk
+          fi
+          for f in app/*.apk; do
+            [ "$f" = "app/quran-qibla.apk" ] || rm -f "$f"
+          done
+          printf '%s\n' '{"schema":1,"app":"القرءان والقبلة","package":"com.samisaleh.quranqibla","versionCode":86,"versionName":"1.5.1","apk":"/app/quran-qibla.apk","bytes":9363205,"sha256":"550da8ff8284392901059bc5a1e22e2e0f2e2c7d8cf6622c034e98fc26ff4dd0","updated":"2026-12-30","notes":"تحديث من جوّه التطبيق شغال فعلاً"}' > app/download/version.json
+          ls -la app/*.apk
+          cat app/download/version.json
+          git config user.name 'instinct-app'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git commit -m 'app: quran-qibla 1.5.1 (build 86) signed APK + version.json' || echo "no content change"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD
+          git rm -q .github/workflows/app-151c.yml || true
+          git commit -m 'chore: drop one-shot 1.5.1 workflow' || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD || true
+          echo DONE-OK
