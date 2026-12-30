@@ -27,7 +27,9 @@ body{margin:0;background:var(--page);color:var(--ink);font-family:"Noto Naskh Ar
 h1{font-size:28px;margin:6px 0 10px;color:var(--jn-d);text-align:center;line-height:1.5}
 h2{font-size:22px;margin:26px 0 10px;color:var(--jn-d)}
 p{margin:10px 0}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 14px;margin:0 0 16px}
+/* ٣١ ديسمبر: البوابة قاست الكارت ١٫١٤:١ وحدوده ١٫٢٤:١ — قاعدة تانية بتغلب .card،
+   فبنثبّت الخلفية والحد على section.card بـ!important. */
+section.card{background:#fffdf8!important;border:1px solid #7fa9bd!important;border-radius:18px;padding:16px 14px;margin:0 0 16px}
 .lead{font-size:21px;font-weight:700;text-align:center;color:var(--jn-d);margin:0 0 6px}
 ul.holds{margin:10px 0 0;padding-inline-start:22px}
 ul.holds li{margin:8px 0}
