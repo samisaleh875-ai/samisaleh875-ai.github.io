@@ -324,8 +324,10 @@ main{padding:14px 0 6px}
 .card:active{transform:translateY(-2px) scale(.985)}
 .card:focus-visible{outline:2px solid var(--gold-l);outline-offset:4px}
 /* ظهور متدرّج: transform/opacity فقط */
-html.js .card{opacity:0;transform:translate3d(0,14px,0)}
-html.js .card.in{opacity:1;transform:translate3d(0,0,0)}
+/* الكارت ظاهر افتراضيًا؛ الأنيميشن بيتفعّل بس لو الصفحة أضافت .reveal بنفسها */
+html.js .card{opacity:1;transform:none}
+html.js .card.reveal:not(.in){opacity:0;transform:translate3d(0,14px,0)}
+html.js .card.reveal.in{opacity:1;transform:translate3d(0,0,0)}
 .card.in{transition:opacity .5s var(--ease),transform .5s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
 [hidden]{display:none!important}
 
