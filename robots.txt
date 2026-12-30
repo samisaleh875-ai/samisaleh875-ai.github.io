@@ -3,3 +3,4 @@ Allow: /
 Disallow: /jannat-stage-preview/
 
 Sitemap: https://samisaleh875-ai.github.io/sitemap.xml
+Sitemap: https://samisaleh875-ai.github.io/sitemap-index.xml
