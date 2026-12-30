@@ -1,0 +1,46 @@
+name: oneshot-arabic
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: arabic digits in group toggle
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          old1 = r"""('باقي أقسام المجموعة ('+cs.length+')')"""
+          new1 = r"""('باقي أقسام المجموعة ('+String(cs.length).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+')')"""
+          old2 = r"""'باقي أقسام المجموعة ('+rest.length+')'"""
+          new2 = r"""'باقي أقسام المجموعة ('+String(rest.length).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+')'"""
+          changed = 0
+          hits = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              s = p.read_text(encoding='utf-8')
+              o = s
+              c = s.count(old1) + s.count(old2)
+              if not c:
+                  continue
+              s = s.replace(old1, new1).replace(old2, new2)
+              if s != o:
+                  p.write_text(s, encoding='utf-8')
+                  changed += 1
+                  hits += c
+                  print('patched', p, c)
+          print('FILES', changed, 'SITES', hits)
+          PY
+      - name: commit
+        run: |
+          set -euo pipefail
+          git config user.name jannat-nav
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "i18n: arabic-indic digits in group toggle button"
+          git push
