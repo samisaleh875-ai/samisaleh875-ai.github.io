@@ -871,7 +871,12 @@ body::after{right:0}
 /* الهيدر: شريط واحد كحلي بحد ذهبي */
 .hdr{background:transparent!important;padding:12px 14px 0!important;position:relative;z-index:5}
 .hdr-in{max-width:1280px;margin:0 auto;background:linear-gradient(180deg,#0b2140,#07162b);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:8px 16px;box-shadow:0 12px 28px rgba(2,8,18,.5);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:0}
-.hdr .brand{display:none!important}
+/* البراند ظاهر على الديسكتوب، مخفي على الموبايل — ٣٠ ديسمبر ٢٠٢٦ */
+@media(max-width:559px){.hdr .brand{display:none!important}}
+.hdr .brand{display:flex}
+.hdr .brand .wm small{display:block}
+.hdr .brand b,.hdr .brand .wm b{font-size:1.05rem}
+.hdr .brand .wm small{font-size:.6rem}
 .hdr .nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:visible}
 .hdr .nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;color:#eadfbe;font-size:.92rem;font-weight:600;text-decoration:none;border:1px solid transparent;white-space:nowrap}
 .hdr .nav a:hover{background:rgba(201,162,39,.12);border-color:rgba(201,162,39,.35)}
@@ -1081,3 +1086,80 @@ main#sections .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:
 /* الهيدر: ٧ أماكن بس، مفيش سهم ومفيش علامة استفهام */
 .hdr .lang-btn .chev{display:none!important}
 .hdr .tools{gap:7px!important}
+
+/* زر الرجوع في صفحات الأقسام — ٣٠ ديسمبر ٢٠٢٦ */
+.pback{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;margin:0 0 12px;border-radius:999px;border:1px solid rgba(233,196,111,.55);background:rgba(233,196,111,.12);color:#ffeec0;font-weight:700;font-size:1rem;line-height:1;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+.pback:hover,.pback:focus-visible{background:rgba(233,196,111,.22);border-color:rgba(233,196,111,.8)}
+.pback svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.pback{min-height:50px;padding:0 22px;font-size:1.05rem}}
+
+/* لينك المسبحة داخل قسم الأذكار — ٣٠ ديسمبر ٢٠٢٦ */
+.jntasbih-link{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 18px;padding:14px 16px;border-radius:18px;border:1px solid rgba(233,196,111,.5);background:linear-gradient(158deg,rgba(23,43,76,.95),rgba(7,19,40,.98));color:#ffeec0;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.jntasbih-link:hover,.jntasbih-link:focus-visible{border-color:rgba(233,196,111,.85)}
+.jntasbih-link .jtb-ico{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(233,196,111,.55);background:rgba(233,196,111,.10)}
+.jntasbih-link .jtb-ico svg{width:24px;height:24px;fill:none;stroke:#e9c46f;stroke-width:1.7}
+.jntasbih-link .jtb-tx{display:flex;flex-direction:column;gap:3px;flex:1 1 220px;min-width:0}
+.jntasbih-link .jtb-tx b{font-size:1.05rem;font-weight:700}
+.jntasbih-link .jtb-tx small{color:#b7c9e4;font-size:.9rem;line-height:1.5}
+.jntasbih-link .jtb-go{flex:none;min-height:42px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid rgba(233,196,111,.55);background:rgba(233,196,111,.14);font-weight:700;font-size:.95rem}
+@media(max-width:559px){.jntasbih-link{padding:12px 13px;gap:10px}.jntasbih-link .jtb-go{width:100%;justify-content:center}}
+
+/* الهيدر على الموبايل: أيقونات أصغر وبعضها في القائمة — ٣٠ ديسمبر ٢٠٢٦ */
+@media(max-width:559px){
+ .hdr .tools{gap:5px}
+ .hdr .tools .ibtn{width:31px;height:31px;min-width:31px}
+ .hdr .tools .ibtn svg{width:19px;height:19px}
+ .hdr .tools .lang-t{display:none}
+ .hdr #c-open{display:none!important}
+ .hdr .tools>a[aria-label="الأدوات"]{display:none}
+}
+
+/* ===== عائلات الخطوط (مولّدة) ===== */
+/* ===== عائلات الخطوط — ٣٠ ديسمبر ٢٠٢٦ ===== */
+@font-face{font-family:"JF-Amiri";src:url("../fonts/amiri-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Amiri";src:url("../fonts/amiri-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-Cairo";src:url("../fonts/cairo-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Cairo";src:url("../fonts/cairo-600.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-Tajawal";src:url("../fonts/tajawal-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Tajawal";src:url("../fonts/tajawal-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-Reem";src:url("../fonts/reem-kufi-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Reem";src:url("../fonts/reem-kufi-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-NotoKufi";src:url("../fonts/noto-kufi-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-NotoKufi";src:url("../fonts/noto-kufi-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-Aref";src:url("../fonts/aref-ruqaa-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Aref";src:url("../fonts/aref-ruqaa-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-Almarai";src:url("../fonts/almarai-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Almarai";src:url("../fonts/almarai-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-Lateef";src:url("../fonts/lateef-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Lateef";src:url("../fonts/lateef-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JF-Scheherazade";src:url("../fonts/scheherazade-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JF-Scheherazade";src:url("../fonts/scheherazade-700.woff2") format("woff2");font-weight:700;font-display:swap}
+html[data-font="amiri"] body,html[data-font="amiri"] .hdr a,html[data-font="amiri"] .hdr button,html[data-font="amiri"] .card,html[data-font="amiri"] .card b,html[data-font="amiri"] .card small,html[data-font="amiri"] .page-body,html[data-font="amiri"] .pdesc,html[data-font="amiri"] .gsub,html[data-font="amiri"] .stat span{font-family:"JF-amiri",serif!important}
+html[data-font="cairo"] body,html[data-font="cairo"] .hdr a,html[data-font="cairo"] .hdr button,html[data-font="cairo"] .card,html[data-font="cairo"] .card b,html[data-font="cairo"] .card small,html[data-font="cairo"] .page-body,html[data-font="cairo"] .pdesc,html[data-font="cairo"] .gsub,html[data-font="cairo"] .stat span{font-family:"JF-cairo",serif!important}
+html[data-font="tajawal"] body,html[data-font="tajawal"] .hdr a,html[data-font="tajawal"] .hdr button,html[data-font="tajawal"] .card,html[data-font="tajawal"] .card b,html[data-font="tajawal"] .card small,html[data-font="tajawal"] .page-body,html[data-font="tajawal"] .pdesc,html[data-font="tajawal"] .gsub,html[data-font="tajawal"] .stat span{font-family:"JF-tajawal",serif!important}
+html[data-font="reem"] body,html[data-font="reem"] .hdr a,html[data-font="reem"] .hdr button,html[data-font="reem"] .card,html[data-font="reem"] .card b,html[data-font="reem"] .card small,html[data-font="reem"] .page-body,html[data-font="reem"] .pdesc,html[data-font="reem"] .gsub,html[data-font="reem"] .stat span{font-family:"JF-reem",serif!important}
+html[data-font="notokufi"] body,html[data-font="notokufi"] .hdr a,html[data-font="notokufi"] .hdr button,html[data-font="notokufi"] .card,html[data-font="notokufi"] .card b,html[data-font="notokufi"] .card small,html[data-font="notokufi"] .page-body,html[data-font="notokufi"] .pdesc,html[data-font="notokufi"] .gsub,html[data-font="notokufi"] .stat span{font-family:"JF-notokufi",serif!important}
+html[data-font="aref"] body,html[data-font="aref"] .hdr a,html[data-font="aref"] .hdr button,html[data-font="aref"] .card,html[data-font="aref"] .card b,html[data-font="aref"] .card small,html[data-font="aref"] .page-body,html[data-font="aref"] .pdesc,html[data-font="aref"] .gsub,html[data-font="aref"] .stat span{font-family:"JF-aref",serif!important}
+html[data-font="almarai"] body,html[data-font="almarai"] .hdr a,html[data-font="almarai"] .hdr button,html[data-font="almarai"] .card,html[data-font="almarai"] .card b,html[data-font="almarai"] .card small,html[data-font="almarai"] .page-body,html[data-font="almarai"] .pdesc,html[data-font="almarai"] .gsub,html[data-font="almarai"] .stat span{font-family:"JF-almarai",serif!important}
+html[data-font="lateef"] body,html[data-font="lateef"] .hdr a,html[data-font="lateef"] .hdr button,html[data-font="lateef"] .card,html[data-font="lateef"] .card b,html[data-font="lateef"] .card small,html[data-font="lateef"] .page-body,html[data-font="lateef"] .pdesc,html[data-font="lateef"] .gsub,html[data-font="lateef"] .stat span{font-family:"JF-lateef",serif!important}
+html[data-font="scheherazade"] body,html[data-font="scheherazade"] .hdr a,html[data-font="scheherazade"] .hdr button,html[data-font="scheherazade"] .card,html[data-font="scheherazade"] .card b,html[data-font="scheherazade"] .card small,html[data-font="scheherazade"] .page-body,html[data-font="scheherazade"] .pdesc,html[data-font="scheherazade"] .gsub,html[data-font="scheherazade"] .stat span{font-family:"JF-scheherazade",serif!important}
+html[data-font] .mushaf,html[data-font] .quran-text,html[data-font] .jn-tb-dhikr,html[data-font] .ptitle{font-family:inherit}
+html[data-font="amiri"] .mushaf,html[data-font="lateef"] .mushaf,html[data-font="scheherazade"] .mushaf{font-family:"KFGQPC Hafs","JD",serif!important}
+
+/* ===== لوحة الخطوط + خطوط بديلة — ٣٠ ديسمبر ٢٠٢٦ ===== */
+@font-face{font-family:"JC";src:url("../fonts/cairo-arabic.woff2") format("woff2");font-weight:400 700;font-display:swap}
+html[data-font="jd"] body,html[data-font="jd"] .hdr,html[data-font="jd"] .hdr a,html[data-font="jd"] .hdr button{font-family:"JD",serif!important}
+html[data-font="cairo"] body,html[data-font="cairo"] .hdr,html[data-font="cairo"] .hdr a,html[data-font="cairo"] .hdr button{font-family:"JC","Segoe UI",Tahoma,sans-serif!important}
+.jn-fontpanel{position:fixed;top:64px;inset-inline-end:14px;z-index:9999;width:min(360px,calc(100vw - 24px));max-height:78vh;overflow:auto;
+ background:linear-gradient(158deg,rgba(23,43,76,.99),rgba(7,19,40,.99));border:1px solid rgba(233,196,111,.55);border-radius:16px;
+ padding:12px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);color:#eef3fb;font-family:"JT",sans-serif}
+.jn-fontpanel[hidden]{display:none}
+.jfp-h{font-family:"JD",serif;color:#ffeec0;font-size:1.05rem;margin-bottom:6px}
+.jfp-row{display:block;padding:8px 0;border-top:1px solid rgba(233,196,111,.18)}
+.jfp-row:first-of-type{border-top:0}
+.jfp-row>span{display:block;font-size:.82rem;color:#b7c9e4;margin-bottom:6px}
+.jfp-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jfp-b{min-height:40px;padding:0 8px;border-radius:10px;border:1px solid rgba(233,196,111,.45);background:rgba(233,196,111,.10);color:#ffeec0;font-family:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jfp-b[aria-pressed="true"]{background:rgba(233,196,111,.30);border-color:rgba(233,196,111,.9)}
+@media(max-width:559px){.jn-fontpanel{top:58px;inset-inline-end:8px;width:calc(100vw - 16px)}}
+.hdr #jn-fontbtn{color:#ffeec0}
