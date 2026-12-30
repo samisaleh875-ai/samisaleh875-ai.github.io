@@ -1,0 +1,55 @@
+{
+ "generated_at": "2026-12-30T20:05:42+00:00",
+ "files": {
+  "quran-uthmani.txt": {
+   "sha256": "96452f3069e93d0bdfff508b69e497fcb28dc80d3d19ed5bbc7bafea9556dd11",
+   "bytes": 1388167,
+   "label": "نص المصحف المرجعي (٦٢٣٦ آية)"
+  },
+  "search-quran.json": {
+   "sha256": "a4595549ef9757f27ea507699c6c13400f81860ca240df8275528bc6f12c6bad",
+   "bytes": 1412041,
+   "label": "فهرس البحث في المصحف"
+  },
+  "quran-english-pickthall-1930.json": {
+   "sha256": "9518e8e666c0b915f01e9e52701c10681a668fc338790737f7a0f721d3d6fa74",
+   "bytes": 1188937,
+   "label": "الترجمة الإنجليزية"
+  },
+  "ayat.json": {
+   "sha256": "7827ad211c7c07e17851a7c9ff2f4d7b162911a95a896ceb60d75de4c61673ac",
+   "bytes": 12672,
+   "label": "آيات الواجهة"
+  },
+  "data/quran-positions.json": {
+   "sha256": "466b4b08ce916c88bd83e602e51c68042865cc5f0fe5ada131b506cb1b7d3304",
+   "bytes": 15621,
+   "label": "مواضع الآيات"
+  },
+  "app/data/hadith.json": {
+   "sha256": "4b29e2a6e80c43b08441ef5c350de87c374b19f20b300bc41e6383d58967126a",
+   "bytes": 1259073,
+   "label": "بيانات الحديث"
+  },
+  "app/data/hadith-sunan.json": {
+   "sha256": "3c8df2e0fbabe12c362bb1397635ee1c3da54854211525c05540a44a4286d456",
+   "bytes": 1918513,
+   "label": "سنن الحديث"
+  },
+  "search-hadith.json": {
+   "sha256": "7f019b4830e64fca77c9c0f9b1c633b27b5c42efe1aa8f01d198c0a748a58972",
+   "bytes": 7148190,
+   "label": "فهرس البحث في الحديث"
+  },
+  "hadith/hadith.js": {
+   "sha256": "9b86100f7e9dfa9f506058f926b9e71d53110243dcc9dad02085902cd14a8b5b",
+   "bytes": 15106,
+   "label": "قاعدة الحديث في الصفحة"
+  }
+ },
+ "counts": {
+  "quran_lines": 6264,
+  "app/data/hadith.json": 1033,
+  "app/data/hadith-sunan.json": 1483
+ }
+}

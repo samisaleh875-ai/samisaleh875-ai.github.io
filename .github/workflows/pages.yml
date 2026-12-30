@@ -346,6 +346,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # الطبقة ٥: بصمة المصحف والحديث. أي حرف بيتغيّر → البناء بيقف والفرق بيطلع.
+      - name: حماية المحتوى — بصمة المصحف والحديث
+        run: python3 .github/scripts/jguard.py content --root . --out guard-out/content
       - name: تجهيز ملفات الموقع
         id: buildprep
         run: |
@@ -613,29 +616,6 @@ jobs:
           if [ -e _site/jannat-stage-preview ]; then echo "::error::المسار لسه موجود"; exit 1; fi
           echo "jannat-stage-preview اتشال من _site"
 
-      - name: بوابة الموقع (site-gate) — فحص وتبليغ، مش بتوقف النشر
-        id: sitegate
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          python3 - <<'PYCFG'
-          import json
-          c = json.load(open('sites.json', encoding='utf-8'))
-          json.dump({'widths': c.get('widths', [360, 390, 1366]),
-                     'sites': [{'name': 'jannat', 'url': 'http://127.0.0.1:8099/'},
-                               {'name': 'shuyukh', 'url': 'http://127.0.0.1:8099/shuyukh/'}]},
-                    open('/tmp/gate-cfg.json', 'w', encoding='utf-8'), ensure_ascii=False)
-          PYCFG
-          (cd _site && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/gate-srv.log 2>&1 &)
-          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8099/ && break; sleep 1; done
-          set +e
-          node site-gate.mjs /tmp/gate-cfg.json --built-sha "$GITHUB_SHA" --out gate.json
-          rc=$?
-          set -e
-          pkill -f "http.server 8099" || true
-          cat gate.json 2>/dev/null || true
-          if [ "$rc" -ne 0 ]; then echo "::warning::بوابة الموقع سجّلت ملاحظات (exit $rc) — النشر بيكمل"; else echo "بوابة الموقع: كله عدّى"; fi
-
       - name: بصمة البناء + فحص النسخة عند التحميل
         run: |
           set -euo pipefail
@@ -846,3 +826,89 @@ jobs:
           git tag "$TAG" FETCH_HEAD
           git push -q origin "refs/tags/$TAG"
           echo "tagged $TAG"
+
+  verify:
+    # الطبقة ٢: بعد النشر — كل رابط طلعت منه البناءة يتفتح: ٢٠٠ ومش فاضي.
+    needs: [build, deploy]
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: تنزيل النسخة اللي اتنشرت
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: pages-artifact
+      - name: فك النسخة
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          tar -xf pages-artifact/artifact.tar -C _site
+          echo "صفحات في النسخة: $(find _site -name '*.html' | wc -l)"
+      - name: كل رابط حي — ٢٠٠ ومش فاضي
+        run: |
+          python3 .github/scripts/jguard.py live \
+            --site-dir _site \
+            --base https://samisaleh875-ai.github.io \
+            --concurrency 10 \
+            --out guard-out/live
+      - name: رفع تقرير ما بعد النشر
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jguard-live
+          path: guard-out/
+          if-no-files-found: warn
+
+  rollback:
+    # الطبقة ٤: النشر وقع في الفحص → رجّع آخر نسخة ناجحة فورًا، من غير بني آدم.
+    needs: [verify]
+    if: ${{ !cancelled() && needs.verify.result == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: هات آخر نشر ناجح ونزّل نسخته
+        id: last
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          RUN=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" \
+            "$API/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=10" \
+            | jq -r --arg cur "$GITHUB_RUN_ID" '[.workflow_runs[] | select((.id|tostring) != $cur)][0].id // empty')
+          if [ -z "$RUN" ]; then echo "::error::مفيش نشر ناجح قديم أرجع له"; exit 1; fi
+          URL=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" "$API/actions/runs/$RUN/artifacts" \
+            | jq -r '[.artifacts[] | select(.name=="github-pages")][0].archive_download_url // empty')
+          if [ -z "$URL" ]; then echo "::error::مفيش artifact للنسخة $RUN"; exit 1; fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          curl -sfL -H "Authorization: Bearer $GH_TOKEN" "$URL" -o prev.zip
+          mkdir -p _site _prev
+          unzip -q -o prev.zip -d _prev
+          tar -xf _prev/artifact.tar -C _site
+          echo "رجوع للنسخة $RUN — $(find _site -name '*.html' | wc -l) صفحة"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
+      - name: تسجيل الرجوع
+        run: |
+          {
+            echo "### ⏪ النشر اترجع"
+            echo ""
+            echo "فحص ما بعد النشر فشل، فالموقع رجع للنسخة الناجحة السابقة (run ${{ steps.last.outputs.run }}) في أقل من دقيقة."
+          } >> "$GITHUB_STEP_SUMMARY"

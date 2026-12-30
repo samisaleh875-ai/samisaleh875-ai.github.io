@@ -1,0 +1,76 @@
+name: jannat-guard
+
+# الطبقة ٣ من منظومة حماية جَنَّة — فحص يومي واحد.
+# بيبلّغ بس لما فيه عطل: issue واحدة اسمها «حماية جَنَّة — أعطال» بتتفتح لما يلاقي حاجة
+# وبتتقفل لوحدها لما الدنيا ترجع نضيفة. سكوت = الموقع سليم، مفيش رسايل طمأنة يومية.
+#
+# بيغطي: بصمة المحتوى (المصحف/الحديث) · كل رابط حي (٢٠٠ + مش فاضي) · رندر شريحة
+# من الصفحات كل يوم (كل صفحة بتترندر مرة كل ٧ أيام) · بوابة العرض على الرئيسية.
+# المنظومة نفسها في .github/scripts/jguard.py — مفيش فحص بره منها.
+
+on:
+  schedule:
+    - cron: '30 2 * * *'   # ٤:٣٠ ص بتوقيت القاهرة (UTC+2)
+  workflow_dispatch:
+    inputs:
+      rotation:
+        description: "كل كام يوم تترندر كل الصفحات (٧ = كل صفحة مرة كل أسبوع)"
+        default: "7"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: jannat-guard
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تجهيز المتصفح
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet playwright
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "كروم النظام موجود — من غير تحميل"
+          else
+            python3 -m playwright install --with-deps chromium
+          fi
+
+      - name: الفحص اليومي
+        id: daily
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 .github/scripts/jguard.py daily \
+            --root . \
+            --site-dir . \
+            --base https://samisaleh875-ai.github.io \
+            --rotation "${{ inputs.rotation || 7 }}" \
+            --concurrency 8 \
+            --issue yes \
+            --out guard-out/daily
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          set -e
+          exit "$rc"
+
+      - name: رفع التقرير
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jannat-guard-report
+          path: guard-out/
+          if-no-files-found: warn

@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""jguard — منظومة حماية «جَنَّةُ القُرءَانِ». نقطة واحدة، تقرير واحد، خمس طبقات.
+
+    الطبقة ١  قبل النشر   render    البوابة البصرية على مقاس سامي (٩١١×٨٠٠ · ٣٦٠×٦٤٠)
+    الطبقة ٢  بعد النشر   live      كل رابط طلعت منه البناءة: ٢٠٠ + بيرندر
+    الطبقة ٣  اليومي      daily     فحص يومي، بيبلّغ بس لما فيه عطل
+    الطبقة ٤  الرجوع      (في pages.yml — مش هنا)
+    الطبقة ٥  المحتوى     content   بصمة ملفات المصحف والحديث
+
+كل طبقة بتطلّع نفس شكل العطل، فالتقرير واحد:
+
+    {"layer": ..., "rule": ..., "page": ..., "target": ..., "value": ..., "expected": ..., "detail": ...}
+
+الاستخدام:
+    jguard.py content --root .
+    jguard.py live --site-dir _site --base https://samisaleh875-ai.github.io
+    jguard.py render --site-dir _site --changed-file /tmp/changed.txt
+    jguard.py render-all --site-dir _site [--limit 500] [--slice 3/7]
+    jguard.py daily --root . --site-dir _site --base URL
+
+أكواد الخروج: 0 = نضيف · 1 = فيه عطل · 2 = المنظومة نفسها مش قادرة تفحص.
+"""
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import quote
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+QUIET = False   # في الوضع اليومي: سكوت = سليم
+UA = {"User-Agent": "jannat-jguard/1"}
+
+# صفحات مش جزء من الموقع المقصود: 404 و offline متعمدين، والـpreview-webp أداة داخلية.
+SKIP_URLS = {"/404.html", "/offline.html", "/preview-webp-index.html"}
+
+# ---- الطبقة ٥: الملفات اللي لو اتغيّر فيها حرف واحد النشر بيقف ----
+CONTENT_FILES = [
+    ("quran-uthmani.txt", "نص المصحف المرجعي (٦٢٣٦ آية)"),
+    ("search-quran.json", "فهرس البحث في المصحف"),
+    ("quran-english-pickthall-1930.json", "الترجمة الإنجليزية"),
+    ("ayat.json", "آيات الواجهة"),
+    ("data/quran-positions.json", "مواضع الآيات"),
+    ("app/data/hadith.json", "بيانات الحديث"),
+    ("app/data/hadith-sunan.json", "سنن الحديث"),
+    ("search-hadith.json", "فهرس البحث في الحديث"),
+    ("hadith/hadith.js", "قاعدة الحديث في الصفحة"),
+]
+FINGERPRINT_FILE = "guard/content-fingerprints.json"
+
+
+# ============================ أدوات مشتركة ============================
+
+def fault(layer, rule, page, target="", value="", expected="", detail=""):
+    return {"layer": layer, "rule": rule, "page": page, "target": target,
+            "value": value, "expected": expected, "detail": detail}
+
+
+def sha256_of(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def write_report(out_dir, layer, faults, stats, extra=None):
+    os.makedirs(out_dir, exist_ok=True)
+    rep = {"layer": layer, "ok": not faults, "faults": faults, "stats": stats,
+           "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    if extra:
+        rep.update(extra)
+    with open(os.path.join(out_dir, "guard-report.json"), "w", encoding="utf-8") as f:
+        json.dump(rep, f, ensure_ascii=False, indent=1)
+
+    lines = ["# حماية جَنَّة — %s" % layer, ""]
+    lines.append("الحالة: " + ("✅ نضيف" if not faults else "❌ %d عطل" % len(faults)))
+    if stats:
+        lines.append("")
+        for k, v in stats.items():
+            lines.append("- %s: %s" % (k, v))
+    if faults:
+        lines.append("")
+        lines.append("| الطبقة | القاعدة | الصفحة | العنصر | المقاس/القيمة | المطلوب | التفصيل |")
+        lines.append("|---|---|---|---|---|---|---|")
+        for f in faults[:400]:
+            lines.append("| %s | %s | `%s` | `%s` | %s | %s | %s |" % (
+                f["layer"], f["rule"], f["page"], f.get("target", ""),
+                f.get("value", ""), f.get("expected", ""), f.get("detail", "").replace("|", "/")))
+        if len(faults) > 400:
+            lines.append("")
+            lines.append("… و%d عطل كمان في guard-report.json" % (len(faults) - 400))
+    with open(os.path.join(out_dir, "guard-report.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+    if not QUIET:
+        print("\n".join(lines[:60]))
+    return rep
+
+
+def site_urls(site_dir):
+    """كل صفحة طلعت من البناءة، بالترتيب، كنسبة من جذر الموقع."""
+    urls = []
+    for root, dirs, files in os.walk(site_dir):
+        dirs[:] = [d for d in dirs if not d.startswith((".", "node_modules"))]
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            rel = os.path.relpath(os.path.join(root, fn), site_dir).replace(os.sep, "/")
+            if fn == "index.html":
+                url = "/" + (rel[: -len("index.html")] if rel != "index.html" else "")
+            else:
+                url = "/" + rel
+            if url in SKIP_URLS or re.match(r"^/google[0-9a-f]+\.html$", url):
+                continue   # ملفات تحقّق جوجل — مش صفحات
+            urls.append(url)
+    return sorted(set(urls))
+
+
+# ============================ الطبقة ٥: المحتوى ============================
+
+def cmd_content(args):
+    root = os.path.abspath(args.root)
+    manifest_path = os.path.join(root, FINGERPRINT_FILE)
+    current = {}
+    faults = []
+    missing = []
+
+    for rel, label in CONTENT_FILES:
+        p = os.path.join(root, rel)
+        if not os.path.isfile(p):
+            missing.append(rel)
+            continue
+        current[rel] = {"sha256": sha256_of(p), "bytes": os.path.getsize(p), "label": label}
+
+    counts = {}
+    qp = os.path.join(root, "quran-uthmani.txt")
+    if os.path.isfile(qp):
+        with open(qp, encoding="utf-8") as f:
+            counts["quran_lines"] = sum(1 for ln in f if ln.strip())
+    for rel in ("app/data/hadith.json", "app/data/hadith-sunan.json"):
+        p = os.path.join(root, rel)
+        if os.path.isfile(p):
+            try:
+                with open(p, encoding="utf-8") as f:
+                    d = json.load(f)
+                counts[rel] = len(d) if isinstance(d, list) else len(d.get("hadiths") or d.get("data") or d)
+            except Exception:
+                counts[rel] = "مش مقروء"
+
+    if args.update:
+        os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            json.dump({"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                       "files": current, "counts": counts}, f, ensure_ascii=False, indent=1)
+        print("اتكتبت بصمة جديدة لـ%d ملف في %s" % (len(current), FINGERPRINT_FILE))
+        print("لازم الكوميت ده يتراجع بنظر بني آدم — أي تغيير هنا معناه المحتوى المقدّس اتغيّر.")
+        return 0
+
+    if not os.path.isfile(manifest_path):
+        print("::error::مفيش ملف بصمة (%s) — شغّل: jguard.py content --update ثم راجع الكوميت" % FINGERPRINT_FILE)
+        return 2
+
+    with open(manifest_path, encoding="utf-8") as f:
+        base = json.load(f)
+    old_files = base.get("files", {})
+    old_counts = base.get("counts", {})
+
+    for rel, label in CONTENT_FILES:
+        if rel in missing:
+            faults.append(fault("content", "FILE_MISSING", "/" + rel, rel, "مش موجود", "موجود",
+                                "%s — الملف مش في الشجرة" % label))
+            continue
+        o = old_files.get(rel)
+        n = current[rel]
+        if not o:
+            faults.append(fault("content", "NOT_FINGERPRINTED", "/" + rel, rel, "جديد", "مسجّل في البصمة",
+                                "%s — ملف مش مسجّل في البصمة، راجعه وأضفه بـ--update" % label))
+            continue
+        if o.get("sha256") != n["sha256"]:
+            diff = _git_diff(root, rel)
+            faults.append(fault("content", "CHANGED", "/" + rel, rel,
+                                "%s…" % n["sha256"][:12], "نفس البصمة %s…" % o["sha256"][:12],
+                                "%s — الملف اتغيّر%s" % (label, diff)))
+
+    for k, v in counts.items():
+        if k in old_counts and old_counts[k] != v:
+            faults.append(fault("content", "COUNT_CHANGED", "/" + k, k, str(v), str(old_counts[k]),
+                                "عدد السجلات اتغيّر — راجعه قبل ما تنشر"))
+
+    stats = {"ملفات موقّعة": len(current), "عدد سطور المصحف": counts.get("quran_lines", "—"),
+             "ملفات ناقصة": len(missing)}
+    rep = write_report(args.out, "content", faults, stats)
+    if faults:
+        print("::error::حماية المحتوى: %d تغيير في ملفات المصحف/الحديث — النشر لازم يقف." % len(faults))
+        return 1
+    return 0
+
+
+def _git_diff(root, rel):
+    """الفرق الفعلي للملف: آخر كوميت لمسه + أول سطور اتغيّرت."""
+    try:
+        def git(*a):
+            return subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True,
+                                  timeout=25).stdout
+        log = git("log", "-1", "--format=%h %s", "--", rel).strip()
+        d = git("diff", "-U0", "--", rel)                       # تغيير لسه متكومتش
+        if not d:
+            d = git("diff", "HEAD^", "HEAD", "-U0", "--", rel)   # آخر كوميت
+        if not d:
+            d = git("show", "--format=", "-U0", "HEAD", "--", rel)
+        changed = [ln for ln in d.splitlines() if ln[:1] in "+-" and ln[:3] not in ("+++", "---")]
+        head = " · ".join(changed[:6])[:400]
+        return (" · آخر تعديل: %s · الفرق: %s" % (log, head)) if (log or head) else ""
+    except Exception:
+        return ""
+
+
+# ============================ الطبقة ٢: الحي ============================
+
+def _fetch(url, tries=2):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                body = r.read(200000)
+                return r.status, body, None
+        except urllib.error.HTTPError as e:
+            return e.code, b"", str(e)
+        except Exception as e:
+            last = e
+            time.sleep(0.8 * (i + 1))
+    return None, b"", str(last)
+
+
+def cmd_live(args):
+    base = args.base.rstrip("/")
+    urls = site_urls(args.site_dir)
+    if not urls:
+        print("::error::مفيش صفحات في %s" % args.site_dir)
+        return 2
+
+    faults = []
+    checked = 0
+    t0 = time.time()
+
+    def one(u):
+        status, body, err = _fetch(base + quote(u))
+        return u, status, body, err
+
+    with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
+        for u, status, body, err in ex.map(one, urls):
+            checked += 1
+            if status != 200:
+                faults.append(fault("live", "STATUS", u, base + quote(u), str(status or "فشل شبكة"),
+                                    "200", err or ""))
+                continue
+            text = body.decode("utf-8", "ignore")
+            if len(text) < 500:
+                faults.append(fault("live", "EMPTY", u, "", "%d بايت" % len(text), "> 500 بايت",
+                                    "الصفحة راجعة بس فاضية"))
+            elif not re.search(r"<title[^>]*>\s*[^<\s]", text, re.I):
+                faults.append(fault("live", "NO_TITLE", u, "", "بدون عنوان", "عنوان مش فاضي",
+                                    "الصفحة من غير <title>"))
+            if checked % 500 == 0:
+                print("  … اتنشر %d/%d (%.0f ثانية)" % (checked, len(urls), time.time() - t0))
+
+    stats = {"روابط مفحوصة": len(urls), "ثواني": round(time.time() - t0, 1),
+             "معدّل": "%.0f رابط/ثانية" % (len(urls) / max(time.time() - t0, 0.1))}
+    write_report(args.out, "live", faults, stats)
+    if faults:
+        print("::error::فحص ما بعد النشر: %d رابط فيه عطل من %d." % (len(faults), len(urls)))
+        return 1
+    return 0
+
+
+# ============================ الطبقة ٢ب: الرندر ============================
+
+RENDER_JS = r"""
+() => {
+  const t = (document.title || '').trim();
+  const body = document.body;
+  const txt = body ? (body.innerText || '') : '';
+  const de = document.documentElement;
+  const imgs = Array.from(document.images || []);
+  const brokenImgs = imgs.filter(i => i.complete && i.naturalWidth === 0 && i.currentSrc).length;
+  const errEl = document.querySelector('.error-page, #error, .not-found');
+  return {
+    title: t,
+    textLen: txt.replace(/\s+/g, ' ').trim().length,
+    hasMain: !!document.querySelector('main, [role=main], #main, .page-body, article'),
+    nodes: document.querySelectorAll('body *').length,
+    scrollH: de.scrollHeight,
+    brokenImgs: brokenImgs,
+    errEl: !!errEl
+  };
+}
+"""
+
+
+async def _render_all(site_dir, urls, concurrency, timeout_ms, offset=0):
+    from playwright.sync_api import sync_playwright  # noqa: F401  (نضمن إنه متاح)
+    from playwright.async_api import async_playwright
+
+    handler = lambda *a, **kw: _Quiet(*a, directory=site_dir, **kw)  # noqa: E731
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d" % srv.server_address[1]
+
+    faults, done = [], 0
+    t0 = time.time()
+    sem = asyncio.Semaphore(concurrency)
+
+    try:
+        async with async_playwright() as pw:
+            browser, used = await _launch(pw)
+            print("المتصفح: " + used)
+            ctx = await browser.new_context(viewport={"width": 1280, "height": 800},
+                                            service_workers="block")
+
+            async def route(r):
+                u = r.request.url
+                if u.startswith(base) or u.startswith("data:") or u.startswith("blob:"):
+                    await r.continue_()
+                else:
+                    await r.abort()
+
+            await ctx.route("**/*", route)
+
+            async def one(u):
+                nonlocal done
+                async with sem:
+                    page = await ctx.new_page()
+                    try:
+                        await page.goto(base + quote(u), wait_until="domcontentloaded", timeout=timeout_ms)
+                        await page.wait_for_timeout(40)
+                        d = await page.evaluate(RENDER_JS)
+                    except Exception as e:
+                        d = None
+                        err = str(e).split("\n")[0][:160]
+                    finally:
+                        await page.close()
+                    done += 1
+                    if done % 500 == 0:
+                        print("  … اترندر %d/%d (%.0f ثانية)" % (done, len(urls), time.time() - t0))
+                if d is None:
+                    faults.append(fault("render", "CRASH", u, "", "المتصفح وقع", "الصفحة تفتح",
+                                        err))
+                    return
+                if d["textLen"] < 200:
+                    faults.append(fault("render", "BLANK", u, "", "%d حرف" % d["textLen"], "> 200 حرف",
+                                        "الصفحة فتحت بس نصها فاضي"))
+                elif not d["title"]:
+                    faults.append(fault("render", "NO_TITLE", u, "", "بدون عنوان", "عنوان", ""))
+
+
+            await asyncio.gather(*(one(u) for u in urls))
+            await ctx.close()
+            await browser.close()
+    finally:
+        srv.shutdown()
+
+    return faults, {"صفحات اترندرت": len(urls), "ثواني": round(time.time() - t0, 1)}
+
+
+class _Quiet(SimpleHTTPRequestHandler):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, directory=kw.pop("directory", None), **kw)
+
+    def log_message(self, *a):
+        pass
+
+
+async def _launch(pw):
+    args = ["--no-sandbox", "--disable-dev-shm-usage", "--blink-settings=imagesEnabled=false",
+            "--disable-remote-fonts", "--disable-background-timer-throttling"]
+    tries = []
+    explicit = os.environ.get("JGUARD_CHROME")
+    if explicit and os.path.exists(explicit):
+        tries.append(("مسار صريح " + explicit, {"executable_path": explicit}))
+    if os.environ.get("JGUARD_NO_SYSTEM_CHROME") != "1":
+        tries.append(("كروم النظام", {"channel": "chrome"}))
+    tries.append(("كروم Playwright", {}))
+    last = None
+    for label, kw in tries:
+        try:
+            return await pw.chromium.launch(args=args, **kw), label
+        except Exception as e:
+            last = e
+    raise RuntimeError("مفيش متصفح: %s" % str(last).split("\n")[0][:200])
+
+
+def cmd_render_all(args):
+    urls = site_urls(args.site_dir)
+    if not urls:
+        print("::error::مفيش صفحات")
+        return 2
+    if args.slice:
+        n, of = [int(x) for x in args.slice.split("/")]
+        urls = [u for i, u in enumerate(urls) if i % of == (n - 1) % of]
+    if args.limit:
+        urls = urls[: args.limit]
+    try:
+        faults, stats = asyncio.run(_render_all(args.site_dir, urls, args.concurrency, args.timeout_ms))
+    except Exception as e:
+        print("::error::الرندر وقع: %s" % str(e).split("\n")[0][:200])
+        return 2
+    write_report(args.out, "render-all", faults, stats)
+    if faults:
+        print("::error::فحص الرندر: %d صفحة مش بترندر من %d." % (len(faults), len(urls)))
+        return 1
+    return 0
+
+
+# ============================ الطبقة ١: بوابة العرض ============================
+
+def cmd_render(args):
+    script = os.path.join(HERE, "render-gate.py")
+    if not os.path.isfile(script):
+        print("::error::محرّك بوابة العرض مش موجود (%s)" % script)
+        return 2
+    cmd = [sys.executable, script, "--site-dir", args.site_dir, "--out", args.out,
+           "--allow-file", args.allow_file, "--max-pages", str(args.max_pages)]
+    if args.changed_file:
+        cmd += ["--changed-file", args.changed_file]
+    for p in args.page:
+        cmd += ["--page", p]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if not QUIET or r.returncode not in (0,):
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+    src = os.path.join(args.out, "render-gate.json")
+    faults = []
+    if os.path.isfile(src):
+        d = json.load(open(src, encoding="utf-8"))
+        for i in d.get("items", []):
+            faults.append(fault("render", i["check"], i["page"], i.get("el", ""), i.get("value", ""),
+                                i.get("limit", ""), i.get("extra", "")))
+    if r.returncode == 2:
+        return 2
+    stats = {}
+    if os.path.isfile(src):
+        d = json.load(open(src, encoding="utf-8"))
+        stats = {"صفحات": len(d.get("pages", [])), "قياسات": d.get("measurements", 0),
+                 "ثواني": d.get("seconds", 0)}
+    write_report(args.out, "render", faults, stats)
+    return 1 if faults else 0
+
+
+# ============================ الطبقة ٣: اليومي ============================
+
+def cmd_daily(args):
+    """بيفحص كل حاجة، ومش بيطبع غير الأعطال. سكوت = سليم."""
+    global QUIET
+    QUIET = True
+    faults = []
+    stats = {}
+    os.makedirs(args.out, exist_ok=True)
+
+    def layer(name, fn, *a, **kw):
+        try:
+            rc = fn(*a, **kw)
+            sub = os.path.join(args.out, name, "guard-report.json")
+            if os.path.isfile(sub):
+                d = json.load(open(sub, encoding="utf-8"))
+                faults.extend(d.get("faults", []))
+                for k, v in (d.get("stats") or {}).items():
+                    stats["%s/%s" % (name, k)] = v
+            return rc
+        except Exception as e:
+            faults.append(fault(name, "LAYER_CRASH", "/", "", "", "", str(e)[:200]))
+            return 2
+
+    # ٥) المحتوى
+    ns = argparse.Namespace(root=args.root, out=os.path.join(args.out, "content"),
+                            update=False)
+    layer("content", cmd_content, ns)
+
+    # ١) بوابة العرض على الرئيسية + عيّنة صفحة يومية متغيّرة
+    day = datetime.now(timezone.utc).timetuple().tm_yday
+    ns2 = argparse.Namespace(site_dir=args.site_dir, out=os.path.join(args.out, "render"),
+                             allow_file=args.allow_file, max_pages=args.max_pages,
+                             changed_file=None, page=[])
+    layer("render", cmd_render, ns2)
+
+    # ٢ب) رندر شريحة يومية — كل صفحة بتترندر مرة كل args.rotation يوم
+    ns3 = argparse.Namespace(site_dir=args.site_dir, out=os.path.join(args.out, "render-all"),
+                             slice="%d/%d" % (day % args.rotation + 1, args.rotation),
+                             limit=0, concurrency=args.concurrency, timeout_ms=30000)
+    layer("render-all", cmd_render_all, ns3)
+
+    # خرائط الموقع — XML سليم وفيه روابط
+    import xml.etree.ElementTree as ET
+    for f in ("sitemap-index.xml", "sitemap.xml"):
+        p = os.path.join(args.root, f)
+        if not os.path.isfile(p):
+            continue
+        try:
+            t = ET.parse(p)
+            locs = [e.text for e in t.iter() if e.tag.endswith("loc")]
+            stats["sitemap/" + f] = len(locs)
+            if not locs:
+                faults.append(fault("daily", "SITEMAP_EMPTY", "/" + f, "", "٠ رابط", "> ٠", ""))
+        except Exception as e:
+            faults.append(fault("daily", "SITEMAP_BAD", "/" + f, "", "XML مكسور", "XML سليم",
+                                str(e)[:160]))
+
+    # ٢) الحي — كل رابط
+    if args.base:
+        ns4 = argparse.Namespace(site_dir=args.site_dir, base=args.base,
+                                 out=os.path.join(args.out, "live"), concurrency=args.concurrency)
+        layer("live", cmd_live, ns4)
+
+    rep = write_report(args.out, "daily", faults, stats)
+    if args.issue is not None:
+        _sync_issue(args, rep)
+    if faults:
+        print("::error::الفحص اليومي: %d عطل." % len(faults))
+        return 1
+    print("سليم — مفيش حاجة تتبعت.")
+    return 0
+
+
+def _sync_issue(args, rep):
+    """issue واحدة بس: بتتفتح لما فيه عطل، وبتتقفل لوحدها لما يخفّ."""
+    token = os.environ.get("GH_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return
+    title = "حماية جَنَّة — أعطال"
+    api = "https://api.github.com/repos/%s" % repo
+    hdr = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+           "User-Agent": "jguard"}
+
+    def call(url, method="GET", data=None):
+        body = json.dumps(data).encode() if data is not None else None
+        req = urllib.request.Request(url, data=body, headers=hdr, method=method)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode() or "{}")
+
+    try:
+        issues = call(api + "/issues?state=open&labels=guard&per_page=20")
+        mine = next((i for i in issues if i.get("title") == title), None)
+        if rep["faults"]:
+            body = open(os.path.join(args.out, "guard-report.md"), encoding="utf-8").read()
+            if mine:
+                call(api + "/issues/%d" % mine["number"], "PATCH", {"body": body[:60000]})
+            else:
+                call(api + "/issues", "POST", {"title": title, "body": body[:60000], "labels": ["guard"]})
+        elif mine:
+            call(api + "/issues/%d" % mine["number"], "PATCH",
+                 {"state": "closed", "body": "اتقفلت لوحدها: الفحص بقى نضيف."})
+    except Exception as e:
+        print("::warning::مش قادر أزامن الـissue (%s)" % str(e)[:120])
+
+
+# ============================ المدخل ============================
+
+def main():
+    ap = argparse.ArgumentParser(prog="jguard")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("content")
+    c.add_argument("--root", default=".")
+    c.add_argument("--out", default="guard-out/content")
+    c.add_argument("--update", action="store_true")
+    c.set_defaults(fn=cmd_content)
+
+    l = sub.add_parser("live")
+    l.add_argument("--site-dir", required=True)
+    l.add_argument("--base", required=True)
+    l.add_argument("--out", default="guard-out/live")
+    l.add_argument("--concurrency", type=int, default=8)
+    l.set_defaults(fn=cmd_live)
+
+    ra = sub.add_parser("render-all")
+    ra.add_argument("--site-dir", required=True)
+    ra.add_argument("--out", default="guard-out/render-all")
+    ra.add_argument("--limit", type=int, default=0)
+    ra.add_argument("--slice", default="")
+    ra.add_argument("--concurrency", type=int, default=6)
+    ra.add_argument("--timeout-ms", type=int, default=30000)
+    ra.set_defaults(fn=cmd_render_all)
+
+    r = sub.add_parser("render")
+    r.add_argument("--site-dir", required=True)
+    r.add_argument("--out", default="guard-out/render")
+    r.add_argument("--changed-file", default="")
+    r.add_argument("--page", action="append", default=[])
+    r.add_argument("--allow-file", default=".github/render-gate-allow.json")
+    r.add_argument("--max-pages", type=int, default=14)
+    r.set_defaults(fn=cmd_render)
+
+    d = sub.add_parser("daily")
+    d.add_argument("--root", default=".")
+    d.add_argument("--site-dir", required=True)
+    d.add_argument("--base", default="")
+    d.add_argument("--out", default="guard-out/daily")
+    d.add_argument("--allow-file", default=".github/render-gate-allow.json")
+    d.add_argument("--max-pages", type=int, default=14)
+    d.add_argument("--concurrency", type=int, default=8)
+    d.add_argument("--rotation", type=int, default=7)
+    d.add_argument("--issue", default=None)
+    d.set_defaults(fn=cmd_daily)
+
+    args = ap.parse_args()
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
