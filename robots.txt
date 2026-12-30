@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /
+Disallow: /
 Disallow: /jannat-stage-preview/
 
 Sitemap: https://samisaleh875-ai.github.io/sitemap.xml
