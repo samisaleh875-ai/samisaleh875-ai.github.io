@@ -592,7 +592,7 @@ document.documentElement.setAttribute("data-night",n?"1":"0");})();</script>
 <section class="installsec" id="installSec">
   <div class="insh">ثبّت التطبيق على جهازك</div>
   <p class="instxt">ثبّته مرة واحدة، ثم يُفتح من الشاشة الرئيسية ويعمل دون اتصال.</p>
-  <button class="insbtn" id="installBtn" data-i18n="installBtn">ثبّت التطبيق</button><a class="insbtn" id="apkBtn" href="quran-qibla.apk" data-apk-download download style="display:inline-block;margin-inline-start:10px;text-decoration:none">حمّل ملف APK</a>
+  <button class="insbtn" id="installBtn" data-i18n="installBtn">ثبّت التطبيق</button><a class="insbtn" id="apkBtn" href="/app/jannat-alquran.apk" data-apk-manifest="/app/jannat-version.json" data-apk-download download style="display:inline-block;margin-inline-start:10px;text-decoration:none">حمّل ملف APK</a>
 </section>
 <footer class="foot">
   <p class="flinks"><a href="https://tanzil.net" target="_blank" rel="noopener" data-i18n="footer">نص القرآن من مشروع تنزيل — رسم عثماني، إصدار النص ١.١</a></p>
@@ -866,5 +866,11 @@ if(!mv()){var iv=setInterval(function(){if(mv()||++n>80)clearInterval(iv);},50);
 </div>
 
 <script src="/js/jn-apk.js?v=20261230a" defer></script>
+<script>/* ٣٠ ديسمبر ٢٠٢٦: زر التحميل ما يحملش اسم ملف ثابت. المصدر الوحيد للحقيقة هو /app/jannat-version.json — وأي تغيير في اسم الملف بيمشي لوحده. لو المانيفست مش موجود، اللينك بيفضل على جَنَّة (jannat-alquran.apk) اللي في الـhref. */
+(function(){var a=document.getElementById("apkBtn");if(!a)return;var m=a.getAttribute("data-apk-manifest");if(!m)return;
+fetch(m,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(!j||typeof j.apk!=="string"||j.apk.indexOf(".apk")<0)return;
+if(j.package&&j.package.indexOf("jannatalquran")<0)return;
+a.setAttribute("href",j.apk);a.setAttribute("data-apk-version",j.versionName||"");})["catch"](function(){});})();</script>
 </body>
 </html>
