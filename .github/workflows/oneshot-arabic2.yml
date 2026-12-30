@@ -1,0 +1,45 @@
+name: oneshot-arabic2
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: arabic digits
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          AR = "".join(chr(0x660 + i) for i in range(10))
+          pairs = [("+cs.length+')'", "+cs.length"), ("+rest.length+')'", "+rest.length")]
+          files = 0
+          sites = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              s = p.read_text(encoding='utf-8')
+              o = s
+              for old, var in pairs:
+                  new = "+String(%s).replace(/\\d/g,d=>'%s'[d])+')'" % (var, AR)
+                  c = s.count(old)
+                  if c:
+                      s = s.replace(old, new)
+                      sites += c
+              if s != o:
+                  p.write_text(s, encoding='utf-8')
+                  files += 1
+                  print('patched', p)
+          print('FILES', files, 'SITES', sites)
+          PY
+      - name: commit
+        run: |
+          set -euo pipefail
+          git config user.name jannat-nav
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "i18n: arabic-indic digits in group toggle button"
+          git push
