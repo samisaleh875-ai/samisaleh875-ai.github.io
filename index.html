@@ -915,11 +915,11 @@ ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,
       var cs=box.querySelectorAll('.grid > .card:not([data-top])');
       for(var j=0;j<cs.length;j++){ if(open) cs[j].removeAttribute('hidden'); else cs[j].setAttribute('hidden',''); }
       this.setAttribute('aria-expanded',open?'true':'false');
-      this.textContent=open?'اطوي المجموعة':('باقي أقسام المجموعة ('+cs.length+')');
+      this.textContent=open?'اطوي المجموعة':('باقي أقسام المجموعة ('+String(cs.length).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+')');
      });
      grp.appendChild(btn);}
     btn.setAttribute('aria-expanded','false');
-    btn.textContent='باقي أقسام المجموعة ('+rest.length+')';
+    btn.textContent='باقي أقسام المجموعة ('+String(rest.length).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+')';
     btn.hidden=false;
    } else {
     for(i=0;i<rest.length;i++) rest[i].removeAttribute('hidden');
