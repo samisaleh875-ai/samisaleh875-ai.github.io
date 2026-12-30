@@ -1,0 +1,110 @@
+name: oneshot-navtop
+
+# مهمة واحدة: شيل لينك «التطبيق» (href="/#top") من جوه <nav class="nav"> في كل صفحات HTML.
+# مش بيمس أيقونة التطبيق في div.tools (a.ibtn[href="/app/jannat-alquran.apk"]).
+
+on:
+  push:
+    paths:
+      - '.github/workflows/oneshot-navtop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: oneshot-navtop
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: إزالة لينك التطبيق من شريط التنقّل
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, pathlib
+
+          NAV = re.compile(r'<nav\b[^>]*class="[^"]*\bnav\b[^"]*"[^>]*>.*?</nav>', re.S)
+          LINK = re.compile(r'\s*<a\b[^>]*href="/#top"[^>]*>.*?</a>', re.S)
+          APK = 'href="/app/jannat-alquran.apk"'
+
+          removed = [0]
+          changed = []
+          apk_before = 0
+
+          def strip_link(block):
+              inner, n = LINK.subn('', block)
+              removed[0] += n
+              return inner
+
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              if APK in s:
+                  apk_before += 1
+              if '/#top' not in s:
+                  continue
+              s2 = NAV.sub(lambda m: strip_link(m.group(0)), s)
+              if s2 != s:
+                  p.write_text(s2, encoding='utf-8', errors='surrogateescape')
+                  changed.append(str(p))
+
+          # تحقق بعد التعديل: صفر /#top جوه أي nav، وأيقونة التطبيق زي ما هي
+          left = 0
+          apk_after = 0
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              if APK in s:
+                  apk_after += 1
+              for block in NAV.findall(s):
+                  if '/#top' in block:
+                      left += 1
+                      print('LEFT:', p)
+
+          print('files_changed=%d links_removed=%d nav_with_top_left=%d apk_files_before=%d apk_files_after=%d'
+                % (len(changed), removed[0], left, apk_before, apk_after))
+          for f in changed[:15]:
+              print('  ', f)
+          if left != 0:
+              raise SystemExit('فيه nav لسه فيه /#top — مفيش كوميت')
+          if apk_before != apk_after:
+              raise SystemExit('عدد ملفات أيقونة التطبيق اتغيّر — مفيش كوميت')
+          if not changed:
+              print('مفيش تغيير مطلوب (يمكن اتعمل قبل كده)')
+          PY
+
+      - name: كوميت وبوش
+        id: push
+        run: |
+          set -euo pipefail
+          git config user.name "jannat-nav-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "مفيش تغيير — مفيش كوميت"
+            exit 0
+          fi
+          git commit -m "nav: remove the app link (/#top) from the top nav in every page"
+          git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: تشغيل نشر pages
+        if: steps.push.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+          echo "pages dispatched"
