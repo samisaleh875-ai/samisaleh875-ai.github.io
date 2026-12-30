@@ -59,7 +59,7 @@ jobs:
       - name: robots.txt ثابت (بعد فك أي حزمة)
         run: |
           set -euo pipefail
-          printf 'User-agent: *\nAllow: /\nDisallow: /jannat-stage-preview/\n\nSitemap: https://samisaleh875-ai.github.io/sitemap.xml\n' > robots.txt
+          printf 'User-agent: *\nAllow: /\nDisallow: /jannat-stage-preview/\n\nSitemap: https://samisaleh875-ai.github.io/sitemap.xml\nSitemap: https://samisaleh875-ai.github.io/sitemap-index.xml\n' > robots.txt
           echo "--- robots.txt المكتوب:"; cat robots.txt
       - name: commit + push
         run: |
