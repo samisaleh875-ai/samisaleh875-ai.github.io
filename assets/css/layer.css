@@ -431,3 +431,19 @@ body .page-body .slist>li>a:hover,body .page-body .sgrid>li>a:hover{color:#4A3D1
 .also-read a{color:#FDE68A!important;font-weight:700}
 #main .page-body .jn-wrap .also-read h2,#main .page-body .also-read h2{color:#FBBF24!important}
 #main .page-body .also-read{background:rgba(251,191,36,.08)!important;border-color:rgba(251,191,36,.45)!important}
+
+/* 360px: منع التمرير الأفقي في الهيدر — مقاس على 320/360/390 */
+@media(max-width:389px){
+  .hdr{padding-inline:6px!important}
+  .hdr-in{gap:6px!important}
+  .hdr-in .tools{gap:4px!important}
+  .hdr-in .ibtn,.hdr-in .tools .ibtn{width:28px!important;height:28px!important;min-width:28px!important}
+  .hdr-in .tools .ibtn svg{width:17px!important;height:17px!important}
+}
+@media(max-width:340px){
+  .hdr-in .ibtn,.hdr-in .tools .ibtn{width:25px!important;height:25px!important;min-width:25px!important}
+  .hdr-in .tools .ibtn svg{width:15px!important;height:15px!important}
+  .hdr-in .nav{font-size:12px!important}
+  .hdr-in{gap:4px!important}
+  .hdr-in .tools{gap:3px!important}
+}
