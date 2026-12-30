@@ -59,7 +59,7 @@ jobs:
             --site-dir . \
             --base https://samisaleh875-ai.github.io \
             --rotation "${{ inputs.rotation || 7 }}" \
-            --concurrency 8 \
+            --concurrency 3 \
             --issue yes \
             --out guard-out/daily
           rc=$?

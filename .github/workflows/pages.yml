@@ -832,7 +832,7 @@ jobs:
     needs: [build, deploy]
     if: ${{ !cancelled() && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -862,10 +862,13 @@ jobs:
           if [ "$N" -lt 100 ]; then echo "::error::النسخة فيها $N صفحة بس — مش هحكم على الموقع من نسخة ناقصة"; exit 1; fi
       - name: كل رابط حي — ٢٠٠ ومش فاضي
         run: |
+          # ١٠ طلبات/ثانية وتزامن ٣: أعلى من كده GitHub Pages بيرجّع 429/503
+          # والصفحات سليمة. أي ٤٢٩/٥٠٣ بيتعاد ٤ مرات وبعدها يبقى تحذير مش عطل.
           python3 .github/scripts/jguard.py live \
             --site-dir _site \
             --base https://samisaleh875-ai.github.io \
-            --concurrency 10 \
+            --concurrency 3 \
+            --rate 10 \
             --out guard-out/live
       - name: رفع تقرير ما بعد النشر
         if: always()

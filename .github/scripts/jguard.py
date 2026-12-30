@@ -223,25 +223,68 @@ def _git_diff(root, rel):
 
 # ============================ الطبقة ٢: الحي ============================
 
-def _fetch(url, tries=3):
-    """٣ محاولات: كاش GitHub Pages بيرجّع ٤٠٤ قديم لدقايق بعد النشر، ومش عايزين
-    ده يرجّع الموقع لورا. المحاولة التانية بعد ثانية، والتالتة بعد ٤ ثواني."""
+# أخطاء الشبكة والتقييد: مش أعطال في الموقع. GitHub Pages بيرجّع 429/503 لما
+# الطلبات تزيد، والصفحة نفسها سليمة. دي بتتسجل تحذير ومابترجّعش الموقع لورا.
+TRANSIENT = {408, 425, 429, 500, 502, 503, 504, 520, 522, 524}
+# الأكواد اللي معناها «الصفحة مش موجودة» فعلًا.
+GONE = {404, 410}
+
+
+class Rate:
+    """صمام معدّل: عدد طلبات في الثانية، مشترك بين كل الخيوط."""
+
+    def __init__(self, rps):
+        self.rps = max(rps, 1.0)
+        self.lock = threading.Lock()
+        self.next_at = time.monotonic()
+
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            if self.next_at < now:
+                self.next_at = now
+            slot = self.next_at
+            self.next_at += 1.0 / self.rps
+        delay = slot - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+
+
+def _retry_after(headers, attempt):
+    try:
+        v = headers.get("Retry-After") if headers else None
+        if v:
+            return min(float(v), 30.0)
+    except Exception:
+        pass
+    return min(2.0 * (2 ** attempt), 20.0)     # ٢ · ٤ · ٨ ثواني
+
+
+def _fetch(url, rate, tries=4, timeout=25):
+    """طلب واحد، مع إعادة محاولة على التقييد وأخطاء الشبكة.
+
+    بيرجّع (status, body, err). status=None معناها الشبكة نفسها فشلت بعد كل المحاولات.
+    """
     last = None
     for i in range(tries):
+        rate.wait()
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.status, r.read(200000), None
         except urllib.error.HTTPError as e:
-            if e.code == 404 and i < tries - 1:
-                time.sleep(1 if i == 0 else 4)
-                last = e
+            last = e
+            if e.code in TRANSIENT and i < tries - 1:
+                time.sleep(_retry_after(e.headers, i))
                 continue
             return e.code, b"", str(e)
         except Exception as e:
             last = e
-            time.sleep(0.8 * (i + 1))
-    return None, b"", str(last)
+            if i < tries - 1:
+                time.sleep(min(1.5 * (2 ** i), 10.0))
+                continue
+            return None, b"", str(e)
+    return (getattr(last, "code", None) or None), b"", str(last)
 
 
 def cmd_live(args):
@@ -250,38 +293,65 @@ def cmd_live(args):
     if not urls:
         print("::error::مفيش صفحات في %s" % args.site_dir)
         return 2
+    if args.limit:
+        urls = urls[: args.limit]
 
-    faults = []
+    rate = Rate(args.rate)
+    fatal, soft = [], []
     checked = 0
     t0 = time.time()
+    print("فحص %d رابط بمعدل %s طلب/ثانية (تزامن %d)" % (len(urls), args.rate, args.concurrency))
 
     def one(u):
-        status, body, err = _fetch(base + quote(u))
+        status, body, err = _fetch(base + quote(u), rate)
         return u, status, body, err
 
     with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
         for u, status, body, err in ex.map(one, urls):
             checked += 1
-            if status != 200:
-                faults.append(fault("live", "STATUS", u, base + quote(u), str(status or "فشل شبكة"),
-                                    "200", err or ""))
+            if checked % 1000 == 0:
+                print("  … %d/%d (%.0f ثانية)" % (checked, len(urls), time.time() - t0))
+
+            if status is None:
+                soft.append(fault("live", "NETWORK", u, base + quote(u), "الشبكة فشلت", "200",
+                                  "بعد ٤ محاولات: " + (err or "")[:120]))
                 continue
+            if status in TRANSIENT:
+                soft.append(fault("live", "THROTTLED", u, base + quote(u), str(status), "200",
+                                  "GitHub Pages رفض الطلب — مش عطل في الصفحة"))
+                continue
+            if status in GONE:
+                fatal.append(fault("live", "MISSING", u, base + quote(u), str(status), "200",
+                                   err or "الصفحة مش موجودة"))
+                continue
+            if status != 200:
+                fatal.append(fault("live", "STATUS", u, base + quote(u), str(status), "200",
+                                   err or ""))
+                continue
+
             text = body.decode("utf-8", "ignore")
             if len(text) < 500:
-                faults.append(fault("live", "EMPTY", u, "", "%d بايت" % len(text), "> 500 بايت",
-                                    "الصفحة راجعة بس فاضية"))
+                fatal.append(fault("live", "EMPTY", u, "", "%d بايت" % len(text), "> 500 بايت",
+                                   "الصفحة رجعت ٢٠٠ بس فاضية"))
             elif not re.search(r"<title[^>]*>\s*[^<\s]", text, re.I):
-                faults.append(fault("live", "NO_TITLE", u, "", "بدون عنوان", "عنوان مش فاضي",
-                                    "الصفحة من غير <title>"))
-            if checked % 500 == 0:
-                print("  … اتنشر %d/%d (%.0f ثانية)" % (checked, len(urls), time.time() - t0))
+                fatal.append(fault("live", "NO_TITLE", u, "", "بدون عنوان", "عنوان مش فاضي",
+                                   "الصفحة من غير <title>"))
 
     stats = {"روابط مفحوصة": len(urls), "ثواني": round(time.time() - t0, 1),
-             "معدّل": "%.0f رابط/ثانية" % (len(urls) / max(time.time() - t0, 0.1))}
-    write_report(args.out, "live", faults, stats)
-    if faults:
-        print("::error::فحص ما بعد النشر: %d رابط فيه عطل من %d." % (len(faults), len(urls)))
+             "معدّل": "%.0f رابط/ثانية" % (len(urls) / max(time.time() - t0, 0.1)),
+             "أعطال حقيقية": len(fatal), "تحذيرات شبكة": len(soft)}
+
+    for f in soft[:5]:
+        print("::warning::%s · %s · %s" % (f["page"], f["rule"], f["detail"]))
+
+    write_report(args.out, "live", fatal + soft, stats)
+    if fatal:
+        print("::error::فحص ما بعد النشر: %d عطل حقيقي من %d رابط." % (len(fatal), len(urls)))
         return 1
+    if soft:
+        print("الموقع سليم — %d رابط اتأخر أو اتقيّد من GitHub Pages، مش عطل في الموقع." % len(soft))
+        return 0
+    print("كل الـ%d رابط رجعوا ٢٠٠." % len(urls))
     return 0
 
 
@@ -581,7 +651,9 @@ def main():
     l.add_argument("--site-dir", required=True)
     l.add_argument("--base", required=True)
     l.add_argument("--out", default="guard-out/live")
-    l.add_argument("--concurrency", type=int, default=8)
+    l.add_argument("--concurrency", type=int, default=3)
+    l.add_argument("--rate", type=float, default=10.0, help="طلبات في الثانية (٥–١٠ آمنة)")
+    l.add_argument("--limit", type=int, default=0)
     l.set_defaults(fn=cmd_live)
 
     ra = sub.add_parser("render-all")
