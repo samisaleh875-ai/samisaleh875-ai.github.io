@@ -602,6 +602,13 @@ jobs:
           print('نسخ الـstub اللي اتشالت:', n)
           PY_SW
 
+      - name: مسح المسارات اليتيمة من _site
+        run: |
+          set -euo pipefail
+          rm -rf _site/jannat-stage-preview
+          if [ -e _site/jannat-stage-preview ]; then echo "::error::المسار لسه موجود"; exit 1; fi
+          echo "jannat-stage-preview اتشال من _site"
+
       - name: بوابة الموقع (site-gate) — فحص وتبليغ، مش بتوقف النشر
         id: sitegate
         continue-on-error: true
