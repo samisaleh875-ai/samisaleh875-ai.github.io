@@ -360,3 +360,12 @@ html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-drawer .jn-dr-head {
  .hdr .tools .lang-btn span{font-size:13px!important;white-space:nowrap!important}
  .hdr nav.nav a{padding:0 6px!important;font-size:13.5px!important}
 }
+
+/* لوحة «ابدأ من هنا»: ارتفاع تلقائي — كانت ٢٥٤px ثابتة فالمحتوى بيطلع فوق «الأكثر قراءة» */
+.start-here{height:auto!important;min-height:0!important;overflow:visible!important}
+.start-here .sh-head{margin-bottom:8px!important}
+.sh-most{margin-top:16px!important;clear:both!important}
+
+/* «الأكثر قراءة» جوه لوحة «ابدأ من هنا»: حشوة سفلية كافية عشان مايقعدش على الحد */
+.start-here{padding-bottom:18px!important}
+.sh-most{padding-bottom:2px!important}
