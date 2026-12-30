@@ -1,0 +1,75 @@
+name: preview-apply5
+# One-shot: clear leftovers from the failed attempt, then replace /preview/ only.
+on:
+  push:
+    paths:
+      - '.github/workflows/preview-apply5.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: clear leftovers
+        run: |
+          set -euo pipefail
+          git config user.name 'instinct-preview'
+          git config user.email 'agent@instinct.com'
+          git rm -q -f patches/preview-d.tar.gz 2>/dev/null || true
+          git rm -q -f .github/workflows/preview-apply4.yml 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no leftovers"
+          else
+            git commit -m 'cleanup: remove leftover files from the failed preview attempt'
+            bash -c '
+            push(){ for i in 1 2 3; do
+              if git push origin HEAD; then echo "pushed on attempt $i"; return 0; fi
+              sleep $((i*10)); git pull --rebase --autostash origin main || true
+            done; echo "PUSH FAILED after 3 attempts"; return 1; }
+            push'
+          fi
+      - name: replace preview/
+        run: |
+          set -euo pipefail
+          PKG=patches/preview-e.tar.gz
+          test -f "$PKG"
+          echo "sha256: $(sha256sum "$PKG" | cut -d' ' -f1)"
+          echo "entries: $(tar tzf "$PKG" | wc -l)"
+          apk_before=$(stat -c%s app/quran-qibla.apk)
+          rm -rf preview
+          mkdir -p preview
+          tar xzf "$PKG" -C preview
+          echo "files in preview/: $(find preview -type f | wc -l)"
+          echo "apk before=$apk_before after=$(stat -c%s app/quran-qibla.apk)"
+          test "$apk_before" = "$(stat -c%s app/quran-qibla.apk)"
+          git rm -q -f "$PKG"
+          git config user.name 'instinct-preview'
+          git config user.email 'agent@instinct.com'
+          git add preview
+          git add -A
+          git diff --cached --stat | tail -2
+          git commit -m 'preview: apply v15.6 package (ce8834a0) — preview/ only'
+          push(){ for i in 1 2 3; do
+            if git push origin HEAD; then echo "pushed on attempt $i"; return 0; fi
+            sleep $((i*10)); git pull --rebase --autostash origin main || true
+          done; echo "PUSH FAILED after 3 attempts"; return 1; }
+          push
+      - name: remove this workflow
+        if: always()
+        run: |
+          set -euo pipefail
+          git pull --rebase --autostash origin main || true
+          git rm -q -f .github/workflows/preview-apply5.yml 2>/dev/null || true
+          git config user.name 'instinct-preview'
+          git config user.email 'agent@instinct.com'
+          if git diff --cached --quiet; then echo "nothing to remove"; else
+            git commit -m 'chore: drop one-shot preview workflow'
+            push(){ for i in 1 2 3; do
+              if git push origin HEAD; then echo "pushed on attempt $i"; return 0; fi
+              sleep $((i*10)); git pull --rebase --autostash origin main || true
+            done; echo "PUSH FAILED after 3 attempts"; return 1; }
+            push
+          fi
