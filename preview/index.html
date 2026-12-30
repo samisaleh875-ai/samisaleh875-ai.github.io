@@ -432,6 +432,30 @@ main#sections .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:
   </div>
  </div>
 
+<div class="jn-tasbih" id="jnTasbih">
+   <div class="jn-tb-head">
+    <span class="jn-tb-title"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v2.2M12 18.2v2.2M3.6 12h2.2M18.2 12h2.2"/><circle cx="12" cy="12" r="3.1"/></svg>المسبحة</span>
+    <div class="jn-tb-tg" role="group" aria-label="هدف العدّ">
+     <button type="button" class="jn-tb-chip" data-t="33" aria-pressed="true">٣٣</button>
+     <button type="button" class="jn-tb-chip" data-t="99" aria-pressed="false">٩٩</button>
+     <button type="button" class="jn-tb-chip" data-t="100" aria-pressed="false">١٠٠</button>
+    </div>
+   </div>
+   <div class="jn-tb-dhikr" id="jnTbDhikr">سُبْحَانَ اللَّهِ</div>
+   <button type="button" class="jn-tb-bead" id="jnTbBead" aria-label="اضغط للتسبيح">
+    <svg class="jn-tb-ring" viewBox="0 0 120 120" aria-hidden="true" width="20" height="20"><circle class="jn-tb-ring-bg" cx="60" cy="60" r="54"/><circle class="jn-tb-ring-fg" id="jnTbRing" cx="60" cy="60" r="54"/></svg>
+    <span class="jn-tb-count" id="jnTbCount" aria-live="polite" aria-atomic="true">٠</span>
+    <span class="jn-tb-rem" id="jnTbRem">الباقي ٣٣</span>
+   </button>
+   <div class="jn-tb-acts">
+    <button type="button" class="jn-tb-btn" id="jnTbNext">الذكر اللي بعده</button>
+    <button type="button" class="jn-tb-btn jn-tb-ghost" id="jnTbUndo">تراجع</button>
+    <button type="button" class="jn-tb-btn jn-tb-ghost" id="jnTbReset">تصفير</button>
+    <button type="button" class="jn-tb-snd" id="jnTbSnd" aria-pressed="true" aria-label="الصوت: مفتوح" title="الصوت">
+     <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M4.5 9.5h3l4-3.4v11.8l-4-3.4h-3z"/><path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8M18 6.2a8 8 0 0 1 0 11.6"/><path class="jn-tb-x" d="M4.4 4.4l15.2 15.2"/></svg>
+    </button>
+   </div>
+  </div>
  <div class="wrap">
   <div class="hero-stats">
    <div class="sbar">
@@ -486,6 +510,7 @@ main#sections .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:
  <div class="ghead"><h2>القرآن وعلومه</h2></div>
  <p class="gsub">المصحف بالرسم العثماني، التفسير، التجويد، القراءات، علوم القرآن، أسباب النزول، والقرّاء.</p>
  <div class="grid">
+<a class="card gold" data-promo="shuyukh" href="/preview/shuyukh/" aria-label="موسوعة الشيوخ" data-q="موسوعة الشيوخ"><span class="cimg"><img src="assets/cards/260/24.webp" srcset="assets/cards/260/24.webp 260w, assets/cards/24.webp 500w" sizes="(max-width:559px) 44vw,(max-width:759px) 30vw,(max-width:979px) 22vw,(max-width:1199px) 19vw,215px" alt="" width="500" height="620" loading="lazy" decoding="async"></span><span class="cbody"><b>موسوعة الشيوخ</b><small>ابحث عن الشيوخ والخطب والدروس والسلاسل العلمية والكتب…</small><span class="cbtn">استكشف القسم<svg class="ar" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M14 6l-6 6 6 6"/></svg></span></span></a>
 <a class="card gold" data-top="1" href="/preview/quran/" aria-label="القرآن الكريم" data-q="القرآن الكريم"><span class="cimg"><img src="assets/cards/260/06.webp" srcset="assets/cards/260/06.webp 260w, assets/cards/06.webp 500w" sizes="(max-width:559px) 44vw,(max-width:759px) 30vw,(max-width:979px) 22vw,(max-width:1199px) 19vw,215px" alt="" width="500" height="620" loading="lazy" decoding="async"></span><span class="cbody"><b>القرآن الكريم</b><small>سور المصحف الـ١١٤ بالرسم العثماني، مع فهرس السور وعدد…</small><span class="cbtn">استكشف القسم<svg class="ar" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M14 6l-6 6 6 6"/></svg></span></span></a>
 <a class="card" data-top="1" href="/preview/tafsir/" aria-label="التفسير" data-q="التفسير"><span class="cimg"><img src="assets/cards/260/02.webp" srcset="assets/cards/260/02.webp 260w, assets/cards/02.webp 500w" sizes="(max-width:559px) 44vw,(max-width:759px) 30vw,(max-width:979px) 22vw,(max-width:1199px) 19vw,215px" alt="" width="500" height="620" loading="lazy" decoding="async"></span><span class="cbody"><b>التفسير</b><small>اقرأ آيات القرآن الكريم مع تفسير الميسر وتفسير السعدي…</small><span class="cbtn">استكشف القسم<svg class="ar" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M14 6l-6 6 6 6"/></svg></span></span></a>
 <a class="card" href="/preview/atlas/" aria-label="أطلس جنة" data-q="أطلس جَنَّة"><span class="cimg"><img src="assets/cards/260/01.webp" srcset="assets/cards/260/01.webp 260w, assets/cards/01.webp 500w" sizes="(max-width:559px) 44vw,(max-width:759px) 30vw,(max-width:979px) 22vw,(max-width:1199px) 19vw,215px" alt="" width="500" height="620" loading="lazy" decoding="async"></span><span class="cbody"><b>أطلس جَنَّة</b><small>استكشف خرائط موضوعية تفاعلية لسور القرآن الكريم، وتنقل…</small><span class="cbtn">استكشف القسم<svg class="ar" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M14 6l-6 6 6 6"/></svg></span></span></a>
@@ -594,6 +619,12 @@ main#sections .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:
    <a href="/preview/contact.html">التواصل</a>
   </nav>
   <p class="copy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
+  <div class="counters" id="counters">
+   <span class="ctr"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-eye"/></svg><b id="ctr-visits">—</b> زائر</span>
+   <span class="ctr-sep" aria-hidden="true"></span>
+   <span class="ctr"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg><b id="ctr-dl">—</b> تحميل</span>
+  </div>
+
  </div>
 </footer>
 <div class="sheet" id="c-sheet" role="dialog" aria-modal="true" aria-labelledby="c-title">
@@ -952,6 +983,103 @@ ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
  if(mq.addEventListener) mq.addEventListener('change',build); else if(mq.addListener) mq.addListener(build);
+})();
+</script>
+<script id="jn-tasbih-js">
+(function(){
+ var D=[{"t": "سُبْحَانَ اللَّهِ", "l": "سبحان الله"}, {"t": "الْحَمْدُ لِلَّهِ", "l": "الحمد لله"}, {"t": "اللَّهُ أَكْبَرُ", "l": "الله أكبر"}, {"t": "لَا إِلَٰهَ إِلَّا اللَّهُ", "l": "لا إله إلا الله"}, {"t": "أَسْتَغْفِرُ اللَّهَ", "l": "أستغفر الله"}, {"t": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "l": "لا حول ولا قوة إلا بالله"}];
+ var KEY="jn_tasbih_v1", W=[0,0,0,0,0,0], d=0, t=33, SND=true, C=339.3;
+ function G(id){return document.getElementById(id)}
+ var dhikrEl=G("jnTbDhikr"), countEl=G("jnTbCount"), remEl=G("jnTbRem"),
+     bead=G("jnTbBead"), ring=G("jnTbRing"), sndBtn=G("jnTbSnd");
+ if(!dhikrEl||!bead) return;
+ function ar(x){return String(x).replace(/[0-9]/g,function(n){return "٠١٢٣٤٥٦٧٨٩"[n]})}
+ try{
+  var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s){
+   if(typeof s.d==="number"&&D[s.d]) d=s.d;
+   if(s.t===33||s.t===99||s.t===100) t=s.t;
+   if(s.w&&s.w.length===D.length) W=s.w.map(function(x){var v=Math.round(+x);return v>0?v:0});
+   if(s.s===0) SND=false;
+  }
+ }catch(e){}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({d:d,t:t,w:W,s:SND?1:0}))}catch(e){}}
+ function chips(){
+  var bs=document.querySelectorAll(".jn-tb-chip");
+  for(var i=0;i<bs.length;i++){bs[i].setAttribute("aria-pressed",(+bs[i].getAttribute("data-t")===t)?"true":"false")}
+ }
+ function render(){
+  var n=W[d], p=n%t;
+  dhikrEl.textContent=D[d].t;
+  countEl.textContent=ar(n);
+  remEl.textContent="الباقي "+ar(p===0?t:t-p);
+  ring.style.strokeDashoffset=String(C*(1-p/t));
+  chips();
+ }
+ function beep(freq,dur,vol,type){
+  if(!SND) return;
+  try{
+   var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return;
+   if(!beep.ac) beep.ac=new Ctx();
+   var ac=beep.ac; if(ac.state==="suspended"){ac.resume()}
+   var o=ac.createOscillator(), g=ac.createGain();
+   o.type=type||"triangle"; o.frequency.value=freq;
+   g.gain.setValueAtTime(0,ac.currentTime);
+   g.gain.linearRampToValueAtTime(vol,ac.currentTime+0.006);
+   g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+dur);
+   o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+dur+0.03);
+  }catch(e){}
+ }
+ function buzz(p){ if(navigator.vibrate){try{navigator.vibrate(p)}catch(e){}} }
+ function inc(){
+  W[d]=W[d]+1;
+  var p=W[d]%t;
+  save(); render();
+  if(p===0){
+   buzz([40,40,120]);
+   bead.classList.remove("jn-tb-hit");
+   void bead.offsetWidth;
+   bead.classList.add("jn-tb-hit");
+   setTimeout(function(){bead.classList.remove("jn-tb-hit")},760);
+   beep(660,0.13,0.14,"sine"); setTimeout(function(){beep(880,0.2,0.12,"sine")},130);
+  }else{
+   buzz(18);
+   beep(392+((d*7)%120),0.05,0.12,"triangle");
+  }
+ }
+ if(window.PointerEvent){
+  bead.addEventListener("pointerdown",function(e){ if(e.button&&e.button!==0) return; e.preventDefault(); inc(); });
+ }else{
+  bead.addEventListener("click",inc);
+ }
+ bead.addEventListener("keydown",function(e){
+  if(e.key===" "||e.key==="Enter"||e.key==="Spacebar"){e.preventDefault(); inc()}
+ });
+ G("jnTbUndo").addEventListener("click",function(){
+  if(W[d]>0) W[d]=W[d]-1; save(); render(); beep(300,0.04,0.09,"triangle");
+ });
+ G("jnTbReset").addEventListener("click",function(){
+  if(W[d] && !window.confirm("تصفير العدّ؟ العدد الحالي "+ar(W[d])+" هيرجع صفر.")) return;
+  W[d]=0; save(); render(); beep(300,0.05,0.1,"sine");
+ });
+ G("jnTbNext").addEventListener("click",function(){
+  d=(d+1)%D.length; save(); render(); beep(494,0.05,0.1,"triangle");
+ });
+ var chipsEl=document.querySelectorAll(".jn-tb-chip");
+ for(var i=0;i<chipsEl.length;i++){
+  chipsEl[i].addEventListener("click",function(){
+   var v=+this.getAttribute("data-t");
+   if(v!==t){t=v; save(); render(); beep(523,0.05,0.1,"sine")}
+  });
+ }
+ function paintSnd(){
+  sndBtn.setAttribute("aria-pressed",SND?"true":"false");
+  sndBtn.setAttribute("aria-label","الصوت: "+(SND?"مفتوح":"مقفول"));
+ }
+ sndBtn.addEventListener("click",function(){
+  SND=!SND; save(); paintSnd(); if(SND) beep(523,0.05,0.1,"sine");
+ });
+ paintSnd(); render();
 })();
 </script>
 <script src="/preview/assets/js/jn-state.a10e4e15.js" defer></script>

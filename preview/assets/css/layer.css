@@ -96,3 +96,13 @@ html[dir="rtl"] .sura-text .a.jn-fav{box-shadow:inset -3px 0 0 rgba(251,191,36,.
 .jn-net nav span{color:#4b5f80}
 html[data-theme="light"] .jn-net{background:#f4f7fc;border-top-color:rgba(11,60,93,.12)}
 html[data-theme="light"] .jn-net nav a{background:#fff;color:#0d2b4e;border-color:rgba(11,60,93,.14)}
+
+/* العدادات في فوتر الرئيسية */
+.jn-foot .counters{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:14px;color:var(--muted,#94a3b8);font-size:14px;flex-wrap:wrap}
+.jn-foot .ctr{display:inline-flex;align-items:center;gap:7px}
+.jn-foot .ctr b{color:var(--gold,#fbbf24);font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.jn-foot .ctr-sep{width:1px;height:15px;background:rgba(148,163,184,.35)}
+/* شريط علوي بلون مستقل عن الصفحة */
+.hdr{background:linear-gradient(180deg,#101f3f 0%,#0a1529 100%)!important;border-bottom:1px solid rgba(251,191,36,.26)!important;box-shadow:0 12px 30px -22px rgba(0,0,0,.95)!important}
+html[data-theme="light"] .hdr{background:linear-gradient(180deg,#ffffff 0%,#e9f0fa 100%)!important;border-bottom-color:rgba(11,60,93,.16)!important;box-shadow:0 10px 24px -20px rgba(11,60,93,.35)!important}
+@media(max-width:559px){.hdr{background:linear-gradient(180deg,#101f3f 0%,#0a1529 100%)!important}}
