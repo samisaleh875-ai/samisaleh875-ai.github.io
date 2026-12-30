@@ -1,0 +1,69 @@
+name: seo-revert-stubs
+# One-shot: the 297 pages touched by the "SEO: شيل noindex" commit are redirect stubs,
+# not content. Restore their original noindex and rebuild the sitemap (725 + the one real EN page).
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-revert-stubs.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: restore stubs
+        run: |
+          set -euo pipefail
+          PARENT=$(git rev-parse fdaea51^)
+          echo "parent=$PARENT"
+          python3 - <<'PYEOF' > /tmp/stubs.txt
+          import pathlib, re
+          stubs = []
+          for p in pathlib.Path('.').rglob('*.html'):
+              s = p.read_text(encoding='utf-8', errors='replace')
+              if re.search(r'<meta[^>]+name=["\']robots["\']', s, re.I):
+                  continue
+              if re.search(r'http-equiv=["\']refresh["\']', s, re.I) or 'location.replace(' in s or 'location.href' in s:
+                  stubs.append(str(p))
+          for s in stubs:
+              print(s)
+          print('STUBS=%d' % len(stubs), file=__import__('sys').stderr)
+          PYEOF
+          echo "stub count: $(wc -l < /tmp/stubs.txt)"
+          if [ -s /tmp/stubs.txt ]; then
+            xargs -a /tmp/stubs.txt git checkout "$PARENT" --
+          fi
+          git checkout "$PARENT" -- sitemap.xml
+          python3 - <<'PYEOF'
+          import pathlib
+          sm = pathlib.Path('sitemap.xml'); x = sm.read_text(encoding='utf-8')
+          u = 'https://samisaleh875-ai.github.io/en/cards/copyright.html'
+          if u not in x:
+              x = x.replace('</urlset>', ' <url><loc>' + u + '</loc><changefreq>weekly</changefreq></url>\n</urlset>')
+              sm.write_text(x, encoding='utf-8')
+          print('sitemap locs:', x.count('<loc>'))
+          PYEOF
+          python3 - <<'PYEOF'
+          import pathlib
+          bad = [str(p) for p in pathlib.Path('.').rglob('*.html')
+                 if 'name="robots"' not in p.read_text(encoding='utf-8', errors='replace')
+                 and ('http-equiv="refresh"' in p.read_text(encoding='utf-8', errors='replace')
+                      or 'location.replace(' in p.read_text(encoding='utf-8', errors='replace'))]
+          print('stubs still missing noindex:', len(bad), bad[:5])
+          assert not bad
+          PYEOF
+          git config user.name 'instinct-seo'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git commit -m 'revert: keep noindex on the 297 redirect stubs (sitemap back to 726)'
+          git push origin HEAD:refs/heads/main
+      - name: self-delete
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/seo-revert-stubs.yml
+          git commit -m 'chore: drop one-shot seo-revert-stubs workflow'
+          git push origin HEAD:refs/heads/main
