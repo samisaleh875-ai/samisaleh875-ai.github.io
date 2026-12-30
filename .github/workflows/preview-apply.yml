@@ -1,0 +1,38 @@
+name: preview-apply
+# One-shot: replace /preview/ with the delivered v15.6 package.
+on:
+  push:
+    paths:
+      - '.github/workflows/preview-apply.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: extract package into preview/
+        run: |
+          set -euo pipefail
+          PKG=patches/sysv15.6-preview.tar-4461149b.gz
+          test -f "$PKG"
+          echo "md5: $(md5sum "$PKG" | cut -d' ' -f1)"
+          echo "entries: $(tar tzf "$PKG" | wc -l)"
+          rm -rf preview
+          mkdir -p preview
+          tar xzf "$PKG" -C preview
+          echo "files in preview/: $(find preview -type f | wc -l)"
+          rm -f "$PKG"
+          git config user.name 'instinct-preview'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; else
+            git commit -m 'preview: apply v15.6 package (494 entries)'
+            git push origin HEAD
+          fi
+          git rm -q .github/workflows/preview-apply.yml
+          git commit -m 'chore: drop one-shot preview workflow'
+          git push origin HEAD
+          echo done
