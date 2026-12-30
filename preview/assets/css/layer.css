@@ -102,7 +102,24 @@ html[data-theme="light"] .jn-net nav a{background:#fff;color:#0d2b4e;border-colo
 .jn-foot .ctr{display:inline-flex;align-items:center;gap:7px}
 .jn-foot .ctr b{color:var(--gold,#fbbf24);font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
 .jn-foot .ctr-sep{width:1px;height:15px;background:rgba(148,163,184,.35)}
-/* شريط علوي بلون مستقل عن الصفحة */
-.hdr{background:linear-gradient(180deg,#101f3f 0%,#0a1529 100%)!important;border-bottom:1px solid rgba(251,191,36,.26)!important;box-shadow:0 12px 30px -22px rgba(0,0,0,.95)!important}
-html[data-theme="light"] .hdr{background:linear-gradient(180deg,#ffffff 0%,#e9f0fa 100%)!important;border-bottom-color:rgba(11,60,93,.16)!important;box-shadow:0 10px 24px -20px rgba(11,60,93,.35)!important}
-@media(max-width:559px){.hdr{background:linear-gradient(180deg,#101f3f 0%,#0a1529 100%)!important}}
+/* شريط علوي زمردي مميز — لون تالت واضح */
+.hdr{background:linear-gradient(180deg,#10513f 0%,#0b352b 100%)!important;border-bottom:1px solid rgba(251,191,36,.32)!important;box-shadow:0 12px 30px -22px rgba(0,0,0,.95)!important}
+.hdr .nav a{color:#eaf6ef!important}
+.hdr .nav a[aria-current="page"]{color:#0b352b!important;background:var(--gold,#fbbf24)!important}
+.hdr .brand b,.hdr .brand small{color:#f4fbf7!important}
+.hdr .brand small{color:#b9d8cb!important}
+.hdr .ibtn{color:#f3f9f5!important;border-color:rgba(251,191,36,.28)!important;background:rgba(6,30,25,.35)!important}
+.hdr .ibtn:hover,.hdr .ibtn:focus-visible{border-color:rgba(251,191,36,.6)!important;background:rgba(6,30,25,.55)!important}
+html[data-theme="light"] .hdr{background:linear-gradient(180deg,#e6f5ee 0%,#d3ebe0 100%)!important;border-bottom-color:rgba(13,59,50,.22)!important;box-shadow:0 10px 24px -20px rgba(13,59,50,.4)!important}
+html[data-theme="light"] .hdr .nav a{color:#0d3b32!important}
+html[data-theme="light"] .hdr .brand b{color:#0d3b32!important}
+html[data-theme="light"] .hdr .brand small{color:#3f6b5e!important}
+html[data-theme="light"] .hdr .ibtn{color:#0d3b32!important;background:rgba(255,255,255,.6)!important;border-color:rgba(13,59,50,.18)!important}
+
+/* ثبات الموبايل: إلغاء الخلفية الثابتة (سبب الاهتزاز) وإخفاء الخط الذهبي الجانبي */
+@media(max-width:768px){
+ body{background-attachment:scroll!important}
+ body::before,body::after{display:none!important}
+}
+.hdr .hdr-in{background:linear-gradient(180deg,#125a47 0%,#0d4235 100%)!important;border-color:rgba(251,191,36,.34)!important}
+html[data-theme="light"] .hdr .hdr-in{background:linear-gradient(180deg,#f2fbf7 0%,#e2f2ea 100%)!important;border-color:rgba(13,59,50,.20)!important}
