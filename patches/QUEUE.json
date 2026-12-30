@@ -1,0 +1,10 @@
+{
+  "extract_path": "patches/sysv15.5-root.tar.gz",
+  "remove_paths": [],
+  "message": "تحديث v15.5 على جذر الموقع: شيل noindex من كل صفحات الأقسام (فضل /favorites/ بس)، canonical + og:url + og:title + twitter:title لكل صفحة بعنوانها الصح، sitemap.xml بـ725 رابطًا بعد شيل صفحات noindex. زائد اللي قبل كده: بصمة على أسماء الأصول (system.5b165853.css وغيرها)، sw.js v16.1 شبكة-أولًا للـHTML/CSS/JS ومقصور على مسارات جَنَّة، width/height صريح لكل SVG، البراند رجع على الديسكتوب، 7 أيقونات هيدر، زر رجوع في كل صفحة، إحصائية 15,846 حديثًا، 61 قسمًا.",
+  "target_dir": "",
+  "archive_root": ".",
+  "replaces": "كل الملفات اللي بنفس المسار في الجذر (index.html وcontact/privacy/terms و65 صفحة قسم) + sw.js وsitemap.xml + cities.js وjn-time.js",
+  "adds": "67 صفحة قسم + sw.js + sitemap.xml + jn-time.js + cities.js",
+  "deletes": "لا شيء — remove_paths فاضية"
+}
