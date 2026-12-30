@@ -1,57 +1,44 @@
-/* مبدّل اللغة — ٢٨ ديسمبر ٢٠٢٦ (نسخة ٣)
-   - زر واحد ثابت في نفس المكان على كل الصفحات (أعلى الصفحة، متحاذي مع صف الأيقونات).
-   - التبديل بالمسار: /en/X → /X و /X → /en/X بنفس المسار بالظبط، مش للرئيسية.
-   - لو المسار المقابل مش موجود (٤٠٤) بنطلع درجة درجة للأب لحد ما نلاقي صفحة موجودة،
-     والرئيسية آخر حل. hreflang بيتستخدم كتأكيد فقط لو المسار فشل كله. */
+/* مبدّل اللغة — نسخة ٤ (٣٠ ديسمبر ٢٠٢٦)
+   القاعدة: مفيش لينك إلا لمسار متأكد إنه موجود.
+   - الخريطة /lang/pairs.json هي المصدر الوحيد: مسار عربي ↔ مسار إنجليزي.
+   - لو المسار نفسه مش في الخريطة، بنطلع درجة درجة للأب (قسم القسم) لحد ما نلاقي مسار.
+   - لو مفيش أي مقابل في الخريطة: مفيش زرار خالص. مش بنبني لينك من قالب أبدًا،
+     ومش بنعمل أي طلب شبكة للتخمين (النسخة القديمة كانت بتعمل HEAD على مسارات وهمية
+     فبتطلّع ٤٠٤ في الكونسول).
+   - الزرار بيظهر بعد ما نعرف المقابل، مش قبله. */
 (function () {
   'use strict';
   if (window.__jnLangSwitch) return;
   window.__jnLangSwitch = 1;
 
   var path = location.pathname;
-  var isEn = /^\/en(\/|$)/.test(path) || (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
+  var isEn = /^\/en(\/|$)/.test(path) ||
+    (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
   var label = isEn ? 'العربية' : 'English';
   var want = isEn ? 'ar' : 'en';
+  var MAP_URL = '/lang/pairs.json';
 
-  function flip(p) {
-    if (isEn) { var q = p.replace(/^\/en(\/|$)/, '/'); return q || '/'; }
-    return '/en' + (p.charAt(0) === '/' ? p : '/' + p);
+  function norm(p) {
+    var q = p.replace(/index\.html$/, '');
+    if (q.charAt(q.length - 1) !== '/') q += '/';
+    return q;
   }
 
-  /* الأب: قص آخر قطعة من المسار */
-  function parentOf(p) {
-    var q = p.replace(/\/[^\/]*$/, '/');
-    if (q === p) return null;
-    return q || '/';
-  }
-
-  function candidates() {
-    var out = [], cur = flip(path);
-    out.push(cur);
-    var p = cur;
-    for (var i = 0; i < 6; i++) {
-      p = parentOf(p);
-      if (!p || out.indexOf(p) !== -1) break;
-      out.push(p);
+  /* المسار نفسه، ثم نفسه بدون سلاش، ثم نفسه بسلاش، ثم الأب درجة درجة (٨ درجات) */
+  function look(M, p) {
+    var cands = [p];
+    var q = p.replace(/\/$/, '');
+    if (q && q !== p) cands.push(q);
+    if (p.charAt(p.length - 1) !== '/') cands.push(p + '/');
+    for (var i = 0; i < cands.length; i++) { if (M[cands[i]]) return M[cands[i]]; }
+    var cur = p.replace(/\/$/, '/');
+    for (var j = 0; j < 8; j++) {
+      var par = cur.replace(/[^\/]+\/?$/, '');
+      if (!par || par === cur) break;
+      if (M[par]) return M[par];
+      cur = par;
     }
-    var root = isEn ? '/' : '/en/';
-    if (out.indexOf(root) === -1) out.push(root);
-    return out;
-  }
-
-  function ok(u) {
-    return fetch(u, { method: 'HEAD', cache: 'no-store' })
-      .then(function (r) { return r.ok; })
-      .catch(function () { return false; });
-  }
-
-  function resolve(cb) {
-    var list = candidates(), i = 0;
-    (function next() {
-      if (i >= list.length) { cb(null); return; }
-      var u = list[i++];
-      ok(u).then(function (good) { if (good) cb(u); else next(); });
-    })();
+    return null;
   }
 
   function hideNative() {
@@ -59,12 +46,13 @@
     if (sw) sw.style.display = 'none';
   }
 
-  function mount() {
+  function mount(target) {
+    if (!target) return;                       /* مفيش مقابل متأكد ⇒ مفيش زرار */
     hideNative();
     if (document.getElementById('jnLangSwitch')) return;
     var a = document.createElement('a');
     a.id = 'jnLangSwitch';
-    a.href = flip(path);
+    a.href = target;                           /* الهدف من الخريطة، مش من قالب */
     a.textContent = label;
     a.setAttribute('hreflang', want);
     a.setAttribute('lang', want);
@@ -75,8 +63,6 @@
       'color:#e9c46f;text-decoration:none;font:700 14px/1 Tahoma,Arial,sans-serif;' +
       'white-space:nowrap;flex:0 0 auto';
 
-    /* المكان: جوّه شريط الأيقونات لو موجود، وإلا جوّه الهيدر، وإلا ثابت فوق.
-       الهدف إنه يبقى مع الأيقونات ومش فوق أي نص أو زر. */
     var bar = document.getElementById('jnBar');
     var head = document.querySelector('header');
     if (bar) {
@@ -92,12 +78,9 @@
       a.style.zIndex = '2147483000';
       (document.body || document.documentElement).appendChild(a);
     }
-    resolve(function (u) { if (u) a.href = u; });
   }
 
-  /* أيقونة الكرة الأرضية في صف أيقونات الهيدر (#langbtn أو أي زر اسمه «اللغة»)
-     كانت ميتة — بنخليها تبدّل اللغة بنفس منطق المسار. */
-  function wireGlobe() {
+  function wireGlobe(a) {
     var g = document.getElementById('langbtn');
     if (!g) {
       var cands = document.querySelectorAll('[aria-label]');
@@ -109,13 +92,33 @@
     g.setAttribute('data-jnLangWired', '1');
     g.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
-      var a = document.getElementById('jnLangSwitch');
-      location.href = a ? a.href : flip(path);
+      if (a && a.href) location.href = a.href;
     }, true);
   }
 
-  function tick() { try { mount(); wireGlobe(); } catch (e) {} }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
-  else tick();
-  [500, 1500, 3000].forEach(function (ms) { setTimeout(tick, ms); });
+  function start() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', MAP_URL, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      var map = null;
+      try { map = JSON.parse(xhr.responseText); } catch (e) { map = null; }
+      if (!map || !map.ar_to_en) return;       /* الخريطة مش موجودة ⇒ مفيش زرار، ومفيش تخمين */
+      var M = map.ar_to_en;
+      if (isEn) {
+        M = {};
+        for (var k in map.ar_to_en) { if (map.ar_to_en.hasOwnProperty(k)) M[map.ar_to_en[k]] = k; }
+        M['/en/mawarith/'] = '/irth/';         /* صفحتان إنجليزيتان لقسم واحد */
+      }
+      var target = look(M, norm(path));
+      if (!target) return;
+      mount(target);
+      var a = document.getElementById('jnLangSwitch');
+      wireGlobe(a);
+    };
+    xhr.send();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
