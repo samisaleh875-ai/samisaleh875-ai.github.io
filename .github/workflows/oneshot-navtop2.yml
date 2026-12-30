@@ -1,0 +1,153 @@
+name: oneshot-navtop2
+
+# ١) شيل لينك «التطبيق» (href="/#top") من جوه <nav class="nav"> في كل صفحات HTML.
+# ٢) شيل نفس اللينك من جوه قائمة الموبايل <div class="menu-list">.
+# ٣) تباين كروت «ابدأ من هنا» (.sh-item) في الرئيسية: خلفية وحدود وظل أوضح، و:hover أقوى.
+# مش بيمس أيقونة التطبيق في div.tools (a.ibtn[href="/app/jannat-alquran.apk"]).
+
+on:
+  push:
+    paths:
+      - '.github/workflows/oneshot-navtop2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: oneshot-navtop
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: التنقّل + قائمة الموبايل + تباين الكروت
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, pathlib
+
+          NAV = re.compile(r'<nav\b[^>]*class="[^"]*\bnav\b[^"]*"[^>]*>.*?</nav>', re.S)
+          MENU = re.compile(r'<div class="menu-list">.*?</div>', re.S)
+          LINK = re.compile(r'\s*<a\b[^>]*href="/#top"[^>]*>.*?</a>', re.S)
+          APK = 'href="/app/jannat-alquran.apk"'
+
+          removed = [0]
+          changed = []
+          apk_before = 0
+
+          def strip_link(block):
+              inner, n = LINK.subn('', block)
+              removed[0] += n
+              return inner
+
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              if APK in s:
+                  apk_before += 1
+              if '/#top' not in s:
+                  continue
+              s2 = NAV.sub(lambda m: strip_link(m.group(0)), s)
+              s2 = MENU.sub(lambda m: strip_link(m.group(0)), s2)
+              if s2 != s:
+                  p.write_text(s2, encoding='utf-8', errors='surrogateescape')
+                  changed.append(str(p))
+
+          # تباين كروت «ابدأ من هنا» — في الرئيسية بس
+          CSS_PAIRS = [
+              ('border:1px solid rgba(233,196,111,.26);background:rgba(255,255,255,.045);color:var(--ink);',
+               'border:1px solid rgba(233,196,111,.62);background:rgba(255,255,255,.11);'
+               'box-shadow:0 3px 12px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);'),
+              ('transition:border-color .18s,background .18s,transform .18s}',
+               'transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}'),
+              ('.sh-item:hover,.sh-item:focus-visible{border-color:var(--gold);background:rgba(233,196,111,.12);transform:translateY(-1px)}',
+               '.sh-item:hover,.sh-item:focus-visible{border-color:rgba(233,196,111,1);background:rgba(233,196,111,.22);'
+               'box-shadow:0 8px 22px rgba(0,0,0,.40),inset 0 0 0 1px rgba(233,196,111,.30);transform:translateY(-1px)}'),
+          ]
+          css_files = []
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              if '.sh-item{' not in s:
+                  continue
+              n = 0
+              for old, new in CSS_PAIRS:
+                  if old not in s:
+                      continue
+                  s = s.replace(old, new)
+                  n += 1
+              if n:
+                  p.write_text(s, encoding='utf-8', errors='surrogateescape')
+                  css_files.append((str(p), n))
+                  if str(p) not in changed:
+                      changed.append(str(p))
+
+          # تحقق بعد التعديل
+          left_nav = left_menu = 0
+          apk_after = 0
+          left_any = []
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              if APK in s:
+                  apk_after += 1
+              for block in NAV.findall(s):
+                  if '/#top' in block:
+                      left_nav += 1
+                      print('LEFT_NAV:', p)
+              for block in MENU.findall(s):
+                  if '/#top' in block:
+                      left_menu += 1
+                      print('LEFT_MENU:', p)
+              for a in re.findall(r'<a\b[^>]*href="/#top"[^>]*>.*?</a>', s, re.S):
+                  left_any.append((str(p), a[:120]))
+
+          print('files_changed=%d links_removed=%d left_nav=%d left_menu=%d apk_before=%d apk_after=%d'
+                % (len(changed), removed[0], left_nav, left_menu, apk_before, apk_after))
+          print('css_files=%s' % css_files)
+          print('any_/#top_anchor_left=%d' % len(left_any))
+          for f, a in left_any[:10]:
+              print('  LEFT_ANY:', f, a)
+          if left_nav or left_menu:
+              raise SystemExit('فيه /#top لسه جوه nav أو menu-list — مفيش كوميت')
+          if apk_before != apk_after:
+              raise SystemExit('عدد ملفات أيقونة التطبيق اتغيّر — مفيش كوميت')
+          if not changed:
+              print('مفيش تغيير مطلوب')
+          PY
+
+      - name: كوميت وبوش
+        id: push
+        run: |
+          set -euo pipefail
+          git config user.name "jannat-nav-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "مفيش تغيير — مفيش كوميت"
+            exit 0
+          fi
+          git commit -m "nav: drop app link from the mobile menu; contrast: make the start-here cards visible"
+          git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: تشغيل نشر pages
+        if: steps.push.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+          echo "pages dispatched"
