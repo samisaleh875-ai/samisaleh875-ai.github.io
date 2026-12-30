@@ -21,7 +21,7 @@ for (let i = 0; i < args.length; i++) {
 if (!out) out = path.join(site, 'sitemap.xml');
 
 const SKIP_DIRS = new Set(['preview', 'system', 'stats', 'node_modules', '.git', '.github', '_shuyukh_src', 'patches']);
-const isPreviewDir = (name) => /^preview/.test(name);          // preview · preview83 · preview-1229 …
+const isPreviewDir = (name) => /preview/i.test(name);          // preview · preview83 · qibla-preview …
 const isJunkName = (name) =>
   /^(404|offline)\.html$/i.test(name) ||
   /^google[0-9a-f]+\.html$/i.test(name) ||

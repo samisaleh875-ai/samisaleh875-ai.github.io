@@ -123,3 +123,88 @@ html[data-theme="light"] .hdr .ibtn{color:#0d3b32!important;background:rgba(255,
 }
 .hdr .hdr-in{background:linear-gradient(180deg,#125a47 0%,#0d4235 100%)!important;border-color:rgba(251,191,36,.34)!important}
 html[data-theme="light"] .hdr .hdr-in{background:linear-gradient(180deg,#f2fbf7 0%,#e2f2ea 100%)!important;border-color:rgba(13,59,50,.20)!important}
+
+/* لوحات الهيدر */
+.jn-fontpanel[hidden]{display:none!important}
+.jn-fontpanel{position:absolute;top:calc(100% + 8px);left:auto;right:12px;z-index:9997;background:#0c152c;border:1px solid rgba(56,189,248,.28);border-radius:16px;padding:12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.9);max-width:min(92vw,420px)}
+.jn-fontpanel .jfp-h{color:var(--gold,#fbbf24);font-size:14px;margin-bottom:8px}
+.jn-fontpanel .jfp-row{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:8px 0;flex-wrap:wrap}
+.jn-fontpanel .jfp-row>span{color:#cfe0ff;font-size:13px}
+.jn-fontpanel .jfp-btns{display:flex;gap:6px;flex-wrap:wrap}
+.jn-fontpanel .jfp-b{border:1px solid rgba(56,189,248,.22);background:rgba(6,11,25,.6);color:#e7eefc;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.jn-fontpanel .jfp-b[aria-pressed="true"]{border-color:rgba(251,191,36,.6);color:#fbbf24}
+.hdr{position:sticky}
+.hdr .tools{position:relative}
+html[data-theme="light"] .jn-fontpanel{background:#fff;border-color:rgba(13,59,50,.18)}
+html[data-theme="light"] .jn-fontpanel .jfp-row>span{color:#123}
+html[data-theme="light"] .jn-fontpanel .jfp-b{background:#f4f7fc;color:#0d2b4e;border-color:rgba(13,59,50,.16)}
+/* الوضع النهاري: خلفية الصفحة والنص */
+html[data-theme="light"]{--border:rgba(11,60,93,.16);--surface:#ffffff;--surface-2:#f2f6fc;--bg:#eef1f7}
+html[data-theme="light"] body{background:radial-gradient(circle at top,#f8fbff 0%,#e8eef7 62%)!important;color:#0d2b4e!important}
+html[data-theme="light"] .pband{background:linear-gradient(180deg,#eaf1fb,#e2eaf6)!important;border-bottom-color:rgba(11,60,93,.12)!important}
+html[data-theme="light"] .pband .ptitle,html[data-theme="light"] .pband .pdesc,html[data-theme="light"] .pband .pcrumb a{color:#0d2b4e!important}
+/* الوضع النهاري: الكروت الغامقة تفضل بنص فاتح مقروء */
+html[data-theme="light"] .card .cbody b,html[data-theme="light"] .card .cbody small{color:#f4f8ff!important}
+html[data-theme="light"] .card .cbody small{color:#c9d6e8!important}
+html[data-theme="light"] .start-here{background:linear-gradient(180deg,#12314f,#0b2440)!important}
+html[data-theme="light"] .sh-item{color:#eef3fb!important}
+html[data-theme="light"] .sh-head h2{color:#8a6d1f!important}
+html[data-theme="light"] .ghead h2{color:#8a6d1f!important}
+html[data-theme="light"] .gsub{color:#4a5b75!important}
+/* ===== صفحات القراءة: ورق مريح
+html[data-read][data-theme="light"]{background:var(--read-bg)!important}
+ (القيم كلها من التوكنز في tokens.css) ===== */
+html[data-read][data-sys] body{background:var(--read-bg)!important;color:var(--read-ink)!important;font-family:var(--font-read)!important}
+html[data-read][data-sys] .pband{background:var(--read-bg)!important;border-bottom:1px solid var(--read-line)!important}
+html[data-read][data-sys] .pband .ptitle,html[data-read][data-sys] .pband .pdesc,html[data-read][data-sys] .pband .pcrumb a,html[data-read][data-sys] .pband .pcrumb b,html[data-read][data-sys] .pband .pback span{color:var(--read-ink)!important}
+html[data-read][data-sys] body .page-body{
+ max-width:calc(var(--read-col) + (var(--read-pad-x) * 2))!important;
+ margin:26px auto 40px!important;padding:var(--read-pad-y) var(--read-pad-x)!important;
+ background:var(--read-card)!important;border:1px solid var(--read-line)!important;
+ border-radius:var(--read-radius)!important;box-shadow:var(--read-shadow)!important;box-sizing:border-box!important}
+html[data-read][data-sys] body .page-body :is(p,li,td){font-size:var(--read-size)!important;line-height:var(--read-lh)!important;color:var(--read-ink)!important;font-family:var(--font-read)!important}
+html[data-read][data-sys] body .page-body :is(h1,h2,h3,h4){color:var(--read-ink)!important;font-family:var(--font-read)!important}
+html[data-read][data-sys] body .page-body :is(a){color:#8a6d1f!important}
+html[data-read][data-theme="dark"][data-sys] body .page-body :is(a){color:var(--gold)!important}
+html[data-mushaf][data-sys] body .page-body{max-width:calc(var(--mushaf-col) + (var(--read-pad-x) * 2))!important}
+html[data-mushaf][data-sys] .sura-text{max-width:var(--mushaf-col)!important;margin-inline:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html[data-mushaf][data-sys] .sura-text .a{font-family:var(--font-mushaf)!important;font-size:var(--mushaf-size)!important;line-height:var(--mushaf-lh)!important;color:var(--read-ink)!important;border-bottom-color:var(--read-line)!important}
+
+/* الكروت في باقي الموقع */
+.card{border-radius:var(--card-radius);border:1px solid var(--card-line);box-shadow:var(--card-shadow)}
+.grid{gap:var(--card-gap)}
+.card .cbody{padding:var(--card-pad)}
+html[data-theme="dark"] .card{border-color:rgba(56,189,248,.22);box-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 26px -14px rgba(0,0,0,.6)}
+html[data-mushaf][data-sys] .page-body :is(.pcard,.sura-text,.sura-text *){background:transparent!important;box-shadow:none!important}
+html[data-mushaf][data-sys] .sura-text{border:0!important}
+html[data-read][data-sys] .sura-meta{background:transparent!important;border:0!important}
+html[data-read][data-sys] .sura-meta :is(div,small,b){color:var(--read-ink)!important}
+
+/* ===== لوحة الألوان: ورقة حقيقية ===== */
+#c-sheet.sheet{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;padding:86px 16px 16px;background:rgba(3,8,18,.58);z-index:9996}
+#c-sheet.sheet.open{display:flex}
+#c-sheet .sheet-in{background:#0c152c;border:1px solid rgba(251,191,36,.28);border-radius:18px;box-shadow:0 26px 64px -26px rgba(0,0,0,.95);padding:18px 20px 20px;width:min(92vw,430px);box-sizing:border-box}
+#c-sheet .sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#c-sheet .sheet-hd h2{margin:0;font-size:17px;color:var(--gold,#fbbf24)}
+#c-sheet .x{display:none!important}
+#c-sheet .pals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#c-sheet .pal{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:12px;border:1px solid rgba(56,189,248,.22);background:rgba(18,32,66,.9);color:#e7eefc;font:inherit;font-size:14px;cursor:pointer}
+#c-sheet .pal:hover,#c-sheet .pal:focus-visible{border-color:rgba(251,191,36,.55);color:#fff}
+#c-sheet .sw{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.25)}
+.sw-gold{background:#fbbf24}.sw-emerald{background:#0d3b32}.sw-royal{background:#3b4ea8}.sw-wine{background:#7a1f3d}.sw-teal{background:#0f6f6a}
+html[data-theme="light"] #c-sheet .sheet-in{background:#fff;border-color:rgba(13,59,50,.2)}
+html[data-theme="light"] #c-sheet .sheet-hd h2{color:#8a6d1f}
+html[data-theme="light"] #c-sheet .pal{background:#f4f7fc;color:#0d2b4e;border-color:rgba(13,59,50,.16)}
+
+/* لوحة الخطوط: نفس المعيار، تحت الأيقونة */
+.jn-fontpanel{position:fixed!important;top:74px!important;right:16px!important;left:auto!important;width:min(92vw,430px);box-sizing:border-box;padding:18px 20px 20px!important;border-radius:18px!important;background:#0c152c!important;border:1px solid rgba(251,191,36,.28)!important;box-shadow:0 26px 64px -26px rgba(0,0,0,.95)!important;z-index:9997!important}
+.jn-fontpanel .jfp-h{font-size:17px;color:var(--gold,#fbbf24);margin:0 0 12px!important}
+html[data-theme="light"] .jn-fontpanel{background:#fff!important;border-color:rgba(13,59,50,.2)!important}
+html[data-theme="light"] .jn-fontpanel .jfp-h{color:#8a6d1f}
+@media(max-width:559px){.jn-fontpanel{top:64px!important;right:8px!important;left:8px!important;width:auto}}
+
+/* بلاطات بيانات السورة على ورق */
+html[data-mushaf][data-sys] .sura-meta{background:var(--read-card)!important;border:1px solid var(--read-line)!important;box-shadow:var(--read-shadow)!important}
+html[data-mushaf][data-sys] .sura-meta :is(div,small,b,span){color:var(--read-ink)!important;background:transparent!important;border-color:var(--read-line)!important}
+html[data-mushaf][data-sys] body .page-body .sura-meta :is(div,small,b,span){color:var(--read-ink)!important;background:transparent!important;border-color:var(--read-line)!important}
+html[data-mushaf][data-sys] body .page-body .sura-meta{background:var(--read-card)!important;border:1px solid var(--read-line)!important;box-shadow:var(--read-shadow)!important}
