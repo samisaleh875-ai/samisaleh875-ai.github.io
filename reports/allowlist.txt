@@ -509,3 +509,6 @@ en/maqalat/
 
 # ٣١ ديسمبر ٢٠٢٦ — مسح js/qibla-live.js الميت من /app/
 -app/js/qibla-live.js
+
+# ٣١ ديسمبر ٢٠٢٦ — app/sw.js بقى مفتاح إيقاف بينضّف الكاش القديم ويلغي التسجيل
+app/sw.js
