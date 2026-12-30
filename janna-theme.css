@@ -336,3 +336,27 @@ html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-drawer .jn-dr-head {
     transition-duration:.01ms!important;
   }
 }
+
+/* ===== هيدر مرن — الاسم والتنقّل والأيقونات كلهم ظاهرين من ٧٠٠ وفوق ===== */
+.hdr .hdr-in{min-width:0!important;flex-wrap:nowrap!important}
+.hdr .brand{min-width:0!important;flex:0 1 auto!important}
+.hdr .brand .wm b{white-space:nowrap!important}
+.hdr nav.nav{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+.hdr .tools{flex:0 0 auto!important;min-width:0!important}
+@media(max-width:1100px){
+ .hdr .brand .wm small{display:none!important}
+ .hdr .tools{gap:4px!important}
+ .hdr .tools .ibtn{width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important}
+ .hdr nav.nav{gap:0!important}
+ .hdr nav.nav a{padding:0 7px!important;font-size:14px!important;white-space:nowrap!important}
+}
+@media(max-width:699px){.hdr nav.nav{display:none!important}}
+@media(max-width:430px){.hdr .hdr-in{gap:6px!important}.hdr .brand .wm b{font-size:15px!important}.hdr .tools{gap:4px!important}.hdr .tools .ibtn{width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important}.hdr .tools .lang-btn{width:auto!important;flex:0 1 auto!important;padding:0 7px!important;min-width:0!important}}
+@media(max-width:340px){.hdr .tools{gap:3px!important}.hdr .tools .ibtn{width:29px!important;height:29px!important;min-width:29px!important;flex:0 0 29px!important}.hdr .tools .ibtn svg{width:15px!important;height:15px!important}.hdr .brand .wm b{font-size:13px!important}.hdr .brand .mark{width:24px!important;height:24px!important}.hdr .tools .lang-btn{padding:0 4px!important;font-size:11px!important}}
+
+/* زر اللغة: النص كامل مايتقصّش — عرضه طبيعي مش ٣٦px */
+@media(max-width:1100px){
+ .hdr .tools .lang-btn{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0 8px!important}
+ .hdr .tools .lang-btn span{font-size:13px!important;white-space:nowrap!important}
+ .hdr nav.nav a{padding:0 6px!important;font-size:13.5px!important}
+}

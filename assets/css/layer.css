@@ -432,18 +432,26 @@ body .page-body .slist>li>a:hover,body .page-body .sgrid>li>a:hover{color:#4A3D1
 #main .page-body .jn-wrap .also-read h2,#main .page-body .also-read h2{color:#FBBF24!important}
 #main .page-body .also-read{background:rgba(251,191,36,.08)!important;border-color:rgba(251,191,36,.45)!important}
 
-/* 360px: منع التمرير الأفقي في الهيدر — مقاس على 320/360/390 */
-@media(max-width:389px){
-  .hdr{padding-inline:6px!important}
-  .hdr-in{gap:6px!important}
-  .hdr-in .tools{gap:4px!important}
-  .hdr-in .ibtn,.hdr-in .tools .ibtn{width:28px!important;height:28px!important;min-width:28px!important}
-  .hdr-in .tools .ibtn svg{width:17px!important;height:17px!important}
+/* ===== هيدر مرن — الاسم والتنقّل والأيقونات كلهم ظاهرين من ٧٠٠ وفوق ===== */
+.hdr .hdr-in{min-width:0!important;flex-wrap:nowrap!important}
+.hdr .brand{min-width:0!important;flex:0 1 auto!important}
+.hdr .brand .wm b{white-space:nowrap!important}
+.hdr nav.nav{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+.hdr .tools{flex:0 0 auto!important;min-width:0!important}
+@media(max-width:1100px){
+ .hdr .brand .wm small{display:none!important}
+ .hdr .tools{gap:4px!important}
+ .hdr .tools .ibtn{width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important}
+ .hdr nav.nav{gap:0!important}
+ .hdr nav.nav a{padding:0 7px!important;font-size:14px!important;white-space:nowrap!important}
 }
-@media(max-width:340px){
-  .hdr-in .ibtn,.hdr-in .tools .ibtn{width:25px!important;height:25px!important;min-width:25px!important}
-  .hdr-in .tools .ibtn svg{width:15px!important;height:15px!important}
-  .hdr-in .nav{font-size:12px!important}
-  .hdr-in{gap:4px!important}
-  .hdr-in .tools{gap:3px!important}
+@media(max-width:699px){.hdr nav.nav{display:none!important}}
+@media(max-width:430px){.hdr .hdr-in{gap:6px!important}.hdr .brand .wm b{font-size:15px!important}.hdr .tools{gap:4px!important}.hdr .tools .ibtn{width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important}.hdr .tools .lang-btn{width:auto!important;flex:0 1 auto!important;padding:0 7px!important;min-width:0!important}}
+@media(max-width:340px){.hdr .tools{gap:3px!important}.hdr .tools .ibtn{width:29px!important;height:29px!important;min-width:29px!important;flex:0 0 29px!important}.hdr .tools .ibtn svg{width:15px!important;height:15px!important}.hdr .brand .wm b{font-size:13px!important}.hdr .brand .mark{width:24px!important;height:24px!important}.hdr .tools .lang-btn{padding:0 4px!important;font-size:11px!important}}
+
+/* زر اللغة: النص كامل مايتقصّش — عرضه طبيعي مش ٣٦px */
+@media(max-width:1100px){
+ .hdr .tools .lang-btn{flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0 8px!important}
+ .hdr .tools .lang-btn span{font-size:13px!important;white-space:nowrap!important}
+ .hdr nav.nav a{padding:0 6px!important;font-size:13.5px!important}
 }
