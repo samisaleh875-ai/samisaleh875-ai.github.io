@@ -47,745 +47,7 @@ try{
 
 <meta name="description" content="تعرف إلى جهات الفتوى الرسمية حسب البلدان، واستعرض بيانات المؤسسات وروابط مواقعها الأصلية ومصادرها.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/fatwa/">
-<style>/* legacy /janna-theme.css */
-/* janna-theme.css — طبقة تجاوز واحدة لبالِت جَنَّة.
-   بتتحمّل آخر حاجة في كل صفحة، وبتغطي البالِتات القديمة (تيل/أزرق #0e7490 · #0b5f7a · أخضر #0b2035 · #0b4a3e · كريمي #f6f2e8).
-   القاعدة: كحلي #0B1524/#16202C · نص #E8F0F8 · ذهبي #C9A24E/#E4C778/#FFD777 · سطور #26333F. */
 
-html[data-jn-theme="dark"], html[data-jn-dark="1"]{
-  --navy:#16202C; --navy-d:#111F33; --blue:#C9A24E; --teal:#16202C;
-  --t-accent:#C9A24E; --t-accent2:#E4C778; --t-h1:#E8F0F8; --t-h2:#FFD777;
-  --brand:#C9A24E; --brand2:#E4C778; --link:#E4C778;
-  --jq-green:#C9A24E; --jq-green-d:#8A6A2A; --jq-gold:#E4C778;
-  --t-ink:#E8F0F8; --t-bg1:#0B1524; --t-bg2:#111F33; --t-card:#16202C;
-  --t-line:#26333F; --t-muted:#9FB0C4; --t-soft:#111F33;
-  --bg:#0B1524; --card:#16202C; --ink:#E8F0F8; --muted:#9FB0C4; --line:#26333F;
-  --jq-paper:#0B1524; --jq-card:#16202C; --jq-ink:#E8F0F8; --jq-muted:#9FB0C4; --jq-line:#26333F;
-  background-color:#0B1524; color:#E8F0F8;
-}.page-body[data-jn-theme="dark"] body, .page-body[data-jn-dark="1"] body{
-  background-color:#0B1524 !important; color:#E8F0F8 !important;
-}
-
-/* الهيدر/الأشرطة: من تيل/أخضر إلى كحلي */
-html[data-jn-theme="dark"] header, html[data-jn-dark="1"] header,
-html[data-jn-theme="dark"] .bar, html[data-jn-dark="1"] .bar,
-html[data-jn-theme="dark"] .phead, html[data-jn-dark="1"] .phead,
-html[data-jn-theme="dark"] .drawer-h, html[data-jn-dark="1"] .drawer-h,
-html[data-jn-theme="dark"] .sami-sbar, html[data-jn-dark="1"] .sami-sbar,
-html[data-jn-theme="dark"] .jnav-bar, html[data-jn-dark="1"] .jnav-bar,
-html[data-jn-theme="dark"] .topbar, html[data-jn-dark="1"] .topbar{
-  background:#16202C !important; background-image:none !important;
-  color:#E8F0F8 !important; border-color:#26333F !important;
-}
-
-/* الفوتر */
-html[data-jn-theme="dark"] footer, html[data-jn-dark="1"] footer,
-html[data-jn-theme="dark"] .foot, html[data-jn-dark="1"] .foot,
-html[data-jn-theme="dark"] .jfoot, html[data-jn-dark="1"] .jfoot{
-  background:#111F33 !important; background-image:none !important; color:#C8D6E4 !important;
-}.page-body[data-jn-theme="dark"] footer a, .page-body[data-jn-dark="1"] footer a, .page-body[data-jn-theme="dark"] .foot a, .page-body[data-jn-dark="1"] .foot a, .page-body[data-jn-theme="dark"] .jfoot .fdl, .page-body[data-jn-dark="1"] .jfoot .fdl{ color:#C8D6E4 !important; }
-
-/* الكروت والأسطح */
-html[data-jn-theme="dark"] .card, html[data-jn-dark="1"] .card,
-html[data-jn-theme="dark"] section > .card, html[data-jn-dark="1"] section > .card,
-html[data-jn-theme="dark"] .box, html[data-jn-dark="1"] .box,
-html[data-jn-theme="dark"] .panel, html[data-jn-dark="1"] .panel{
-  background:#16202C !important; border-color:#26333F !important; color:#E8F0F8 !important;
-}
-
-/* النصوص والعناوين واللينكات */
-html[data-jn-theme="dark"] h1, html[data-jn-dark="1"] h1,
-html[data-jn-theme="dark"] h2, html[data-jn-dark="1"] h2,
-html[data-jn-theme="dark"] h3, html[data-jn-dark="1"] h3,
-html[data-jn-theme="dark"] .card h2, html[data-jn-dark="1"] .card h2,
-html[data-jn-theme="dark"] .card h3, html[data-jn-dark="1"] .card h3{ color:var(--jn-ink,#E8F0F8) !important; }
-/* ٢٣ ديسمبر: لون العنوان من متغيّر الوضع — مايكونش ثابت أبيض على بلاطة بيضا */
-html .card h3, html .tile h3{ color:var(--jn-ink,#0d2745); }
-/* الوضع الفاتح: البلاطة بيضا، فعنوان الكارت لازم يبقى كحلي — كان أبيض على أبيض */
-body.light .card h3, body.light .tile h3, body.light .tile .lb{ color:#0d2745 !important; }.page-body[data-jn-theme="dark"] .nav a, .page-body[data-jn-dark="1"] .nav a{ color:#C8D6E4 !important; }.page-body[data-jn-theme="dark"] a:not(.b):not(.btn), .page-body[data-jn-dark="1"] a:not(.b):not(.btn){ color:#E4C778; }
-
-/* الأزرار */
-html[data-jn-theme="dark"] .b, html[data-jn-dark="1"] .b,
-html[data-jn-theme="dark"] .btn, html[data-jn-dark="1"] .btn,
-html[data-jn-theme="dark"] button.b, html[data-jn-dark="1"] button.b,
-html[data-jn-theme="dark"] a.b, html[data-jn-dark="1"] a.b,
-html[data-jn-theme="dark"] .back, html[data-jn-dark="1"] .back{
-  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
-}
-
-/* الحقول */
-html[data-jn-theme="dark"] input, html[data-jn-dark="1"] input,
-html[data-jn-theme="dark"] select, html[data-jn-dark="1"] select,
-html[data-jn-theme="dark"] textarea, html[data-jn-dark="1"] textarea{
-  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
-}
-
-/* الجداول */
-html[data-jn-theme="dark"] th, html[data-jn-dark="1"] th{ background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important; }.page-body[data-jn-theme="dark"] td, .page-body[data-jn-dark="1"] td{ border-color:#26333F !important; }.page-body[data-jn-theme="dark"] .snf_in, .page-body[data-jn-dark="1"] .snf_in, .page-body[data-jn-theme="dark"] #mxq, .page-body[data-jn-dark="1"] #mxq, .page-body[data-jn-theme="dark"] #snf_in, .page-body[data-jn-dark="1"] #snf_in, .page-body[data-jn-theme="dark"] input[type="search"], .page-body[data-jn-dark="1"] input[type="search"], .page-body[data-jn-theme="dark"] .ttsb, .page-body[data-jn-dark="1"] .ttsb{
-  background:#0F1B2C !important; background-image:none !important;
-  color:#E8F0F8 !important; border-color:#26333F !important;
-}.page-body[data-jn-theme="dark"] .b.gold, .page-body[data-jn-dark="1"] .b.gold, .page-body[data-jn-theme="dark"] button.on, .page-body[data-jn-dark="1"] button.on, .page-body[data-jn-theme="dark"] .b.dkf, .page-body[data-jn-dark="1"] .b.dkf{
-  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
-}.page-body[data-jn-dark="1"] main input, .page-body[data-jn-theme="dark"] main input, .page-body[data-jn-dark="1"] main select, .page-body[data-jn-theme="dark"] main select{
-  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
-}.page-body[data-jn-dark="1"] main button:not(.b):not(.on), .page-body[data-jn-theme="dark"] main button:not(.b):not(.on){
-  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
-}.page-body[data-jn-dark="1"] #jqHeroOpen, .page-body[data-jn-theme="dark"] #jqHeroOpen, .page-body[data-jn-dark="1"] #jqHeroTaf, .page-body[data-jn-theme="dark"] #jqHeroTaf, .page-body[data-jn-dark="1"] main button.on, .page-body[data-jn-theme="dark"] main button.on{
-  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
-}
-
-/* حقول وأزرار خارج main (شريط البحث العلوي وأزرار التبويب) */
-html[data-jn-dark="1"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-html[data-jn-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){
-  background:#0F1B2C !important; color:#E8F0F8 !important; border-color:#26333F !important;
-}.page-body[data-jn-dark="1"] button.on, .page-body[data-jn-theme="dark"] button.on, .page-body[data-jn-dark="1"] .on.b, .page-body[data-jn-theme="dark"] .on.b{
-  background:#C9A24E !important; color:#0B1524 !important; border-color:#E4C778 !important;
-}
-
-/* ===== القوالب القديمة: الأخضر القديم (G>B) -> كحلي #16202C ===== */
-html[data-jn-dark="1"] body main, html[data-jn-theme="dark"] body main{
-  background:#0B1524 !important; background-image:none !important;
-}.page-body[data-jn-dark="1"] body .card, .page-body[data-jn-theme="dark"] body .card, .page-body[data-jn-dark="1"] body .bk, .page-body[data-jn-theme="dark"] body .bk, .page-body[data-jn-dark="1"] body section, .page-body[data-jn-theme="dark"] body section{
-  background:#16202C !important; background-image:none !important;
-}.page-body[data-jn-dark="1"] body #jnHero, .page-body[data-jn-theme="dark"] body #jnHero, .page-body[data-jn-dark="1"] body .hero, .page-body[data-jn-theme="dark"] body .hero, .page-body[data-jn-dark="1"] body #home, .page-body[data-jn-theme="dark"] body #home{
-  background:#16202C !important; background-image:none !important;
-}.page-body[data-jn-dark="1"], .page-body[data-jn-theme="dark"]{ background:#0B1524 !important; }.page-body[data-jn-dark="1"] body .jn-panel h3, .page-body[data-jn-theme="dark"] body .jn-panel h3, .page-body[data-jn-dark="1"] body .jn-panel h2, .page-body[data-jn-theme="dark"] body .jn-panel h2, .page-body[data-jn-dark="1"] body .jn-panel span, .page-body[data-jn-theme="dark"] body .jn-panel span{
-  color:#E8F0F8 !important;
-}.page-body[data-jn-dark="1"] body .jn-panel a, .page-body[data-jn-theme="dark"] body .jn-panel a{ color:#E4C778 !important; }
-
-/* كروت الأرفف: gradient أخضر من home.css (html[data-jqdark="1"] #home .shelf-row>.card) */
-html[data-jn-dark="1"] body #home .shelf-row > .card,
-html[data-jn-theme="dark"] body #home .shelf-row > .card,
-html[data-jn-dark="1"] body .shelf-row > .card,
-html[data-jn-theme="dark"] body .shelf-row > .card,
-html[data-jn-dark="1"] body .shelf-row > div,
-html[data-jn-theme="dark"] body .shelf-row > div{
-  background:#16202C !important; background-image:none !important; border-color:#26333F !important; color:#E8F0F8 !important;
-}
-
-/* زرار تحميل APK في الفوتر كان أخضر #124939 */
-html[data-jn-dark="1"] body .jfoot .fdl, html[data-jn-theme="dark"] body .jfoot .fdl,
-html[data-jn-dark="1"] body a.fdl, html[data-jn-theme="dark"] body a.fdl,
-html[data-jn-dark="1"] body .fapp a, html[data-jn-theme="dark"] body .fapp a{
-  background:#C9A24E !important; background-image:none !important;
-  color:#0B1524 !important; border-color:#E4C778 !important;
-}
-
-/* عناوين وأزرار لسه باللون القديم */
-html[data-jn-dark="1"] body h2, html[data-jn-theme="dark"] body h2,
-html[data-jn-dark="1"] body h3, html[data-jn-theme="dark"] body h3,
-html[data-jn-dark="1"] body h4, html[data-jn-theme="dark"] body h4,
-html[data-jn-dark="1"] body .card h2, html[data-jn-theme="dark"] body .card h2{
-  color:#E8F0F8 !important;
-}.page-body[data-jn-dark="1"] body button:not(.b):not(.on):not(.ttsb), .page-body[data-jn-theme="dark"] body button:not(.b):not(.on):not(.ttsb){
-  background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
-}.page-body[data-jn-dark="1"] body button.dkf, .page-body[data-jn-theme="dark"] body button.dkf{
-  background:#16202C !important; color:#E8F0F8 !important; border-color:#26333F !important;
-}
-
-/* /app/ — مكونات التطبيق */
-html[data-jn-dark="1"] body .aCard, html[data-jn-theme="dark"] body .aCard,
-html[data-jn-dark="1"] body .aSeg, html[data-jn-theme="dark"] body .aSeg,
-html[data-jn-dark="1"] body .aBar, html[data-jn-theme="dark"] body .aBar,
-html[data-jn-dark="1"] body #tabs, html[data-jn-theme="dark"] body #tabs,
-html[data-jn-dark="1"] body .tabs, html[data-jn-theme="dark"] body .tabs,
-html[data-jn-dark="1"] body .aBtn, html[data-jn-theme="dark"] body .aBtn{
-  background:#16202C !important; background-image:none !important;
-  color:#E8F0F8 !important; border-color:#26333F !important;
-}.page-body[data-jn-dark="1"] body #tabs .on, .page-body[data-jn-theme="dark"] body #tabs .on, .page-body[data-jn-dark="1"] body .tabs .on, .page-body[data-jn-theme="dark"] body .tabs .on{
-  background:#C9A24E !important; color:#0B1524 !important;
-}.page-body[data-jn-dark="1"] body .aHeroLbl, .page-body[data-jn-theme="dark"] body .aHeroLbl, .page-body[data-jn-dark="1"] body .aHeroName, .page-body[data-jn-theme="dark"] body .aHeroName, .page-body[data-jn-dark="1"] body .aHeroCount, .page-body[data-jn-theme="dark"] body .aHeroCount, .page-body[data-jn-dark="1"] body .aHeroCur, .page-body[data-jn-theme="dark"] body .aHeroCur, .page-body[data-jn-dark="1"] body #hDate, .page-body[data-jn-theme="dark"] body #hDate{
-  color:#E8F0F8 !important;
-}.page-body[data-jn-dark="1"] body .aLinkBtn, .page-body[data-jn-theme="dark"] body .aLinkBtn{ color:#E4C778 !important; }.page-body[data-jn-dark="1"] body #aCompSeg, .page-body[data-jn-theme="dark"] body #aCompSeg{
-  background:#16202C !important; background-image:none !important; color:#E8F0F8 !important; border-color:#26333F !important;
-}.page-body[data-jn-dark="1"] body #dedLine, .page-body[data-jn-theme="dark"] body #dedLine, .page-body[data-jn-dark="1"] body #ownerLine, .page-body[data-jn-theme="dark"] body #ownerLine, .page-body[data-jn-dark="1"] body .ded-line, .page-body[data-jn-theme="dark"] body .ded-line, .page-body[data-jn-dark="1"] body .owner-line, .page-body[data-jn-theme="dark"] body .owner-line{
-  color:#C8D6E4 !important;
-}.page-body[data-jn-dark="1"] body a, .page-body[data-jn-theme="dark"] body a{ color:#E4C778 !important; }.page-body[data-jn-dark="1"] body a.b, .page-body[data-jn-theme="dark"] body a.b, .page-body[data-jn-dark="1"] body a.btn, .page-body[data-jn-theme="dark"] body a.btn{ color:#0B1524 !important; }.page-body[data-jn-dark="1"] body #aHero, .page-body[data-jn-theme="dark"] body #aHero{
-  background-image:linear-gradient(160deg,#16202C,#0F1B2C) !important;
-  background-color:#16202C !important; border-color:#26333F !important;
-}.page-body[data-jn-dark="1"] body #aHero *, .page-body[data-jn-theme="dark"] body #aHero *{
-  color:#E8F0F8 !important; opacity:1 !important; text-shadow:none !important;
-}.page-body[data-jn-dark="1"] body #aHero .aHeroLbl, .page-body[data-jn-theme="dark"] body #aHero .aHeroLbl{ color:#E4C778 !important; }.page-body[data-jn-dark="1"] body .tm, .page-body[data-jn-theme="dark"] body .tm{
-  unicode-bidi:isolate !important; direction:ltr !important;
-}
-
-/* /app/: متغيّرات التطبيق نفسها (css/alive.css) كانت تيل */
-html[data-jn-dark="1"] body, html[data-jn-theme="dark"] body{
-  --aH1:#16202C; --aH2:#0F1B2C; --aH3:#1B2739;
-  --aInk:#E8F0F8; --aInk2:#C8D6E4; --aGold:#E4C778;
-}
-
-/* ===== بقايا تيل/فاتح ظهرت في كنس ٢١ ديسمبر ===== */
-html[data-jn-dark="1"] body strong, html[data-jn-theme="dark"] body strong{ color:#E8F0F8 !important; }.page-body[data-jn-dark="1"] body small, .page-body[data-jn-theme="dark"] body small{ color:#9FB0C4 !important; }.page-body[data-jn-dark="1"] #hKidsStars, .page-body[data-jn-theme="dark"] #hKidsStars, .page-body[data-jn-dark="1"] .kidsstar, .page-body[data-jn-theme="dark"] .kidsstar{
-  background:transparent !important; color:#E4C778 !important; border-color:#26333F !important;
-}
-
-/* ===== ٢٣ ديسمبر ٢٠٢٦: خلفية الصفحة تتبع الوضع فعلًا =====
-   بالِتة الجافاسكريبت بتحط html[data-jqt] body{background-color:var(--jn-bg)!important}.page-body فكانت بتغلب body.light وتخلي صفحة «فاتح» بخلفية غامقة (أو بيضا من غير ما تحدد).
-   القاعدة دي أعلى تخصيصًا فبتخلي الفاتح فاتح فعلاً. */
-html[data-jqt] body.light{ background-color:#eef4fb !important; color:#152238 !important; }.page-body[data-jqt] body.light .bg{ background-color:#eef4fb; }
-
-/* أسطح الكروت الغامقة: الذهبي والحبر والثانوي من البالِت الفاتح كانوا غير مقروءين */
-html[data-jn-dark="1"] .aCard, html[data-jn-theme="dark"] .aCard,
-html[data-jn-dark="1"] .aResume, html[data-jn-theme="dark"] .aResume,
-html[data-jn-dark="1"] .aComp, html[data-jn-theme="dark"] .aComp,
-html[data-jn-dark="1"] .aIn, html[data-jn-theme="dark"] .aIn,
-html[data-jn-dark="1"] .kidscard, html[data-jn-theme="dark"] .kidscard,
-html[data-jn-dark="1"] #installSec, html[data-jn-theme="dark"] #installSec{
-  --ink:#E8F0F8; --muted:#C8D6E4; --gold:#E4C778; color:#E8F0F8 !important;
-}.page-body[data-jn-dark="1"] .aKicker, .page-body[data-jn-theme="dark"] .aKicker, .page-body[data-jn-dark="1"] #installSec .insh, .page-body[data-jn-theme="dark"] #installSec .insh{ color:#E4C778 !important; }.page-body[data-jn-dark="1"] .aResume .tm, .page-body[data-jn-theme="dark"] .aResume .tm, .page-body[data-jn-dark="1"] .aResume .num, .page-body[data-jn-theme="dark"] .aResume .num, .page-body[data-jn-dark="1"] .aComp .tm, .page-body[data-jn-theme="dark"] .aComp .tm, .page-body[data-jn-dark="1"] .aComp .num, .page-body[data-jn-theme="dark"] .aComp .num{ color:#E8F0F8 !important; }.page-body[data-jn-dark="1"] .foot a, .page-body[data-jn-theme="dark"] .foot a, .page-body[data-jn-dark="1"] footer a, .page-body[data-jn-theme="dark"] footer a{ color:#C8D6E4 !important; }
-
-
-/* ===== طبقة توحيد البالِتات الداخلية: الأسطح تتبع اختيار الزائر ===== */
-/* لا تطبّق على الرئيسية ذات الهوية البرونزية أو صفحات القراءة ذات نظامها المستقل. */
-html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) {
-  color:var(--jn-ink,#e8f0f8);
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .card, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) section.card, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .box, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .panel, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .bk, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aCard, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aSeg, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aBar, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .kidscard{
-  background-color:var(--jn-card,#16202c)!important;
-  background-image:none!important;
-  color:var(--jn-ink,#e8f0f8)!important;
-  border-color:rgba(201,162,78,.28)!important;
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .card :is(h1, .page-body h2, .page-body h3, .page-body h4, .page-body p, .page-body li, .page-body span, .page-body b, .page-body strong, .page-body label), .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .box :is(h1, .page-body h2, .page-body h3, .page-body h4, .page-body p, .page-body li, .page-body span, .page-body b, .page-body strong, .page-body label), .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .panel :is(h1, .page-body h2, .page-body h3, .page-body h4, .page-body p, .page-body li, .page-body span, .page-body b, .page-body strong, .page-body label), .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aCard :is(h1, .page-body h2, .page-body h3, .page-body h4, .page-body p, .page-body li, .page-body span, .page-body b, .page-body strong, .page-body label), .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .kidscard :is(h1, .page-body h2, .page-body h3, .page-body h4, .page-body p, .page-body li, .page-body span, .page-body b, .page-body strong, .page-body label){
-  color:var(--jn-ink,#e8f0f8)!important;
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .card small, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .box small, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .panel small, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aCard small{
-  color:var(--jn-muted,#9fb0c4)!important;
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) a:not(.b):not(.btn), .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .aLinkBtn{
-  color:var(--jn-gold,#c9a24e)!important;
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .b, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .btn, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) button.b, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) a.b, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .back{
-  background:var(--jn-gold,#c9a24e)!important;
-  color:var(--jn-bg,#0b1524)!important;
-  border-color:var(--jn-gold2,#8a6a2a)!important;
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) select, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) textarea{
-  background:var(--jn-bg,#0b1524)!important;
-  color:var(--jn-ink,#e8f0f8)!important;
-  border-color:rgba(201,162,78,.35)!important;
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) th{
-  background:var(--jn-card,#16202c)!important;
-  color:var(--jn-ink,#e8f0f8)!important;
-}.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-bar, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-drawer, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .jn-drawer .jn-dr-head{
-  background:var(--jn-card,#16202c)!important;
-  color:var(--jn-ink,#e8f0f8)!important;
-  border-color:rgba(201,162,78,.4)!important;
-}@media(prefers-reduced-motion:reduce){.page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) *, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) *::before, .page-body[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) *::after{
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-  }
-}
-</style>
-<style>/* legacy /brand/jannat-v1/reading.css */
-/* ==========================================================================
-   reading.css — جَنَّة القُرءان · طبقة القراءة للصفحات الداخلية (v1)
-   ٢٢ ديسمبر ٢٠٢٦
-   --------------------------------------------------------------------------
-   • تُحمَّل آخر شيء في <head> بعد janna-theme.css و sami-colors.css.
-   • الفاتح هو الافتراضي؛ الوضع الليلي يفضل شغّال عبر html[data-jn-dark="1"].
-   • خط الواجهة والنصوص: Cairo — ملف واحد مستضاف محليًا، أوزان ٤٠٠–٧٠٠.
-   • نص القرءان لا يُلمس: مستثنى صريحًا في آخر الملف.
-   ========================================================================== */
-
-@font-face{
-  font-family:'JNCairo';
-  src:url("/system/assets/fonts/cairo-arabic.woff2") format('woff2');
-  font-style:normal;
-  font-weight:400 700;
-  font-display:swap;
-  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
-}
-
-/* الاسم البديل 'Cairo' عشان الأشرطة اللي بتكتب Cairo في قائمة خطوطها
-   (jn-bar.js) تاخد نفس الملف بدل خط النظام — نفس الملف، مفيش تحميل زيادة. */
-@font-face{
-  font-family:'Cairo';
-  src:url("/system/assets/fonts/cairo-arabic.woff2") format('woff2');
-  font-style:normal;
-  font-weight:400 700;
-  font-display:swap;
-}
-
-/* ---------- ١) الرموز (الفاتح = الافتراضي) ---------- */
-:root{
-  --rd-sans:var(--jn-font-arabic,'JNCairo','Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif);
-  --rd-bg:#e9f1f8;
-  --rd-page:#ffffff;
-  --rd-ink:#0b2035;
-  --rd-ink-2:#2b4257;
-  --rd-muted:#46617a;
-  --rd-line:#cfdeeb;
-  --rd-gold:#a9761f;
-  --rd-gold-ink:#6f4d12;
-  --rd-gold-soft:#fdf5e5;
-  --rd-bronze:#8a5f16;
-  --rd-link:#0b3f63;
-  --rd-grade-bg:#f2f7ec;
-  --rd-grade-ink:#3a5230;
-  --rd-grade-line:#7c9a58;
-  --rd-foot-bg:#0b1a2b;
-  --rd-foot-ink:#c9d8e6;
-  --rd-foot-gold:#f0d9a0;
-  --rd-shadow:0 10px 30px rgba(15,36,56,.07);
-}
-
-/* ---------- ٢) الأرضية والنص ---------- */
-html{background:var(--rd-bg)!important}.page-body{
-  background:var(--rd-bg)!important;
-  color:var(--rd-ink)!important;
-  font-family:var(--rd-sans)!important;
-  font-size:21px!important;
-  line-height:1.95!important;
-  font-weight:400!important;
-  -webkit-text-size-adjust:100%;
-}.page-body *{font-family:var(--rd-sans)}.page-body ::selection{background:#ffe9b8;color:#0f2438}
-
-/* ---------- ٣) بطاقة القراءة ---------- */
-body > .wrap{
-  box-sizing:border-box;
-  max-width:900px;
-  margin:12px 8px 22px;
-  padding:16px 14px 22px;
-  background:var(--rd-page)!important;
-  border:1px solid var(--rd-line);
-  border-radius:16px;
-  box-shadow:var(--rd-shadow);
-}@media(min-width:700px){.page-body > .wrap{max-width:860px;margin:20px auto 30px;padding:28px 34px 34px;border-radius:20px}
-}@media(min-width:1200px){.page-body > .wrap{max-width:900px;margin:26px auto 40px;padding:34px 44px 40px}
-}
-
-/* ---------- ٤) شريط المسار ---------- */
-body > .wrap > nav{
-  font-size:16px!important;
-  line-height:1.9;
-  color:var(--rd-muted)!important;
-  margin:0 0 12px!important;
-}.page-body > .wrap > nav a{color:var(--rd-link)!important;text-decoration:none;border-bottom:1px solid rgba(10,91,126,.25)}.page-body > .wrap > nav a:hover{border-bottom-color:var(--rd-gold)}
-
-/* ---------- ٥) العنوان والوصف ---------- */
-body > .wrap > h1{
-  font-family:var(--rd-sans)!important;
-  font-size:26px!important;
-  line-height:1.55!important;
-  font-weight:700!important;
-  color:var(--rd-ink)!important;
-  margin:2px 0 12px!important;
-  padding:0 0 12px!important;
-  border-bottom:3px solid var(--rd-gold);
-  letter-spacing:0;
-}@media(min-width:700px){.page-body > .wrap > h1{font-size:31px!important}}.page-body > .wrap > .meta{
-  font-size:16px!important;
-  line-height:1.85!important;
-  color:var(--rd-muted)!important;
-  margin:0 0 18px!important;
-  font-weight:400!important;
-}
-
-/* ---------- ٦) متن الحديث ----------
-   كل خصائص المتن هنا بتنطبق على فقرات الآيات كمان (مقاس، سطر، محاذاة)،
-   ما عدا الخط: فقرات الآيات اللي عليها data-script="uthmani" بتاخد خط
-   المصحف المعتمد من assets/css/jn-typography.css. */
-.a, p.a, .a.hz{
-  font-size:21.5px!important;
-  line-height:1.95!important;
-  font-weight:400!important;
-  color:var(--rd-ink)!important;
-  text-align:justify;
-  text-justify:inter-word;
-  hyphens:none;
-  margin:0 0 18px!important;
-  overflow-wrap:break-word;
-}.page-body .a:not([data-script="uthmani"]), .page-body p.a:not([data-script="uthmani"]), .page-body .a.hz:not([data-script="uthmani"]){
-  font-family:var(--rd-sans)!important;
-}@media(min-width:700px){.page-body .a, .page-body p.a, .page-body .a.hz{font-size:23px!important;line-height:1.95!important}}.page-body .hz{
-  border-bottom:1px solid var(--rd-line)!important;
-  padding:0 0 16px!important;
-  margin:0 0 18px!important;
-}.page-body .hz:last-child{border-bottom:0!important;margin-bottom:0!important}
-
-/* رقم الحديث */
-.hz > b, .a.hz > b{
-  display:inline-block;
-  min-width:34px;
-  padding:3px 10px;
-  margin:0 0 0 8px;
-  background:var(--rd-gold-soft);
-  color:var(--rd-gold-ink)!important;
-  border:1px solid var(--rd-gold);
-  border-radius:9px;
-  font-size:16px!important;
-  font-weight:700!important;
-  line-height:1.5;
-  text-align:center;
-  vertical-align:2px;
-}
-
-/* سطر الدرجة (كان لونه رمادي باهت على الكحلي) */
-.a > div[dir="auto"], .a .gr, .a .grade{
-  display:block;
-  width:fit-content;
-  max-width:100%;
-  margin:12px 0 0!important;
-  padding:8px 14px!important;
-  background:var(--rd-grade-bg)!important;
-  color:var(--rd-grade-ink)!important;
-  border:0!important;
-  border-inline-start:4px solid var(--rd-grade-line)!important;
-  border-radius:10px!important;
-  font-size:16px!important;
-  line-height:1.8!important;
-  font-weight:400!important;
-  text-align:start;
-}
-
-
-/* ---------- ٦ب) صفوف الفهارس (كتب الحديث والسور) ---------- */
-body > .wrap main > a.a{
-  display:block!important;
-  background:var(--rd-page)!important;
-  border:1px solid var(--rd-line)!important;
-  border-radius:14px!important;
-  padding:12px 14px!important;
-  margin:0 0 10px!important;
-  text-align:start!important;
-  text-decoration:none!important;
-  font-size:21px!important;
-  line-height:1.75!important;
-}.page-body > .wrap main > a.a b{
-  color:var(--rd-bronze)!important;
-  background:none!important;
-  border:0!important;
-  padding:0!important;
-  margin:0!important;
-  font-size:21px!important;
-  font-weight:700!important;
-  display:inline;
-}.page-body > .wrap main > a.a span{
-  color:var(--rd-muted)!important;
-  font-size:16px!important;
-  background:none!important;
-}.page-body > .wrap main > a.a:hover{border-color:var(--rd-gold)!important}
-
-/* البسملة/العناوين الداخلية القديمة */
-.bis{color:var(--rd-gold-ink)!important;font-size:22px!important}.page-body h2, .page-body h3, .page-body h4{font-family:var(--rd-sans)!important;color:var(--rd-ink)!important;font-weight:700!important;line-height:1.6}
-
-/* ---------- ٧) اللينكات ---------- */
-body > .wrap a:not(.bprimary):not(.btn):not(.btn2):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):not(.card){color:var(--rd-link)!important;text-decoration:none}.page-body > .wrap a:not(.bprimary):not(.btn):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):hover{text-decoration:underline;text-underline-offset:3px}.page-body a:focus-visible, .page-body button:focus-visible{outline:3px solid var(--rd-gold)!important;outline-offset:2px}
-
-/* ---------- ٨) الحقول والأزرار ---------- */
-input, select, textarea{
-  font-family:var(--rd-sans)!important;
-  background:#fff!important;
-  color:var(--rd-ink)!important;
-  border:1px solid #bcd3dd!important;
-  border-radius:12px!important;
-}.page-body input[type="search"], .page-body #q{font-size:19px!important;padding:12px 14px!important}.page-body .b, .page-body .btn, .page-body button.b, .page-body a.b, .page-body .back, .page-body .nav2 a{
-  font-family:var(--rd-sans)!important;
-  background:var(--rd-gold-soft)!important;
-  color:var(--rd-gold-ink)!important;
-  border:1px solid var(--rd-gold)!important;
-  border-radius:12px!important;
-  font-weight:700!important;
-}.page-body .nav2 a{padding:10px 14px!important;line-height:1.5}.page-body table{font-family:var(--rd-sans)}.page-body th{background:var(--rd-gold-soft)!important;color:var(--rd-ink)!important;border-color:var(--rd-line)!important}.page-body td{border-color:var(--rd-line)!important}
-
-/* سطر المصدر داخل البطاقة */
-body > .wrap > footer{
-  margin:18px 0 0!important;
-  padding:14px 0 0!important;
-  border-top:1px solid var(--rd-line);
-  font-size:16px!important;
-  line-height:1.85!important;
-  color:var(--rd-muted)!important;
-  text-align:start;
-}.page-body > .wrap > footer a{color:var(--rd-link)!important}.page-body > .wrap > footer div{color:var(--rd-muted)!important;font-size:16px!important}
-
-/* ---------- ٩) الفوتر: شريط هوية غامق زي الشريط العلوي ---------- */
-.foot{
-  background:var(--rd-foot-bg)!important;
-  color:var(--rd-foot-ink)!important;
-  border-top:3px solid var(--rd-gold);
-  margin:26px 0 0!important;
-  padding:22px 0 18px!important;
-  text-align:center;
-}.page-body .foot .wrap{max-width:900px;padding:0 18px;box-sizing:border-box}.page-body .foot .sadaqa{color:var(--rd-foot-gold)!important;font-size:17px!important;font-weight:700!important;margin:0 0 10px!important;line-height:1.8}.page-body .foot .copy, .page-body .foot .links, .page-body .foot .all{font-size:16px!important;line-height:1.9;margin:6px 0!important}.page-body .foot a, .page-body .foot .links a, .page-body .foot .all a{color:var(--rd-foot-ink)!important;text-decoration:none}.page-body .foot .links a{margin:0 6px;border-bottom:1px solid rgba(201,216,230,.35)}.page-body .foot #sami-counter{font-size:16px!important;color:var(--rd-foot-ink)!important;margin-top:10px}.page-body .foot #sami-counter b{color:var(--rd-foot-gold)!important}
-
-/* ---------- ١٠) الوضع الليلي: نفس كحلي الموقع وذهبه ---------- */
-html[data-jn-dark="1"], html[data-jn-theme="dark"]{
-  --rd-bg:#0b1524;
-  --rd-page:#131f2c;
-  --rd-ink:#e8f0f8;
-  --rd-ink-2:#cfdded;
-  --rd-muted:#a8bacd;
-  --rd-line:#2a3846;
-  --rd-gold:#e4c778;
-  --rd-gold-ink:#f0d9a0;
-  --rd-gold-soft:#1c2734;
-  --rd-bronze:#f0d9a0;
-  --rd-link:#e4c778;
-  --rd-grade-bg:#182535;
-  --rd-grade-ink:#cfe0b8;
-  --rd-grade-line:#8fae66;
-  --rd-foot-bg:#0a1420;
-  --rd-shadow:0 10px 30px rgba(0,0,0,.4);
-}.page-body[data-jn-dark="1"] body, .page-body[data-jn-theme="dark"] body{
-  background-color:var(--rd-bg)!important;
-  color:var(--rd-ink)!important;
-}.page-body[data-jn-dark="1"] body > .wrap, .page-body[data-jn-theme="dark"] body > .wrap{
-  background:var(--rd-page)!important;
-  border-color:var(--rd-line)!important;
-}.page-body[data-jn-dark="1"] body > .wrap > h1, .page-body[data-jn-theme="dark"] body > .wrap > h1, .page-body[data-jn-dark="1"] body > .wrap > .meta, .page-body[data-jn-theme="dark"] body > .wrap > .meta{
-  color:var(--rd-ink)!important;
-  border-bottom-color:var(--rd-gold);
-}.page-body[data-jn-dark="1"] .a, .page-body[data-jn-theme="dark"] .a, .page-body[data-jn-dark="1"] .a.hz, .page-body[data-jn-theme="dark"] .a.hz{
-  color:var(--rd-ink)!important;
-  border-bottom-color:var(--rd-line)!important;
-}.page-body[data-jn-dark="1"] .a > div[dir="auto"], .page-body[data-jn-theme="dark"] .a > div[dir="auto"]{
-  background:var(--rd-grade-bg)!important;
-  color:var(--rd-grade-ink)!important;
-  border-inline-start-color:var(--rd-grade-line)!important;
-}.page-body[data-jn-dark="1"] .hz > b, .page-body[data-jn-theme="dark"] .hz > b, .page-body[data-jn-dark="1"] .a.hz > b, .page-body[data-jn-theme="dark"] .a.hz > b{
-  background:var(--rd-gold-soft)!important;
-  color:var(--rd-gold-ink)!important;
-  border-color:var(--rd-gold)!important;
-}.page-body[data-jn-dark="1"] body > .wrap a, .page-body[data-jn-theme="dark"] body > .wrap a{color:var(--rd-link)!important}.page-body[data-jn-dark="1"] .foot, .page-body[data-jn-theme="dark"] .foot{background:var(--rd-foot-bg)!important}
-
-/* ---------- ١١) استثناء نص القرءان: خط المصحف لا يُلمس ---------- */
-[data-quran], .quran, .quran-text, .mushaf, .ayah, .aya, .ay, .qtext, .q-txt, .jq-aya, .jn-aya,
-.bis, .basmala, .quran-page, #mushaf, #quranText, #ayaText,
-/* نصوص الآيات والأحاديث والأذكار: خط عربي كامل الحركات — خط Cairo بيطلّع مربعات
-   مكان علامات الوقف والتحزيب (ۭ ۖ ۟). متشيلهاش. */
-.qf, .ex, .zt, .zr, .du_i{
-  font-family:'KGFQ Hafs','KFGQPC Hafs','KFGQPC Uthmanic Script HAFS','Amiri Quran','Amiri','Traditional Arabic',serif!important;
-}
-
-/* ---------- ١٢) تقييد لوحة الألوان (palette.js) على صفحات القراءة ----------
-   palette.js بيكتب --jn-bg/--jn-ink inline بـ!important وبيحطّ
-   html[data-jqt] body{background-color:...!important}.page-body . القواعد دي أعلى تخصيصًا
-   فبتخلّي ثيم القراءة هو الظاهر، من غير ما نشيل اللوحة نفسها من الهيدر. */
-html[data-rd="1"] body, .page-body[data-rd="1"][data-jqt] body{background-color:var(--rd-bg)!important;color:var(--rd-ink)!important}.page-body[data-rd="1"][data-jqt] .wrap, .page-body[data-rd="1"] .wrap{background-color:transparent!important}.page-body[data-rd="1"][data-jqt] .card, .page-body[data-rd="1"] .card, .page-body[data-rd="1"][data-jqt] section.card, .page-body[data-rd="1"] section.card{background:var(--rd-page)!important}
-
-/* الوضع الليلي: روابط الصفحات اللي مش جوه .wrap (زي /lib) كانت بتطلع كحلي على كحلي */
-html[data-jn-dark="1"] a, html[data-jn-theme="dark"] a{color:var(--rd-link)}
-
-/* ---------- ١٣) هوية واحدة: أزرق جَنَّة داخل الصفحات زي الرئيسية ----------
-   العناوين والروابط كانت تيل (#0e7490) فبقت كحلي جَنَّة نفسه، مع ذهبي الروابط.
-   النص يفضل على سطح فاتح مقروء (التباين فوق ٤.٥:١). */
-html[data-rd="1"] h1, html[data-rd="1"] h2, html[data-rd="1"] h3,
-html[data-rd="1"] .card h1, html[data-rd="1"] .card h2, html[data-rd="1"] .card h3{
-  color:var(--rd-ink)!important;
-}.page-body[data-rd="1"] h1{border-bottom-color:var(--rd-gold)!important}.page-body[data-rd="1"] a{color:var(--rd-link)}.page-body[data-rd="1"] a:hover, .page-body[data-rd="1"] a:focus-visible{color:var(--rd-gold-ink)}.page-body[data-rd="1"] .meta, .page-body[data-rd="1"] .src{color:var(--rd-muted)!important}.page-body[data-rd="1"] .jn-bar{background:linear-gradient(180deg,#061225,#0b2035)!important;border-bottom-color:rgba(226,193,118,.55)!important}
-
-/* ---------- ١٤) الوضع الفاتح: منع نص فاتح موروث من تصميم غامق ----------
-   صفحات كتير كانت مكتوبة للوضع الغامق (نص #e8eef4)؛ لما الخلفية بقت فاتحة
-   النص بقى 1.17:1 يعني مش مقروء. القواعد دي بتفرض حبر القراءة على النصوص. */
-html[data-rd="1"]:not([data-jn-dark="1"]) body{background:var(--rd-bg)!important;color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) p, .page-body[data-rd="1"]:not([data-jn-dark="1"]) li, .page-body[data-rd="1"]:not([data-jn-dark="1"]) td, .page-body[data-rd="1"]:not([data-jn-dark="1"]) th, .page-body[data-rd="1"]:not([data-jn-dark="1"]) div.a, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .ex, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .zt, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .zr{color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .sub, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .meta, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .src, .page-body[data-rd="1"]:not([data-jn-dark="1"]) small{color:var(--rd-muted)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .card, .page-body[data-rd="1"]:not([data-jn-dark="1"]) section.card{background:var(--rd-page)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .pos, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .note, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .crumb{color:var(--rd-muted)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot{background:var(--rd-page)!important;color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot p, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot a, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot div{color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .aya, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .ayah, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .qtext{color:var(--rd-ink)!important}
-
-/* ===== نص فاتح على الأسطح الغامقة (كل الصفحات بتحمّل الملف ده) ===== */
-.phead, .phead h1, .phead h2, .phead h3, .phead p, .phead .sub, .phead a,
-header a.brand, header .brand, header h1, header .site-name,
-.sami-header a.brand, .jn-drawer, .jn-drawer a, .jn-drawer span, .jn-drawer b,
-.sami-sbar a, .jnav-bar a, .topbar a, .jnd-btn{
-  color:#FFFFFF !important;
-}.page-body .phead .crumb, .page-body .phead .crumb a, .page-body .jn-drawer small{ color:#D6E4F2 !important; }
-
-/* ===== توحيد التباين: أسطح غامقة بنص فاتح، وأسطح فاتحة بنص غامق ===== */
-/* شريط التنقل العلوي (كحلي) */
-header.topbar a, .topbar a, .topbar .nav a, .topbar nav a{ color:#FFFFFF !important; }
-/* وضع القراءة: الكروت كانت كحلي والنص كحلي */
-html[data-rd="1"]:not([data-jn-dark="1"]) .card,
-html[data-rd="1"]:not([data-jn-dark="1"]) section.card,
-html[data-rd="1"]:not([data-jn-dark="1"]) .panel{ background:#FFFFFF !important; color:#0b2035 !important; }.page-body[data-rd="1"]:not([data-jn-dark="1"]) .card h1, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card h2, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card h3, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card p, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card li, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card span, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card b, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card strong, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card td, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card th{ color:#0b2035 !important; }
-/* أزرار بخلفية كريمية/فاتحة كانت بنص أبيض */
-.btn.pri, button.btn.pri, .btn.pri:not([disabled]), #share.btn.pri{ color:#0b2035 !important; }
-/* أزرار بخلفية غامقة كانت بنص غامق */
-.bprimary, .ctawrap .bprimary, a.bprimary{ color:#FFFFFF !important; }
-
-/* /masader/ — كروت المصادر كانت كحلي بنص كحلي */
-html:not([data-jn-dark="1"]) .src-card,
-html:not([data-jn-dark="1"]) article.src-card{ background:#FFFFFF !important; color:#0b2035 !important; }.page-body:not([data-jn-dark="1"]) .src-card *, .page-body:not([data-jn-dark="1"]) article.src-card *{ color:#0b2035 !important; }
-/* /quran/ — لينكات الهيرو على الشريط الكحلي */
-nav.fl a, .phead nav.fl a, header nav.fl a{ color:#FFFFFF !important; }
-
-/* ===== جولة ٢: أسطح غامقة متبقية ===== */
-/* /masader/ — قسم المقدمة على سطح غامق #16202C */
-section.intro, section.intro *, section.intro p, section.intro h1, section.intro h2{ color:#EAF2FB !important; }.page-body section.intro a{ color:#9CD0FF !important; }
-/* /quran/ — هيرو الصفحة وشريط الفلاتر على كحلي غامق */
-.fbar, .fbar *, .fbar a, .fbar span{ color:#FFFFFF !important; }
-/* أزرار بخلفية زرقاء غامقة */
-.btnp, a.btnp, .ctaw a.btnp{ color:#FFFFFF !important; }
-/* فلاتر فاتحة كان نصها فاتح */
-html:not([data-jn-dark="1"]) button.chip, html:not([data-jn-dark="1"]) .chip{ color:#0b2035 !important; background:#E9F1F8 !important; border-color:#C3D3E3 !important; }
-/* عدّاد على خلفية فاتحة */
-#cnt, .cnt{ color:#3A4C60 !important; }
-
-/* جولة ٣: /fatawa/ — عناوين "السؤال/الجواب" كانت ٤.١٨:١ */
-.lbl, div.lbl, .qa .lbl{ color:#4A5C69 !important; }
-
-/* جولة ٤: رفع الأولوية فوق html[data-rd="1"] h1/p (0,1,2) */
-html[data-rd="1"] .phead, html[data-rd="1"] .phead h1, html[data-rd="1"] .phead h2,
-html[data-rd="1"] .phead h3, html[data-rd="1"] .phead p, html[data-rd="1"] .phead .sub,
-html[data-rd="1"] .phead a, html[data-rd="1"] .phead span, html[data-rd="1"] .phead div{ color:#FFFFFF !important; }.page-body[data-rd="1"] section.intro, .page-body[data-rd="1"] section.intro h1, .page-body[data-rd="1"] section.intro h2, .page-body[data-rd="1"] section.intro p, .page-body[data-rd="1"] section.intro span, .page-body[data-rd="1"] section.intro div, .page-body[data-rd="1"] section.intro *{ color:#EAF2FB !important; }.page-body[data-rd="1"] section.intro a{ color:#9CD0FF !important; }.page-body[data-rd="1"] .fbar, .page-body[data-rd="1"] .fbar a, .page-body[data-rd="1"] .fbar span, .page-body[data-rd="1"] .fbar div{ color:#FFFFFF !important; }
-
-/* جولة ٥: هيرو فاتح في وضع القراءة (masader) مقابل هيرو كحلي (quran.phead-dark) */
-html[data-rd="1"] .phead:not(.phead-dark),
-html[data-rd="1"] .phead:not(.phead-dark) h1,
-html[data-rd="1"] .phead:not(.phead-dark) h2,
-html[data-rd="1"] .phead:not(.phead-dark) h3,
-html[data-rd="1"] .phead:not(.phead-dark) p,
-html[data-rd="1"] .phead:not(.phead-dark) .sub,
-html[data-rd="1"] .phead:not(.phead-dark) span,
-html[data-rd="1"] .phead:not(.phead-dark) div{ color:#0b2035 !important; }.page-body[data-rd="1"] .phead.phead-dark, .page-body[data-rd="1"] .phead.phead-dark h1, .page-body[data-rd="1"] .phead.phead-dark h2, .page-body[data-rd="1"] .phead.phead-dark h3, .page-body[data-rd="1"] .phead.phead-dark p, .page-body[data-rd="1"] .phead.phead-dark span, .page-body[data-rd="1"] .phead.phead-dark div, .page-body[data-rd="1"] .phead.phead-dark a{ color:#FFFFFF !important; }
-/* لينكات داخل section.intro الغامق */
-html body section.intro a, html body section.intro p.hint a{ color:#9CD0FF !important; }
-/* روابط تيل مكتوبة inline جوه .intro على خلفية فاتحة */
-p.intro a[style], .intro a[style]{ color:#0b5f68 !important; }
-/* زر تحميل التطبيق في الفوتر على خلفية تيل */
-.fapp a.fdl, a.fdl{ color:#FFFFFF !important; }
-
-/* جولة ٦: القاعدة العامة body > .wrap a (0,4,2) كانت بتغلب قواعدنا — رفعنا الأولوية فوقها */
-html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary),
-html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary):link,
-html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary):visited{ color:#9CD0FF !important; }.page-body body .wrap .dl a:not(.btn):not(.btn2):not(.bprimary), .page-body body .wrap .dl a[href$=".apk"]:not(.btn):not(.btn2):not(.bprimary), .page-body body .fapp .dl a:not(.btn):not(.btn2):not(.bprimary), .page-body body a.fdl:not(.btn):not(.btn2):not(.bprimary){ color:#FFFFFF !important; }
-
-/* جولة ٧: القاعدة العامة بتلوّن اللينكات بـvar(--rd-link) — فنعرّف المتغيّر جوه السطح الغامق نفسه */
-section.intro, .intro{ --rd-link:#9CD0FF; }.page-body .dl, .page-body .fapp, .page-body .fapp .dl{ --rd-link:#FFFFFF; }
-
-/* /apps.html — القاعدة العامة بتلوّن اللينكات بـvar(--rd-link) والأبيض بيغلب لون الزرار */
-body > .wrap .lk, body > .wrap .lk a, body > .wrap .lk a.dl{ --rd-link:#6f4d12; }
-
-/* jn-crumb-pill-fix */
-@media(max-width:760px){nav.crumb{padding-inline-start:96px;padding-inline-end:0}}
-}
-</style>
-<style>/* legacy /assets/css/jn-typography.css */
-/* ==========================================================================
-   جَنَّةُ القُرءَانِ — نظام الخطوط العربية الموحّد
-   assets/css/jn-typography.css — الملف المركزي الوحيد للطباعة العربية
-   ٢٨ ديسمبر ٢٠٢٦ · حسب «المواصفات التنفيذية لنظام الخطوط العربية الموحد»
-
-   • الخط: Noto Sans Arabic Variable v2.012 (SIL Open Font License 1.1)
-     مستضاف محليًا في /assets/fonts/ — مفيش أي خدمة خطوط خارجية.
-   • مفيش !important على مستوى الموقع (قسم ١٤ من المواصفات).
-   • نص المصحف العثماني خارج النظام ده تمامًا — الاستثناء في القسم ٤ تحت.
-   • الملف بيتحمّل آخر حاجة في <head> عشان قواعده تغلب قواعد الصفحات
-     القديمة اللي بنفس الخصوصية، من غير !important.
-   ========================================================================== */
-
-/* ---------- ١) تحميل الخط محليًا ---------- */
-@font-face{
-  font-family:"Noto Sans Arabic";
-  src:url("/assets/fonts/noto-sans-arabic-variable.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 900;
-  font-display:swap;
-}
-
-/* ---------- ٢) رموز النظام الطباعي (Design Tokens) ---------- */
-:root{
-  /* العائلة: الخيار الأساسي ثم بدائل تقنية فقط */
-  --jn-font-arabic:"Noto Sans Arabic","IBM Plex Sans Arabic","Tajawal",Tahoma,Arial,sans-serif;
-
-  /* المقاسات */
-  --jn-text-base:17px;        /* نص أساسي */
-  --jn-text-secondary:16px;   /* نص ثانوي */
-  --jn-text-small:15px;       /* نص صغير */
-  --jn-text-min:14px;         /* الحد الأدنى — ممنوع أصغر من كده */
-  --jn-h1:clamp(27px,7vw,38px);
-  --jn-h2:clamp(22px,5.5vw,28px);
-  --jn-h3:21px;
-  --jn-h4:19px;
-  --jn-card-title:19px;
-  --jn-btn:17px;
-
-  /* ارتفاع السطر */
-  --jn-line-body:1.9;
-  --jn-line-reading:1.95;
-  --jn-line-heading:1.35;
-  --jn-line-ui:1.3;
-
-  /* الأوزان المستخدمة فعليًا — ٤٠٠/٥٠٠/٦٠٠/٧٠٠ فقط */
-  --jn-w-regular:400;
-  --jn-w-medium:500;
-  --jn-w-semibold:600;
-  --jn-w-bold:700;
-
-  /* خط المصحف المعتمد — بيتغيّرش إلا بمراجعة مسؤول المصحف */
-  --jn-mushaf-font:"KFGQPC Hafs","Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
-}
-
-/* ---------- ٣) القواعد الأساسية ---------- */
-html{
-  font-family:var(--jn-font-arabic);
-  font-synthesis:none;
-  text-rendering:optimizeLegibility;
-}.page-body{font-family:var(--jn-font-arabic)}.page-body button, .page-body input, .page-body select, .page-body textarea, .page-body optgroup{font-family:var(--jn-font-arabic)}.page-body h1, .page-body h2, .page-body h3, .page-body h4, .page-body h5, .page-body h6{
-  line-height:var(--jn-line-heading);
-  font-weight:var(--jn-w-bold);
-  font-synthesis:weight;
-}.page-body p, .page-body li, .page-body dd, .page-body blockquote{line-height:var(--jn-line-reading)}
-
-/* عمود قراءة مريح على الشاشات الكبيرة (٦٥–٨٠ محرفًا) */
-@media (min-width:1024px){
-  .reading-column{max-width:72ch;margin-inline:auto}
-}
-
-/* ---------- ٤) استثناء المصحف: النص القرآني بخطه العثماني المعتمد ----------
-   النطاق ده محدد وقصير ومقصود. ممنوع يتوسّع لبقية الصفحة.
-   النص العثماني (KFGQPC Hafs) ملفه وإعداداته ما اتغيّرش. */
-.qf,
-.quran-text,.uthmani-text,[data-script="uthmani"],
-.mushaf,.aybox,.qt,.bsm,.mtq p,.mtitem .mtt,.tsmwords,
-.kay,.hzay,.qzt,.hayahline,.aAyahTxt,.asnm,.dtxt,.wqsym,.kname,
-.du_i,.ex,.zt,.zr,
-#jqHeroT,.tayt,.tayt *{
-  font-family:var(--jn-mushaf-font);
-  letter-spacing:0;
-  font-synthesis:weight style small-caps;
-}
-
-/* نص السور في صفحات /quran/N.html — بخط المصحف المعتمد (KFGQPC Hafs).
-   التحديد هنا أعلى من قاعدة الصفحة القديمة (p.a) عشان نمنع أي تعارض،
-   وبدون !important: قاعدة .a في reading.css استُثني منها uthmani أصلًا.
-   النص نفسه ما اتغيّرش ولا حرف. */
-p.a[data-script="uthmani"],p[data-script="uthmani"],.a[data-script="uthmani"]{
-  font-family:var(--jn-mushaf-font);
-  letter-spacing:0;
-  font-synthesis:weight style small-caps;
-}
-</style>
-<style>/* legacy /sami-colors.css */
-/* © سامي صالح — أنماط لوحة الألوان والهيدر الموحّد v1 (مفيش عناصر عائمة) */
-.sc-panel{position:fixed!important;z-index:2147483601!important;inset-inline-end:14px!important;top:72px!important;width:min(340px,calc(100vw - 24px))!important;max-height:76vh!important;overflow:auto!important;background:#fff!important;color:#14202b!important;border:1px solid #dcd6c8!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(0,0,0,.32)!important;padding:14px!important;font-family:inherit!important;direction:rtl!important;text-align:right!important}.page-body .sc-panel[hidden]{display:none!important}.page-body .sc-head{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid #ece5d6!important}.page-body .sc-panel img.sc-face{display:block!important;width:72px!important;height:72px!important;border-radius:16px!important;object-fit:cover!important;flex:0 0 auto!important;border:1px solid #e2dccb!important}.page-body .sc-head b{display:block!important;font-size:20px!important;font-weight:800!important;line-height:1.35!important;color:#14202b!important}.page-body .sc-head small{display:block!important;font-size:16px!important;color:#5d6470!important;margin-top:2px!important}
-
-/* ===== نص فاتح على الأسطح الغامقة (طبقة موحّدة) =====
-   البالِت بيستخدم خلفيات كحلي/تيل (#003274 · #0e7490 · #16202C · #0B1524) في الهيدر وشريط العنوان
-   والدرج الجانبي، والنص جواها كان لسه بالحبر الغامق (#0b2035) فكان مش بيتقرأ. القواعد دي بتضمن تباين
-   ٤.٥:١ على الأقل لكل نص فوق سطح غامق، من غير ما تلمس أي سطح فاتح. */
-.phead, .phead h1, .phead h2, .phead h3, .phead p, .phead .sub, .phead a,
-.bprimary, a.bprimary,
-.jn-drawer, .jn-drawer a, .jn-drawer span, .jn-drawer b, .jn-drawer div,
-.sami-sbar, .sami-sbar a, .sami-sbar span,
-.jnav-bar, .jnav-bar a,
-.topbar, .topbar a{
-  color:#FFFFFF !important;
-}.page-body .phead .crumb, .page-body .phead .crumb a, .page-body .jn-drawer small, .page-body .jn-drawer .muted{
-  color:#D6E4F2 !important;
-}.page-body header a.brand, .page-body header .brand, .page-body header h1, .page-body header .site-name, .page-body .sami-header a.brand{
-  color:#FFFFFF !important;
-}
-
-/* أرقام السور في فهرس القرآن: تيل فاتح كان ٤.٢٢:١ على خلفية فاتحة — تغميق */
-.s .n, .sgrid .n{ color:#0a5f68 !important; }
-/* زرار «اسمع الآن»: النص كان #0b3f63 على تيل #0e7490 = ٢.٠٦:١ */
-.ctawrap .bprimary, .ctawrap a.bprimary, a.bprimary, .bprimary{ color:#FFFFFF !important; }
-/* أزرار البطاقة السفلية على خلفية كحلية: النص كان #2a1c05 = ١.٠١:١ */
-.jnd-btn, .jnd-hero .jnd-btn, a.jnd-btn, button.jnd-btn{ color:#FFFFFF !important; }.page-body .jnd-hero, .page-body .jnd-hero *{ --ink:#E8F0F8; }
-</style>
-<style>@font-face{font-family:JNaskh;src:url("/system/assets/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}.page-body *{box-sizing:border-box}.page-body{margin:0;background:var(--t-bg1,#eef7fb);color:var(--ink,#152a33);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.9}.page-body header.top{background:var(--t-card,#0c7f8a);color:var(--t-ink,#fff);padding:12px 14px}.page-body header.top .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.page-body header.top a{color:var(--t-ink,#fff);text-decoration:none;font-weight:700;font-size:18px}.page-body header.top .back{margin-inline-start:auto;border:1px solid var(--t-line,rgba(255,255,255,.55));border-radius:10px;padding:5px 12px;font-size:16px}.page-body main{max-width:880px;margin:0 auto;padding:14px 12px 30px}.page-body h1{font-size:25px;margin:8px 0 6px;line-height:1.5;color:var(--t-h1,#075e66)}.page-body .intro{font-size:17px;color:var(--t-muted,#2d4b57);margin:0 0 12px}.page-body .card{background:var(--t-card,#fff);border:1px solid var(--t-line,#cfe3ea);border-radius:16px;padding:12px;margin:0 0 14px}.page-body .notice{font-size:16px;color:var(--t-muted,#3a5b68);background:var(--t-soft,#f2f9fc);border:1px solid var(--t-line,#cfe3ea);border-inline-start:5px solid var(--t-accent,#0c7f8a);border-radius:12px;padding:10px 13px;margin:0 0 14px}.page-body .lbl{font-size:16px;color:var(--t-muted,#4d6b78);margin:0 0 8px;font-weight:700}.page-body .chips{display:flex;flex-wrap:wrap;gap:8px}.page-body .chip{font:inherit;font-size:16px;line-height:1.4;padding:8px 13px;border-radius:999px;border:1.5px solid var(--t-accent,#0c7f8a);background:transparent;color:var(--t-accent,#075e66);cursor:pointer;min-height:40px}.page-body .chip .c{font-size:16px;opacity:.8;margin-inline-start:5px}.page-body .row{display:flex;gap:10px;align-items:center}.page-body .row2{display:flex;gap:10px;margin-top:10px}.page-body .row2 .navbtn{flex:1 1 0;justify-content:center}.page-body select{font:inherit;font-size:17px;padding:9px 10px;border:1.5px solid var(--t-line,#cfe3ea);border-radius:12px;background:var(--t-card,#fff);color:var(--ink,#152a33);width:100%;min-height:46px}.page-body .navbtn{font:inherit;font-size:16px;padding:9px 14px;border:1.5px solid var(--t-accent,#0c7f8a);border-radius:12px;background:transparent;color:var(--t-accent,#075e66);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}.page-body .navbtn[aria-disabled="true"]{opacity:.4;pointer-events:none}.page-body .meta{font-size:16px;color:var(--t-muted,#4d6b78);line-height:1.85;margin:10px 0 0}.page-body .meta b{color:var(--t-h2,inherit);font-weight:700}.page-body .ayah{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--t-line,#e6f0f4)}.page-body .ayah:last-child{border-bottom:0}.page-body .an{flex:0 0 auto;width:30px;height:30px;line-height:30px;text-align:center;background:var(--t-soft,#e6f4f6);color:var(--t-accent,#075e66);border-radius:50%;font-size:16px;margin-top:6px}.page-body .at{flex:1 1 200px;min-width:0;font-size:23px;line-height:2.15;color:var(--ink,#12252d);text-align:right}.page-body .tt{flex:1 1 100%;font-size:17px;line-height:1.85;color:var(--ink,#22424f);background:var(--t-soft,#f7fbfd);border:1px solid var(--t-line,#e6f0f4);border-radius:10px;padding:9px 11px}.page-body .tt[dir="ltr"]{text-align:left}.page-body .status{font-size:16px;color:var(--t-muted,#4d6b78);padding:14px 4px;margin:0}.page-body footer{text-align:center;font-size:16px;color:var(--t-muted,#4d6b78);padding:10px 12px 24px;line-height:2}.page-body .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 10px}.page-body .links a{font-size:16px;font-weight:700;padding:8px 14px;border-radius:12px;border:1.5px solid var(--t-accent,#0c7f8a);background:transparent;color:var(--t-accent,#075e66);text-decoration:none}@media(min-width:600px){.page-body h1{font-size:29px}.page-body .at{font-size:25px}.page-body .tt{font-size:18px}}.page-body .staticsrc table{width:100%;border-collapse:collapse;font-size:16px}.page-body .staticsrc td, .page-body .staticsrc th{border-bottom:1px solid #dde7ea;padding:6px 8px;text-align:right}.page-body a.chip{text-decoration:none}
-</style>
-<style>.page-body{color-scheme:light}</style>
-<style id="jn-palette-fix">.page-body .zk, .page-body .bab, .page-body .card, .page-body .panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.page-body .zk .zt, .page-body .zk .zr, .page-body .bab>summary, .page-body .bab>summary small{color:inherit}</style>
-<style>.page-body .fw{max-width:100%;box-sizing:border-box;padding:0 2px}.page-body .fw *{box-sizing:border-box}.page-body .fc{background:#fff;border:1px solid #dbe7ea;border-radius:18px;padding:16px;margin:14px 0;max-width:100%}.page-body .fc h2{font-size:21px;color:#0a5b73;margin:0 0 8px}.page-body .fc p{font-size:17px;line-height:1.9;margin:8px 0}.page-body .ffat{border:1px solid #dbe7ea;border-radius:16px;padding:14px;margin:10px 0;background:#fff}.page-body .ffat h3{margin:0 0 4px;font-size:18px;color:#0a5b73;line-height:1.6}.page-body .ftag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef4f7;color:#0a5b73;border:1px solid #cfe3ea;margin:2px 4px 2px 0}.page-body .fbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid #0e7490;background:#fff;color:#0e7490;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;margin:8px 6px 0 0}.page-body .fbtn.solid{background:#0e7490;color:#fff}.page-body .fbtn.on{background:#0e7490;color:#fff}.page-body .fmeta{font-size:14px;color:#5b7178;line-height:1.9}.page-body .fnote{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px;font-size:16px;line-height:1.8}.page-body .fdate{font-size:13px;color:#166534;font-weight:700}
-</style>
-<style id="flinks-css">.page-body .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.page-body .flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style>
 <style>/* ---- legacy content normalisation: content pages look like the system ---- */
 html[data-sys] body .page-body{position:relative;z-index:1}
 html[data-sys] body .page-body > *:first-child{margin-top:0!important}
@@ -899,11 +161,102 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
   </div>
  </div>
  <div class="wrap page-body">
-<div class="app-surface"><div class="wrap"><div class="fw"><div class="fc"><h2>جهات الفتوى الرسمية</h2><p>١٥ جهة، كل واحدة ببلدها ووصفها ورابطها الرسمي وتاريخ تحققها. هذا القسم لا يُفتي ولا ينقل فتوى؛ وظيفته أن ينقلك إلى الجهة لتقرأ الجواب من مصدره.</p><div class="fnote">كل رابط هنا فُتح وتأكّد منه في ٢٩ ديسمبر ٢٠٢٦، وصفر نص فتوى داخل الصفحة.</div></div><div class="fc"><h2>تصفية بالبلد</h2><div id="ff"><button class="fbtn on" type="button" data-c="الكل">الكل</button><button class="fbtn" type="button" data-c="مصر">مصر</button><button class="fbtn" type="button" data-c="السعودية">السعودية</button><button class="fbtn" type="button" data-c="الأردن">الأردن</button><button class="fbtn" type="button" data-c="المغرب">المغرب</button><button class="fbtn" type="button" data-c="تركيا">تركيا</button><button class="fbtn" type="button" data-c="إندونيسيا">إندونيسيا</button><button class="fbtn" type="button" data-c="الإمارات">الإمارات</button><button class="fbtn" type="button" data-c="قطر">قطر</button><button class="fbtn" type="button" data-c="ماليزيا">ماليزيا</button><button class="fbtn" type="button" data-c="بروناي">بروناي</button></div><p id="fempty" class="fmeta" style="display:none">لا جهة في هذا البلد بعد.</p></div><div class="fc"><h2>الجهات</h2><div class="ffat" data-c="مصر"><h3>دار الإفتاء المصرية</h3><div style="margin:4px 0"><span class="ftag">مصر</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للفتوى في مصر، تنشر الفتاوى والأجوبة على موقعها.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.dar-alifta.org/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="مصر"><h3>الأزهر الشريف</h3><div style="margin:4px 0"><span class="ftag">مصر</span><span class="ftag">جهة رسمية</span></div><p>الموقع الرسمي للأزهر ومحتواه العلمي والدعوي، ومنه مركز الأزهر العالمي للفتوى الإلكترونية.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.azhar.eg/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="السعودية"><h3>الرئاسة العامة للبحوث العلمية والإفتاء</h3><div style="margin:4px 0"><span class="ftag">السعودية</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للفتوى في السعودية، تنشر الفتاوى والبحوث.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.alifta.net/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="السعودية"><h3>موقع الشيخ عبد العزيز بن باز</h3><div style="margin:4px 0"><span class="ftag">السعودية</span><span class="ftag">موقع عالم</span></div><p>أرشيف فتاوى ومؤلفات الشيخ عبد العزيز بن باز على موقعه الرسمي.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://binbaz.org.sa/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="السعودية"><h3>الإسلام سؤال وجواب</h3><div style="margin:4px 0"><span class="ftag">السعودية</span><span class="ftag">موقع دعوي</span></div><p>موقع يجيب عن أسئلة الناس بأجوبة مفصّلة من أهل العلم.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.islamqa.info/ar" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="الأردن"><h3>دائرة الإفتاء العام</h3><div style="margin:4px 0"><span class="ftag">الأردن</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للفتوى في الأردن.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.aliftaa.jo/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="المغرب"><h3>وزارة الأوقاف والشؤون الإسلامية — المجلس العلمي الأعلى</h3><div style="margin:4px 0"><span class="ftag">المغرب</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للفتوى والإشراف الديني في المغرب.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.habous.gov.ma/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="تركيا"><h3>رئاسة الشؤون الدينية (ديانت)</h3><div style="margin:4px 0"><span class="ftag">تركيا</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للشؤون الدينية والفتوى في تركيا.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.diyanet.gov.tr/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="إندونيسيا"><h3>مجلس العلماء الإندونيسي</h3><div style="margin:4px 0"><span class="ftag">إندونيسيا</span><span class="ftag">جهة رسمية</span></div><p>مجلس العلماء الرسمي في إندونيسيا، وينشر فتاواه.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://mui.or.id/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="الإمارات"><h3>الهيئة العامة للشؤون الإسلامية والأوقاف</h3><div style="margin:4px 0"><span class="ftag">الإمارات</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للشؤون الإسلامية والفتوى في الإمارات.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.awqaf.gov.ae/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="قطر"><h3>وزارة الأوقاف والشؤون الإسلامية</h3><div style="margin:4px 0"><span class="ftag">قطر</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للشؤون الإسلامية في قطر.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.awqaf.gov.qa/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="قطر"><h3>إسلام ويب</h3><div style="margin:4px 0"><span class="ftag">قطر</span><span class="ftag">موقع دعوي</span></div><p>موقع إسلامي في الفتاوى والمقالات والاستشارات.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.islamweb.net/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="ماليزيا"><h3>دائرة التنمية الإسلامية الماليزية (JAKIM)</h3><div style="margin:4px 0"><span class="ftag">ماليزيا</span><span class="ftag">جهة رسمية</span></div><p>الجهة الرسمية للشؤون الإسلامية والفتوى في ماليزيا.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.islam.gov.my/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="بروناي"><h3>مفتي الدولة</h3><div style="margin:4px 0"><span class="ftag">بروناي</span><span class="ftag">جهة رسمية</span></div><p>الموقع الرسمي لمفتي الدولة في بروناي.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div><div class="ffat" data-c="السعودية"><h3>موقع الشيخ صالح الفوزان</h3><div style="margin:4px 0"><span class="ftag">السعودية</span><span class="ftag">موقع عالم</span></div><p>موقع علمي لفتاوى ومؤلفات الشيخ صالح الفوزان.</p><div class="fdate">آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</div><a class="fbtn solid" href="https://www.alfozan.com/" target="_blank" rel="noopener noreferrer">افتح موقع الجهة</a></div></div><ul class="sgrid"><li><a class="fbtn" href="/fatawa/">الفتاوى والإرشادات</a></li><li><a class="fbtn" href="/balad/">بوابة بلدك</a></li><li><a class="fbtn" href="/masader/">المكتبات والمصادر</a></li><li><a class="fbtn" href="/sections/">الأقسام</a></li></ul></div></div>
-
-<script src="/langs/app.js" defer></script>
-<link rel="stylesheet" href="/sami-colors.css">
-</div>
+<h2 class="sh2">جهات الفتوى الرسمية</h2>
+<p>١٥ جهة، كل واحدة ببلدها ووصفها ورابطها الرسمي وتاريخ تحققها. هذا القسم لا يُفتي ولا ينقل فتوى؛ وظيفته أن ينقلك إلى الجهة لتقرأ الجواب من مصدره.</p>
+<p>كل رابط هنا فُتح وتأكّد منه في ٢٩ ديسمبر ٢٠٢٦، وصفر نص فتوى داخل الصفحة.</p>
+<h2 class="sh2">تصفية بالبلد</h2>
+<h2 class="sh2">الجهات</h2>
+<h3 class="sh3">دار الإفتاء المصرية</h3>
+<p>مصر</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للفتوى في مصر، تنشر الفتاوى والأجوبة على موقعها.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">الأزهر الشريف</h3>
+<p>مصر</p>
+<p>جهة رسمية</p>
+<p>الموقع الرسمي للأزهر ومحتواه العلمي والدعوي، ومنه مركز الأزهر العالمي للفتوى الإلكترونية.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">الرئاسة العامة للبحوث العلمية والإفتاء</h3>
+<p>السعودية</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للفتوى في السعودية، تنشر الفتاوى والبحوث.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">موقع الشيخ عبد العزيز بن باز</h3>
+<p>السعودية</p>
+<p>موقع عالم</p>
+<p>أرشيف فتاوى ومؤلفات الشيخ عبد العزيز بن باز على موقعه الرسمي.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">الإسلام سؤال وجواب</h3>
+<p>السعودية</p>
+<p>موقع دعوي</p>
+<p>موقع يجيب عن أسئلة الناس بأجوبة مفصّلة من أهل العلم.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">دائرة الإفتاء العام</h3>
+<p>الأردن</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للفتوى في الأردن.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">وزارة الأوقاف والشؤون الإسلامية — المجلس العلمي الأعلى</h3>
+<p>المغرب</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للفتوى والإشراف الديني في المغرب.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">رئاسة الشؤون الدينية (ديانت)</h3>
+<p>تركيا</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للشؤون الدينية والفتوى في تركيا.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">مجلس العلماء الإندونيسي</h3>
+<p>إندونيسيا</p>
+<p>جهة رسمية</p>
+<p>مجلس العلماء الرسمي في إندونيسيا، وينشر فتاواه.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">الهيئة العامة للشؤون الإسلامية والأوقاف</h3>
+<p>الإمارات</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للشؤون الإسلامية والفتوى في الإمارات.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">وزارة الأوقاف والشؤون الإسلامية</h3>
+<p>قطر</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للشؤون الإسلامية في قطر.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">إسلام ويب</h3>
+<p>قطر</p>
+<p>موقع دعوي</p>
+<p>موقع إسلامي في الفتاوى والمقالات والاستشارات.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">دائرة التنمية الإسلامية الماليزية (JAKIM)</h3>
+<p>ماليزيا</p>
+<p>جهة رسمية</p>
+<p>الجهة الرسمية للشؤون الإسلامية والفتوى في ماليزيا.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">مفتي الدولة</h3>
+<p>بروناي</p>
+<p>جهة رسمية</p>
+<p>الموقع الرسمي لمفتي الدولة في بروناي.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<h3 class="sh3">موقع الشيخ صالح الفوزان</h3>
+<p>السعودية</p>
+<p>موقع عالم</p>
+<p>موقع علمي لفتاوى ومؤلفات الشيخ صالح الفوزان.</p>
+<p>آخر تحقق: ٢٩ ديسمبر ٢٠٢٦</p>
+<p>افتح موقع الجهة</p>
+<ul class="sgrid"><li><a href="/fatawa/">الفتاوى والإرشادات</a></li><li><a href="/balad/">بوابة بلدك</a></li><li><a href="/masader/">المكتبات والمصادر</a></li><li><a href="/sections/">الأقسام</a></li></ul>
  </div>
 </main>
 <footer>

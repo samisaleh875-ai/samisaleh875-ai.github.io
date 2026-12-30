@@ -634,8 +634,21 @@ html[data-sys] body .page-body > *{position:static!important;float:none!importan
 .page-body .sm{display:flex;flex-direction:column;gap:1px;line-height:1.5}
 .page-body .sm b{font-size:14.5px;color:var(--txt)}
 .page-body .sm small{font-size:11.5px;color:var(--mut)}
-html[data-sys] body .page-body .app-surface{max-width:1080px;margin:18px auto;background:#f7f9fc!important;border-radius:18px;padding:16px 18px!important;border:1px solid rgba(11,27,44,.10);box-shadow:0 22px 50px -34px #000;color:#12202e;overflow:hidden}
-html[data-sys] body .page-body .app-surface > *{background:transparent!important}
+
+/* dark skin for tool pages */
+html[data-sys] body .page-body .app-surface{max-width:1100px;margin:18px auto;background:rgba(255,255,255,.035)!important;border:1px solid var(--line);border-radius:18px;padding:16px 18px!important;color:var(--txt);box-shadow:0 24px 60px -46px #000;overflow:hidden}
+html[data-sys] body .page-body .app-surface *:not(svg):not(path):not(circle):not(rect):not(line){background:none!important;color:inherit!important;border-color:var(--line)!important;box-shadow:none!important}
+html[data-sys] body .page-body .app-surface a{color:var(--gold2)!important}
+html[data-sys] body .page-body .app-surface h1,html[data-sys] body .page-body .app-surface h2,html[data-sys] body .page-body .app-surface h3{color:var(--gold)!important}
+html[data-sys] body .page-body .app-surface input,html[data-sys] body .page-body .app-surface select,html[data-sys] body .page-body .app-surface textarea{background:rgba(255,255,255,.07)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+html[data-sys] body .page-body .app-surface button{background:rgba(201,162,74,.18)!important;color:var(--gold)!important;border:1px solid rgba(201,162,74,.4)!important;border-radius:10px!important}
 html[data-sys] body .page-body .app-surface img{max-width:100%;height:auto;border-radius:12px}
-html[data-sys] body .page-body img{max-height:440px;width:auto;object-fit:cover}
-html[data-sys] body .page-body figure{margin:16px 0;text-align:center}
+html[data-sys] body .page-body .app-surface table{border-collapse:collapse}
+html[data-sys] body .page-body .app-surface th,html[data-sys] body .page-body .app-surface td{border-bottom:1px solid var(--line)!important;padding:8px 10px;color:var(--txt)!important}
+html[data-sys] body .page-body{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html[data-sys] body .page-body .app-surface svg{display:none!important}
+html[data-sys] body .page-body .app-surface img{max-height:240px!important;width:auto!important}
+
+/* إخفاء كروم الصفحة القديم داخل الأداة (هيدر/فوتر/أشرطة قديمة) */
+html[data-sys] body .app-surface :is(.hdr,.hdr-in,.hdr-top,.nav,.navbar,.topbar,.menu,.fcol,.flinks,.foot,.footer,.sadaqa,.knet,.knet-t,.mark,.mark-sm,.wm,.crumb,.pcrumb,.tabbar,.jnav,.jnbar,.jnf,.skip,.skiplink){display:none!important}
+html[data-sys] body .app-surface{background:rgba(255,255,255,.035)!important}
