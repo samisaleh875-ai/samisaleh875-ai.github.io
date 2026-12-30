@@ -581,11 +581,91 @@ var darkCss=''
   if (window.__jnLangBtn) return; window.__jnLangBtn = 1;
 
   var AR2EN = {
-    '/': '/en/', '/about/': '/en/about/', '/contact/': '/en/contact/',
-    '/privacy/': '/en/privacy/', '/terms/': '/en/terms/', '/copyright/': '/en/copyright/',
-    '/apps/': '/en/apps/', '/charity/': '/en/charity/', '/heritage/': '/en/heritage/',
-    '/kids/': '/en/kids/', '/prayer-times/': '/en/prayer-times/', '/quran/': '/en/quran/',
-    '/tools/': '/en/tools/', '/maqalat/': '/en/maqalat/'
+    '/': '/en/',
+    '/about/': '/en/about/',
+    '/ad3iya/': '/en/ad3iya/',
+    '/adawat/': '/en/adawat/',
+    '/adhkar/': '/en/adhkar/',
+    '/alam/': '/en/alam/',
+    '/app/': '/en/app/',
+    '/apps/': '/en/apps/',
+    '/articles/': '/en/articles/',
+    '/asbab/': '/en/asbab/',
+    '/asma/': '/en/asma/',
+    '/atlas/': '/en/atlas/',
+    '/ayah-week/': '/en/ayah-week/',
+    '/ayah/': '/en/ayah/',
+    '/balad/': '/en/balad/',
+    '/books/': '/en/books/',
+    '/charity/': '/en/charity/',
+    '/contact/': '/en/contact/',
+    '/copyright/': '/en/copyright/',
+    '/duaa/': '/en/duaa/',
+    '/durus/': '/en/durus/',
+    '/fatawa/': '/en/fatawa/',
+    '/fatwa/': '/en/fatwa/',
+    '/favorites/': '/en/favorites/',
+    '/fiqh/': '/en/fiqh/',
+    '/hadith/': '/en/hadith/',
+    '/heritage/': '/en/heritage/',
+    '/hifz/': '/en/hifz/',
+    '/irth/': '/en/irth/',
+    '/khaled-mohamed-khaled/': '/en/khaled-mohamed-khaled/',
+    '/khaled/': '/en/khaled/',
+    '/khatma/': '/en/khatma/',
+    '/kids/': '/en/kids/',
+    '/learn/': '/en/learn/',
+    '/lugha/': '/en/lugha/',
+    '/m3jam/': '/en/m3jam/',
+    '/ma3alim/': '/en/ma3alim/',
+    '/maktaba/': '/en/maktaba/',
+    '/manasik/': '/en/manasik/',
+    '/map/': '/en/map/',
+    '/maqalat/': '/en/maqalat/',
+    '/masader/': '/en/masader/',
+    '/mawsu/': '/en/mawsu/',
+    '/moallem/': '/en/moallem/',
+    '/muhtadi/': '/en/muhtadi/',
+    '/muraja3a/': '/en/muraja3a/',
+    '/nawawi/': '/en/nawawi/',
+    '/prayer-times/': '/en/prayer-times/',
+    '/privacy/': '/en/privacy/',
+    '/problems/': '/en/problems/',
+    '/qaall/': '/en/qaall/',
+    '/qasas/': '/en/qasas/',
+    '/qibla/': '/en/qibla/',
+    '/qiraat/': '/en/qiraat/',
+    '/quran/': '/en/quran/',
+    '/qurra/': '/en/qurra/',
+    '/radio/': '/en/radio/',
+    '/ramadan/': '/en/ramadan/',
+    '/rawabti/': '/en/rawabti/',
+    '/rights/': '/en/rights/',
+    '/rijal/': '/en/rijal/',
+    '/ruqya/': '/en/ruqya/',
+    '/salahayat/': '/en/salahayat/',
+    '/sections/': '/en/sections/',
+    '/seera/': '/en/seera/',
+    '/shuyukh/': '/en/shuyukh/',
+    '/sira/': '/en/sira/',
+    '/sites/': '/en/sites/',
+    '/status/': '/en/status/',
+    '/surah/': '/en/surah/',
+    '/tadabbur/': '/en/tadabbur/',
+    '/tafsir/': '/en/tafsir/',
+    '/tajweed/': '/en/tajweed/',
+    '/taqweem/': '/en/taqweem/',
+    '/tasbih/': '/en/tasbih/',
+    '/terms/': '/en/terms/',
+    '/tools/': '/en/tools/',
+    '/ulama/': '/en/ulama/',
+    '/ulum/': '/en/ulum/',
+    '/usra-help/': '/en/usra-help/',
+    '/usra-masar/': '/en/usra-masar/',
+    '/usra-tools/': '/en/usra-tools/',
+    '/usra/': '/en/usra/',
+    '/wasaya/': '/en/wasaya/',
+    '/zakat/': '/en/zakat/'
   };
   var EN2AR = {};
   for (var k in AR2EN) { if (AR2EN.hasOwnProperty(k)) { EN2AR[AR2EN[k]] = k; } }
@@ -608,7 +688,10 @@ var darkCss=''
   function enFor(p) {
     var m = p.replace(/\/$/, '').match(RE_SURAH);
     if (m) return '/en/surah/' + m[1] + '.html';
-    return AR2EN[p] || '/en/';
+    if (AR2EN[p]) return AR2EN[p];
+    var seg = p.split('/')[1];
+    if (seg && AR2EN['/' + seg + '/']) return AR2EN['/' + seg + '/'];
+    return '/en/';
   }
 
   var CSS = '.jn-lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;'
