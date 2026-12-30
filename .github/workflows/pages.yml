@@ -1,12 +1,16 @@
 name: pages
 
-# نشر جنة القرءان عبر GitHub Actions — الحارس والفحص شغالين، والنشر مباشر دايمًا.
-# كل بوابات الحارس (قايمة الملفات، اختبار الحارس، HTML، البوابات الرخيصة، التدرّجات، خريطة الموقع)
-# وبوابة العرض وخطوة site-gate بتشتغل وبتسجّل نتيجتها (continue-on-error)،
-# لكن مفيش حاجة منهم بتوقف الـbuild أو الـdeploy: أي push لـmain بينزل للموقع.
-# الاستثناء الوحيد: بوابة نص المصحف (quran-text). دي بوابة مانعة — أي فرق حرف
-# واحد بين نص أي آية في صفحات السور والنص المرجعي quran-uthmani.txt بيوقف الـbuild
-# والـdeploy خالص. النص القرآني خط أحمر، والباقي بيراقب وبيبلّغ.
+# نشر جنة القرءان عبر GitHub Actions.
+# بوابات الحارس (قايمة الملفات، اختبار الحارس، HTML، البوابات الرخيصة، التدرّجات، خريطة الموقع)
+# وخطوة site-gate بتشتغل وبتسجّل نتيجتها (continue-on-error) — بتراقب وبتبلّغ، مش بتمنع.
+# بوابتين بس بيمنعوا النشر:
+#   ١) بوابة نص المصحف (quran-text): أي فرق حرف واحد بين نص آية والنص المرجعي
+#      quran-uthmani.txt بيوقف الـbuild خالص. النص القرآني خط أحمر.
+#   ٢) بوابة العرض المانعة (render-gate): بتقيس النسخة اللي هتنشر على مقاس سامي الحقيقي
+#      (٩١١×٨٠٠ = ويندوز ٧ · كروم ١٠٩ · ١٥٠٪، و٣٦٠×٦٤٠ = موبايله) وبتوقف النشر لو فيه
+#      تجاوز أفقي · نص مقطوع · عنصر بره الشاشة · تباين نص أقل من ٤.٥:١ · كارت مش متفرّز.
+#      الدَّين القديم المسجّل في .github/render-gate-allow.json مستثنى، وأي عيب جديد بيوقف.
+#      للتخطي الاضطراري فقط: اكتب gate-skip:render في رسالة الكوميت (بيتسجل تحذير في اللوج).
 
 on:
   push:
@@ -756,6 +760,53 @@ jobs:
           fi
           echo "gate_rc=$rc" >> "$GITHUB_OUTPUT"
 
+      # بوابة العرض المانعة — مقاس سامي الحقيقي، وبتوقف النشر مش بتبلّغ بس.
+      # بتقيس الصفحات اللي اتغيّرت في الدفعة + الرئيسية على ٩١١×٨٠٠ و٣٦٠×٦٤٠.
+      # كل مخالفة بتطلع بسطر فيه: الصفحة · المقاس · العنصر · القيمة المقاسة · المطلوب.
+      - name: بوابة العرض المانعة (٩١١×٨٠٠ · ٣٦٠×٦٤٠)
+        id: rendergate
+        env:
+          SKIP: ${{ contains(github.event.head_commit.message, 'gate-skip:render') }}
+        run: |
+          set -euo pipefail
+          if [ "$SKIP" = "true" ]; then
+            echo "::warning::بوابة العرض اتخطّت بأمر في رسالة الكوميت (gate-skip:render) — النسخة بتنشر من غير قياس."
+            exit 0
+          fi
+          python3 -m pip install --quiet playwright
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "كروم النظام موجود — من غير تحميل"
+          else
+            python3 -m playwright install --with-deps chromium
+          fi
+          PREV=$(git rev-parse HEAD^ 2>/dev/null || echo "")
+          : > /tmp/changed-pages.txt
+          if [ -n "$PREV" ]; then
+            git diff --name-only "$PREV" HEAD -- '*.html' > /tmp/changed-pages.txt || true
+          fi
+          echo "صفحات اتغيّرت في الدفعة: $(wc -l < /tmp/changed-pages.txt)"
+          set +e
+          python3 .github/scripts/render-gate.py \
+            --site-dir _site \
+            --changed-file /tmp/changed-pages.txt \
+            --allow-file .github/render-gate-allow.json \
+            --out render-gate-artifacts
+          rc=$?
+          set -e
+          if [ "$rc" -eq 2 ]; then
+            echo "::error::بوابة العرض نفسها وقعت ومش قادرة تقيس (مش عطل في الموقع) — النشر اتوقف. عيد تشغيل الـworkflow."
+            exit 1
+          elif [ "$rc" -ne 0 ]; then
+            echo "::error::بوابة العرض: فيه عيب مقيس في النسخة اللي هتنشر — النشر اتوقف. التفاصيل فوق وفي render-gate.json."
+            exit 1
+          fi
+      - name: رفع تقرير بوابة العرض
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-gate
+          path: render-gate-artifacts/
+          if-no-files-found: warn
       - name: رفع تقرير بوابة النشر
         if: always()
         uses: actions/upload-artifact@v4

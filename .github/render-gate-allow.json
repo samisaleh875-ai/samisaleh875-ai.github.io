@@ -1,0 +1,250 @@
+{
+ "note": "استثناءات مقيسة يوم أول تشغيل لبوابة العرض. كل سطر دَين قديم موجود قبل ما البوابة تتشغّل. أي عيب جديد على نفس الصفحة مش موجود هنا → النشر يقف. الهدف إن الملف يفضل يقلّ لحد ما يبقى فاضي.",
+ "allow": [
+  {
+   "check": "card",
+   "page": "/",
+   "el": "section#g3 > div.grid > a.card.gold",
+   "value": "بدون خلفية:1 · حدود 1.72:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/",
+   "el": "section#g3 > div.grid > a.card",
+   "value": "بدون خلفية:1 · حدود 1.72:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/",
+   "el": "section#g1 > div.grid > a.card.gold",
+   "value": "بدون خلفية:1 · حدود 1.72:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/",
+   "el": "section#g1 > div.grid > a.card",
+   "value": "بدون خلفية:1 · حدود 1.72:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/",
+   "el": "section#g2 > div.grid > a.card",
+   "value": "بدون خلفية:1 · حدود 1.72:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/",
+   "el": "section#g4 > div.grid > a.card",
+   "value": "بدون خلفية:1 · حدود 1.72:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/",
+   "el": "section#g5 > div.grid > a.card",
+   "value": "بدون خلفية:1 · حدود 1.72:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/quran/",
+   "el": "ul.sgrid > li > a",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/quran/",
+   "el": "ul.sgrid.sgrid-rows > li > a.srow",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/quran/1.html",
+   "el": "div.pcard.sura-meta > div.sura-stats > div",
+   "value": "بدون خلفية:1 · حدود 1.32:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/adhkar/",
+   "el": "ul.sgrid > li > a",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/hadith/",
+   "el": "ul.sgrid > li > a",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/hadith/",
+   "el": "div.wrap.page-body > div.sstats > div.sstat",
+   "value": "1.14:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t1",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t7",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t2",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t3",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t5",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t4",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t6",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "section#home > div.aTiles > button.aTile.t8",
+   "value": "بدون خلفية:1 · حدود 1.51:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "contrast",
+   "page": "/app/",
+   "el": "body > section#installSec > a#apkBtn",
+   "value": "1.54:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/shuyukh/",
+   "el": "ul.sgrid.sgrid-rows > li > a.srow",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/shuyukh/",
+   "el": "ul.sgrid > li > a",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/about/",
+   "el": "div.wrap > main > section.card.jn-reveal",
+   "value": "1.14:1 · حدود 1.16:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "contrast",
+   "page": "/about/",
+   "el": "footer.jnf > p.jnf-inst > a",
+   "value": "1.14:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/tafsir.html",
+   "el": "ul.sgrid > li > a",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/books/",
+   "el": "section#sec-new > div.jsec > div.card",
+   "value": "1.00:1 · حدود 1.53:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/fatawa/",
+   "el": "ul.sgrid > li > a",
+   "value": "1.00:1 · حدود 1.60:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (911x800) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/quran/1.html",
+   "el": "main#main > div.wrap.page-body > div.pcard.sura-meta",
+   "value": "1.00:1 · حدود 1.32:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/app/",
+   "el": "div.aCard.aResume > div.aResumeBtns > button#aSavePos",
+   "value": "1.06:1 · حدود 1.98:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "offscreen",
+   "page": "/about/",
+   "el": "body.jnav-on > div#jnBar > button#jnSceneToggle",
+   "value": "left=-5px",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "clip",
+   "page": "/about/",
+   "el": "div#jnBar > button#jnSceneToggle > span",
+   "value": "88px محتاج / 1px متاح",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/about/",
+   "el": "main > section.card.jn-reveal > div.appnote",
+   "value": "1.02:1 · حدود 1.32:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/books/",
+   "el": "section#sec-new > div.jsec > p.note",
+   "value": "1.01:1 · حدود 1.20:1",
+   "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
+  }
+ ]
+}
