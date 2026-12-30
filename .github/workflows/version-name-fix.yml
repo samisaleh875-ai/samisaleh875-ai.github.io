@@ -1,0 +1,36 @@
+name: version-name-fix
+# One-shot: the shipped APK carries versionName "1.5.0-offline-alerts"; the site must match it exactly.
+on:
+  push:
+    paths:
+      - '.github/workflows/version-name-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: set versionName only
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('app/download/version.json')
+          d = json.loads(p.read_text(encoding='utf-8'))
+          d['versionName'] = '1.5.0-offline-alerts'
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+          print(json.dumps(d, ensure_ascii=False))
+          PY
+          git diff --stat
+          git config user.name 'instinct-app'
+          git config user.email 'agent@instinct.com'
+          git add app/download/version.json
+          git commit -m 'app: versionName matches the shipped APK exactly (1.5.0-offline-alerts)'
+          git push origin HEAD
+          git rm -q .github/workflows/version-name-fix.yml
+          git commit -m 'chore: drop one-shot version-name workflow'
+          git push origin HEAD
+          echo done
