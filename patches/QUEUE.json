@@ -1,0 +1,10 @@
+{
+  "extract_path": "patches/sysv13.1.tar.gz",
+  "remove_paths": [],
+  "message": "system v13.1: radio tool floor back on the system surface, no light backgrounds",
+  "target_dir": "system/",
+  "archive_root": "system/",
+  "replaces": "كل الملفات الموجودة تحت system/ بنفس المسارات — الأرشيف بيغطي system/index.html و system/assets/ و system/i18n/ وكل مجلدات الصفحات",
+  "adds": "مفيش مسارات جديدة بره system/",
+  "deletes": "مفيش حذف — نفس مسارات v11 بس بمحتوى مصحّح"
+}
