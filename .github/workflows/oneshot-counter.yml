@@ -1,0 +1,67 @@
+name: oneshot-counter
+
+# رئيسية جَنَّة: العداد يتحوّل لمفتاح jannat بدل quran، ويبقى رقم واحد حيّ من الـWorker،
+# وسامي والمساعد مايتعدّوش خالص (علامة على الأجهزة + nocount=1 + بصمة الجهاز في الـWorker).
+
+on:
+  push:
+    paths:
+      - '.github/workflows/oneshot-counter.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: oneshot-counter
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: عداد الرئيسية
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, pathlib, sys
+          OLD = base64.b64decode("ICAvLyByZWFsIGNvdW50ZXJzOiDYudiv2KfYryDYp9mE2YXZiNmC2Lkg2KfZhNix2LPZhdmKIChzYW1pLWNvdW50ZXJzKSDigJQg2YLYsdin2KHYqSArINiy2YrYp9iv2Kkg2YXYtNin2YfYr9ipINmF2LHYqSDZhNmD2YQg2KzZhNiz2KkKICB2YXIgU1ZDPSdodHRwczovL3NhbWktY291bnRlcnMuc2FtaXNhbGVoODc1LndvcmtlcnMuZGV2JywgU0lURT0ncXVyYW4nOwogIGZ1bmN0aW9uIGZtdChuKXsgcmV0dXJuIChufHwwKS50b0xvY2FsZVN0cmluZygnZW4tVVMnKTsgfQogIGZ1bmN0aW9uIHBhaW50KHYsZCl7CiAgICB2YXIgYT1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY3RyLXZpc2l0cycpLCBiPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjdHItZGwnKTsKICAgIGlmKGEgJiYgdHlwZW9mIHY9PT0nbnVtYmVyJykgYS50ZXh0Q29udGVudD1mbXQodik7CiAgICBpZihiICYmIHR5cGVvZiBkPT09J251bWJlcicpIGIudGV4dENvbnRlbnQ9Zm10KGQpOwogIH0KICB0cnl7CiAgICB2YXIgdmlkPWxvY2FsU3RvcmFnZS5nZXRJdGVtKCdqbi52aWQnKTsKICAgIGlmKCF2aWQpeyB2aWQ9J2onK01hdGgucmFuZG9tKCkudG9TdHJpbmcoMzYpLnNsaWNlKDIpK0RhdGUubm93KCkudG9TdHJpbmcoMzYpOyBsb2NhbFN0b3JhZ2Uuc2V0SXRlbSgnam4udmlkJyx2aWQpOyB9CiAgICAvLyDZoSkg2YbZgdizINin2YTYo9i12YQ6IC9jb3VudGVycy5qc29uIOKAlCDZhdi22YXZiNmG2Iwg2YXZgdmK2LQgQ09SUyDZiNmE2Kcg2LTZh9in2K/YqQogICAgZmV0Y2goJy9jb3VudGVycy5qc29uJyx7Y2FjaGU6J25vLXN0b3JlJ30pLnRoZW4oZnVuY3Rpb24ocil7cmV0dXJuIHIuanNvbigpfSkudGhlbihmdW5jdGlvbihqKXsKICAgICAgaWYoaiAmJiB0eXBlb2Ygai50b3RhbD09PSdudW1iZXInKSBwYWludChqLnRvdGFsLCBqLmRsKTsKICAgIH0pLmNhdGNoKGZ1bmN0aW9uKCl7fSk7CiAgICAvLyDZoikg2KfZhNmAV29ya2VyINmE2YTYo9ix2YLYp9mFINin2YTYrdmK2ZHYqSDigJQg2YTZiCDYsdis2Lkg2KjZitmD2KrYqCDZgdmI2YIg2KfZhNiz2KrYp9iq2YrZgwogICAgZmV0Y2goU1ZDKycvYXBpL2NvdW50P3NpdGU9JytTSVRFKS50aGVuKGZ1bmN0aW9uKHIpe3JldHVybiByLmpzb24oKX0pLnRoZW4oZnVuY3Rpb24oZCl7CiAgICAgIGlmKGQgJiYgdHlwZW9mIGQudmlld3M9PT0nbnVtYmVyJykgcGFpbnQoZC52aWV3cywgZC5kb3dubG9hZHMpOwogICAgfSkuY2F0Y2goZnVuY3Rpb24oKXt9KTsKICAgIGlmKCFzZXNzaW9uU3RvcmFnZS5nZXRJdGVtKCdqbi52JykpewogICAgICBmZXRjaChTVkMrJy9hcGkvY291bnQ/c2l0ZT0nK1NJVEUrJyZ0eXBlPXZpZXcmbj0xJnZpZD0nK2VuY29kZVVSSUNvbXBvbmVudCh2aWQpKS50aGVuKGZ1bmN0aW9uKHIpe3JldHVybiByLmpzb24oKX0pLnRoZW4oZnVuY3Rpb24oZCl7CiAgICAgICAgaWYoZCAmJiB0eXBlb2YgZC52aWV3cz09PSdudW1iZXInKXsgcGFpbnQoZC52aWV3cywgZC5kb3dubG9hZHMpOyB9CiAgICAgICAgc2Vzc2lvblN0b3JhZ2Uuc2V0SXRlbSgnam4udicsJzEnKTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24oKXt9KTsKICAgIH0KICB9Y2F0Y2goZSl7fQ==").decode('utf-8')
+          NEW = base64.b64decode("ICAvLyByZWFsIGNvdW50ZXJzOiDYudiv2KfYryDYrNmO2YbZjtmR2KkgKHNhbWktY291bnRlcnMpIOKAlCDYsdmC2YUg2YjYp9it2K8g2K3ZitmR2Iwg2YjZhdmB2YrYtCDYudiv2ZEg2YTYs9in2YXZiiDZiNmE2Kcg2YTZhNmF2LPYp9i52K8KICB2YXIgU1ZDPSdodHRwczovL3NhbWktY291bnRlcnMuc2FtaXNhbGVoODc1LndvcmtlcnMuZGV2JywgU0lURT0namFubmF0JzsKICAvLyDYs9in2YXZiiDZiNij2YbYpyDZhdi0INio2YbYqti52K/ZkSDYrtin2YTYtTog2KfZhNi12YHYrdipINiq2K3Yt9mRINi52YTYp9mF2Kkg2LnZhNmJINin2YTYo9is2YfYstipINin2YTZhdi52LHZiNmB2Kkg2YjYqtio2LnYqiBub2NvdW50PTEg2YXYuSDZg9mEINi32YTYqNiMCiAgLy8g2YjYp9mE2YBXb3JrZXIg2YPZhdin2YYg2KjZiti52LHZgSDYp9mE2KPYrNmH2LLYqSDYqNin2YTYqNi12YXYqdiMINmB2K3YqtmJINmE2Ygg2KfYqtmF2LPYrSDYp9mE2YXYqti12YHYrSDZhdin2YrYqti52K/Zkdi0LgogIHZhciBPV05FUl9VQT0vKFdpbmRvd3MgTlQgNlwuMVtcc1xTXSpDaHJvbWVcLzEwOSl8KGl0ZWxbXHNfIC1dP0E3MCkvaTsKICBmdW5jdGlvbiBpc093bmVyKCl7CiAgICB0cnl7CiAgICAgIGlmKGxvY2FsU3RvcmFnZS5nZXRJdGVtKCdzYW1pX21lJyk9PT0nMScpIHJldHVybiB0cnVlOwogICAgICBpZigvKF58O1xzKilzYW1pX21lPTEvLnRlc3QoZG9jdW1lbnQuY29va2llKSkgcmV0dXJuIHRydWU7CiAgICAgIGlmKC9bPyZdKG1lPTF8aW50ZXJuYWw9MSlcYi8udGVzdChsb2NhdGlvbi5zZWFyY2gpKSByZXR1cm4gdHJ1ZTsKICAgICAgaWYoT1dORVJfVUEudGVzdChuYXZpZ2F0b3IudXNlckFnZW50KSl7IHRyeXsgbG9jYWxTdG9yYWdlLnNldEl0ZW0oJ3NhbWlfbWUnLCcxJyk7IH1jYXRjaChlKXt9IHJldHVybiB0cnVlOyB9CiAgICB9Y2F0Y2goZSl7fQogICAgcmV0dXJuIGZhbHNlOwogIH0KICB2YXIgT1dOPWlzT3duZXIoKTsKICBmdW5jdGlvbiBmbXQobil7IHJldHVybiAobnx8MCkudG9Mb2NhbGVTdHJpbmcoJ2VuLVVTJyk7IH0KICBmdW5jdGlvbiBwYWludCh2LGQpewogICAgdmFyIGE9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2N0ci12aXNpdHMnKSwgYj1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY3RyLWRsJyk7CiAgICBpZihhICYmIHR5cGVvZiB2PT09J251bWJlcicpIGEudGV4dENvbnRlbnQ9Zm10KHYpOwogICAgaWYoYiAmJiB0eXBlb2YgZD09PSdudW1iZXInKSBiLnRleHRDb250ZW50PWZtdChkKTsKICB9CiAgdHJ5ewogICAgdmFyIHZpZD1sb2NhbFN0b3JhZ2UuZ2V0SXRlbSgnam4udmlkJyk7CiAgICBpZighdmlkKXsgdmlkPSdqJytNYXRoLnJhbmRvbSgpLnRvU3RyaW5nKDM2KS5zbGljZSgyKStEYXRlLm5vdygpLnRvU3RyaW5nKDM2KTsgbG9jYWxTdG9yYWdlLnNldEl0ZW0oJ2puLnZpZCcsdmlkKTsgfQogICAgLy8g2LHZgtmFINmI2KfYrdivINmF2YYg2KfZhNmAV29ya2VyINmF2KjYp9i02LHYqSDigJQg2YXZgdmK2LQgY291bnRlcnMuanNvbiDYq9in2KjYqiDYqNmK2KrYudix2LYKICAgIGZldGNoKFNWQysnL2FwaS9jb3VudD9zaXRlPScrU0lURSsoT1dOPycmbm9jb3VudD0xJzonJykse2NhY2hlOiduby1zdG9yZSd9KS50aGVuKGZ1bmN0aW9uKHIpe3JldHVybiByLmpzb24oKX0pLnRoZW4oZnVuY3Rpb24oZCl7CiAgICAgIGlmKGQgJiYgdHlwZW9mIGQudmlld3M9PT0nbnVtYmVyJykgcGFpbnQoZC52aWV3cywgZC5kb3dubG9hZHMpOwogICAgfSkuY2F0Y2goZnVuY3Rpb24oKXt9KTsKICAgIGlmKCFPV04gJiYgIXNlc3Npb25TdG9yYWdlLmdldEl0ZW0oJ2puLnYnKSl7CiAgICAgIGZldGNoKFNWQysnL2FwaS9jb3VudD9zaXRlPScrU0lURSsnJmhpdD0xJnZpZD0nK2VuY29kZVVSSUNvbXBvbmVudCh2aWQpLHtjYWNoZTonbm8tc3RvcmUnfSkudGhlbihmdW5jdGlvbihyKXtyZXR1cm4gci5qc29uKCl9KS50aGVuKGZ1bmN0aW9uKCl7CiAgICAgICAgc2Vzc2lvblN0b3JhZ2Uuc2V0SXRlbSgnam4udicsJzEnKTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24oKXt9KTsKICAgIH0KICB9Y2F0Y2goZSl7fQ==").decode('utf-8')
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8', errors='surrogateescape')
+          n = s.count(OLD)
+          print('matches', n)
+          if n != 1:
+              sys.exit('expected exactly 1 match, got %d' % n)
+          s = s.replace(OLD, NEW)
+          for need in ("SITE='jannat'", "nocount=1", "hit=1"):
+              if need not in s:
+                  sys.exit('missing ' + need)
+          p.write_text(s, encoding='utf-8', errors='surrogateescape')
+          print('homepage counter rewritten')
+          PY
+
+      - name: كوميت وبوش
+        id: push
+        run: |
+          set -euo pipefail
+          git config user.name "jannat-nav-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "counter: jannat key, live number only, and never count the owner"
+          git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: تشغيل نشر pages
+        if: steps.push.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
