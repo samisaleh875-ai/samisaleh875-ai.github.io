@@ -1,0 +1,43 @@
+name: oneshot-manifest
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: link manifest in every head
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          n = 0
+          skip = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if p.parts[0] == '.git':
+                  continue
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if 'rel="manifest"' in s:
+                  skip += 1
+                  continue
+              i = s.lower().rfind('</head>')
+              if i < 0:
+                  skip += 1
+                  continue
+              p.write_text(s[:i] + '<link rel="manifest" href="/manifest.webmanifest">' + s[i:], encoding='utf-8')
+              n += 1
+          print('ADDED', n, 'SKIPPED', skip)
+          PY
+      - name: commit
+        run: |
+          set -euo pipefail
+          git config user.name jannat-nav
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "pwa: link manifest in every page head"
+          git push
