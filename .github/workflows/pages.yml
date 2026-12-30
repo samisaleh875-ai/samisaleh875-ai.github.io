@@ -17,6 +17,10 @@ on:
         description: "فحص بس من غير نشر (الـbuild والـdeploy يتخطّوا)"
         type: boolean
         default: false
+      selftest:
+        description: "اختبار ذاتي لبوابة منع الانحدار: بيحقن عنصر ناقص ويتأكد إن البوابة بتمسكه"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -657,6 +661,53 @@ jobs:
               pass
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
+      # بوابة منع الانحدار: أي عنصر كان على اللايف واختفى من النسخة الجديدة = وقف النشر.
+      # المرجع: reports/regression/references.json — ماخود من اللايف بطلب no-store.
+      # إزالة مقصودة: اكتب في رسالة الكوميت  gate-allow: id:jnTasbih,text:كذا  وهتتسجل كتغيير مقصود.
+      - name: بوابة منع الانحدار — مقارنة النسخة الجديدة باللايف
+        id: regression
+        env:
+          SELFTEST: ${{ inputs.selftest }}
+        run: |
+          set +e
+          BASE=reports/regression/references.json
+          if [ "$SELFTEST" = "true" ]; then
+            python3 - <<'PYST'
+          import json
+          d = json.load(open('reports/regression/references.json', encoding='utf-8'))
+          d['sites']['jannah']['pages'][0]['ids'].append('__gate_selftest_missing__')
+          json.dump(d, open('/tmp/ref-selftest.json', 'w'), ensure_ascii=False)
+          print('selftest: حقنت عنصر ناقص في المرجع')
+          PYST
+            BASE=/tmp/ref-selftest.json
+          fi
+          ALLOW=$(git log -1 --pretty=%B | grep -o 'gate-allow:[^|]*' | sed 's/gate-allow://' | tr -d ' \n' || true)
+          if [ -n "$ALLOW" ]; then
+            node tools/regression-check.mjs --baseline "$BASE" --site jannah --candidate _site --json regression.json --allow-remove "$ALLOW"
+          else
+            node tools/regression-check.mjs --baseline "$BASE" --site jannah --candidate _site --json regression.json
+          fi
+          rc=$?
+          set -e
+          if [ -f regression.json ]; then head -c 3000 regression.json; fi
+          if [ "$SELFTEST" = "true" ]; then
+            if [ "$rc" -eq 1 ]; then
+              echo "SELFTEST PASSED: البوابة مسكت العنصر اللي اختفى ووقفت النشر (rc=1)."
+              exit 0
+            else
+              echo "::error::SELFTEST FAILED: البوابة ما مسكتش العنصر الناقص (rc=$rc)."
+              exit 1
+            fi
+          fi
+          if [ "$rc" -eq 2 ]; then
+            echo "::error::بوابة منع الانحدار نفسها وقعت (مش عطل في الموقع) — النشر اتوقف لحد ما تتظبط."
+            exit 1
+          elif [ "$rc" -ne 0 ]; then
+            echo "::error::بوابة منع الانحدار: عناصر كانت على اللايف واختفت من النسخة الجديدة — النشر اتوقف."
+            exit 1
+          fi
+          echo "بوابة منع الانحدار: مفيش عنصر اختفى."
+
       # بوابة النشر: بتفحص النسخة المبنية (_site) قبل ما تترفع.
       # GATE_ENFORCE=1 يخليها تمنع النشر. سايبينها 0 لحد ما نتأكد إنها مش بتفشل
       # على حاجات مش أعطال — بعد كذا تشغيل نضيف، غيّر الرقم لـ1 وخلاص.
@@ -687,7 +738,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: publish-gate
-          path: publish-gate.json
+          path: |
+            publish-gate.json
+            regression.json
           if-no-files-found: warn
 
       - uses: actions/upload-pages-artifact@v5
