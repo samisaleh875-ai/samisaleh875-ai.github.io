@@ -757,7 +757,7 @@ footer .wrap{display:flex;flex-direction:column}
 .hero .hero-search input::placeholder{color:rgba(242,231,205,.65)}
 .hero .hero-search form{display:flex;align-items:center;gap:8px;max-width:620px;margin:10px auto 0;border:1px solid rgba(201,162,39,.75);border-radius:14px;background:rgba(8,22,44,.85);padding:6px 8px}
 .hero .hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px auto 0}
-@media(max-width:700px){
+@media(max-width:699px){
  .hero .hero-photo{aspect-ratio:auto;height:calc(100vw * .62);background-position:18% center;border-radius:16px}
  .hero .hero-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,16,34,.30),rgba(6,16,34,.72))}
  .hero .hero-photo>*{position:relative;z-index:2}
@@ -778,7 +778,7 @@ footer .wrap{display:flex;flex-direction:column}
 .hero .wrap{padding-top:0}
 .hero .hero-search form{margin-top:12px;max-width:660px}
 .hero .hero-stats{margin-top:12px;gap:12px}
-@media(max-width:700px){
+@media(max-width:699px){
  .hero .hero-stage{padding-bottom:0;background:url(../img/jannat-hero-mob.png) center bottom/cover no-repeat;aspect-ratio:780/580;min-height:290px;overflow:hidden}
  .hero .hero-photo{display:none!important}
  .hero .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:18px 14px 86px;gap:0;z-index:2}
@@ -797,7 +797,7 @@ footer .wrap{display:flex;flex-direction:column}
 .grid>.card{flex:0 0 calc((100% - 64px)/5);max-width:calc((100% - 64px)/5)}
 @media(max-width:1180px){.grid>.card{flex:0 0 calc((100% - 48px)/4);max-width:calc((100% - 48px)/4)}}
 @media(max-width:940px){.grid>.card{flex:0 0 calc((100% - 32px)/3);max-width:calc((100% - 32px)/3)}}
-@media(max-width:700px){.grid>.card{flex:0 0 calc((100% - 14px)/2);max-width:calc((100% - 14px)/2)}}
+@media(max-width:699px){.grid>.card{flex:0 0 calc((100% - 14px)/2);max-width:calc((100% - 14px)/2)}}
 /* ===== v14.5: هوية الهيدر + بحث جوّه البانر + شريط إحصاءات واحد + كروت بقبة ===== */
 .ibtn-img{width:26px;height:26px;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)) brightness(1.12)}
 .ibtn .chev{width:14px;height:14px;opacity:.85}
@@ -903,7 +903,7 @@ body::after{right:0}
 .grid.grid-home>.card{flex:0 0 calc((100% - 64px)/5);max-width:calc((100% - 64px)/5)}
 @media(max-width:1180px){.grid.grid-home>.card{flex:0 0 calc((100% - 48px)/4);max-width:calc((100% - 48px)/4)}}
 @media(max-width:940px){.grid.grid-home>.card{flex:0 0 calc((100% - 32px)/3);max-width:calc((100% - 32px)/3)}}
-@media(max-width:700px){.grid.grid-home>.card{flex:0 0 calc((100% - 14px)/2);max-width:calc((100% - 14px)/2)}}
+@media(max-width:699px){.grid.grid-home>.card{flex:0 0 calc((100% - 14px)/2);max-width:calc((100% - 14px)/2)}}
 .card{background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.55)!important;border-radius:16px!important;box-shadow:0 14px 30px rgba(2,8,18,.4)!important}
 .card .cimg{aspect-ratio:500/212;border-radius:50% 50% 0 0/68% 68% 0 0!important;border:0!important;margin:9px 9px 0;background:#0a2340;overflow:hidden}
 .card .cbody{padding:10px 12px 14px;text-align:center}
@@ -916,7 +916,7 @@ body::after{right:0}
 .dots{display:flex;gap:8px;justify-content:center;margin:18px 0 8px}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(201,162,39,.35)}
 .dots i:first-child{background:#d8b25c}
-@media(max-width:700px){
+@media(max-width:699px){
  .hdr{padding:8px 10px 0!important}
  .hdr-in{padding:6px 10px;gap:6px}
  .hdr .nav a{padding:6px 10px;font-size:.82rem}
@@ -930,7 +930,7 @@ body::after{right:0}
  .hero .hero-stage .hero-search{position:absolute;left:10px;right:10px;bottom:12px;width:auto;margin:0;z-index:4}
  body::before,body::after{width:6px}
 }
-@media(max-width:700px){
+@media(max-width:699px){
  .grid.grid-home{gap:10px}
  .grid.grid-home>.card{flex:0 0 calc((100% - 10px)/2);max-width:calc((100% - 10px)/2)}
  .card .cbody b{font-size:.92rem}
@@ -1005,7 +1005,7 @@ html[data-sys] body .page-body img{max-width:100%;border-radius:12px}
 .sura-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
 .sura-nav a{background:#0d2b4e!important;color:#f7ecd2!important;padding:11px 20px!important;border-radius:12px!important;font-weight:800!important}
 .sura-nav a:hover{background:#12395f!important;color:#fff!important}
-@media(max-width:700px){
+@media(max-width:699px){
  .sura-stats{grid-template-columns:repeat(2,1fr)}
  .sura-text .a{font-size:1.12rem;line-height:2.25}
  html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
