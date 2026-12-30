@@ -1,0 +1,53 @@
+name: prep4
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: تشخيص قبل الحذف
+        run: |
+          echo "ملفات _site في الشجرة: $(git ls-tree -r HEAD --name-only | grep -c '^_site/')"
+          echo "ملفات _site متتبَّعة: $(git ls-files _site | wc -l)"
+          echo "--- .gitignore فيه _site؟"; grep -n '_site' .gitignore || echo "لأ"
+      - name: حذف _site من التتبع
+        run: |
+          set -euo pipefail
+          git rm -r --cached --ignore-unmatch _site > /tmp/rm.log 2>&1 || true
+          echo "أسطر rm: $(wc -l < /tmp/rm.log)"; tail -3 /tmp/rm.log
+          rm -rf _site
+          if ! grep -qxF '_site/' .gitignore 2>/dev/null; then echo '_site/' >> .gitignore; fi
+          echo "--- staged:"; git diff --cached --name-only | wc -l
+          if [ "$(git diff --cached --name-only | wc -l)" -eq 0 ]; then
+            echo "::error::مفيش أي تغيير متسجّل — git rm ما اشتغلش"; exit 1
+          fi
+          git config user.name "jannat-prep"
+          git config user.email "prep@local"
+          git commit -m "cleanup: untrack _site build output + gitignore it [skip ci]"
+      - name: push
+        run: |
+          set -euo pipefail
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo "PUSHED"; exit 0; fi
+            echo "محاولة $i فشلت"; sleep $((i*5))
+          done
+          echo "::error::push فشل"; exit 1
+      - name: تحقق من الشجرة
+        run: |
+          git fetch -q origin main
+          echo "بعد الحذف — ملفات _site في origin/main: $(git ls-tree -r origin/main --name-only | grep -c '^_site/')"
+      - name: حذف الـworkflow نفسه
+        if: always()
+        run: |
+          git rm -q .github/workflows/prep4.yml .github/workflows/prep.yml 2>/dev/null || git rm -q .github/workflows/prep4.yml || true
+          git commit -m "chore: drop prep workflows [skip ci]" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then break; fi
+            sleep $((i*5))
+          done
