@@ -48,7 +48,19 @@ try{
 
 <meta name="twitter:image:alt" content="مواقيت الصلاة — المواقيت والآذان بدقة">
 
-<link rel="stylesheet" href="/assets/css/core-inline.css?v=97b170a7"><link rel="stylesheet" href="/assets/css/tokens.css?v=efd6dc2a"><link rel="stylesheet" href="/assets/css/layer.css?v=2447071d"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="preload" href="/assets/fonts/jn-arabic-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest"></head>
+<link rel="stylesheet" href="/assets/css/core-inline.css?v=97b170a7"><link rel="stylesheet" href="/assets/css/tokens.css?v=efd6dc2a"><link rel="stylesheet" href="/assets/css/layer.css?v=2447071d"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="preload" href="/assets/fonts/jn-arabic-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest"><style id="qb-live-css">
+.qb-live{margin:16px 0 0;padding:14px;border:1px solid #e2d9c2;border-radius:14px;background:#fffdf7}
+html body .qb-live h3{margin:0 0 8px;font-size:18px;color:#71562b!important}
+html body .qb-live .qb-live-msg{margin:0 0 10px;font-size:16px;line-height:1.9;color:#3f5a72!important}
+.qb-live-rows{display:grid;gap:6px;margin:0 0 10px}
+html body .qb-live .qb-live-row{display:flex;justify-content:space-between;gap:10px;font-size:16px;color:#22384a!important}
+html body .qb-live .qb-live-row b{color:#71562b!important}
+.qb-live-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.qb-live .qb-btn{min-height:42px}
+/* كارت الفقه كان ١٫١٩:١ مقابل الصفحة (المطلوب ١٫٢) — تغميق بسيط للكارت */
+html body .qb-fiqh-wrap .qb-fiqh{background:#09101f!important}
+</style>
+</head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" width="20" height="20"><defs>
 <symbol id="i-fs-plus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M17.2 9.5v7M13.7 13h7"/></symbol>
@@ -226,6 +238,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
+<script src="/js/qibla-live.js" defer></script>
 </main>
 
 
