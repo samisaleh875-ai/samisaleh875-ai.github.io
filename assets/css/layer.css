@@ -208,3 +208,53 @@ html[data-mushaf][data-sys] .sura-meta{background:var(--read-card)!important;bor
 html[data-mushaf][data-sys] .sura-meta :is(div,small,b,span){color:var(--read-ink)!important;background:transparent!important;border-color:var(--read-line)!important}
 html[data-mushaf][data-sys] body .page-body .sura-meta :is(div,small,b,span){color:var(--read-ink)!important;background:transparent!important;border-color:var(--read-line)!important}
 html[data-mushaf][data-sys] body .page-body .sura-meta{background:var(--read-card)!important;border:1px solid var(--read-line)!important;box-shadow:var(--read-shadow)!important}
+
+/* كارت الصلاة: الصلاة الجاية بس */
+#jndTimes .jnd-t{display:none}
+#jndTimes .jnd-t.is-next{display:block;border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.08)}
+#jndTimes .jnd-t.is-next .h{color:var(--gold,#fbbf24);font-size:1.15rem}
+
+/* مكتبة الرقية */
+.rq-item{background:var(--read-card,#122042);border:1px solid var(--read-line,rgba(56,189,248,.22));border-radius:16px;padding:18px 20px;margin:0 0 18px}
+.rq-h{margin:0 0 12px;font-size:1.05rem;color:var(--gold,#fbbf24)}
+.rq-a{font-family:var(--font-mushaf,"Amiri",serif)!important;font-size:22px;line-height:2.05;margin:0 0 10px;color:var(--read-ink,#f1f5f9)}
+.rq-dhikr{font-family:var(--font-read,"Noto Naskh Arabic",serif)!important;font-size:20px}
+.rq-src{margin:8px 0 0;font-size:13px;color:var(--muted,#94a3b8)}
+html[data-theme="dark"] .rq-item{background:#122042;border-color:rgba(56,189,248,.22)}
+html[data-theme="dark"] .rq-a{color:#f1f5f9}
+#jndTimes.no-city{opacity:.35}
+#jndTimes.no-city .jnd-t{display:none}
+#jndTimes.no-city::after{content:"اختر مدينتك لتظهر المواقيت";display:block;font-size:13px;color:var(--muted,#94a3b8);text-align:center;margin-top:6px}
+.ptimes-city.no-city #jndCity{display:none}
+
+/* صفحة 404: قراءة مريحة */
+body.p404 .slist li,body.p404 .page-body p{color:#1E1C19!important}
+body.p404 .page-body{background:#FBF8F3!important;border-color:#E5DFD5!important}
+body.p404 .page-body .slist a{color:#0d2b4e!important;font-weight:700;text-decoration:none}
+body.p404 .page-body .slist{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;list-style:none;padding:0;margin:0 0 6px}
+body.p404 .page-body .slist li{background:#FFFDF8!important;border:1px solid #E5DFD5;border-radius:12px;padding:12px 14px;text-align:center;margin:0}
+body.p404 .page-body .slist li a{display:block;color:#1E1C19!important}
+body.p404 .page-body .slist li:hover{border-color:#C9A227}
+body.p404 .page-body .pback{display:inline-flex;align-items:center;gap:8px;background:#122042;color:#f1f5f9;border-radius:12px;padding:10px 16px;text-decoration:none;margin:6px 0 2px}
+body.p404 .page-body .pback svg{stroke:currentColor;fill:none;stroke-width:2}
+body.p404 .page-body h2,body.p404 .page-body .sh2{margin:10px 0 8px!important}
+body.p404 .page-body p{margin:4px 0!important}
+html[data-read] body.p404 .page-body .slist li a{color:#1E1C19!important;font-weight:700}
+html[data-read] body.p404 .page-body .slist li{background:#FFFDF8!important;border-color:#E5DFD5!important}
+
+/* ===== ورق الأقسام الجديدة (كريمي) — النص داكن على كريمي، تباين عالٍ ===== */
+html[data-sys] body .page-body section.sec-paper,
+html[data-sys] body section.sec-paper{background:#FBF8F3!important;background-image:none!important;
+  color:#1E1C19!important;border-radius:var(--radius-card)!important;border:0!important;
+  padding:22px 18px!important;margin:22px 0!important;box-shadow:0 12px 34px rgba(2,6,18,.5)!important;overflow-wrap:anywhere}
+html[data-sys] body .sec-paper a{color:#0A4B8C!important}
+html[data-sys] body .sec-paper :is(h1,h2,h3,h4){color:#0D2745!important}
+html[data-sys] body .sec-paper :is(p,li,td,th,.lead,.note){color:#1E1C19!important}
+
+/* ===== المقالات الجديدة: بطاقات فاتحة داخل الموقع الداكن ===== */
+html[data-sys] body .jn-wrap{color:#1E1C19!important}
+html[data-sys] body .jn-wrap :is(p,li,td,th,dd,dt){color:#1E1C19!important}
+html[data-sys] body .jn-wrap :is(h1,h2,h3,h4){color:#0D2745!important}
+html[data-sys] body .jn-wrap a{color:#0A4B8C!important}
+html[data-sys] body .jn-wrap .jn-card{background:#FFFDF8!important;background-image:none!important}
+html[data-sys] body .art-new a{color:#0A4B8C!important}

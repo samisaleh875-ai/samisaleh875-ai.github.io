@@ -3,7 +3,7 @@
 //
 // بتعمل تلات فحوص:
 //   ١) انحدار بنيوي: أي id/href/aria/h2/script كان موجود واختفى = فشل (الجذر).
-//      و/  بيفضل مانع، /preview/ تحذير بس (منطقة تجربة).
+//      و/  بيفضل مانع، / تحذير بس (منطقة تجربة).
 //   ٢) وجود الصفحات: أي صفحة كانت في شجرة الكوميت السابق واختفى ملفها = فشل.
 //   ٣) الخريطة: كل <loc> في sitemap.xml لازم يقابل ملف في مخرجات البناء = فشل.
 //
@@ -64,7 +64,7 @@ try {
 
 if (!args.includes('--save')) {
   const pass = ['--baseline', runBaseline, '--site', 'jannah', ...args,
-    '--warn-page', '/preview/',
+    '--warn-page', '/',
     ...(allow.length ? ['--allow-remove', allow.join(',')] : [])];
   const res = spawnSync(process.execPath, [checker, ...pass], { stdio: 'inherit', cwd: root });
   if (res.status !== 0) failed = true;

@@ -20,7 +20,7 @@
   --radius-section:16px;
 
   /* الخط */
-  --font:"JF-Cairo","Cairo","Segoe UI",Tahoma,sans-serif;
+  --font:"JSalawat","JExtras","JF-Cairo","Cairo","Segoe UI",Tahoma,sans-serif;
   --fw-body:500; --fw-bold:700; --fw-black:800;
 
   /* المسافات */
@@ -56,9 +56,13 @@ body{
 }
 
 /* ===== خطوط القراءة (OFL) ===== */
-@font-face{font-family:"Noto Naskh Arabic";src:url("/preview/assets/fonts/noto-naskh.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Amiri";src:url("/preview/assets/fonts/amiri-400.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Amiri";src:url("/preview/assets/fonts/amiri-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url("/assets/fonts/noto-naskh.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url("/assets/fonts/amiri-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url("/assets/fonts/amiri-700.woff2") format("woff2");font-weight:700;font-display:swap}
+/* ===== علامة ﷺ والحروف الناقصة: ملف واحد ٢٣١٦ بايت لكل العائلات ===== */
+@font-face{font-family:"JSalawat";src:url("/assets/fonts/jn-arabic-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+FDFA}
+@font-face{font-family:"JExtras";src:url("/assets/fonts/jn-arabic-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0671,U+06A9,U+06CC,U+063B-063F}
+@font-face{font-family:"Noto Naskh Arabic";src:url("/assets/fonts/noto-naskh-bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
 
 /* ===== ورق القراءة — القيم مرة واحدة هنا ===== */
 :root{
@@ -76,8 +80,8 @@ body{
   --mushaf-col:976px;
   --mushaf-size:25px;
   --mushaf-lh:1.74;
-  --font-read:"Noto Naskh Arabic","JD",serif;
-  --font-mushaf:"Amiri","JD",serif;
+  --font-read:"JSalawat","JExtras","Noto Naskh Arabic",serif;
+  --font-mushaf:"Amiri",serif;
   --card-radius:16px;
   --card-line:#DBE0E6;
   --card-shadow:0 1px 2px rgba(16,32,64,.06),0 8px 24px -12px rgba(16,32,64,.18);

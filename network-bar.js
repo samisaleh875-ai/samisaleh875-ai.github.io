@@ -1,6 +1,6 @@
 /* شريط شبكة المعرفة — مكوّن واحد يُضاف إلى المواقع الأربعة بنفس الترتيب ونفس الأيقونات.
    الاستخدام في أي صفحة:
-     <script src="/preview/network-bar.js" defer></script>
+     <script src="/network-bar.js" defer></script>
      <sami-net-bar></sami-net-bar>
    خصائص اختيارية: current="jannat|shuyukh|quran|miraj" · theme="auto|light|dark" */
 (function () {

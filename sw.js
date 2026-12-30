@@ -8,8 +8,12 @@ const SCOPE_PATH = new URL(SCOPE).pathname;
 const OTHER = ['/miraj/', '/rawabti/', '/rawafed/', '/sanad/', '/apps/', '/projects/', '/withaq/'];
 
 const CORE = [
-  '', 'quran/', 'quran/1.html', 'quran/2.html', 'adhkar/', 'hadith/', 'tafsir/',
-  'prayer-times/', 'maktaba/', 'shuyukh/', 'favorites/', 'offline.html',
+  '', 'quran/', 'quran/1.html', 'quran/2.html', 'quran/3.html', 'quran/18.html', 'quran/36.html',
+  'quran/55.html', 'quran/67.html', 'quran/112.html', 'quran/113.html', 'quran/114.html',
+  'adhkar/', 'hadith/', 'tafsir/', 'prayer-times/', 'maktaba/', 'shuyukh/', 'favorites/',
+  'sections/', 'ad3iya/', 'asma/', 'asma-ul-husna/', 'seera/', 'sira/', 'maqalat/', 'irth/',
+  'fiqh/', 'fatawa/', 'fatwa/', 'qasas/', 'ruqya/', 'tasbih/', 'tajweed/', 'qiraat/', 'qurra/',
+  'rights/', 'privacy.html', 'terms.html', 'contact.html', 'offline.html',
   'assets/css/tokens.css', 'assets/css/layer.css',
   'assets/css/system.6d5777c1.css', 'assets/js/system.d6b45b90.js',
   'assets/js/jn-state.a10e4e15.js'
