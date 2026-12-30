@@ -64,7 +64,7 @@ img{max-width:100%}
 }
 
 /* ---------- لوحة علوية لا شريط موقع ---------- */
-.panel{
+.jn-top{
   position:sticky;top:10px;z-index:30;
   display:flex;align-items:center;gap:12px;
   padding:8px 12px;
@@ -75,7 +75,7 @@ img{max-width:100%}
   border:1px solid rgba(251,191,36,.42);
   box-shadow:0 22px 44px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06);
 }
-.panel::after{
+.jn-top::after{
   content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:1px;
   background:linear-gradient(90deg,rgba(251,191,36,0),rgba(251,191,36,.75),rgba(251,191,36,0));
 }
@@ -197,7 +197,7 @@ img{max-width:100%}
 .turner.side-left .face{box-shadow:inset 0 0 0 1px rgba(251,191,36,.18);border-radius:9px 3px 3px 9px}
 .turner.side-right .face{border-radius:3px 9px 9px 3px}
 
-.pnav{
+.jn-nav{
   position:absolute;top:50%;margin-top:-22px;
   width:44px;height:44px;
   display:flex;align-items:center;justify-content:center;
@@ -208,11 +208,11 @@ img{max-width:100%}
   color:var(--gold-2);
   box-shadow:0 10px 24px rgba(0,0,0,.5);
 }
-.pnav svg{width:20px;height:20px}
-.pnav:hover{border-color:var(--gold);color:#fff}
-.pnav:disabled{opacity:.28;cursor:default}
-.pnav-next{left:calc(var(--bh) * -0.135)}
-.pnav-prev{right:calc(var(--bh) * -0.135)}
+.jn-nav svg{width:20px;height:20px}
+.jn-nav:hover{border-color:var(--gold);color:#fff}
+.jn-nav:disabled{opacity:.28;cursor:default}
+.jn-nav-next{left:calc(-1 * min(58px, 13vw - 6px))}
+.jn-nav-prev{right:calc(-1 * min(58px, 13vw - 6px))}
 
 /* ---------- شريط الكتاب ---------- */
 .bar{
@@ -278,7 +278,7 @@ img{max-width:100%}
   .ibtn .ni{width:21px;height:21px}
   .ibtn .ico{width:17px;height:17px}
   .only-m{display:inline-flex}
-  .panel{gap:8px;padding:7px 9px;border-radius:14px;top:8px}
+  .jn-top{gap:8px;padding:7px 9px;border-radius:14px;top:8px}
   .tools{gap:4px}
 
   .kicker{font-size:11px;gap:10px;margin:14px 0 2px}
@@ -298,8 +298,8 @@ img{max-width:100%}
   .turner.side-right{left:0;right:auto;transform-origin:left center}
   .turner .face,.turner.side-right .face,.turner.side-left .face{border-radius:8px}
 
-  .pnav-next{left:-4px;right:auto;top:auto;bottom:-58px;margin-top:0;width:42px;height:42px}
-  .pnav-prev{right:-4px;left:auto;top:auto;bottom:-58px;margin-top:0;width:42px;height:42px}
+  .jn-nav-next{left:-4px;right:auto;top:auto;bottom:-58px;margin-top:0;width:42px;height:42px}
+  .jn-nav-prev{right:-4px;left:auto;top:auto;bottom:-58px;margin-top:0;width:42px;height:42px}
 
   .bar{width:262px;margin-top:64px;flex-wrap:wrap;gap:6px 10px;justify-content:center}
   .open{margin-inline-start:0;order:3;width:100%;justify-content:center;height:38px}
@@ -328,13 +328,16 @@ img{max-width:100%}
   .kicker{font-size:10.5px}
 }
 
-/* ٣١ ديسمبر ٢٠٢٦ — بوابة العرض على /preview/home/ (تعديل حدود ومواضع بس، مفيش لون ولا خط جديد):
-   .pnav-prev/.pnav-next كانوا بيطلعوا ٨px بره الشاشة عند ٩١١ (وكانوا بيعملوا سحب أفقي) → جوه بـ٤px.
-   span.door: الحد #4b452f كان ١٫٨٠:١ (المطلوب ≥ ٢٫٠) → ذهبي أوضح.
+/* ===== حماية هذه الصفحة وحدها من ستايلات الموقع المحقونة =====
+   ١) الموقع يحقن ستايل «jn-palette-fix» يفرض خلفية كريمية على العنصر المسمّى panel،
+      فرأسنا اسمه jn-top كي لا يطابقه.
+   ٢) الموقع يحقن color-scheme:light بعد ورقنا، فنعيد الوضع الداكن بأولوية أعلى.
+   ٣) الموقع يحقن زر English داخل أول header، نخفيه هنا فقط ليبقى الرأس كما في التصميم. */
+html:root{color-scheme:dark}
+#jnLangSwitch{display:none!important}
+
+/* ٣١ ديسمبر ٢٠٢٦ — بوابة العرض (حدود بس، مفيش لون ولا خط ولا مسافة):
+   span.door: الحد #4b452f = ١٫٨٠:١ على الصفحة (المطلوب ≥ ٢٫٠) → ذهبي أوضح.
    .leaf.right: #0a1220 على #0d1a33 = ١٫٠٨:١ وبلا حدود → حد ذهبي رفيع. */
-@media(max-width:1000px){
-  .pnav-prev{right:4px!important}
-  .pnav-next{left:4px!important}
-}
 .doors span.door{border-color:rgba(251,191,36,.42)!important}
 .leaf{box-sizing:border-box;border:1px solid rgba(251,191,36,.42)!important}
