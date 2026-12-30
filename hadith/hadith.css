@@ -10,12 +10,12 @@
   --hx-ink:#0f2233;
   --hx-ink-2:#2b4257;
   --hx-muted:#4a6076;
-  --hx-gold:#a9761f;
+  --hx-gold:#8f6417;   /* ٣٠ ديسمبر: ٣.٩٠:١ ← ٥.١٦:١ على الكريمي */
   --hx-gold-2:#c9a24a;
   --hx-gold-soft:#faf1dc;
   --hx-page:#f4efe3;
   --hx-card:#fffdf7;
-  --hx-line:#e3d7bd;
+  --hx-line:#b8a67a;   /* ٣٠ ديسمبر: الحدود كانت ١.٢٥:١ ← ٢.١٠:١ */
   --hx-line-2:#efe6d3;
 }
 
@@ -62,6 +62,8 @@ body.hx .meta{color:var(--hx-muted);font-size:17px;margin:0 0 16px}
   border:1.5px solid var(--hx-line);border-radius:12px;background:#fff;color:var(--hx-ink);
 }
 .hx-searchbox input:focus{outline:3px solid rgba(169,118,31,.25);border-color:var(--hx-gold)}
+/* ٣٠ ديسمبر: خانة البحث المباشرة جوه .hx-search كانت ٥٦٧px على موبايل ٣٦٠ → سحب أفقي */
+.hx-search > input,.hx-search > select,.hx-search > textarea{width:100%;max-width:100%;min-width:0}
 .hx-btn{
   font:inherit;font-size:17px;padding:11px 18px;border-radius:12px;cursor:pointer;
   border:1px solid var(--hx-line);background:#fff;color:var(--hx-ink);line-height:1.4;
@@ -146,7 +148,7 @@ body.hx .meta{color:var(--hx-muted);font-size:17px;margin:0 0 16px}
 
 /* ---------- ملاحظات ومنهجية ---------- */
 .hx-note{
-  background:var(--hx-gold-soft);border:1px solid #e8d5a8;border-radius:12px;
+  background:var(--hx-gold-soft);border:1px solid var(--hx-line);border-radius:12px;
   padding:12px 14px;font-size:17px;line-height:1.9;color:#4a3a15;margin:14px 0;
 }
 .hx-note b{color:#6f4d12}
@@ -236,3 +238,10 @@ body.hx .hx-foot a{color:#0b3f63!important;text-decoration:none;border-bottom:1p
 body.hx .hx-foot a:hover{color:#7a5a12!important}
 body.hx .hx-foot .hx-rev{color:#5b7784!important;font-size:16px}
 @media(max-width:430px){body.hx .hx-foot{font-size:16px}}
+
+/* ===== ٣٠ ديسمبر ٢٠٢٦: شريط التنقّل على صفحات الحديث =====
+   الشريط كان بيطلع كحلي غامق والنص عليه ذهبي غامق (#7a5a1c) = تباين ٢.٧٢:١
+   — مش مقروء. الصفحة كلها ورق كريمي، فالشريط يبقى ورق كريمي برضه والنص ذهبي غامق. */
+body.hx #jnBar{background:linear-gradient(180deg,#fffdf7,#f7edd6)!important;border-bottom:1px solid #c9a24e!important}
+body.hx #jnBar a,body.hx #jnBar button,body.hx #jnBar a span,body.hx #jnBar button span{color:#8f6417!important}
+body.hx #jnBar a:hover,body.hx #jnBar button:hover{color:#5f4514!important}
