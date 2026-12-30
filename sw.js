@@ -10,6 +10,15 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
+  if (req.mode === 'navigate') {
+    try {
+      const u = new URL(req.url);
+      if (u.origin === self.location.origin && u.pathname.indexOf('/jannat-stage-preview/') === 0) {
+        e.respondWith(Response.redirect('/', 302));
+        return;
+      }
+    } catch (err) {}
+  }
   if (req.method !== 'GET') return;
   if (req.mode === 'navigate') {
     e.respondWith((async () => { try { return await fetch(req, { cache: 'reload' }); } catch (err) { const hit = await caches.match(req); if (hit) return hit; throw err; } })());
