@@ -1,0 +1,10 @@
+{
+  "extract_path": "patches/sysv15.6-preview-v1.tar.gz",
+  "remove_paths": [],
+  "message": "preview: حزمة المعاينة v15.6 (الطبقة الجديدة: أيقونات، هيدر، توكنز، فوتر موحّد، هيرو مقسوم، ابدأ من هنا، منتقي مدينة، أوفلاين، مفضلة) تحت /preview/ — الجذر الرئيسي متلمسش",
+  "target_dir": "",
+  "archive_root": ".",
+  "replaces": "ملفات /preview/ اللي بنفس المسار",
+  "adds": "صفحات وأصول المعاينة الجديدة",
+  "deletes": "لا شيء — remove_paths فاضية"
+}
