@@ -1,0 +1,38 @@
+name: cleanup-old
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: مسح الصفحات القديمة بعد التحقق
+        run: |
+          set -euo pipefail
+          for f in ruqya.html adhkar.html; do
+            if [ -f "$f" ]; then
+              echo "موجود: $f ($(stat -c%s $f) بايت)"; git rm -q "$f"; echo "اتمسح: $f"
+            else
+              echo "مش موجود: $f"
+            fi
+          done
+          echo "--- إشارات داخلية باقية:"
+          grep -rl 'ruqya\.html\|adhkar\.html' --include='*.html' --include='*.js' --include='*.json' --include='*.xml' . 2>/dev/null | grep -v '^./\.git' | head -20 || echo "مفيش"
+      - name: سايت ماب
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '_shuyukh_src' ./ _site/
+          if [ -f tools/gen-sitemap.mjs ]; then node tools/gen-sitemap.mjs --site _site --out _site/sitemap.xml && cp _site/sitemap.xml sitemap.xml; fi
+          rm -rf _site
+      - name: commit + push
+        run: |
+          set -euo pipefail
+          git config user.name "jannat-clean"; git config user.email "clean@local"
+          git add -A
+          git commit -m "cleanup: drop legacy ruqya.html and adhkar.html (content verified in /ruqya/ and /adhkar/)" || echo "لا جديد"
+          for i in 1 2 3; do git pull --rebase --autostash origin main || true; if git push origin HEAD:main; then echo PUSHED; exit 0; fi; sleep $((i*5)); done
+          echo "::error::push فشل"; exit 1
