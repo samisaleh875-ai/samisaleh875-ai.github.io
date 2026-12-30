@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-sys="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ورقة حفظ ومراجعة القرآن الكريم</title>
+
+
+<meta name="theme-color" content="#050d1c" id="meta-tc">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="جَنَّةُ القُرءانِ">
+<meta property="og:title" content="جَنَّةُ القُرءانِ — الموسوعة الإسلامية الشاملة">
+<meta property="og:description" content="المصحف كاملًا وتفسيره وعلوم القرءان والحديث والسيرة والأذكار والمكتبة: ٦٣ قسمًا من مكان واحد، مجانًا وبلا إعلانات.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/system/">
+<meta property="og:image" content="https://samisaleh875-ai.github.io/system/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جَنَّةُ القُرءانِ — الموسوعة الإسلامية الشاملة">
+<meta name="twitter:description" content="٦٣ قسمًا في مكان واحد: المصحف والتفسير والحديث والسيرة والأذكار والمكتبة. مجانًا وبلا إعلانات.">
+<meta name="twitter:image" content="https://samisaleh875-ai.github.io/system/assets/img/og.jpg">
+<link rel="icon" href="/system/assets/img/icon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/system/assets/img/icon-192.png">
+<link rel="preload" href="/system/assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/system/assets/fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/system/assets/img/hero-night.webp" as="image" type="image/webp" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/system/assets/css/system.css">
+<style>
+html[data-theme="dark"]{background:#050d1c}
+html[data-theme="light"]{background:#eef1f7}
+body{background:transparent}
+.hdr{background:#050d1c}
+html[data-theme="light"] .hdr{background:#fff}
+</style>
+<script>
+(function(){window.__jnLangSwitch=1;var d=document.documentElement;d.className+=' js';
+try{
+ var t=localStorage.getItem('jn.theme');
+ if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}
+ var l=localStorage.getItem('jannat.lang');
+ if(l&&l!=='ar'){d.lang=l;d.dir=(l==='ur'||l==='fa')?'rtl':'ltr';}
+}catch(e){}})();
+</script>
+
+<meta name="description" content="أنشئ ورقة من المصحف لتنظيم حفظ الآيات ومراجعتها، مع إمكانية تجهيزها للطباعة واستخدامها في متابعة الحفظ.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/moallem/">
+<style>/* legacy /brand/jannat-v1/reading.css */
+/* ==========================================================================
+   reading.css — جَنَّة القُرءان · طبقة القراءة للصفحات الداخلية (v1)
+   ٢٢ ديسمبر ٢٠٢٦
+   --------------------------------------------------------------------------
+   • تُحمَّل آخر شيء في <head> بعد janna-theme.css و sami-colors.css.
+   • الفاتح هو الافتراضي؛ الوضع الليلي يفضل شغّال عبر html[data-jn-dark="1"].
+   • خط الواجهة والنصوص: Cairo — ملف واحد مستضاف محليًا، أوزان ٤٠٠–٧٠٠.
+   • نص القرءان لا يُلمس: مستثنى صريحًا في آخر الملف.
+   ========================================================================== */
+
+@font-face{
+  font-family:'JNCairo';
+  src:url("/system/assets/fonts/cairo-arabic.woff2") format('woff2');
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+
+/* الاسم البديل 'Cairo' عشان الأشرطة اللي بتكتب Cairo في قائمة خطوطها
+   (jn-bar.js) تاخد نفس الملف بدل خط النظام — نفس الملف، مفيش تحميل زيادة. */
+@font-face{
+  font-family:'Cairo';
+  src:url("/system/assets/fonts/cairo-arabic.woff2") format('woff2');
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+}
+
+/* ---------- ١) الرموز (الفاتح = الافتراضي) ---------- */
+:root{
+  --rd-sans:var(--jn-font-arabic,'JNCairo','Cairo',system-ui,'Segoe UI',Tahoma,Arial,sans-serif);
+  --rd-bg:#e9f1f8;
+  --rd-page:#ffffff;
+  --rd-ink:#0b2035;
+  --rd-ink-2:#2b4257;
+  --rd-muted:#46617a;
+  --rd-line:#cfdeeb;
+  --rd-gold:#a9761f;
+  --rd-gold-ink:#6f4d12;
+  --rd-gold-soft:#fdf5e5;
+  --rd-bronze:#8a5f16;
+  --rd-link:#0b3f63;
+  --rd-grade-bg:#f2f7ec;
+  --rd-grade-ink:#3a5230;
+  --rd-grade-line:#7c9a58;
+  --rd-foot-bg:#0b1a2b;
+  --rd-foot-ink:#c9d8e6;
+  --rd-foot-gold:#f0d9a0;
+  --rd-shadow:0 10px 30px rgba(15,36,56,.07);
+}
+
+/* ---------- ٢) الأرضية والنص ---------- */
+html{background:var(--rd-bg)!important}.page-body{
+  background:var(--rd-bg)!important;
+  color:var(--rd-ink)!important;
+  font-family:var(--rd-sans)!important;
+  font-size:21px!important;
+  line-height:1.95!important;
+  font-weight:400!important;
+  -webkit-text-size-adjust:100%;
+}.page-body *{font-family:var(--rd-sans)}.page-body ::selection{background:#ffe9b8;color:#0f2438}
+
+/* ---------- ٣) بطاقة القراءة ---------- */
+body > .wrap{
+  box-sizing:border-box;
+  max-width:900px;
+  margin:12px 8px 22px;
+  padding:16px 14px 22px;
+  background:var(--rd-page)!important;
+  border:1px solid var(--rd-line);
+  border-radius:16px;
+  box-shadow:var(--rd-shadow);
+}@media(min-width:700px){.page-body > .wrap{max-width:860px;margin:20px auto 30px;padding:28px 34px 34px;border-radius:20px}
+}@media(min-width:1200px){.page-body > .wrap{max-width:900px;margin:26px auto 40px;padding:34px 44px 40px}
+}
+
+/* ---------- ٤) شريط المسار ---------- */
+body > .wrap > nav{
+  font-size:16px!important;
+  line-height:1.9;
+  color:var(--rd-muted)!important;
+  margin:0 0 12px!important;
+}.page-body > .wrap > nav a{color:var(--rd-link)!important;text-decoration:none;border-bottom:1px solid rgba(10,91,126,.25)}.page-body > .wrap > nav a:hover{border-bottom-color:var(--rd-gold)}
+
+/* ---------- ٥) العنوان والوصف ---------- */
+body > .wrap > h1{
+  font-family:var(--rd-sans)!important;
+  font-size:26px!important;
+  line-height:1.55!important;
+  font-weight:700!important;
+  color:var(--rd-ink)!important;
+  margin:2px 0 12px!important;
+  padding:0 0 12px!important;
+  border-bottom:3px solid var(--rd-gold);
+  letter-spacing:0;
+}@media(min-width:700px){.page-body > .wrap > h1{font-size:31px!important}}.page-body > .wrap > .meta{
+  font-size:16px!important;
+  line-height:1.85!important;
+  color:var(--rd-muted)!important;
+  margin:0 0 18px!important;
+  font-weight:400!important;
+}
+
+/* ---------- ٦) متن الحديث ----------
+   كل خصائص المتن هنا بتنطبق على فقرات الآيات كمان (مقاس، سطر، محاذاة)،
+   ما عدا الخط: فقرات الآيات اللي عليها data-script="uthmani" بتاخد خط
+   المصحف المعتمد من assets/css/jn-typography.css. */
+.a, p.a, .a.hz{
+  font-size:21.5px!important;
+  line-height:1.95!important;
+  font-weight:400!important;
+  color:var(--rd-ink)!important;
+  text-align:justify;
+  text-justify:inter-word;
+  hyphens:none;
+  margin:0 0 18px!important;
+  overflow-wrap:break-word;
+}.page-body .a:not([data-script="uthmani"]), .page-body p.a:not([data-script="uthmani"]), .page-body .a.hz:not([data-script="uthmani"]){
+  font-family:var(--rd-sans)!important;
+}@media(min-width:700px){.page-body .a, .page-body p.a, .page-body .a.hz{font-size:23px!important;line-height:1.95!important}}.page-body .hz{
+  border-bottom:1px solid var(--rd-line)!important;
+  padding:0 0 16px!important;
+  margin:0 0 18px!important;
+}.page-body .hz:last-child{border-bottom:0!important;margin-bottom:0!important}
+
+/* رقم الحديث */
+.hz > b, .a.hz > b{
+  display:inline-block;
+  min-width:34px;
+  padding:3px 10px;
+  margin:0 0 0 8px;
+  background:var(--rd-gold-soft);
+  color:var(--rd-gold-ink)!important;
+  border:1px solid var(--rd-gold);
+  border-radius:9px;
+  font-size:16px!important;
+  font-weight:700!important;
+  line-height:1.5;
+  text-align:center;
+  vertical-align:2px;
+}
+
+/* سطر الدرجة (كان لونه رمادي باهت على الكحلي) */
+.a > div[dir="auto"], .a .gr, .a .grade{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin:12px 0 0!important;
+  padding:8px 14px!important;
+  background:var(--rd-grade-bg)!important;
+  color:var(--rd-grade-ink)!important;
+  border:0!important;
+  border-inline-start:4px solid var(--rd-grade-line)!important;
+  border-radius:10px!important;
+  font-size:16px!important;
+  line-height:1.8!important;
+  font-weight:400!important;
+  text-align:start;
+}
+
+
+/* ---------- ٦ب) صفوف الفهارس (كتب الحديث والسور) ---------- */
+body > .wrap main > a.a{
+  display:block!important;
+  background:var(--rd-page)!important;
+  border:1px solid var(--rd-line)!important;
+  border-radius:14px!important;
+  padding:12px 14px!important;
+  margin:0 0 10px!important;
+  text-align:start!important;
+  text-decoration:none!important;
+  font-size:21px!important;
+  line-height:1.75!important;
+}.page-body > .wrap main > a.a b{
+  color:var(--rd-bronze)!important;
+  background:none!important;
+  border:0!important;
+  padding:0!important;
+  margin:0!important;
+  font-size:21px!important;
+  font-weight:700!important;
+  display:inline;
+}.page-body > .wrap main > a.a span{
+  color:var(--rd-muted)!important;
+  font-size:16px!important;
+  background:none!important;
+}.page-body > .wrap main > a.a:hover{border-color:var(--rd-gold)!important}
+
+/* البسملة/العناوين الداخلية القديمة */
+.bis{color:var(--rd-gold-ink)!important;font-size:22px!important}.page-body h2, .page-body h3, .page-body h4{font-family:var(--rd-sans)!important;color:var(--rd-ink)!important;font-weight:700!important;line-height:1.6}
+
+/* ---------- ٧) اللينكات ---------- */
+body > .wrap a:not(.bprimary):not(.btn):not(.btn2):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):not(.card){color:var(--rd-link)!important;text-decoration:none}.page-body > .wrap a:not(.bprimary):not(.btn):not(.fdl):not(.jrbtn):not(.jrplay):not(.jrstop):hover{text-decoration:underline;text-underline-offset:3px}.page-body a:focus-visible, .page-body button:focus-visible{outline:3px solid var(--rd-gold)!important;outline-offset:2px}
+
+/* ---------- ٨) الحقول والأزرار ---------- */
+input, select, textarea{
+  font-family:var(--rd-sans)!important;
+  background:#fff!important;
+  color:var(--rd-ink)!important;
+  border:1px solid #bcd3dd!important;
+  border-radius:12px!important;
+}.page-body input[type="search"], .page-body #q{font-size:19px!important;padding:12px 14px!important}.page-body .b, .page-body .btn, .page-body button.b, .page-body a.b, .page-body .back, .page-body .nav2 a{
+  font-family:var(--rd-sans)!important;
+  background:var(--rd-gold-soft)!important;
+  color:var(--rd-gold-ink)!important;
+  border:1px solid var(--rd-gold)!important;
+  border-radius:12px!important;
+  font-weight:700!important;
+}.page-body .nav2 a{padding:10px 14px!important;line-height:1.5}.page-body table{font-family:var(--rd-sans)}.page-body th{background:var(--rd-gold-soft)!important;color:var(--rd-ink)!important;border-color:var(--rd-line)!important}.page-body td{border-color:var(--rd-line)!important}
+
+/* سطر المصدر داخل البطاقة */
+body > .wrap > footer{
+  margin:18px 0 0!important;
+  padding:14px 0 0!important;
+  border-top:1px solid var(--rd-line);
+  font-size:16px!important;
+  line-height:1.85!important;
+  color:var(--rd-muted)!important;
+  text-align:start;
+}.page-body > .wrap > footer a{color:var(--rd-link)!important}.page-body > .wrap > footer div{color:var(--rd-muted)!important;font-size:16px!important}
+
+/* ---------- ٩) الفوتر: شريط هوية غامق زي الشريط العلوي ---------- */
+.foot{
+  background:var(--rd-foot-bg)!important;
+  color:var(--rd-foot-ink)!important;
+  border-top:3px solid var(--rd-gold);
+  margin:26px 0 0!important;
+  padding:22px 0 18px!important;
+  text-align:center;
+}.page-body .foot .wrap{max-width:900px;padding:0 18px;box-sizing:border-box}.page-body .foot .sadaqa{color:var(--rd-foot-gold)!important;font-size:17px!important;font-weight:700!important;margin:0 0 10px!important;line-height:1.8}.page-body .foot .copy, .page-body .foot .links, .page-body .foot .all{font-size:16px!important;line-height:1.9;margin:6px 0!important}.page-body .foot a, .page-body .foot .links a, .page-body .foot .all a{color:var(--rd-foot-ink)!important;text-decoration:none}.page-body .foot .links a{margin:0 6px;border-bottom:1px solid rgba(201,216,230,.35)}.page-body .foot #sami-counter{font-size:16px!important;color:var(--rd-foot-ink)!important;margin-top:10px}.page-body .foot #sami-counter b{color:var(--rd-foot-gold)!important}
+
+/* ---------- ١٠) الوضع الليلي: نفس كحلي الموقع وذهبه ---------- */
+html[data-jn-dark="1"], html[data-jn-theme="dark"]{
+  --rd-bg:#0b1524;
+  --rd-page:#131f2c;
+  --rd-ink:#e8f0f8;
+  --rd-ink-2:#cfdded;
+  --rd-muted:#a8bacd;
+  --rd-line:#2a3846;
+  --rd-gold:#e4c778;
+  --rd-gold-ink:#f0d9a0;
+  --rd-gold-soft:#1c2734;
+  --rd-bronze:#f0d9a0;
+  --rd-link:#e4c778;
+  --rd-grade-bg:#182535;
+  --rd-grade-ink:#cfe0b8;
+  --rd-grade-line:#8fae66;
+  --rd-foot-bg:#0a1420;
+  --rd-shadow:0 10px 30px rgba(0,0,0,.4);
+}.page-body[data-jn-dark="1"] body, .page-body[data-jn-theme="dark"] body{
+  background-color:var(--rd-bg)!important;
+  color:var(--rd-ink)!important;
+}.page-body[data-jn-dark="1"] body > .wrap, .page-body[data-jn-theme="dark"] body > .wrap{
+  background:var(--rd-page)!important;
+  border-color:var(--rd-line)!important;
+}.page-body[data-jn-dark="1"] body > .wrap > h1, .page-body[data-jn-theme="dark"] body > .wrap > h1, .page-body[data-jn-dark="1"] body > .wrap > .meta, .page-body[data-jn-theme="dark"] body > .wrap > .meta{
+  color:var(--rd-ink)!important;
+  border-bottom-color:var(--rd-gold);
+}.page-body[data-jn-dark="1"] .a, .page-body[data-jn-theme="dark"] .a, .page-body[data-jn-dark="1"] .a.hz, .page-body[data-jn-theme="dark"] .a.hz{
+  color:var(--rd-ink)!important;
+  border-bottom-color:var(--rd-line)!important;
+}.page-body[data-jn-dark="1"] .a > div[dir="auto"], .page-body[data-jn-theme="dark"] .a > div[dir="auto"]{
+  background:var(--rd-grade-bg)!important;
+  color:var(--rd-grade-ink)!important;
+  border-inline-start-color:var(--rd-grade-line)!important;
+}.page-body[data-jn-dark="1"] .hz > b, .page-body[data-jn-theme="dark"] .hz > b, .page-body[data-jn-dark="1"] .a.hz > b, .page-body[data-jn-theme="dark"] .a.hz > b{
+  background:var(--rd-gold-soft)!important;
+  color:var(--rd-gold-ink)!important;
+  border-color:var(--rd-gold)!important;
+}.page-body[data-jn-dark="1"] body > .wrap a, .page-body[data-jn-theme="dark"] body > .wrap a{color:var(--rd-link)!important}.page-body[data-jn-dark="1"] .foot, .page-body[data-jn-theme="dark"] .foot{background:var(--rd-foot-bg)!important}
+
+/* ---------- ١١) استثناء نص القرءان: خط المصحف لا يُلمس ---------- */
+[data-quran], .quran, .quran-text, .mushaf, .ayah, .aya, .ay, .qtext, .q-txt, .jq-aya, .jn-aya,
+.bis, .basmala, .quran-page, #mushaf, #quranText, #ayaText,
+/* نصوص الآيات والأحاديث والأذكار: خط عربي كامل الحركات — خط Cairo بيطلّع مربعات
+   مكان علامات الوقف والتحزيب (ۭ ۖ ۟). متشيلهاش. */
+.qf, .ex, .zt, .zr, .du_i{
+  font-family:'KGFQ Hafs','KFGQPC Hafs','KFGQPC Uthmanic Script HAFS','Amiri Quran','Amiri','Traditional Arabic',serif!important;
+}
+
+/* ---------- ١٢) تقييد لوحة الألوان (palette.js) على صفحات القراءة ----------
+   palette.js بيكتب --jn-bg/--jn-ink inline بـ!important وبيحطّ
+   html[data-jqt] body{background-color:...!important}.page-body . القواعد دي أعلى تخصيصًا
+   فبتخلّي ثيم القراءة هو الظاهر، من غير ما نشيل اللوحة نفسها من الهيدر. */
+html[data-rd="1"] body, .page-body[data-rd="1"][data-jqt] body{background-color:var(--rd-bg)!important;color:var(--rd-ink)!important}.page-body[data-rd="1"][data-jqt] .wrap, .page-body[data-rd="1"] .wrap{background-color:transparent!important}.page-body[data-rd="1"][data-jqt] .card, .page-body[data-rd="1"] .card, .page-body[data-rd="1"][data-jqt] section.card, .page-body[data-rd="1"] section.card{background:var(--rd-page)!important}
+
+/* الوضع الليلي: روابط الصفحات اللي مش جوه .wrap (زي /lib) كانت بتطلع كحلي على كحلي */
+html[data-jn-dark="1"] a, html[data-jn-theme="dark"] a{color:var(--rd-link)}
+
+/* ---------- ١٣) هوية واحدة: أزرق جَنَّة داخل الصفحات زي الرئيسية ----------
+   العناوين والروابط كانت تيل (#0e7490) فبقت كحلي جَنَّة نفسه، مع ذهبي الروابط.
+   النص يفضل على سطح فاتح مقروء (التباين فوق ٤.٥:١). */
+html[data-rd="1"] h1, html[data-rd="1"] h2, html[data-rd="1"] h3,
+html[data-rd="1"] .card h1, html[data-rd="1"] .card h2, html[data-rd="1"] .card h3{
+  color:var(--rd-ink)!important;
+}.page-body[data-rd="1"] h1{border-bottom-color:var(--rd-gold)!important}.page-body[data-rd="1"] a{color:var(--rd-link)}.page-body[data-rd="1"] a:hover, .page-body[data-rd="1"] a:focus-visible{color:var(--rd-gold-ink)}.page-body[data-rd="1"] .meta, .page-body[data-rd="1"] .src{color:var(--rd-muted)!important}.page-body[data-rd="1"] .jn-bar{background:linear-gradient(180deg,#061225,#0b2035)!important;border-bottom-color:rgba(226,193,118,.55)!important}
+
+/* ---------- ١٤) الوضع الفاتح: منع نص فاتح موروث من تصميم غامق ----------
+   صفحات كتير كانت مكتوبة للوضع الغامق (نص #e8eef4)؛ لما الخلفية بقت فاتحة
+   النص بقى 1.17:1 يعني مش مقروء. القواعد دي بتفرض حبر القراءة على النصوص. */
+html[data-rd="1"]:not([data-jn-dark="1"]) body{background:var(--rd-bg)!important;color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) p, .page-body[data-rd="1"]:not([data-jn-dark="1"]) li, .page-body[data-rd="1"]:not([data-jn-dark="1"]) td, .page-body[data-rd="1"]:not([data-jn-dark="1"]) th, .page-body[data-rd="1"]:not([data-jn-dark="1"]) div.a, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .ex, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .zt, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .zr{color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .sub, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .meta, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .src, .page-body[data-rd="1"]:not([data-jn-dark="1"]) small{color:var(--rd-muted)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .card, .page-body[data-rd="1"]:not([data-jn-dark="1"]) section.card{background:var(--rd-page)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .pos, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .note, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .crumb{color:var(--rd-muted)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot{background:var(--rd-page)!important;color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot p, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot a, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .foot div{color:var(--rd-ink)!important}.page-body[data-rd="1"]:not([data-jn-dark="1"]) .aya, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .ayah, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .qtext{color:var(--rd-ink)!important}
+
+/* ===== نص فاتح على الأسطح الغامقة (كل الصفحات بتحمّل الملف ده) ===== */
+.phead, .phead h1, .phead h2, .phead h3, .phead p, .phead .sub, .phead a,
+header a.brand, header .brand, header h1, header .site-name,
+.sami-header a.brand, .jn-drawer, .jn-drawer a, .jn-drawer span, .jn-drawer b,
+.sami-sbar a, .jnav-bar a, .topbar a, .jnd-btn{
+  color:#FFFFFF !important;
+}.page-body .phead .crumb, .page-body .phead .crumb a, .page-body .jn-drawer small{ color:#D6E4F2 !important; }
+
+/* ===== توحيد التباين: أسطح غامقة بنص فاتح، وأسطح فاتحة بنص غامق ===== */
+/* شريط التنقل العلوي (كحلي) */
+header.topbar a, .topbar a, .topbar .nav a, .topbar nav a{ color:#FFFFFF !important; }
+/* وضع القراءة: الكروت كانت كحلي والنص كحلي */
+html[data-rd="1"]:not([data-jn-dark="1"]) .card,
+html[data-rd="1"]:not([data-jn-dark="1"]) section.card,
+html[data-rd="1"]:not([data-jn-dark="1"]) .panel{ background:#FFFFFF !important; color:#0b2035 !important; }.page-body[data-rd="1"]:not([data-jn-dark="1"]) .card h1, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card h2, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card h3, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card p, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card li, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card span, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card b, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card strong, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card td, .page-body[data-rd="1"]:not([data-jn-dark="1"]) .card th{ color:#0b2035 !important; }
+/* أزرار بخلفية كريمية/فاتحة كانت بنص أبيض */
+.btn.pri, button.btn.pri, .btn.pri:not([disabled]), #share.btn.pri{ color:#0b2035 !important; }
+/* أزرار بخلفية غامقة كانت بنص غامق */
+.bprimary, .ctawrap .bprimary, a.bprimary{ color:#FFFFFF !important; }
+
+/* /masader/ — كروت المصادر كانت كحلي بنص كحلي */
+html:not([data-jn-dark="1"]) .src-card,
+html:not([data-jn-dark="1"]) article.src-card{ background:#FFFFFF !important; color:#0b2035 !important; }.page-body:not([data-jn-dark="1"]) .src-card *, .page-body:not([data-jn-dark="1"]) article.src-card *{ color:#0b2035 !important; }
+/* /quran/ — لينكات الهيرو على الشريط الكحلي */
+nav.fl a, .phead nav.fl a, header nav.fl a{ color:#FFFFFF !important; }
+
+/* ===== جولة ٢: أسطح غامقة متبقية ===== */
+/* /masader/ — قسم المقدمة على سطح غامق #16202C */
+section.intro, section.intro *, section.intro p, section.intro h1, section.intro h2{ color:#EAF2FB !important; }.page-body section.intro a{ color:#9CD0FF !important; }
+/* /quran/ — هيرو الصفحة وشريط الفلاتر على كحلي غامق */
+.fbar, .fbar *, .fbar a, .fbar span{ color:#FFFFFF !important; }
+/* أزرار بخلفية زرقاء غامقة */
+.btnp, a.btnp, .ctaw a.btnp{ color:#FFFFFF !important; }
+/* فلاتر فاتحة كان نصها فاتح */
+html:not([data-jn-dark="1"]) button.chip, html:not([data-jn-dark="1"]) .chip{ color:#0b2035 !important; background:#E9F1F8 !important; border-color:#C3D3E3 !important; }
+/* عدّاد على خلفية فاتحة */
+#cnt, .cnt{ color:#3A4C60 !important; }
+
+/* جولة ٣: /fatawa/ — عناوين "السؤال/الجواب" كانت ٤.١٨:١ */
+.lbl, div.lbl, .qa .lbl{ color:#4A5C69 !important; }
+
+/* جولة ٤: رفع الأولوية فوق html[data-rd="1"] h1/p (0,1,2) */
+html[data-rd="1"] .phead, html[data-rd="1"] .phead h1, html[data-rd="1"] .phead h2,
+html[data-rd="1"] .phead h3, html[data-rd="1"] .phead p, html[data-rd="1"] .phead .sub,
+html[data-rd="1"] .phead a, html[data-rd="1"] .phead span, html[data-rd="1"] .phead div{ color:#FFFFFF !important; }.page-body[data-rd="1"] section.intro, .page-body[data-rd="1"] section.intro h1, .page-body[data-rd="1"] section.intro h2, .page-body[data-rd="1"] section.intro p, .page-body[data-rd="1"] section.intro span, .page-body[data-rd="1"] section.intro div, .page-body[data-rd="1"] section.intro *{ color:#EAF2FB !important; }.page-body[data-rd="1"] section.intro a{ color:#9CD0FF !important; }.page-body[data-rd="1"] .fbar, .page-body[data-rd="1"] .fbar a, .page-body[data-rd="1"] .fbar span, .page-body[data-rd="1"] .fbar div{ color:#FFFFFF !important; }
+
+/* جولة ٥: هيرو فاتح في وضع القراءة (masader) مقابل هيرو كحلي (quran.phead-dark) */
+html[data-rd="1"] .phead:not(.phead-dark),
+html[data-rd="1"] .phead:not(.phead-dark) h1,
+html[data-rd="1"] .phead:not(.phead-dark) h2,
+html[data-rd="1"] .phead:not(.phead-dark) h3,
+html[data-rd="1"] .phead:not(.phead-dark) p,
+html[data-rd="1"] .phead:not(.phead-dark) .sub,
+html[data-rd="1"] .phead:not(.phead-dark) span,
+html[data-rd="1"] .phead:not(.phead-dark) div{ color:#0b2035 !important; }.page-body[data-rd="1"] .phead.phead-dark, .page-body[data-rd="1"] .phead.phead-dark h1, .page-body[data-rd="1"] .phead.phead-dark h2, .page-body[data-rd="1"] .phead.phead-dark h3, .page-body[data-rd="1"] .phead.phead-dark p, .page-body[data-rd="1"] .phead.phead-dark span, .page-body[data-rd="1"] .phead.phead-dark div, .page-body[data-rd="1"] .phead.phead-dark a{ color:#FFFFFF !important; }
+/* لينكات داخل section.intro الغامق */
+html body section.intro a, html body section.intro p.hint a{ color:#9CD0FF !important; }
+/* روابط تيل مكتوبة inline جوه .intro على خلفية فاتحة */
+p.intro a[style], .intro a[style]{ color:#0b5f68 !important; }
+/* زر تحميل التطبيق في الفوتر على خلفية تيل */
+.fapp a.fdl, a.fdl{ color:#FFFFFF !important; }
+
+/* جولة ٦: القاعدة العامة body > .wrap a (0,4,2) كانت بتغلب قواعدنا — رفعنا الأولوية فوقها */
+html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary),
+html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary):link,
+html body .wrap section.intro a:not(.btn):not(.btn2):not(.bprimary):visited{ color:#9CD0FF !important; }.page-body body .wrap .dl a:not(.btn):not(.btn2):not(.bprimary), .page-body body .wrap .dl a[href$=".apk"]:not(.btn):not(.btn2):not(.bprimary), .page-body body .fapp .dl a:not(.btn):not(.btn2):not(.bprimary), .page-body body a.fdl:not(.btn):not(.btn2):not(.bprimary){ color:#FFFFFF !important; }
+
+/* جولة ٧: القاعدة العامة بتلوّن اللينكات بـvar(--rd-link) — فنعرّف المتغيّر جوه السطح الغامق نفسه */
+section.intro, .intro{ --rd-link:#9CD0FF; }.page-body .dl, .page-body .fapp, .page-body .fapp .dl{ --rd-link:#FFFFFF; }
+
+/* /apps.html — القاعدة العامة بتلوّن اللينكات بـvar(--rd-link) والأبيض بيغلب لون الزرار */
+body > .wrap .lk, body > .wrap .lk a, body > .wrap .lk a.dl{ --rd-link:#6f4d12; }
+
+/* jn-crumb-pill-fix */
+@media(max-width:760px){nav.crumb{padding-inline-start:96px;padding-inline-end:0}}
+}
+</style>
+<style>/* legacy /assets/css/jn-typography.css */
+/* ==========================================================================
+   جَنَّةُ القُرءَانِ — نظام الخطوط العربية الموحّد
+   assets/css/jn-typography.css — الملف المركزي الوحيد للطباعة العربية
+   ٢٨ ديسمبر ٢٠٢٦ · حسب «المواصفات التنفيذية لنظام الخطوط العربية الموحد»
+
+   • الخط: Noto Sans Arabic Variable v2.012 (SIL Open Font License 1.1)
+     مستضاف محليًا في /assets/fonts/ — مفيش أي خدمة خطوط خارجية.
+   • مفيش !important على مستوى الموقع (قسم ١٤ من المواصفات).
+   • نص المصحف العثماني خارج النظام ده تمامًا — الاستثناء في القسم ٤ تحت.
+   • الملف بيتحمّل آخر حاجة في <head> عشان قواعده تغلب قواعد الصفحات
+     القديمة اللي بنفس الخصوصية، من غير !important.
+   ========================================================================== */
+
+/* ---------- ١) تحميل الخط محليًا ---------- */
+@font-face{
+  font-family:"Noto Sans Arabic";
+  src:url("/assets/fonts/noto-sans-arabic-variable.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+
+/* ---------- ٢) رموز النظام الطباعي (Design Tokens) ---------- */
+:root{
+  /* العائلة: الخيار الأساسي ثم بدائل تقنية فقط */
+  --jn-font-arabic:"Noto Sans Arabic","IBM Plex Sans Arabic","Tajawal",Tahoma,Arial,sans-serif;
+
+  /* المقاسات */
+  --jn-text-base:17px;        /* نص أساسي */
+  --jn-text-secondary:16px;   /* نص ثانوي */
+  --jn-text-small:15px;       /* نص صغير */
+  --jn-text-min:14px;         /* الحد الأدنى — ممنوع أصغر من كده */
+  --jn-h1:clamp(27px,7vw,38px);
+  --jn-h2:clamp(22px,5.5vw,28px);
+  --jn-h3:21px;
+  --jn-h4:19px;
+  --jn-card-title:19px;
+  --jn-btn:17px;
+
+  /* ارتفاع السطر */
+  --jn-line-body:1.9;
+  --jn-line-reading:1.95;
+  --jn-line-heading:1.35;
+  --jn-line-ui:1.3;
+
+  /* الأوزان المستخدمة فعليًا — ٤٠٠/٥٠٠/٦٠٠/٧٠٠ فقط */
+  --jn-w-regular:400;
+  --jn-w-medium:500;
+  --jn-w-semibold:600;
+  --jn-w-bold:700;
+
+  /* خط المصحف المعتمد — بيتغيّرش إلا بمراجعة مسؤول المصحف */
+  --jn-mushaf-font:"KFGQPC Hafs","Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+
+/* ---------- ٣) القواعد الأساسية ---------- */
+html{
+  font-family:var(--jn-font-arabic);
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+}.page-body{font-family:var(--jn-font-arabic)}.page-body button, .page-body input, .page-body select, .page-body textarea, .page-body optgroup{font-family:var(--jn-font-arabic)}.page-body h1, .page-body h2, .page-body h3, .page-body h4, .page-body h5, .page-body h6{
+  line-height:var(--jn-line-heading);
+  font-weight:var(--jn-w-bold);
+  font-synthesis:weight;
+}.page-body p, .page-body li, .page-body dd, .page-body blockquote{line-height:var(--jn-line-reading)}
+
+/* عمود قراءة مريح على الشاشات الكبيرة (٦٥–٨٠ محرفًا) */
+@media (min-width:1024px){
+  .reading-column{max-width:72ch;margin-inline:auto}
+}
+
+/* ---------- ٤) استثناء المصحف: النص القرآني بخطه العثماني المعتمد ----------
+   النطاق ده محدد وقصير ومقصود. ممنوع يتوسّع لبقية الصفحة.
+   النص العثماني (KFGQPC Hafs) ملفه وإعداداته ما اتغيّرش. */
+.qf,
+.quran-text,.uthmani-text,[data-script="uthmani"],
+.mushaf,.aybox,.qt,.bsm,.mtq p,.mtitem .mtt,.tsmwords,
+.kay,.hzay,.qzt,.hayahline,.aAyahTxt,.asnm,.dtxt,.wqsym,.kname,
+.du_i,.ex,.zt,.zr,
+#jqHeroT,.tayt,.tayt *{
+  font-family:var(--jn-mushaf-font);
+  letter-spacing:0;
+  font-synthesis:weight style small-caps;
+}
+
+/* نص السور في صفحات /quran/N.html — بخط المصحف المعتمد (KFGQPC Hafs).
+   التحديد هنا أعلى من قاعدة الصفحة القديمة (p.a) عشان نمنع أي تعارض،
+   وبدون !important: قاعدة .a في reading.css استُثني منها uthmani أصلًا.
+   النص نفسه ما اتغيّرش ولا حرف. */
+p.a[data-script="uthmani"],p[data-script="uthmani"],.a[data-script="uthmani"]{
+  font-family:var(--jn-mushaf-font);
+  letter-spacing:0;
+  font-synthesis:weight style small-caps;
+}
+</style>
+<style>@font-face{font-family:JNaskh;src:url("/system/assets/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}.page-body{--ink:#1a1a1a;--teal:#0c7f8a}.page-body *{box-sizing:border-box}.page-body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.95}.page-body header{background:var(--teal);color:#fff;padding:14px 16px}.page-body header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}.page-body main{max-width:760px;margin:0 auto;padding:16px}.page-body h1{font-size:26px;margin:10px 0 4px}.page-body .intro{font-size:18px;color:#33505e;margin:0 0 14px}.page-body .panel{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:14px 16px;margin:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.page-body label{font-size:16px;font-weight:700;display:block}.page-body select, .page-body input[type=text], .page-body input[type=number]{font-family:inherit;font-size:17px;padding:8px 10px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:var(--ink)}.page-body select{max-width:230px}.page-body button{font-family:inherit;font-size:17px;font-weight:700;padding:9px 18px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}.page-body button.ghost{background:#e6f4f6;color:var(--teal)}.page-body .sheet{background:#fff;border:1px solid #dde7ea;border-radius:14px;padding:18px;margin-top:14px}.page-body .sheet h2{font-size:22px;margin:0 0 2px}.page-body .meta{font-size:16px;color:#5b7784;margin-bottom:10px}.page-body .student{display:flex;gap:14px;flex-wrap:wrap;font-size:16px;margin-bottom:14px}.page-body .student span{border-bottom:1px dotted #9fb6bf;min-width:170px;display:inline-block}.page-body .ayah{margin:14px 0 8px}.page-body .anum{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;background:#e6f4f6;color:var(--teal);border-radius:50%;font-size:16px;margin-left:6px;vertical-align:middle}.page-body .atxt{font-size:22px;font-weight:600;color:#0b3b45;display:block;margin:4px 0 6px}.page-body .wline{border-bottom:1px dotted #9fb6bf;height:34px}.page-body .note{font-size:16px;color:#5b7784;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:12px 14px;margin-top:16px}.page-body footer{text-align:center;font-size:16px;color:#5b7784;padding:18px 12px 26px}@media print{.page-body header, .page-body .panel, .page-body .note, .page-body footer{display:none!important}.page-body{background:#fff}.page-body main{max-width:none;padding:0}.page-body .sheet{border:0;padding:0}
+}
+</style>
+<style>.page-body{color-scheme:light}</style>
+<style id="jn-palette-fix">.page-body .zk, .page-body .bab, .page-body .card, .page-body .panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.page-body .zk .zt, .page-body .zk .zr, .page-body .bab>summary, .page-body .bab>summary small{color:inherit}</style>
+<style>.page-body .mw{max-width:900px;margin:0 auto;padding:0 12px 40px}.page-body .frm{background:#fff;border:1px solid #dbe7ea;border-radius:16px;padding:14px 16px;margin:12px 0}.page-body .frm .row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.page-body .frm label{font-size:15px;font-weight:700;color:#0d3b4a;display:block;margin-bottom:4px}.page-body .frm select, .page-body .frm input{font-family:inherit;font-size:16px;padding:10px;border:1px solid #c8d8dd;border-radius:10px;background:#fff;color:#123;min-width:0}.page-body .frm select{max-width:100%}.page-body .fld{flex:1 1 150px;min-width:130px}.page-body .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.page-body .act button{font-family:inherit;font-size:16px;font-weight:800;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}.page-body .b1{background:#0d6b7a;color:#fff}.page-body .b2{background:#eef6f7;color:#0d5a68;border:1px solid #d5e6e9!important}.page-body .b3{background:#b5121b;color:#fff}.page-body .empty{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:14px;font-size:16px;color:#6b5518;line-height:1.9}.page-body .sheet{background:#fff;border:1px solid #dbe7ea;border-radius:14px;padding:16px;margin:12px 0}.page-body .sheet .hd{display:flex;flex-wrap:wrap;gap:6px 14px;border-bottom:2px solid #0d3b4a;padding-bottom:8px;margin-bottom:12px;font-size:15px;color:#0d3b4a;font-weight:700}.page-body .ay{margin:0 0 10px;padding:8px 0;border-bottom:1px dashed #dbe7ea;break-inside:avoid;page-break-inside:avoid}.page-body .ay .tx{font-size:var(--fs,20px);line-height:2.2;color:#123;direction:rtl}.page-body .ay .no{font-size:13px;color:#6b8a95;font-weight:700}.page-body .ay .ln{border-bottom:1px solid #cfdde1;height:1.9em;margin-top:6px}.page-body .small{font-size:14px;color:#5b7784;line-height:1.9}@media (max-width:560px){.page-body .fld{flex:1 1 100%}}@media print{.page-body{background:#fff}.page-body .noprint{display:none!important}.page-body .sheet{border:0;border-radius:0;padding:0;margin:0}.page-body .ay .tx{font-size:var(--pfs,18px)}@page{size:A4;margin:14mm}
+}
+</style>
+<style id="flinks-css">.page-body .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.page-body .flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style>
+<style>/* ---- legacy content normalisation: content pages look like the system ---- */
+html[data-sys] body .page-body{position:relative;z-index:1}
+html[data-sys] body .page-body > *:first-child{margin-top:0!important}
+html[data-sys] body .page-body .wrap,html[data-sys] body .page-body .pbody,html[data-sys] body .page-body .container{max-width:none!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
+html[data-sys] body .page-body [class*="card"],html[data-sys] body .page-body .box,html[data-sys] body .page-body .panel,html[data-sys] body .page-body .tile,html[data-sys] body .page-body section{
+  background:rgba(255,255,255,.045)!important;border:1px solid var(--line)!important;border-radius:16px!important;
+  box-shadow:none!important;color:var(--txt)!important;padding:16px 18px}
+[data-theme="light"] html[data-sys] body .page-body [class*="card"],[data-theme="light"] html[data-sys] body .page-body .box,[data-theme="light"] html[data-sys] body .page-body .panel,[data-theme="light"] html[data-sys] body .page-body .tile,[data-theme="light"] html[data-sys] body .page-body section{
+  background:#fff!important;border-color:rgba(11,27,44,.10)!important;color:#12202e!important}
+html[data-sys] body .page-body h1,html[data-sys] body .page-body h2,html[data-sys] body .page-body h3,html[data-sys] body .page-body h4{color:var(--gold)!important}
+html[data-sys] body .page-body a{color:var(--gold2)!important}
+html[data-sys] body .page-body input,html[data-sys] body .page-body select,html[data-sys] body .page-body textarea{
+  background:rgba(255,255,255,.06)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 12px!important}
+[data-theme="light"] html[data-sys] body .page-body input,[data-theme="light"] html[data-sys] body .page-body select,[data-theme="light"] html[data-sys] body .page-body textarea{background:#fff!important;color:#12202e!important}
+html[data-sys] body .page-body img{max-width:100%;border-radius:12px}
+html[data-sys] body .page-body table{width:100%;border-collapse:collapse}
+html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color:var(--line)!important;color:var(--txt)!important;padding:8px 10px}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-fs-plus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M17.2 9.5v7M13.7 13h7"/></symbol>
+<symbol id="i-fs-minus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M13.7 13h7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.6V20h11V9.6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5h6.2a1.8 1.8 0 0 1 1.8 1.8V19a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M20 5.5h-6.2A1.8 1.8 0 0 0 12 7.3V19a1.6 1.6 0 0 1 1.6-1.6H20z"/></symbol>
+<symbol id="i-mushaf" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15"/><path d="M6.5 9h3M14.5 9h3M6.5 12.5h3M14.5 12.5h3"/></symbol>
+<symbol id="i-mosque" viewBox="0 0 24 24"><path d="M4 20V12a8 8 0 0 1 16 0v8"/><path d="M9.5 20v-4.2a2.5 2.5 0 0 1 5 0V20"/><path d="M2.5 20h19"/><path d="M12 2.5v1.8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.6 12 20 12 20z"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4z"/><path d="M16.4 5.6l3.6 1 -3.2 13.2-3.6-1z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.6 6 .5-4.5 4 1.4 5.9-5.4-3.2-5.4 3.2 1.4-5.9-4.5-4 6-.5z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5L3.5 6.6v13L9 17.5l6 2.1 5.5-2.1v-13L15 6.6z"/><path d="M9 4.5v13M15 6.6v13"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l3.6-.8L19 7.8a2 2 0 0 0-2.8-2.8L4.8 16.4z"/><path d="M14.6 6.6l2.8 2.8"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 15.4c1.8.6 2.9 2 3.4 4.1"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2z"/><path d="M6 4a2 2 0 0 0-2 2v1.5h2"/><path d="M9.5 9h6M9.5 12.5h6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.4"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2l-1.9 5.6-5.7 1.9 1.9-5.6z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M12 6l6 1.6M12 6L6 7.6"/><path d="M4 15a2.6 2.6 0 0 0 4 0l-2-5.4zM16 15a2.6 2.6 0 0 0 4 0l-2-5.4z"/></symbol>
+<symbol id="i-beads" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="17.5" cy="7.5" r="1.6"/><circle cx="19.5" cy="13" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><circle cx="11" cy="19.5" r="1.6"/><circle cx="6" cy="17" r="1.6"/><circle cx="4.5" cy="11.5" r="1.6"/><circle cx="7.5" cy="6.8" r="1.6"/></symbol>
+<symbol id="i-heartpulse" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.6 12 20 12 20z"/><path d="M7.5 12h2.2l1.3-2 1.7 3.6 1.2-1.6h2.6"/></symbol>
+<symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0"/><path d="M12 4v3M5 8l2 2M19 8l-2 2"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3.5l4 5.5h-2.4l3.4 4.6h-10l3.4-4.6H8z"/><path d="M12 13.6V21M9 21h6"/></symbol>
+<symbol id="i-grid-book" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="7" height="15" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.6"/><path d="M6 8.5h2M16 8.5h2"/></symbol>
+<symbol id="i-mosque-star" viewBox="0 0 24 24"><path d="M3.5 20V12a5.5 5.5 0 0 1 11 0v8"/><path d="M2 20h14"/><path d="M18.5 6.5l1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.2-2.1 1.2.5-2.2-1.7-1.5 2.3-.2z"/></symbol>
+<symbol id="i-kaaba" viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13" rx="1.6"/><path d="M4.5 10.5h15"/><path d="M9 13.5h6"/></symbol>
+<symbol id="i-prayer" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M8 19v-4.5a4 4 0 0 1 8 0V19"/><path d="M12 6.5V4"/><path d="M9.5 8.5A3 3 0 0 1 12 6.2a3 3 0 0 1 2.5 2.3"/></symbol>
+<symbol id="i-moon-star" viewBox="0 0 24 24"><path d="M17 14.8A6.8 6.8 0 1 1 9.4 5.6a5.4 5.4 0 0 0 7.6 9.2z"/><path d="M18.5 4.2l.8 1.7 1.9.2-1.4 1.3.4 1.9-1.7-1-1.7 1 .4-1.9-1.4-1.3 1.9-.2z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="10.5" rx="1.6"/><path d="M3 9.5h18M12 9.5V20"/><path d="M12 9.5S10.4 4 8.2 4a2.2 2.2 0 0 0 0 5.5zM12 9.5S13.6 4 15.8 4a2.2 2.2 0 0 1 0 5.5z"/></symbol>
+<symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6.5 20v-3.5a5.5 5.5 0 0 1 11 0V20"/><path d="M9.5 12.5L7 20M14.5 12.5L17 20"/></symbol>
+<symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5"/><path d="M5 20V10.5M9.5 20V10.5M14.5 20V10.5M19 20V10.5"/><path d="M3 20h18"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h16"/><path d="M8 16V11M12.5 16V7.5M17 16v-6"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 7.5h8"/><circle cx="9" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="9" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a3.5 3.5 0 0 0 4.6 4.6L21 13l-8 8-2-2 7-7"/><path d="M9.5 4.5l-5 5 3 3 5-5z"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><path d="M3.5 6.5h9M8 4.5v2"/><path d="M11 6.5c-.6 4-3 7-6.5 8.6"/><path d="M5.5 10.5c1 2.6 3 4.2 5.5 4.6"/><path d="M13 20l4-10 4 10M14.6 16.5h4.8"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 20V4.5h12l-2.5 4.5L18 13.5H6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.8a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.2a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v6c0 4-3 7-7 8.5-4-1.5-7-4.5-7-8.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4"/><path d="M5 5a10 10 0 0 0 0 14M19 19a10 10 0 0 0 0-14"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 10.4a6 6 0 0 1-12 0C6 10.1 12 3.5 12 3.5z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-feather" viewBox="0 0 24 24"><path d="M4 20l6-6"/><path d="M20 4c-6 0-11 4.5-11 11v3h3C18.5 18 20 11.5 20 4z"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1.2"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><path d="M10 12.5h4"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6"/><path d="M10 20.5h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3 10.1V17h6v-3.4a5.5 5.5 0 0 0-3-10.1z"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4.5h4v2.2a2 2 0 1 0 3 1.8V10h2.5v4H17a2 2 0 1 0-2 3v2.5h-4V17a2 2 0 1 0-3-2H4.5v-4H7a2 2 0 1 0 2-3V4.5z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="9.1" cy="9.1" r="1.35"/><circle cx="14.9" cy="9.1" r="1.35"/><circle cx="9.1" cy="14.9" r="1.35"/><circle cx="14.9" cy="14.9" r="1.35"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.6 12S6 6.4 12 6.4 21.4 12 21.4 12 18 17.6 12 17.6 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.6 11.2 12 15.6l4.4-4.4"/><path d="M5 19.4h14"/></symbol>
+</defs></svg>
+<header class="hdr" id="hdr">
+ <div class="wrap hdr-in">
+  <a class="brand" href="/system/" aria-label="جَنَّةُ القُرءانِ">
+   <span class="mark mark-sm"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.2" opacity=".55"/><path d="M15.5 34.5V23.4a8.5 8.5 0 0 1 17 0v11.1"/><path d="M11.6 34.5h24.8"/><path d="M24 12.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="24" cy="24.4" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M15.5 38.2h17" opacity=".5"/></svg></span>
+   <span class="wm"><b>جَنَّةُ القُرءانِ</b><small>موسوعةٌ إسلاميةٌ شاملة</small></span>
+  </a>
+  <nav class="nav" aria-label="الأقسام">
+   <a href="/system/" aria-current="page">الرئيسية</a>
+   <a href="#sections">الأقسام</a>
+   <a href="/maktaba/">المكتبة</a>
+   <a href="/apps/">التطبيق</a>
+  </nav>
+  <div class="tools">
+   <button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+   <button class="ibtn" id="fs-down" type="button" aria-label="تصغير الخط" title="تصغير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-minus"/></svg></button>
+   <button class="ibtn" id="fs-up" type="button" aria-label="تكبير الخط" title="تكبير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-plus"/></svg></button>
+   <button class="ibtn" id="l-open" type="button" aria-label="كل اللغات ومترجموها" title="كل اللغات ومترجموها"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></button>
+   <button class="ibtn" id="c-open" type="button" aria-label="الألوان" title="الألوان"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg></button>
+   <button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ico" aria-hidden="true" id="t-ico"><use href="#i-moon"/></svg></button>
+   <button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<script>window.__HDR__=document.querySelector('header.hdr').innerHTML;</script>
+<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <nav class="pcrumb" aria-label="مسار"><a href="/system/">الرئيسية</a><span>›</span><b>ورقة حفظ ومراجعة القرآن الكريم</b></nav>
+   <h1 class="ptitle">ورقة حفظ ومراجعة القرآن الكريم</h1>
+   
+  </div>
+ </div>
+ <div class="wrap page-body">
+<div class="app-surface">
+<main class="mw noprint"><div class="crumb" style="font-size:14px;margin:12px 0"><a href="/">جنة القرءان</a> › ورقة حفظ ومراجعة</div><p style="font-size:16px;line-height:1.9">للمعلّم وولي الأمر: اختر السورة ونطاق الآيات، اطبع الورقة، والطالب يكتب من الذاكرة تحت كل آية. أو اختر «ورقة مراجعة» لتطبع بلا نص.</p><div class="frm"><div class="row"><div class="fld"><label for="s">السورة</label><select id="s"><option value="1">١. الفاتحة</option><option value="2">٢. البقرة</option><option value="3">٣. آل عمران</option><option value="4">٤. النساء</option><option value="5">٥. المائدة</option><option value="6">٦. الأنعام</option><option value="7">٧. الأعراف</option><option value="8">٨. الأنفال</option><option value="9">٩. التوبة</option><option value="10">١٠. يونس</option><option value="11">١١. هود</option><option value="12">١٢. يوسف</option><option value="13">١٣. الرعد</option><option value="14">١٤. ابراهيم</option><option value="15">١٥. الحجر</option><option value="16">١٦. النحل</option><option value="17">١٧. الإسراء</option><option value="18">١٨. الكهف</option><option value="19">١٩. مريم</option><option value="20">٢٠. طه</option><option value="21">٢١. الأنبياء</option><option value="22">٢٢. الحج</option><option value="23">٢٣. المؤمنون</option><option value="24">٢٤. النور</option><option value="25">٢٥. الفرقان</option><option value="26">٢٦. الشعراء</option><option value="27">٢٧. النمل</option><option value="28">٢٨. القصص</option><option value="29">٢٩. العنكبوت</option><option value="30">٣٠. الروم</option><option value="31">٣١. لقمان</option><option value="32">٣٢. السجدة</option><option value="33">٣٣. الأحزاب</option><option value="34">٣٤. سبإ</option><option value="35">٣٥. فاطر</option><option value="36">٣٦. يس</option><option value="37">٣٧. الصافات</option><option value="38">٣٨. ص</option><option value="39">٣٩. الزمر</option><option value="40">٤٠. غافر</option><option value="41">٤١. فصلت</option><option value="42">٤٢. الشورى</option><option value="43">٤٣. الزخرف</option><option value="44">٤٤. الدخان</option><option value="45">٤٥. الجاثية</option><option value="46">٤٦. الأحقاف</option><option value="47">٤٧. محمد</option><option value="48">٤٨. الفتح</option><option value="49">٤٩. الحجرات</option><option value="50">٥٠. ق</option><option value="51">٥١. الذاريات</option><option value="52">٥٢. الطور</option><option value="53">٥٣. النجم</option><option value="54">٥٤. القمر</option><option value="55">٥٥. الرحمن</option><option value="56">٥٦. الواقعة</option><option value="57">٥٧. الحديد</option><option value="58">٥٨. المجادلة</option><option value="59">٥٩. الحشر</option><option value="60">٦٠. الممتحنة</option><option value="61">٦١. الصف</option><option value="62">٦٢. الجمعة</option><option value="63">٦٣. المنافقون</option><option value="64">٦٤. التغابن</option><option value="65">٦٥. الطلاق</option><option value="66">٦٦. التحريم</option><option value="67">٦٧. الملك</option><option value="68">٦٨. القلم</option><option value="69">٦٩. الحاقة</option><option value="70">٧٠. المعارج</option><option value="71">٧١. نوح</option><option value="72">٧٢. الجن</option><option value="73">٧٣. المزمل</option><option value="74">٧٤. المدثر</option><option value="75">٧٥. القيامة</option><option value="76">٧٦. الانسان</option><option value="77">٧٧. المرسلات</option><option value="78">٧٨. النبإ</option><option value="79">٧٩. النازعات</option><option value="80">٨٠. عبس</option><option value="81">٨١. التكوير</option><option value="82">٨٢. الإنفطار</option><option value="83">٨٣. المطففين</option><option value="84">٨٤. الإنشقاق</option><option value="85">٨٥. البروج</option><option value="86">٨٦. الطارق</option><option value="87">٨٧. الأعلى</option><option value="88">٨٨. الغاشية</option><option value="89">٨٩. الفجر</option><option value="90">٩٠. البلد</option><option value="91">٩١. الشمس</option><option value="92">٩٢. الليل</option><option value="93">٩٣. الضحى</option><option value="94">٩٤. الشرح</option><option value="95">٩٥. التين</option><option value="96">٩٦. العلق</option><option value="97">٩٧. القدر</option><option value="98">٩٨. البينة</option><option value="99">٩٩. الزلزلة</option><option value="100">١٠٠. العاديات</option><option value="101">١٠١. القارعة</option><option value="102">١٠٢. التكاثر</option><option value="103">١٠٣. العصر</option><option value="104">١٠٤. الهمزة</option><option value="105">١٠٥. الفيل</option><option value="106">١٠٦. قريش</option><option value="107">١٠٧. الماعون</option><option value="108">١٠٨. الكوثر</option><option value="109">١٠٩. الكافرون</option><option value="110">١١٠. النصر</option><option value="111">١١١. المسد</option><option value="112">١١٢. الإخلاص</option><option value="113">١١٣. الفلق</option><option value="114">١١٤. الناس</option></select></div><div class="fld"><label for="f">من الآية</label><select id="f"></select></div><div class="fld"><label for="t">إلى الآية</label><select id="t"></select></div></div><div class="row"><div class="fld"><label for="nm">اسم الطالب (اختياري)</label><input id="nm" type="text" placeholder="اكتب الاسم"></div><div class="fld"><label for="lns">عدد أسطر الكتابة تحت كل آية</label><select id="lns"><option>١</option><option selected>٢</option><option>٣</option><option>٤</option><option>٥</option><option>٦</option></select></div><div class="fld"><label for="fs">حجم الخط</label><select id="fs"><option value="18">صغير</option><option value="22" selected>متوسط</option><option value="28">كبير</option></select></div></div><div class="act"><button class="b1" id="go">اعرض الورقة</button><button class="b2" id="rev">ورقة مراجعة (بلا نص)</button><button class="b3" id="pr">اطبع / احفظ PDF</button></div><p class="small" style="margin-">الحفظ كـPDF: من نافذة الطباعة اختر «حفظ كـPDF». الورقة مقاس A4، وكل آية لا تُقطع بين صفحتين.</p></div><div class="empty" id="emp">اختر سورة ونطاقًا لعرض الورقة.</div><div id="out"></div><ul class="sgrid"><li><a href="/surah/" style="border:1px solid #d5e6e9;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none">فهرس السور</a></li><li><a href="/hifz/" style="border:1px solid #d5e6e9;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none">شجرة الحفظ</a></li><li><a href="/tajweed/" style="border:1px solid #d5e6e9;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none">التجويد</a></li><li><a href="/surah/" style="border:1px solid #d5e6e9;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none">المصحف</a></li></ul></main><script src="/moallem/quran.js"></script><script>(function(){
+var D='٠١٢٣٤٥٦٧٨٩';
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return D[d]})}
+function unar(x){return String(x).replace(/[٠-٩]/g,function(d){return D.indexOf(d)})}
+var selS=document.getElementById('s'),selF=document.getElementById('f'),selT=document.getElementById('t'),
+    inpN=document.getElementById('nm'),selL=document.getElementById('lns'),selZ=document.getElementById('fs'),
+    out=document.getElementById('out'),emp=document.getElementById('emp');
+function fillRange(){
+  var s=QURAN[+selS.value-1],n=s.a.length,f=selF.value||'1',t=selT.value||String(n);
+  selF.innerHTML='';selT.innerHTML='';
+  for(var i=1;i<=n;i++){
+    selF.appendChild(new Option(ar(i),i));
+    selT.appendChild(new Option(ar(i),i));
+  }
+  selF.value=Math.min(+f||1,n);selT.value=Math.min(+t||n,n);
+}
+function today(){
+  var d=new Date();
+  return ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear());
+}
+function render(review){
+  var s=QURAN[+selS.value-1],a=+selF.value,b=+selT.value;
+  if(a>b){var x=a;a=b;b=x;}
+  var lines=+unar(selL.value)||2, fs=selZ.value;
+  var nm=(inpN.value||'').trim();
+  var h='<div class="sheet" style="--fs:'+fs+'px;--pfs:'+Math.max(14,fs-4)+'px">'
+   +'<div class="hd"><span>'+s.name+'</span><span>من الآية '+ar(a)+' إلى '+ar(b)+'</span>'
+   +'<span>'+(nm?('الطالب: '+nm):'اسم الطالب: ـــــــــــــــ')+'</span><span>التاريخ: '+today()+'</span>'
+   +'<span>'+(review?'ورقة مراجعة':'ورقة حفظ')+'</span></div>';
+  for(var i=a;i<=b;i++){
+    h+='<div class="ay">'+(review?'':'<div class="tx">'+s.a[i-1]+'</div>')
+     +'<div class="no">الآية '+ar(i)+'</div>';
+    for(var k=0;k<lines;k++)h+='<div class="ln"></div>';
+    h+='</div>';
+  }
+  h+='<div class="small" style="margin-">النص من المصحف (الرسم العثماني، تنزيل CC BY 3.0) — سورة '+s.name+'، الآيات '+ar(a)+'–'+ar(b)+'.</div></div>';
+  out.innerHTML=h;emp.style.display='none';
+  window.scrollTo({top:out.getBoundingClientRect().top+window.scrollY-10,behavior:'smooth'});
+}
+selS.addEventListener('change',function(){fillRange();out.innerHTML='';emp.style.display='block'});
+selF.addEventListener('change',function(){if(+selF.value>+selT.value)selT.value=selF.value});
+selT.addEventListener('change',function(){if(+selT.value<+selF.value)selF.value=selT.value});
+document.getElementById('go').addEventListener('click',function(){render(false)});
+document.getElementById('rev').addEventListener('click',function(){render(true)});
+document.getElementById('pr').addEventListener('click',function(){
+  if(!out.innerHTML){render(false);setTimeout(function(){window.print()},200);}else{window.print();}
+});
+fillRange();
+})();
+</script></div>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div class="fcol fbrand">
+    <span class="fbrand-t">جَنَّةُ القُرءانِ</span>
+    <p class="sadaqa">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+   </div>
+   <nav class="fcol" aria-label="تطبيقاتي">
+    <h3>تطبيقاتي</h3>
+    <ul>
+     <li><a href="https://dalel-foras.blogspot.com/" target="_blank" rel="noopener">دليل فرص</a></li>
+     <li><a href="https://t.me/tatbiq_madmoon" target="_blank" rel="noopener">مضمون</a></li>
+     <li><a href="/apps/">كل التطبيقات</a></li>
+    </ul>
+   </nav>
+   <nav class="fcol" aria-label="روابطي">
+    <h3>روابطي</h3>
+    <ul>
+     <li><a href="https://www.youtube.com/@daqiqahekaya_eg" target="_blank" rel="noopener">دقيقة حكاية</a></li>
+     <li><a href="https://www.facebook.com/share/18rUyPqYJm/" target="_blank" rel="noopener">صفحتي على فيسبوك</a></li>
+     <li><a href="https://t.me/alheweny" target="_blank" rel="noopener">قناة تليجرام</a></li>
+    </ul>
+   </nav>
+   <nav class="fcol" aria-label="تواصل">
+    <h3>تواصل</h3>
+    <ul>
+     <li><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></li>
+     <li><a href="/privacy/">الخصوصية</a></li>
+     <li><a href="/terms/">الشروط</a></li>
+     <li><a href="/contact/">التواصل</a></li>
+    </ul>
+   </nav>
+  </div>
+  <nav class="knet" aria-label="شبكة المعرفة">
+   <span class="knet-t">شبكة المعرفة</span>
+   <a href="https://www.facebook.com/waht.alm.rft.2026" target="_blank" rel="noopener">واحة المعرفة</a>
+   <a href="https://t.me/TURATH_ALHUWAINY" target="_blank" rel="noopener">تراث الحويني</a>
+   <a href="https://www.youtube.com/@daqiqahekaya_eg" target="_blank" rel="noopener">دقيقة حكاية</a>
+   <a href="https://dalel-foras.blogspot.com/" target="_blank" rel="noopener">دليل فرص</a>
+  </nav>
+  <p class="copy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
+  <nav class="flinks">
+  <a href="/privacy.html">سياسة الخصوصية</a>
+  <a href="/terms.html">الشروط والأحكام</a>
+  <a href="/contact.html">اتصل بنا</a>
+  <a href="/about/">حول المشروع</a>
+  </nav>
+ </div>
+</footer>
+<script src="/moallem/quran.js"></script>
+
+<script src="/system/i18n/lang.js" defer></script>
+<script>
+(function(){
+  document.querySelectorAll('main.page-main .page-body nav.crumb, main.page-main .page-body .crumb, main.page-main .page-body h1').forEach(function(e){e.remove();});
+  document.querySelectorAll('#jnav,.jnav,.jnav-bar,#jnbar,.jn-bar,#tabbar,.tabbar,.jnf,header.jnf,footer.jnf,#samiBig,.bigmode,.bigmode-btn').forEach(function(e){e.remove();});
+  var keep={HEADER:1,MAIN:1,FOOTER:1,SCRIPT:1,STYLE:1,SVG:1,LINK:1,NOSCRIPT:1};
+  function scrub(){
+    Array.prototype.slice.call(document.body.children).forEach(function(el){
+      var cn=' '+(el.className||'')+' ';
+      if(!keep[(el.tagName||'').toUpperCase()] || cn.indexOf(' jnf ')>=0 || cn.indexOf(' jnav ')>=0){ el.remove(); return; }
+      if(el.tagName==='HEADER' && el.id!=='hdr' && !el.classList.contains('hdr')) el.remove();
+      if(el.tagName==='FOOTER' && cn.indexOf(' hdr ')<0 && el.querySelector('.flinks')===null && el.parentElement===document.body && el.id!=='') el.remove();
+    });
+    var h=document.querySelector('header.hdr');
+    if(h && window.__HDR__ && h.innerHTML!==window.__HDR__) h.innerHTML=window.__HDR__;
+    if(h){ h.style.setProperty('display','flex','important'); h.style.setProperty('visibility','visible','important'); h.style.setProperty('position','sticky','important'); h.style.setProperty('top','0','important'); h.style.setProperty('z-index','9999','important'); }
+  }
+  scrub(); [250,600,1000,1500,2200,3000,4000,5500].forEach(function(t){setTimeout(scrub,t)});
+})();
+</script>
+<script>
+(function(){var b=document.getElementById('t-btn');var u=document.querySelector('#t-ico use');
+function ic(){if(u)u.setAttribute('href',document.documentElement.getAttribute('data-theme')==='light'?'#i-moon':'#i-sun');}
+ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{var t=localStorage.getItem('jn.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+if(b)b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{localStorage.setItem('jn.theme',n)}catch(e){}});
+})();
+</script>
+</body>
+</html>
