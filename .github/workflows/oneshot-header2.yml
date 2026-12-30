@@ -1,0 +1,58 @@
+name: oneshot-header2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: header flex fix v3
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import base64, hashlib, os, re
+          B64 = "LyogPT09PT0g2YfZitiv2LEg2YXYsdmGIOKAlCDYp9mE2KfYs9mFINmI2KfZhNiq2YbZgtmR2YQg2YjYp9mE2KPZitmC2YjZhtin2Kog2YPZhNmH2YUg2LjYp9mH2LHZitmGINmF2YYg2afZoNmgINmI2YHZiNmCID09PT09ICovCi5oZHIgLmhkci1pbnttaW4td2lkdGg6MCFpbXBvcnRhbnQ7ZmxleC13cmFwOm5vd3JhcCFpbXBvcnRhbnR9Ci5oZHIgLmJyYW5ke21pbi13aWR0aDowIWltcG9ydGFudDtmbGV4OjAgMSBhdXRvIWltcG9ydGFudH0KLmhkciAuYnJhbmQgLndtIGJ7d2hpdGUtc3BhY2U6bm93cmFwIWltcG9ydGFudH0KLmhkciBuYXYubmF2e21pbi13aWR0aDowIWltcG9ydGFudDtmbGV4OjEgMSBhdXRvIWltcG9ydGFudDtvdmVyZmxvdzpoaWRkZW4haW1wb3J0YW50fQouaGRyIC50b29sc3tmbGV4OjAgMCBhdXRvIWltcG9ydGFudDttaW4td2lkdGg6MCFpbXBvcnRhbnR9CkBtZWRpYShtYXgtd2lkdGg6MTEwMHB4KXsKIC5oZHIgLmJyYW5kIC53bSBzbWFsbHtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fQogLmhkciAudG9vbHN7Z2FwOjRweCFpbXBvcnRhbnR9CiAuaGRyIC50b29scyAuaWJ0bnt3aWR0aDozNnB4IWltcG9ydGFudDtoZWlnaHQ6MzZweCFpbXBvcnRhbnQ7bWluLXdpZHRoOjM2cHghaW1wb3J0YW50O2ZsZXg6MCAwIDM2cHghaW1wb3J0YW50fQogLmhkciBuYXYubmF2e2dhcDowIWltcG9ydGFudH0KIC5oZHIgbmF2Lm5hdiBhe3BhZGRpbmc6MCA3cHghaW1wb3J0YW50O2ZvbnQtc2l6ZToxNHB4IWltcG9ydGFudDt3aGl0ZS1zcGFjZTpub3dyYXAhaW1wb3J0YW50fQp9CkBtZWRpYShtYXgtd2lkdGg6Njk5cHgpey5oZHIgbmF2Lm5hdntkaXNwbGF5Om5vbmUhaW1wb3J0YW50fX0KQG1lZGlhKG1heC13aWR0aDo0MzBweCl7LmhkciAuaGRyLWlue2dhcDo2cHghaW1wb3J0YW50fS5oZHIgLmJyYW5kIC53bSBie2ZvbnQtc2l6ZToxNXB4IWltcG9ydGFudH0uaGRyIC50b29sc3tnYXA6NHB4IWltcG9ydGFudH0uaGRyIC50b29scyAuaWJ0bnt3aWR0aDozNHB4IWltcG9ydGFudDtoZWlnaHQ6MzRweCFpbXBvcnRhbnQ7bWluLXdpZHRoOjM0cHghaW1wb3J0YW50O2ZsZXg6MCAwIDM0cHghaW1wb3J0YW50fS5oZHIgLnRvb2xzIC5sYW5nLWJ0bnt3aWR0aDphdXRvIWltcG9ydGFudDtmbGV4OjAgMSBhdXRvIWltcG9ydGFudDtwYWRkaW5nOjAgN3B4IWltcG9ydGFudDttaW4td2lkdGg6MCFpbXBvcnRhbnR9fQpAbWVkaWEobWF4LXdpZHRoOjM0MHB4KXsuaGRyIC50b29sc3tnYXA6M3B4IWltcG9ydGFudH0uaGRyIC50b29scyAuaWJ0bnt3aWR0aDoyOXB4IWltcG9ydGFudDtoZWlnaHQ6MjlweCFpbXBvcnRhbnQ7bWluLXdpZHRoOjI5cHghaW1wb3J0YW50O2ZsZXg6MCAwIDI5cHghaW1wb3J0YW50fS5oZHIgLnRvb2xzIC5pYnRuIHN2Z3t3aWR0aDoxNXB4IWltcG9ydGFudDtoZWlnaHQ6MTVweCFpbXBvcnRhbnR9LmhkciAuYnJhbmQgLndtIGJ7Zm9udC1zaXplOjEzcHghaW1wb3J0YW50fS5oZHIgLmJyYW5kIC5tYXJre3dpZHRoOjI0cHghaW1wb3J0YW50O2hlaWdodDoyNHB4IWltcG9ydGFudH0uaGRyIC50b29scyAubGFuZy1idG57cGFkZGluZzowIDRweCFpbXBvcnRhbnQ7Zm9udC1zaXplOjExcHghaW1wb3J0YW50fX0KCi8qINiy2LEg2KfZhNmE2LrYqTog2KfZhNmG2LUg2YPYp9mF2YQg2YXYp9mK2KrZgti12ZHYtCDigJQg2LnYsdi22Ycg2LfYqNmK2LnZiiDZhdi0INmj2aZweCAqLwpAbWVkaWEobWF4LXdpZHRoOjExMDBweCl7CiAuaGRyIC50b29scyAubGFuZy1idG57ZmxleDowIDAgYXV0byFpbXBvcnRhbnQ7d2lkdGg6YXV0byFpbXBvcnRhbnQ7bWluLXdpZHRoOjAhaW1wb3J0YW50O3BhZGRpbmc6MCA4cHghaW1wb3J0YW50fQogLmhkciAudG9vbHMgLmxhbmctYnRuIHNwYW57Zm9udC1zaXplOjEzcHghaW1wb3J0YW50O3doaXRlLXNwYWNlOm5vd3JhcCFpbXBvcnRhbnR9CiAuaGRyIG5hdi5uYXYgYXtwYWRkaW5nOjAgNnB4IWltcG9ydGFudDtmb250LXNpemU6MTMuNXB4IWltcG9ydGFudH0KfQoKLyog2YTZiNit2KkgwqvYp9io2K/YoyDZhdmGINmH2YbYp8K7OiDYp9ix2KrZgdin2Lkg2KrZhNmC2KfYptmKIOKAlCDZg9in2YbYqiDZotml2aRweCDYq9in2KjYqtipINmB2KfZhNmF2K3YqtmI2Ykg2KjZiti32YTYuSDZgdmI2YIgwqvYp9mE2KPZg9ir2LEg2YLYsdin2KHYqcK7ICovCi5zdGFydC1oZXJle2hlaWdodDphdXRvIWltcG9ydGFudDttaW4taGVpZ2h0OjAhaW1wb3J0YW50O292ZXJmbG93OnZpc2libGUhaW1wb3J0YW50fQouc3RhcnQtaGVyZSAuc2gtaGVhZHttYXJnaW4tYm90dG9tOjhweCFpbXBvcnRhbnR9Ci5zaC1tb3N0e21hcmdpbi10b3A6MTZweCFpbXBvcnRhbnQ7Y2xlYXI6Ym90aCFpbXBvcnRhbnR9CgovKiDCq9in2YTYo9mD2KvYsSDZgtix2KfYodipwrsg2KzZiNmHINmE2YjYrdipIMKr2KfYqNiv2KMg2YXZhiDZh9mG2KfCuzog2K3YtNmI2Kkg2LPZgdmE2YrYqSDZg9in2YHZitipINi52LTYp9mGINmF2KfZitmC2LnYr9i0INi52YTZiSDYp9mE2K3YryAqLwouc3RhcnQtaGVyZXtwYWRkaW5nLWJvdHRvbToxOHB4IWltcG9ydGFudH0KLnNoLW1vc3R7cGFkZGluZy1ib3R0b206MnB4IWltcG9ydGFudH0K"
+          block = base64.b64decode(B64).decode('utf-8')
+          targets = ['assets/css/layer.css', 'janna-theme.css']
+          for f in targets:
+              s = open(f, encoding='utf-8').read()
+              i = s.find('/* ===== هيدر مرن')
+              if i != -1:
+                  s = s[:i].rstrip() + '\n'
+                  print('old header block removed from', f)
+              s = s.rstrip() + '\n\n' + block
+              open(f, 'w', encoding='utf-8').write(s)
+              print('v3 block written to', f)
+          ver = {}
+          for f in targets:
+              ver[os.path.basename(f)] = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
+          print('versions', ver)
+          n = 0
+          for dp, dn, fn in os.walk('.'):
+              if '.git' in dp.split(os.sep):
+                  continue
+              for f in fn:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(dp, f)
+                  s = open(p, encoding='utf-8').read(); o = s
+                  for name, v in ver.items():
+                      s = re.sub(r'(href="[^"]*' + re.escape(name) + r')(\?v=[^"]*)?"', lambda m, v=v: m.group(1) + '?v=' + v + '"', s)
+                  if s != o:
+                      open(p, 'w', encoding='utf-8').write(s); n += 1
+          print('pages re-versioned:', n)
+          PYEOF
+          git config user.name "jannat-header"
+          git config user.email "header@local"
+          git add -A
+          git commit -m "css: header flex v3 + start-here layout fix" || echo "لا جديد"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            sleep $((i*5))
+          done
+          echo "::error::push فشل"; exit 1
