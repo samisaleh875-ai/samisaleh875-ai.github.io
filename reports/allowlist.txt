@@ -506,3 +506,6 @@ en/maqalat/
 
 # ٣١ ديسمبر ٢٠٢٦ — مسح قديم التطبيق الثاني (أمر سامي الصريح)
 -downloads/quran-qibla-1.0.3.apk
+
+# ٣١ ديسمبر ٢٠٢٦ — مسح js/qibla-live.js الميت من /app/
+-app/js/qibla-live.js
