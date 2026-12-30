@@ -6,11 +6,9 @@ name: oneshot-navtop2
 # مش بيمس أيقونة التطبيق في div.tools (a.ibtn[href="/app/jannat-alquran.apk"]).
 
 on:
-  push:
-    paths:
-      - '.github/workflows/oneshot-navtop2.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
   workflow_dispatch:
-
 permissions:
   contents: write
   actions: write

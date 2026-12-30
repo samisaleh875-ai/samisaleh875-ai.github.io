@@ -3,11 +3,9 @@ name: cleanup
 # (ملفات زي "index (4).html" و"ulama/bukhari (2).html")، وإكمال قايمة الإغلاق،
 # وشيل الكارت الإضافي اللي فوق كروت الأقسام، ثم إعادة تشغيل النشر.
 on:
-  push:
-    paths:
-      - '.github/workflows/cleanup.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
   workflow_dispatch:
-
 permissions:
   contents: write
   actions: write

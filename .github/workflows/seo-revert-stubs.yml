@@ -2,9 +2,9 @@ name: seo-revert-stubs
 # One-shot: the 297 pages touched by the "SEO: شيل noindex" commit are redirect stubs,
 # not content. Restore their original noindex and rebuild the sitemap (725 + the one real EN page).
 on:
-  push:
-    paths:
-      - '.github/workflows/seo-revert-stubs.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

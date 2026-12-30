@@ -2,11 +2,9 @@ name: maqalat-en
 
 # دفعة واحدة: قسم المقالات الإنجليزي /en/maqalat/ — الآيات من ترجمة Pickthall المنشورة في صفحات السور الإنجليزية.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/maqalat-en-20261229.yml'
-
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
   actions: write

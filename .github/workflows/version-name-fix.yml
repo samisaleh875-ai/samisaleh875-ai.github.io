@@ -1,9 +1,9 @@
 name: version-name-fix
 # One-shot: the shipped APK carries versionName "1.5.0-offline-alerts"; the site must match it exactly.
 on:
-  push:
-    paths:
-      - '.github/workflows/version-name-fix.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

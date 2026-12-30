@@ -3,11 +3,9 @@ name: seo-meta
 # دفعة واحدة: تركيب عنوان ووصف SEO على صفحات جَنَّة (٦٢ صفحة).
 # بيتشغّل مرة واحدة عند دفع الملف ده، وبعدين ما بيعملش حاجة.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/seo-meta.yml'
-
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
   actions: write

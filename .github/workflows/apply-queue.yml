@@ -4,11 +4,9 @@ name: apply-queue
 # يشتغل تلقائيًا عند دفع الملف، ويحذفه في نفس الكوميت حتى لا يتكرر.
 # بعد الدفع يشغّل pages، وبعدها يتحقق إن ملفات الحزمة ظهرت فعلًا على الحيّة.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'patches/QUEUE.json'
-
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
   actions: write

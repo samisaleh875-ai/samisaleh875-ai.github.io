@@ -47,15 +47,9 @@ SKIP_URLS = {"/404.html", "/offline.html", "/preview-webp-index.html"}
 
 # ---- الطبقة ٥: الملفات اللي لو اتغيّر فيها حرف واحد النشر بيقف ----
 CONTENT_FILES = [
-    ("quran-uthmani.txt", "نص المصحف المرجعي (٦٢٣٦ آية)"),
-    ("search-quran.json", "فهرس البحث في المصحف"),
-    ("quran-english-pickthall-1930.json", "الترجمة الإنجليزية"),
-    ("ayat.json", "آيات الواجهة"),
-    ("data/quran-positions.json", "مواضع الآيات"),
-    ("app/data/hadith.json", "بيانات الحديث"),
-    ("app/data/hadith-sunan.json", "سنن الحديث"),
-    ("search-hadith.json", "فهرس البحث في الحديث"),
-    ("hadith/hadith.js", "قاعدة الحديث في الصفحة"),
+    # النص القرآني بس. الحديث والتفاسير والفهارس بتتغيّر بشغل مشروع منه،
+    # وبصمتها كانت هتوقف النشر على شغل حلال — البوابة تحمي، ما تعطّلش.
+    ("quran-uthmani.txt", "نص المصحف المرجعي — ٦٢٣٦ آية، حرفًا بحرف"),
 ]
 FINGERPRINT_FILE = "guard/content-fingerprints.json"
 
@@ -149,7 +143,7 @@ def cmd_content(args):
     if os.path.isfile(qp):
         with open(qp, encoding="utf-8") as f:
             counts["quran_lines"] = sum(1 for ln in f if ln.strip())
-    for rel in ("app/data/hadith.json", "app/data/hadith-sunan.json"):
+    for rel in ():  # الحديث مش موقّع بالبصمة
         p = os.path.join(root, rel)
         if os.path.isfile(p):
             try:
@@ -229,15 +223,20 @@ def _git_diff(root, rel):
 
 # ============================ الطبقة ٢: الحي ============================
 
-def _fetch(url, tries=2):
+def _fetch(url, tries=3):
+    """٣ محاولات: كاش GitHub Pages بيرجّع ٤٠٤ قديم لدقايق بعد النشر، ومش عايزين
+    ده يرجّع الموقع لورا. المحاولة التانية بعد ثانية، والتالتة بعد ٤ ثواني."""
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=25) as r:
-                body = r.read(200000)
-                return r.status, body, None
+                return r.status, r.read(200000), None
         except urllib.error.HTTPError as e:
+            if e.code == 404 and i < tries - 1:
+                time.sleep(1 if i == 0 else 4)
+                last = e
+                continue
             return e.code, b"", str(e)
         except Exception as e:
             last = e

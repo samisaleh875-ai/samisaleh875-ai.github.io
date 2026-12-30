@@ -1,9 +1,9 @@
 name: app-151
 # One-shot: publish quran-qibla 1.5.1 (build 86) under the canonical APK path and rewrite version.json.
 on:
-  push:
-    paths:
-      - '.github/workflows/app-151.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

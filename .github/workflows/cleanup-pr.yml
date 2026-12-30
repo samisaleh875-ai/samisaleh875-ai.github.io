@@ -3,11 +3,9 @@ name: cleanup-pr
 # («Changes must be made through a pull request») فالبوش المباشر من Actions مرفوض.
 # شغّله مرة واحدة، وبعد ما يفتح الـPR اعمله merge من الواجهة.
 on:
-  push:
-    paths:
-      - '.github/workflows/cleanup-pr.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
   workflow_dispatch:
-
 permissions:
   contents: write
   pull-requests: write

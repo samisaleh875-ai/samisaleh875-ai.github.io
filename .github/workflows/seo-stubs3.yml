@@ -1,8 +1,8 @@
 name: seo-stubs3
 on:
-  push:
-    paths:
-      - '.github/workflows/seo-stubs3.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

@@ -3,16 +3,9 @@ name: jn-audit-fix
 # إصلاحات الفحص التقني الخارجي (٢٩ ديسمبر ٢٠٢٦).
 # كل مرحلة كوميت صغير لوحده، وكل push بيجيب آخر main قبل ما يدفع.
 on:
-  push:
-    paths:
-      - '.github/workflows/jn-audit-fix.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
   workflow_dispatch:
-    inputs:
-      phase:
-        description: "pages | meta | csp | cleanup"
-        required: true
-        default: "pages"
-
 permissions:
   contents: write
 

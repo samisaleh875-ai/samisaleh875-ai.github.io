@@ -3,12 +3,9 @@ name: linkfix
 # إصلاح روابط فقط: إزالة التحويلات واللينكات المكسورة الداخلية.
 # لا نصوص، لا تصميم، لا محتوى. يشغّل نفسه مرة واحدة عند رفعه، ويمكن تشغيله يدويًا.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/linkfix-main.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
   workflow_dispatch:
-
 permissions:
   contents: write
   actions: write

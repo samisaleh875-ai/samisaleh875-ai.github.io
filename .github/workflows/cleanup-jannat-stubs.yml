@@ -2,9 +2,9 @@ name: cleanup-jannat-stubs
 # One-shot: delete the 303 redirect pages listed in patches/jannat-delete-list.json, delete the
 # extra retired paths, drop noindex on the three real pages, and repoint internal links.
 on:
-  push:
-    paths:
-      - '.github/workflows/cleanup-jannat-stubs.yml'
+  # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
+  # وبيكتبوا في الملفات من غير ما حد يطلب. بقوا بيتشغّلوا بالطلب بس.
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
