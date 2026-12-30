@@ -111,6 +111,7 @@ html.bm{--fs:31px}
     <button class="mode" type="button" data-v="tafsir" aria-pressed="false"><i>٦</i>القراءة والتفسير</button>
     <button class="mode" type="button" data-v="translation" aria-pressed="false"><i>٧</i>القراءة والترجمة</button>
     <button class="mode" type="button" data-v="audio" aria-pressed="false"><i>٨</i>القراءة والاستماع</button>
+    <button class="mode" type="button" data-v="image" aria-pressed="false"><i>٩</i>المصحف بالصورة</button>
   </div>
 
   <div class="panel">
@@ -176,6 +177,17 @@ html.bm{--fs:31px}
           <p class="src">الترجمة: Mohammed Marmaduke Pickthall, The Meaning of the Glorious Koran (1930) — ترجمة معاني، لا نص قرآني.</p>
         </div>
       </div>
+      <div class="view" id="v-image">
+        <div class="page" style="max-width:620px">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <button class="btn" type="button" id="imPrev">الصفحة السابقة</button>
+            <span class="status" id="imNum">—</span>
+            <button class="btn" type="button" id="imNext">الصفحة التالية</button>
+          </div>
+          <img id="imImg" alt="صفحة من مصحف المدينة النبوية" style="width:100%;height:auto;display:block;border-radius:8px" loading="lazy">
+          <p class="src" style="margin-top:10px">صفحات مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص عن عاصم. الصورة للعرض، والنص للقراءة والبحث والتظليل.</p>
+        </div>
+      </div>
       <div class="view" id="v-audio">
         <div class="trans">
           <div class="audio-head"><div class="audio-ico">♫</div><div><h3 style="margin:0;color:#0b1b2c">القراءة مع الاستماع</h3>
@@ -214,9 +226,9 @@ html.bm{--fs:31px}
 var NAMES = ["الفاتحة", "البقرة", "ال عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 var $ = function(id){ return document.getElementById(id); };
 var MODE_KEY='jn_reader_mode', FS_KEY='jn_reader_fs', LH_KEY='jn_reader_lh', POS_KEY='jn_reader_pos';
-var state = {s:1, ayat:[], tafsir:{}, trans:null, mode:'mushaf', mem:0, shown:false, tIdx:0, trIdx:0, auIdx:0, playing:false, audio:null};
+var state = {s:1, ayat:[], tafsir:{}, trans:null, mode:'mushaf', mem:0, shown:false, tIdx:0, trIdx:0, auIdx:0, playing:false, audio:null, imgPage:1, imgMap:null};
 var MODE_NAMES={mushaf:'المصحف بصفحة',continuous:'النص المتصل',ayah:'آية بآية',spread:'صفحتان متقابلتان',
-memorize:'وضع الحفظ',tafsir:'القراءة والتفسير',translation:'القراءة والترجمة',audio:'القراءة والاستماع'};
+memorize:'وضع الحفظ',tafsir:'القراءة والتفسير',translation:'القراءة والترجمة',audio:'القراءة والاستماع',image:'المصحف بالصورة'};
 function ar(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d);}); }
 function pad3(n){ n=String(n); while(n.length<3) n='0'+n; return n; }
 function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -340,6 +352,27 @@ function renderAudio(){
   $('prog').style.width = (A.length? Math.round((state.auIdx)/A.length*100):0)+'%';
 }
 
+/* ---------- المصحف بالصورة ---------- */
+function imgMapLoad(){
+  if(state.imgMap) return Promise.resolve(state.imgMap);
+  return fetchJSON('/mushaf/hafs/index.json').then(function(j){
+    state.imgMap=j.start||[]; return state.imgMap;
+  }).catch(function(){ state.imgMap=[]; return []; });
+}
+function pageOfAyah(s,a){
+  var M=state.imgMap||[], best=1;
+  for(var i=0;i<M.length;i++){
+    var st=M[i];
+    if(st[1]<s || (st[1]===s && st[2]<=a)) best=st[0]; else break;
+  }
+  return best;
+}
+function renderImage(p){
+  state.imgPage = Math.min(604, Math.max(1, p || state.imgPage || 1));
+  $('imImg').src='/mushaf/hafs/'+pad3(state.imgPage)+'.webp';
+  $('imNum').textContent='الصفحة '+ar(state.imgPage)+' من '+ar(604);
+}
+
 /* ---------- التفسير بنقرة، ورابط مشاركة للحالة ---------- */
 function idxOfAyah(n){ var A=state.ayat; for(var i=0;i<A.length;i++){ if(A[i].a===n) return i; } return 0; }
 function openTafsir(n){
@@ -356,8 +389,10 @@ function syncURL(){
   else if(v==='audio') a=state.ayat[state.auIdx] && state.ayat[state.auIdx].a;
   else if(v==='translation') a=state.ayat[state.trIdx] && state.ayat[state.trIdx].a;
   else if(v==='memorize') a=state.ayat[state.mem] && state.ayat[state.mem].a;
+  else if(v==='image') a=state.ayat[0] && state.ayat[0].a;
   if(v && v!=='mushaf') q+='&v='+v;
   if(a) q+='&a='+a;
+  if(v==='image') q+='&p='+state.imgPage;
   try{ if(location.search!==q) history.replaceState(null,'',location.pathname+q); }catch(e){}
 }
 
@@ -373,6 +408,13 @@ function setMode(m, quiet){
   if(m==='tafsir') renderTafsir();
   if(m==='translation') renderTrans();
   if(m==='audio') renderAudio();
+  if(m==='image'){
+    var v=state.ayat[state.auIdx] || state.ayat[0];
+    imgMapLoad().then(function(){
+      if(!state.imgPage || state.imgPage<2){ state.imgPage = v ? pageOfAyah(v.s||state.s, v.a) : 1; }
+      renderImage(state.imgPage);
+    });
+  }
 }
 
 /* ---------- الصوت ---------- */
@@ -413,6 +455,8 @@ $('prevA').addEventListener('click', function(){ state.mem=Math.max(0,state.mem-
 $('nextA').addEventListener('click', function(){ state.mem=Math.min(state.ayat.length-1,state.mem+1); state.shown=false; renderMem(); syncURL(); });
 $('tPrev').addEventListener('click', function(){ state.tIdx=Math.max(0,state.tIdx-1); renderTafsir(); syncURL(); });
 $('tNext').addEventListener('click', function(){ state.tIdx=Math.min(state.ayat.length-1,state.tIdx+1); renderTafsir(); syncURL(); });
+$('imPrev').addEventListener('click', function(){ if(state.imgPage>1){ state.imgPage--; renderImage(state.imgPage); syncURL(); } });
+$('imNext').addEventListener('click', function(){ if(state.imgPage<604){ state.imgPage++; renderImage(state.imgPage); syncURL(); } });
 $('tPlay').addEventListener('click', function(){ var v=state.ayat[state.tIdx]; if(!v) return; setMode('audio'); state.playing=true; playAyah(v.a); });
 $('trPrev').addEventListener('click', function(){ state.trIdx=Math.max(0,state.trIdx-1); renderTrans(); syncURL(); });
 $('trNext').addEventListener('click', function(){ state.trIdx=Math.min(state.ayat.length-1,state.trIdx+1); renderTrans(); syncURL(); });
@@ -451,6 +495,8 @@ document.addEventListener('click', function(e){
   var start=1;
   var q=location.search.match(/[?&]s=(\d+)/); if(q) start=Math.min(114,Math.max(1,+q[1]));
   var qv=location.search.match(/[?&]v=([a-z]+)/); if(qv && MODE_NAMES[qv[1]]) state.mode=qv[1];
+  var qp=location.search.match(/[?&]p=(\d+)/);
+  if(qp){ state.imgPage=Math.min(604,Math.max(1,parseInt(qp[1],10)||1)); }
   var qa=location.search.match(/[?&]a=(\d+)/);
   var pos=read(POS_KEY); if(!q && pos){ start=Math.min(114,Math.max(1,parseInt(pos,10)||1)); }
   setMode(state.mode, true);

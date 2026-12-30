@@ -31,6 +31,14 @@ footer{margin:18px 0 8px;font-size:16px;color:#4a6572;text-align:center}
 <input id="q" name="q" type="search" autocomplete="off" placeholder="مثال: 2:255 · البقرة ٢٥٥ · الرحمن · الصلاة"
  style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid #cfe0e6;font-size:18px;background:#fff;color:#12313a">
 <div style="margin-top:10px">
+<select id="scope" aria-label="نطاق البحث" style="width:100%;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:16px;background:#fff;color:#12313a">
+<option value="ar">في النص العربي</option>
+<option value="tafsir">في التفسير (الميسر)</option>
+<option value="en">في الترجمة الإنجليزية (بيكثال)</option>
+<option value="all">في الكل</option>
+</select>
+</div>
+<div style="margin-top:10px">
 <select id="mode" style="width:100%;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:16px;background:#fff;color:#12313a">
 <option value="any">أي موضع في الآية</option>
 <option value="word">كلمة كاملة</option>
@@ -152,9 +160,99 @@ function byName(name,a){
   for(var i=0;i<NAMES.length;i++){ if(nameKey(NAMES[i])===k) return {s:i+1,a:a}; }
   return {s:0,a:0};
 }
+/* ---------- مصادر إضافية: الترجمة والتفسير ---------- */
+var TAF=null, EN=null, tafL=null, enL=null;
+function normEn(t){
+  return String(t||'').toLowerCase().replace(/[^a-z0-9\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+function loadTaf(){
+  if(TAF) return Promise.resolve(TAF);
+  if(tafL) return tafL;
+  tafL=fetch('/data/tafsir-maysir.json',{credentials:'omit'}).then(function(r){
+    if(!r.ok) throw new Error('tafsir '+r.status); return r.json();
+  }).then(function(j){
+    TAF=(j.items||[]).map(function(it){ var n=norm(it[2]); return {s:it[0],a:it[1],text:it[2],n:n,w:n}; });
+    return TAF;
+  });
+  return tafL;
+}
+function loadEn(){
+  if(EN) return Promise.resolve(EN);
+  if(enL) return enL;
+  enL=fetch('/quran-english-pickthall-1930.json',{credentials:'omit'}).then(function(r){
+    if(!r.ok) throw new Error('en '+r.status); return r.json();
+  }).then(function(j){
+    EN=(j.verses||[]).map(function(v){ var n=normEn(v.translation); return {s:v.surah,a:v.ayah,text:v.translation,n:n,w:n}; });
+    return EN;
+  });
+  return enL;
+}
+function snippet(text,q,max){
+  var i=text.indexOf(q);
+  if(i<0) return text.slice(0,max||220)+(text.length>(max||220)?'…':'');
+  var from=Math.max(0,i-90), to=Math.min(text.length,i+q.length+130);
+  return (from>0?'…':'')+text.slice(from,to)+(to<text.length?'…':'');
+}
+function resBox(r,kind,q){
+  var box=el('div');
+  box.style.cssText='background:#fff;border:1px solid #e3edf1;border-radius:14px;padding:12px 14px;margin:0 0 10px';
+  var head=el('a',null,'سورة '+surahName(r.s)+' — الآية '+ar(r.a));
+  head.href='/quran/reader/?s='+r.s+'&v=tafsir&a='+r.a;
+  head.style.cssText='display:block;font-weight:700;color:#8a6a2a;text-decoration:none;margin-bottom:6px';
+  var body=el('div');
+  body.style.cssText='font-size:17px;line-height:1.95;color:#22384a';
+  if(kind==='en') body.setAttribute('dir','ltr'), body.style.textAlign='left';
+  var sn=snippet(r.text,q,240);
+  var k=sn.toLowerCase().indexOf(q.toLowerCase());
+  if(k>=0){
+    body.appendChild(document.createTextNode(sn.slice(0,k)));
+    var mk=el('mark',null,sn.slice(k,k+q.length)); mk.style.cssText='background:#ffe9a8;color:#3a2c00;padding:0 2px;border-radius:4px';
+    body.appendChild(mk);
+    body.appendChild(document.createTextNode(sn.slice(k+q.length)));
+  } else { body.textContent=sn; }
+  box.appendChild(head); box.appendChild(body);
+  return box;
+}
+function runSources(qRaw, scope){
+  var q=(qRaw||'').trim();
+  if(!q){ clear(); return; }
+  var qa=norm(q), qe=normEn(q);
+  if(qa.length<2 && qe.length<2){ msg('اكتب حرفين على الأقل.'); return; }
+  var jobs=[];
+  if(scope==='ar'||scope==='all') jobs.push(load().then(function(rows){ return {kind:'ar',rows:rows,nq:qa}; }));
+  if(scope==='tafsir'||scope==='all') jobs.push(loadTaf().then(function(rows){ return {kind:'tafsir',rows:rows,nq:qa}; }));
+  if(scope==='en'||scope==='all') jobs.push(loadEn().then(function(rows){ return {kind:'en',rows:rows,nq:qe}; }));
+  msg('جارٍ البحث…');
+  Promise.all(jobs).then(function(groups){
+    var nodes=[], total=0;
+    var NAMESK={ar:'في النص العربي',tafsir:'في التفسير (الميسر)',en:'في الترجمة الإنجليزية (بيكثال)'};
+    groups.forEach(function(g){
+      if(!g.nq || g.nq.length<2) return;
+      var hits=[];
+      for(var i=0;i<g.rows.length && hits.length<60;i++){
+        if(g.rows[i].n && g.rows[i].n.indexOf(g.nq)>=0) hits.push(g.rows[i]);
+      }
+      if(!hits.length) return;
+      total+=hits.length;
+      var h=el('p',null,NAMESK[g.kind]+' — '+(hits.length>=60?'أول ٦٠ نتيجة':ar(hits.length)+' نتيجة'));
+      h.style.cssText='font-weight:700;color:#12313a;margin:16px 0 8px;font-size:18px';
+      nodes.push(h);
+      hits.forEach(function(r){ nodes.push(resBox(r,g.kind,g.kind==='en'?q.trim():q)); });
+    });
+    if(!total){ msg('مفيش نتيجة لـ«'+q+'» في '+({ar:'النص العربي',tafsir:'التفسير',en:'الترجمة',all:'النص والتفسير والترجمة'}[scope]||'')+'. جرّب كلمة أقصر أو بدون تشكيل.'); return; }
+    var top=el('p',null,'الإجمالي في المعروض: '+ar(total)+' — كل نتيجة بتفتح الآية وتفسيرها مع بعض.');
+    top.style.cssText='font-size:16px;color:#5b7784;margin:8px 0 12px';
+    nodes.unshift(top);
+    show(nodes);
+    document.title=q+' — بحث في القرءان والتفسير | جنة القرءان';
+  }).catch(function(e){ msg('تعذّر تحميل أحد المصادر. جرّب تحديث الصفحة.'); });
+}
 function run(qRaw){
   var q=(qRaw||'').trim();
   if(!q){ clear(); return; }
+  var sc=document.getElementById('scope');
+  var scope=sc?sc.value:'ar';
+  if(scope!=='ar'){ runSources(q, scope); return; }
   var ref=parseRef(q);
   var pRef=parsePos(q);
   if(pRef){
@@ -233,6 +331,8 @@ document.getElementById('f').addEventListener('submit',function(e){
   if(q) u.searchParams.set('q',q); else u.searchParams.delete('q');
   var md=document.getElementById('mode').value;
   if(md&&md!=='any') u.searchParams.set('mode',md); else u.searchParams.delete('mode');
+  var sc=document.getElementById('scope');
+  if(sc&&sc.value!=='ar') u.searchParams.set('in',sc.value); else u.searchParams.delete('in');
   history.replaceState(null,'',u.toString());
   run(q);
 });
@@ -243,6 +343,8 @@ document.getElementById('clr').addEventListener('click',function(){
 var params=new URL(location.href).searchParams;
 var mInit=params.get('mode');
 if(mInit){ var selm=document.getElementById('mode'); for(var mi=0;mi<selm.options.length;mi++){ if(selm.options[mi].value===mInit) selm.value=mInit; } }
+var inInit=params.get('in');
+if(inInit){ var sels=document.getElementById('scope'); if(sels){ for(var si=0;si<sels.options.length;si++){ if(sels.options[si].value===inInit) sels.value=inInit; } } }
 var initial=params.get('q');
 if(initial){ document.getElementById('q').value=initial; run(initial); }
 })();
