@@ -429,3 +429,5 @@ body .page-body .slist>li>a:hover,body .page-body .sgrid>li>a:hover{color:#4A3D1
 .also-read{margin:24px 0 8px;padding:16px 18px;border:1px solid rgba(251,191,36,.4);border-radius:14px;background:rgba(251,191,36,.06)}
 .also-read h2{margin:0 0 8px;font-size:18px;color:#FBBF24}
 .also-read a{color:#FDE68A!important;font-weight:700}
+#main .page-body .jn-wrap .also-read h2,#main .page-body .also-read h2{color:#FBBF24!important}
+#main .page-body .also-read{background:rgba(251,191,36,.08)!important;border-color:rgba(251,191,36,.45)!important}
