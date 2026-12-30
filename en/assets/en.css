@@ -55,3 +55,11 @@ html[dir="ltr"] span.src.qf{display:block;text-align:right}
 /* dhikr cards: Arabic text and its source line read right-to-left */
 html[dir="ltr"] .zk .zt,html[dir="ltr"] .zk .zr{direction:rtl;text-align:right}
 html[dir="ltr"] .zre{direction:ltr;text-align:left;font-style:italic;opacity:.85;margin:2px 0 0}
+
+/* ---------- ٣١ ديسمبر ٢٠٢٦: عيوب قاستها البوابة على صفحات إنجليزي ----------
+   .en-note: النص الذهبي #e9c46f على #69798a = ٢٫٦٧:١ (المطلوب ٤٫٥) ← خلفية أغمق ونص أفتح.
+   section.card: ١٫١٥:١ وحدوده ١٫١٣:١ ← حد ٢٫٢:١.
+   .trnote: ١٫٠٢:١ وحدوده ١٫٣٠:١ ← حد ٣٫٢:١. */
+.en-note{background:#3a4652!important;color:#f2e6c8!important}
+section.card{border-color:#7fa9bd!important}
+.trnote{border-color:#b0894a!important}
