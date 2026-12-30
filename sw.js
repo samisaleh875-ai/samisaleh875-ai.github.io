@@ -1,6 +1,7 @@
-/* جَنَّة — service worker v16.0 (30 ديسمبر 2026)
-   نطاق العمل: مسارات جَنَّة بس. المواقع التانية على نفس الدومين متلمسش. */
-const V = 'jn-v160-20261230';
+/* جَنَّة — service worker v16.1 (30 ديسمبر 2026)
+   نطاق العمل: مسارات جَنَّة بس. المواقع التانية على نفس الدومين متلمسش.
+   HTML/CSS/JS: شبكة أولًا (الكاش للأوفلاين بس). الصور: كاش أولًا. */
+const V = 'jn-v161-20261230';
 const OTHER = ['/miraj/', '/shuyukh/', '/rawabti/', '/rawafed/', '/sanad/', '/apps/', '/projects/', '/withaq/'];
 
 function isOther(path) {
@@ -21,10 +22,13 @@ self.addEventListener('activate', (e) => {
   })());
 });
 
+async function put(req, res) {
+  try { const c = await caches.open(V); c.put(req, res.clone()); } catch (err) {}
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
 
-  // تحويل صفحة المعاينة القديمة — زي ما هي
   if (req.mode === 'navigate') {
     try {
       const u0 = new URL(req.url);
@@ -39,23 +43,34 @@ self.addEventListener('fetch', (e) => {
 
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
-  if (url.origin !== self.location.origin) return;      // مصادر خارجية: مفيش تدخل
-  if (isOther(url.pathname)) return;                     // مواقع تانية على نفس الأصل: مفيش تدخل
+  if (url.origin !== self.location.origin) return;
+  if (isOther(url.pathname)) return;
 
-  if (req.mode === 'navigate') {
+  const isDoc = req.mode === 'navigate';
+  const isCode = /\.(css|js|mjs|json|webmanifest)$/.test(url.pathname);
+  const isImg = /\.(webp|png|jpg|jpeg|gif|svg|avif|ico|woff2?|ttf)$/.test(url.pathname);
+
+  if (isDoc || isCode) {
     e.respondWith((async () => {
-      try { return await fetch(req, { cache: 'reload' }); }
-      catch (err) { const hit = await caches.match(req); if (hit) return hit; throw err; }
+      try {
+        const res = await fetch(req, { cache: 'reload' });
+        if (res && res.ok) put(req, res);
+        return res;
+      } catch (err) {
+        const hit = await caches.match(req);
+        if (hit) return hit;
+        throw err;
+      }
     })());
     return;
   }
 
-  if (/\.(webp|png|jpg|jpeg|svg|woff2?|css|js)$/.test(url.pathname)) {
+  if (isImg) {
     e.respondWith((async () => {
       const hit = await caches.match(req);
       if (hit) return hit;
       const res = await fetch(req);
-      if (res && res.ok) { try { const c = await caches.open(V); c.put(req, res.clone()); } catch (err) {} }
+      if (res && res.ok) put(req, res);
       return res;
     })());
   }
