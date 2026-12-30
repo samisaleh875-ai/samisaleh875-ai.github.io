@@ -1,0 +1,38 @@
+name: root-overlay
+# One-shot: overlay the v15.6 root package onto the repo root. Nothing is deleted.
+on:
+  push:
+    paths:
+      - '.github/workflows/root-overlay.yml'
+permissions:
+  contents: write
+jobs:
+  overlay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: overlay package on the repo root
+        run: |
+          set -euo pipefail
+          PKG=patches/root-v156.tar.gz
+          test -f "$PKG"
+          echo "sha256: $(sha256sum "$PKG" | cut -d' ' -f1)"
+          echo "entries: $(tar tzf "$PKG" | wc -l)"
+          before_apk=$(stat -c%s app/quran-qibla.apk)
+          tar xzf "$PKG" -C .
+          after_apk=$(stat -c%s app/quran-qibla.apk)
+          echo "apk before=$before_apk after=$after_apk"
+          test "$before_apk" = "$after_apk"
+          rm -f "$PKG"
+          git config user.name 'instinct-publish'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git diff --cached --stat | tail -3
+          git commit -m 'site: overlay v15.6 root package (494 entries, app/ untouched)'
+          git push origin HEAD
+          git rm -q .github/workflows/root-overlay.yml
+          git commit -m 'chore: drop one-shot overlay workflow'
+          git push origin HEAD
+          echo done
