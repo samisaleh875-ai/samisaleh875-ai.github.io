@@ -41,6 +41,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--allow-remove') opt.allowRemove.push(...String(argv[++i]).split(',').map((s) => s.trim()).filter(Boolean));
   else if (a === '--block-classes') opt.blockClasses = true;
   else if (a === '--block-pages') opt.blockPages = true;
+  else if (a === '--required-list') opt.requiredList = argv[++i];
   else if (a === '--quiet') opt.quiet = true;
   else if (a === '--max-pages') opt.maxPages = parseInt(argv[++i], 10) || 0;
   else if (a === '-h' || a === '--help') { console.log('node regression-check.mjs --save f.json --ref URL | --baseline f.json --candidate _site [--allow-remove id:x,text:y]'); process.exit(0); }
@@ -152,7 +153,15 @@ if (opt.baseline) {
 }
 if (opt.maxPages) refPages = refPages.slice(0, opt.maxPages);
 
-const requiredPages = opt._requiredPages || [];
+let requiredPages = opt._requiredPages || [];
+if (opt.requiredList) {
+  try {
+    requiredPages = readFileSync(opt.requiredList, 'utf8').split('\n').map((x) => x.trim()).filter(Boolean);
+  } catch (e) {
+    console.error('تعذّر قراءة قائمة الصفحات المطلوبة: ' + e.message);
+    process.exit(2);
+  }
+}
 const isDir = existsSync(opt.candidate) && statSync(opt.candidate).isDirectory();
 const faults = [];
 const intentional = [];
