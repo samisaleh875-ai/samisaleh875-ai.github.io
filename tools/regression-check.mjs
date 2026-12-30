@@ -133,6 +133,7 @@ if (opt.save) {
 let refPages = [];
 if (opt.baseline) {
   const doc = JSON.parse(readFileSync(opt.baseline, 'utf8'));
+  if (doc.required_pages) opt._requiredPages = doc.required_pages;
   if (doc.sites) {
     const name = opt.site || Object.keys(doc.sites)[0];
     if (!doc.sites[name]) { console.error('الموقع مش في ملف المراجع: ' + name + ' (الموجود: ' + Object.keys(doc.sites).join(', ') + ')'); process.exit(2); }
@@ -150,6 +151,7 @@ if (opt.baseline) {
 }
 if (opt.maxPages) refPages = refPages.slice(0, opt.maxPages);
 
+const requiredPages = opt._requiredPages || [];
 const isDir = existsSync(opt.candidate) && statSync(opt.candidate).isDirectory();
 const faults = [];
 const intentional = [];
@@ -196,6 +198,18 @@ for (const ref of refPages) {
   }
 }
 
+// كل صفحة كانت موجودة لازم تفضل موجودة (ده اللي بيمنع اختفاء صفحات كاملة)
+let pagesChecked = 0;
+for (const p of requiredPages) {
+  pagesChecked++;
+  if (isDir) {
+    if (!candidateFileFor(opt.candidate, p)) faults.push({ rule: 'PAGE_GONE', page: p, item: p, detail: 'الصفحة كانت موجودة ومش موجودة في النسخة الجديدة' });
+  } else {
+    const r = await fetchNoStore(opt.candidate.replace(/\/$/, '') + p);
+    if (r.status !== 200) faults.push({ rule: 'PAGE_GONE', page: p, item: p, detail: 'الصفحة بترجع ' + r.status + ' في النسخة الجديدة' });
+  }
+}
+
 const byRule = {};
 for (const f of faults) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
 const report = {
@@ -204,6 +218,7 @@ const report = {
   candidate: opt.candidate,
   reference: opt.baseline || opt.refs.join(','),
   pages: refPages.length,
+  pages_required: pagesChecked,
   faults_total: faults.length,
   intentional_total: intentional.length,
   by_rule: byRule,
