@@ -681,11 +681,24 @@ jobs:
           PYST
             BASE=/tmp/ref-selftest.json
           fi
+          # قائمة الصفحات المطلوبة بتتحسب من شجرة الكوميت اللي قبلنا (مش من sitemap).
+          PREV=$(git rev-parse HEAD^ 2>/dev/null || echo "")
+          REQ=""
+          if [ -n "$PREV" ]; then
+            git ls-tree -r --name-only "$PREV" -- '*.html' \
+              | grep -v -E '^(\.github|_shuyukh_src|_site|node_modules)/' \
+              | sed 's|index\.html$||' | sed 's|^|/|' | sort -u > /tmp/required-pages.txt
+            if [ -s /tmp/required-pages.txt ]; then
+              REQ="--required-list /tmp/required-pages.txt --block-pages"
+              echo "صفحات مطلوبة من $PREV: $(wc -l < /tmp/required-pages.txt)"
+            fi
+          fi
+          if [ -z "$REQ" ]; then echo "::warning::مفيش قائمة صفحات من الشجرة — فحص الوجود اتخطّى (الباقي شغال)."; fi
           ALLOW=$(git log -1 --pretty=%B | grep -o 'gate-allow:[^|]*' | sed 's/gate-allow://' | tr -d ' \n' || true)
           if [ -n "$ALLOW" ]; then
-            node gate/jannat-gate.mjs --baseline "$BASE" --candidate _site --json regression.json --allow-remove "$ALLOW"
+            node gate/jannat-gate.mjs --baseline "$BASE" --candidate _site --json regression.json $REQ --allow-remove "$ALLOW"
           else
-            node gate/jannat-gate.mjs --baseline "$BASE" --candidate _site --json regression.json
+            node gate/jannat-gate.mjs --baseline "$BASE" --candidate _site --json regression.json $REQ
           fi
           rc=$?
           set -e
