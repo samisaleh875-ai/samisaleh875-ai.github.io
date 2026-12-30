@@ -85,3 +85,14 @@ html[dir="rtl"] .sura-text .a.jn-fav{box-shadow:inset -3px 0 0 rgba(251,191,36,.
 #fav-root .fav-btns .btn-ghost{background:transparent;color:#fca5b5;border-color:rgba(244,63,94,.4)}
 #fav-root .fav-c{color:#fbbf24}
 #fav-root a{color:#22d3ee}
+
+/* شريط شبكة المعرفة — الصفحات الداخلية فقط */
+.jn-net{margin:34px 0 0;padding:16px 0 22px;border-top:1px solid rgba(56,189,248,.16);background:rgba(6,11,25,.35)}
+.jn-net .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.jn-net-t{font-size:14px;color:#94a3b8;letter-spacing:.3px}
+.jn-net nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.jn-net nav a{color:#cfe0ff;text-decoration:none;padding:6px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.18);background:rgba(18,32,66,.6)}
+.jn-net nav a:hover,.jn-net nav a:focus-visible{color:#fbbf24;border-color:rgba(251,191,36,.45)}
+.jn-net nav span{color:#4b5f80}
+html[data-theme="light"] .jn-net{background:#f4f7fc;border-top-color:rgba(11,60,93,.12)}
+html[data-theme="light"] .jn-net nav a{background:#fff;color:#0d2b4e;border-color:rgba(11,60,93,.14)}
