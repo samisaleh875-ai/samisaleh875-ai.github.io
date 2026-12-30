@@ -54,6 +54,10 @@ for base, _dirs, files in os.walk(ROOT):
         if not name.endswith(".html"):
             continue
         path = os.path.join(base, name)
+        # /preview/ صفحات مستقلة (معاينات) — مالهاش علاقة ببالِتة الموقع ولا بحقن الرؤوس:
+        # البالِتة كانت بتلوّن .panel كريمي وتكتب عليه غامق، فالمعاينة الغامقة تطلع شريط فاتح.
+        if os.path.relpath(path, ROOT).replace(os.sep, "/").startswith("preview/"):
+            continue
         try:
             with open(path, encoding="utf-8") as f:
                 src = f.read()
@@ -103,6 +107,8 @@ for base, _dirs, files in os.walk(ROOT):
         if not name.endswith('.html'):
             continue
         path = os.path.join(base, name)
+        if os.path.relpath(path, ROOT).replace(os.sep, "/").startswith("preview/"):
+            continue  # /preview/ صفحات مستقلة: مالهاش بالِتة الموقع ولا رؤوسه
         try:
             src = open(path, encoding='utf-8').read()
         except Exception:
@@ -129,6 +135,8 @@ for base, _dirs, files in os.walk(ROOT):
         if not name.endswith('.html'):
             continue
         path = os.path.join(base, name)
+        if os.path.relpath(path, ROOT).replace(os.sep, "/").startswith("preview/"):
+            continue  # /preview/ صفحات مستقلة: مالهاش بالِتة الموقع ولا رؤوسه
         try:
             src = open(path, encoding='utf-8').read()
         except Exception:
