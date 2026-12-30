@@ -1,0 +1,149 @@
+/* ==========================================================================
+   جَنَّةُ القُرءَان — أساس التصميم v2
+   design/components.css — مكتبة المكوّنات (شكل «شات» المعتمد).
+   كل الألوان من tokens.css؛ مفيش لون مكتوب هنا.
+   ========================================================================== */
+
+html[data-jn-ds] *{box-sizing:border-box}
+html[data-jn-ds] html,html[data-jn-ds] body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--jn-ff);font-size:var(--jn-t3);line-height:var(--jn-lh);
+  -webkit-text-size-adjust:100%;
+}
+html[data-jn-ds] body{margin:0}
+html[data-jn-ds] h1,html[data-jn-ds] h2,html[data-jn-ds] h3,html[data-jn-ds] h4{
+  font-family:var(--jn-ff);font-weight:600;line-height:var(--jn-lh-tight);margin:0;color:var(--ink);
+}
+html[data-jn-ds] a{color:inherit;text-decoration:none}
+html[data-jn-ds] :focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}
+html[data-jn-ds] .jn-shell{width:min(var(--jn-wrap),calc(100% - 2 * var(--jn-pad)));margin-inline:auto}
+
+/* ---------- الشريط العلوي ---------- */
+html[data-jn-ds] .jn-top{
+  background:var(--navy);color:var(--on-navy);
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+html[data-jn-ds] .jn-topline{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--jn-s4);
+  padding:var(--jn-s4) 0;min-height:78px;
+}
+html[data-jn-ds] .jn-brand{display:flex;align-items:center;gap:var(--jn-s3);min-width:0}
+html[data-jn-ds] .jn-mark{
+  width:52px;height:52px;flex:0 0 auto;border:1px solid var(--gold);border-radius:17px;
+  display:grid;place-items:center;color:var(--gold2);font-size:26px;line-height:1;
+}
+html[data-jn-ds] .jn-brand h1{font-size:26px;color:var(--on-navy);letter-spacing:-.2px}
+html[data-jn-ds] .jn-brand p{font-size:var(--jn-t1);color:var(--on-navy-muted);margin:2px 0 0}
+html[data-jn-ds] .jn-actions{display:flex;align-items:center;gap:var(--jn-s2);flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- شريط التنقّل ---------- */
+html[data-jn-ds] .jn-navwrap{background:var(--paper);border-bottom:1px solid var(--line)}
+html[data-jn-ds] .jn-nav{display:flex;gap:var(--jn-s1);overflow-x:auto;padding:var(--jn-s2) 0;scrollbar-width:none}
+html[data-jn-ds] .jn-nav::-webkit-scrollbar{display:none}
+html[data-jn-ds] .jn-nav a{
+  display:inline-flex;align-items:center;gap:var(--jn-s2);white-space:nowrap;
+  min-height:46px;padding:0 var(--jn-s4);border-radius:var(--jn-r1);
+  color:var(--muted);font-size:var(--jn-t2);font-weight:600;
+}
+html[data-jn-ds] .jn-nav a:hover{background:var(--paper2);color:var(--ink)}
+html[data-jn-ds] .jn-nav a.on,html[data-jn-ds] .jn-nav a[aria-current="page"]{
+  background:var(--navy);color:var(--on-navy);
+}
+html[data-jn-ds] .jn-nav svg{width:18px;height:18px;flex:none}
+
+/* ---------- أزرار ---------- */
+html[data-jn-ds] .jn-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--jn-s2);
+  min-height:52px;padding:0 var(--jn-s5);border-radius:var(--jn-r1);
+  border:1px solid var(--gold);background:var(--gold);color:var(--navy);
+  font-family:var(--jn-ff);font-size:var(--jn-t3);font-weight:600;cursor:pointer;
+}
+html[data-jn-ds] .jn-btn:hover{filter:brightness(1.06)}
+html[data-jn-ds] .jn-btn--glass{
+  background:rgba(255,255,255,.08);color:var(--on-navy);border-color:rgba(255,255,255,.45);
+}
+html[data-jn-ds] .jn-btn--glass:hover{background:rgba(255,255,255,.16);filter:none}
+html[data-jn-ds] .jn-btn--quiet{
+  background:transparent;color:var(--ink);border-color:var(--line);min-height:44px;
+}
+html[data-jn-ds] .jn-pill{
+  display:inline-flex;align-items:center;gap:6px;background:var(--paper2);color:var(--muted);
+  border-radius:var(--jn-rp);padding:5px 12px;font-size:var(--jn-t1);font-weight:600;
+}
+
+/* ---------- الهيرو ---------- */
+html[data-jn-ds] .jn-hero{
+  position:relative;overflow:hidden;border-radius:var(--jn-r3);
+  background:linear-gradient(120deg,var(--navy),var(--navy2));
+  color:var(--on-navy);padding:clamp(22px,4vw,44px);
+  box-shadow:var(--shadow);margin-bottom:var(--jn-s5);
+}
+html[data-jn-ds] .jn-hero:before{
+  content:"۞";position:absolute;inset-inline-start:5%;top:-58px;
+  font-size:240px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;
+}
+html[data-jn-ds] .jn-hero > *{position:relative}
+html[data-jn-ds] .jn-kicker{
+  font-size:var(--jn-t1);font-weight:600;color:var(--gold2);margin:0 0 var(--jn-s2);
+}
+html[data-jn-ds] .jn-hero h2{
+  font-size:clamp(26px,4vw,42px);line-height:1.35;color:var(--on-navy);margin:0 0 var(--jn-s3);
+}
+html[data-jn-ds] .jn-hero p{font-size:var(--jn-t3);color:var(--on-navy-2);max-width:56ch;margin:0}
+html[data-jn-ds] .jn-hero-actions{display:flex;flex-wrap:wrap;gap:var(--jn-s3);margin-top:var(--jn-s5)}
+
+/* ---------- عنوان قسم ---------- */
+html[data-jn-ds] .jn-sect{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:var(--jn-s3);
+  margin:var(--jn-s6) 0 var(--jn-s3);
+}
+html[data-jn-ds] .jn-sect h2{font-size:var(--jn-t5)}
+html[data-jn-ds] .jn-sect p{font-size:var(--jn-t1);color:var(--muted);margin:2px 0 0}
+html[data-jn-ds] .jn-sect a{font-size:var(--jn-t2);font-weight:600;color:var(--gold-ink)}
+
+/* ---------- كارت ---------- */
+html[data-jn-ds] .jn-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--jn-r2);
+  padding:var(--jn-s5);box-shadow:var(--shadow);
+}
+
+/* ---------- شريط الساعة ---------- */
+html[data-jn-ds] .jn-strip{
+  display:grid;grid-template-columns:1fr auto;gap:var(--jn-s4);align-items:center;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--jn-r2);
+  padding:var(--jn-s4) var(--jn-s5);box-shadow:var(--shadow);
+}
+html[data-jn-ds] .jn-strip h3{font-size:var(--jn-t4)}
+html[data-jn-ds] .jn-strip p{font-size:var(--jn-t2);color:var(--muted);margin:2px 0 0}
+html[data-jn-ds] .jn-strip-time{
+  font-size:var(--jn-t6);font-weight:600;color:var(--navy2);
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+}
+
+/* ---------- لوحة الصلاة ---------- */
+html[data-jn-ds] .jn-clockpanel{
+  background:linear-gradient(145deg,var(--navy),var(--navy2));color:var(--on-navy);
+  border-radius:var(--jn-r3);padding:var(--jn-s5);box-shadow:var(--shadow);
+}
+html[data-jn-ds] .jn-timespanel{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--jn-r3);
+  padding:var(--jn-s5);box-shadow:var(--shadow);
+}
+html[data-jn-ds] .jn-timecell{
+  border:1px solid var(--line);border-radius:var(--jn-r1);padding:var(--jn-s3) var(--jn-s2);
+  background:var(--paper2);text-align:center;
+}
+html[data-jn-ds] .jn-timecell .k{display:block;color:var(--muted);font-size:var(--jn-t1)}
+html[data-jn-ds] .jn-timecell .v{
+  display:block;color:var(--ink);font-size:var(--jn-t4);font-weight:600;margin-top:2px;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+}
+html[data-jn-ds] .jn-timecell.is-next{background:var(--navy);border-color:var(--navy)}
+html[data-jn-ds] .jn-timecell.is-next .k,html[data-jn-ds] .jn-timecell.is-next .v{color:var(--on-navy)}
+
+/* ---------- الفوتر ---------- */
+html[data-jn-ds] .jn-footer{
+  background:var(--navy);color:var(--on-navy-muted);text-align:center;
+  padding:var(--jn-s5) 0;font-size:var(--jn-t1);
+}
+html[data-jn-ds] .jn-footer a{color:var(--on-navy-2)}

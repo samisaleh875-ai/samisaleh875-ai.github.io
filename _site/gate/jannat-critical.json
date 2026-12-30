@@ -1,0 +1,11 @@
+{
+ "note": "عناصر حرجة لازم تفضل موجودة في كل نشر على جَنَّة، وإزالات مقصودة معلنة. البوابة بتقرأ الملف ده قبل أي نشر.",
+ "required_ids": ["ctr-visits", "ctr-dl", "jnTasbih", "hdr"],
+ "required_scripts": ["/fresh-check.js"],
+ "required_hrefs": ["/apps/", "/rawabti/"],
+ "allowed_removals": [
+  {"item": "t-ico", "why": "اتبدّل بأيقونات المنظومة الجديدة #ni-sun / #ni-moon — قرار main ٣٠ ديسمبر", "at": "2026-12-30"},
+  {"item": "/assets/js/system.8daa1ae7.js", "why": "نفس الملف ببصمة جديدة system.d6b45b90.js — قرار main ٣٠ ديسمبر", "at": "2026-12-30"},
+  {"item": "/jn-time.js", "why": "نفس الملف ببصمة جديدة jn-time.e7b21465.js — قرار main ٣٠ ديسمبر", "at": "2026-12-30"}
+ ]
+}
