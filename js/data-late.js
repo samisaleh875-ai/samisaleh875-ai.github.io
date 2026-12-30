@@ -811,12 +811,12 @@ function checkUpd() {
       var i = document.getElementById("updb"),
         n = document.getElementById("updt");
       if (!i) return;
-      n.textContent = a < 105 ? LG == "ar" ? "⬆️ في نسخة جديدة من التطبيق — امسح النسخة القديمة الأول، وبعدين ثبّت الجديدة" : "⬆️ New app version — uninstall the old copy first, then install this one" : LG == "ar" ? "⬆️ إصدار جديد من التطبيق متاح، اضغط للتحديث" : "⬆️ New app version available, tap to update", i.href = APKD ? APKD[0] : "https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk?v=1.3.33", i.style.display = "flex", document.documentElement.style.setProperty("--upd-h", i.offsetHeight + "px"), document.body.classList.add("upd-on");
+      n.textContent = a < 105 ? LG == "ar" ? "⬆️ في نسخة جديدة من التطبيق — امسح النسخة القديمة الأول، وبعدين ثبّت الجديدة" : "⬆️ New app version — uninstall the old copy first, then install this one" : LG == "ar" ? "⬆️ إصدار جديد من التطبيق متاح، اضغط للتحديث" : "⬆️ New app version available, tap to update", i.href = APKD ? APKD[0] : "/app/jannat-alquran.apk", i.style.display = "flex", document.documentElement.style.setProperty("--upd-h", i.offsetHeight + "px"), document.body.classList.add("upd-on");
     }
   } catch (_unused11) {}
 }
 try {
-  APKD = ["https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk?v=1.3.33"], renderApk(), APKV = "v1.3.31";
+  APKD = ["/app/jannat-alquran.apk"], renderApk(), APKV = "v1.3.31";
 } catch (_unused12) {}
 setLang = function (e) {
   return function (t) {

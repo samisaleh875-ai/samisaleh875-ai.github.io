@@ -6059,7 +6059,7 @@
   var V = BASE + "?site=app";
   var D = BASE + "?site=app-dl";
   var LS = "app.counters.v3";
-  var APK = "quran-qibla.apk";
+  var APK = "jannat-alquran.apk"; /* ٣١ ديسمبر: كان quran-qibla — التطبيق التاني خرج من الموقع */
 
   function day() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }); }

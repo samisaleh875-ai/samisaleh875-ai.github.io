@@ -5636,7 +5636,7 @@ function qrInit() {
 ;
 window.SAMI_INSTALL = {
   name: "جَنَّةُ القُرءَانِ",
-  apk: "https://samisaleh875-ai.github.io/app/quran-qibla-1.3.33-notif.apk?v=1.3.33",
+  apk: "/app/jannat-alquran.apk",
   web: "./",
   manifest: "manifest.webmanifest",
   sw: "sw.js"
