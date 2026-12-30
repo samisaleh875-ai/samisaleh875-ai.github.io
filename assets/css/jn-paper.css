@@ -95,12 +95,13 @@ html[data-rd="1"] #out h2{color:#71562b !important;font-size:22px !important}
 @media(max-width:480px){html[data-rd="1"] #out p{font-size:23px !important;line-height:2.1 !important}}
 
 /* ---------- /quran/hifz.html: الحفظ والمراجعة، نفس الورق ---------- */
-html[data-rd="1"] .hz-card{background:#fffdf7 !important;border-color:#e2d9c2 !important;color-scheme:light}
 html[data-rd="1"] .hz-text{font-size:26px !important;line-height:2.15 !important;color:#12202e !important}
 @media(max-width:480px){html[data-rd="1"] .hz-text{font-size:23px !important;line-height:2.1 !important}}
 
 /* ---------- /quran/hifz.html: فرز الكروت والـselects وتباين شريط التقدم ----------
    البوابة بتقيس: خلفية الكارت مقابل الصفحة ≥ ١.٢، والنص ≥ ٤.٥. الشكل زي ما هو، ألوان بس. */
 html[data-rd="1"] .hz-card{background:#ede2c6 !important;border-color:#c2ae7e !important;color-scheme:light}
+/* صفحة الحفظ: خلفية أفتح قليلًا من الكارت عشان الحد يبان، والكارت يفضل هو الورق */
+html[data-rd="1"] body.hz-page{background:#eef4fb !important}
 html[data-rd="1"] select#su,html[data-rd="1"] select#rep{background:#ece0c4 !important;border-color:#93b3c2 !important;color:#12202e !important}
 html[data-rd="1"] #prog div{color:#3d5a69 !important}
