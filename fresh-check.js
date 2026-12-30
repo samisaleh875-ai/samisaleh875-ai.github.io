@@ -20,33 +20,22 @@
     .catch(function () {});
 })();
 
-/* تعطيل تسجيل service worker القديم — مرة واحدة في ملف واحد بدل حقن سكربت في كل صفحة.
-   تطبيق القرآن (/app/) وحده له أوفلاين حقيقي (sw.js بيكاش فعلاً).
-   /shuyukh/ مستثنى كمان، لكن مش لأنه أوفلاين: sw.js بتاعه بيلغي نفسه ومفيش عنده fetch handler.
-   الاستثناء محفوظ للمرحلة الجاية، ومش دليل على أوفلاين شغال. */
+/* تسجيل service worker الموقع (٣٠ ديسمبر ٢٠٢٦)
+   كان هنا ستَب بيعطّل التسجيل في كل الصفحات ما عدا /app/ و/shuyukh/.
+   الستَب اتشال: sw.js بقى بيعمل HTML شبكة-أولًا، فمفيش خطر نسخة قديمة.
+   /app/ عنده SW بتاعه، و/shuyukh/ مستثنى زي الأول. */
 (function () {
   try {
     var p = location.pathname;
     if (/^\/(app|shuyukh)(\/|$)/.test(p)) return;
-    var d = Object.getOwnPropertyDescriptor(Navigator.prototype, 'serviceWorker');
-    if (d && d.get) {
-      /* بدل ما نرجّع undefined (اللي كان بيكسر أي صفحة بتعمل if(navigator.serviceWorker){...register...}),
-         نرجّع ستَب آمن: register بيرجّع وعد ما بيخلصش، فمفيش تسجيل ومفيش خطأ في الكونسول. */
-      var never = function () { return new Promise(function () {}); };
-      var stub = {
-        register: never,
-        getRegistration: function () { return Promise.resolve(undefined); },
-        getRegistrations: function () { return Promise.resolve([]); },
-        addEventListener: function () {},
-        removeEventListener: function () {},
-        dispatchEvent: function () { return true; },
-        controller: null,
-        ready: new Promise(function () {})
-      };
-      Object.defineProperty(Navigator.prototype, 'serviceWorker', {
-        configurable: true, enumerable: d.enumerable, get: function () { return stub; }
-      });
-    }
+    if (!('serviceWorker' in navigator)) return;
+    var go = function () {
+      try {
+        navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function () {});
+      } catch (e) {}
+    };
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go);
   } catch (e) {}
 })();
 /* مبدّل اللغة: تحميل سكربت واحد على كل صفحة (٢٨ ديسمبر ٢٠٢٦) */
