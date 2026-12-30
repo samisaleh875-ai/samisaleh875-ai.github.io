@@ -1,196 +1,329 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-jn-dark="0" data-jn-theme="light" data-rd="1">
-<head><meta name="build" content="20261229-044236-be4a0b5"><meta name="jn-build" content="20261224-0055">
+<html lang="ar" dir="rtl" data-theme="dark" data-sys="full">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شجرة حفظ القرآن الكريم</title>
+
+
+<meta name="theme-color" content="#050d1c" id="meta-tc">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="جَنَّةُ القُرءانِ">
+<meta property="og:title" content="جَنَّةُ القُرءانِ — الموسوعة الإسلامية الشاملة">
+<meta property="og:description" content="المصحف كاملًا وتفسيره وعلوم القرءان والحديث والسيرة والأذكار والمكتبة: ٦٢ قسمًا من مكان واحد، مجانًا وبلا إعلانات.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/">
+<meta property="og:image" content="https://samisaleh875-ai.github.io/assets/img/og-banner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جَنَّةُ القُرءانِ — الموسوعة الإسلامية الشاملة">
+<meta name="twitter:description" content="٦٢ قسمًا في مكان واحد: المصحف والتفسير والحديث والسيرة والأذكار والمكتبة. مجانًا وبلا إعلانات.">
+<meta name="twitter:image" content="https://samisaleh875-ai.github.io/assets/img/og-banner.jpg">
+<link rel="icon" href="/assets/img/icon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<link rel="preload" href="/assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/hero-night.webp" as="image" type="image/webp" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/assets/css/system.css">
+<style>
+html[data-theme="dark"]{background:#050d1c}
+html[data-theme="light"]{background:#eef1f7}
+body{background:transparent}
+.hdr{background:#050d1c}
+html[data-theme="light"] .hdr{background:#fff}
+</style>
+<script>
+(function(){window.__jnLangSwitch=1;var d=document.documentElement;d.className+=' js';
+try{
+ var t=localStorage.getItem('jn.theme');
+ if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}
+ var l=localStorage.getItem('jannat.lang');
+ if(l&&l!=='ar'){d.lang=l;d.dir=(l==='ur'||l==='fa')?'rtl':'ltr';}
+}catch(e){}})();
+</script>
+
 <meta name="description" content="تابع مسار حفظ القرآن الكريم وسجل تقدمك، وانتقل إلى أدوات التسميع وختمة العائلة وأوراق الحفظ والمراجعة.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/hifz/">
-<link rel="icon" href="/brand/jannat-v1/favicon.ico?v=2" sizes="16x16 32x32">
-<link rel="icon" type="image/png" sizes="192x192" href="/brand/jannat-v1/icon-192.png?v=2">
-<meta property="og:title" content="شجرة حفظ القرآن الكريم">
-<meta property="og:description" content="تابع مسار حفظ القرآن الكريم وسجل تقدمك، وانتقل إلى أدوات التسميع وختمة العائلة وأوراق الحفظ والمراجعة.">
-<meta property="og:url" content="https://samisaleh875-ai.github.io/hifz/">
-<style>
-@font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
-:root{--ink:#14212a;--teal:#0c7f8a;--line:#dde7ea;--gold:#7a5a0c}
-*{box-sizing:border-box}
-body{margin:0;background:#f7f9fa;color:var(--ink);font-family:JNaskh,"Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px}
-header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-main{max-width:900px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:26px;margin:10px 0 6px;line-height:1.5}
-.intro{font-size:18px;color:#33505e;margin:0 0 12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
-.bar{height:16px;background:#e8f1f3;border-radius:9px;overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#0c7f8a,#12a4a8);width:0}
-.pct{font-size:20px;font-weight:800;color:#0a5b64}
-.legend{font-size:16px;color:#4d6a76}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
-.s{text-align:right;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer;font:inherit;min-height:64px}
-.s b{display:block;font-size:17px;color:#0b2b33;line-height:1.6}
-.s small{font-size:16px;color:#4d6a76}
-.s[data-st="1"]{border-color:#d9b25c;background:#fffdf4}
-.s[data-st="2"]{border-color:#0c7f8a;background:#f0fafb}
-.s[data-st="2"] b{color:#0a5b64}
-a.s{text-decoration:none;color:inherit;display:block}
-.tag{display:inline-block;font-size:16px;font-weight:700;border-radius:8px;padding:1px 7px;margin-top:4px}
-.s[data-st="0"] .tag{background:#eef3f5;color:#4d6a76}
-.s[data-st="1"] .tag{background:#fbeecb;color:#7a5a0c}
-.s[data-st="2"] .tag{background:#d8f0f2;color:#0a5b64}
-.next{font-size:17px;color:#0a5b64;font-weight:700}
-.state{color:var(--gold);font-weight:700}
+
+<style id="norm151">/* ---- v15.1: الصفحات الداخلية بنفس لغة كروت الرئيسية (كريمي + كحلي + ذهبي) ---- */
+html[data-sys] body .page-body{position:relative;z-index:1;padding:22px 0 46px}
+html[data-sys] body .page-body > *:first-child{margin-top:0!important}
+html[data-sys] body .page-body .wrap,html[data-sys] body .page-body .pbody,html[data-sys] body .page-body .container{max-width:none!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
+/* عنوان الصفحة فوق الخلفية الكحلية */
+.pband .ptitle{color:#f2d693!important;font-family:"JD",serif!important}
+.pband .pdesc{color:#d9cfb4!important}
+.pband .pcrumb,.pband .pcrumb a{color:#c9bfa4!important}
+.pband .pcta a{background:linear-gradient(180deg,#f2d693,#c9a227)!important;color:#241a05!important;border:0!important;border-radius:12px!important;padding:9px 16px!important;font-weight:800!important;display:inline-block}
+/* الأسطح الكريمية */
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab){
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;
+  border:1px solid rgba(201,162,39,.55)!important;border-radius:16px!important;
+  box-shadow:0 14px 30px rgba(2,8,18,.4)!important;color:#0d2b4e!important;padding:16px 18px}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(p,li,td,th,small,span,b,strong,em,div,label,figcaption){color:#22364f!important}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(h1,h2,h3,h4){color:#8a6d1f!important}
+/* العناوين الفرعية ذهبية */
+html[data-sys] body .page-body :is(h1,h2,h3){color:#e8cd8c!important;font-family:"JD",serif!important}
+html[data-sys] body .page-body h2.sh2,html[data-sys] body .page-body .sh2{color:#e8cd8c!important;border:0!important;background:transparent!important;padding:0!important;margin:22px 0 12px!important;font-size:clamp(19px,2.1vw,25px)!important}
+/* القوائم ككروت كريمية */
+html[data-sys] body .page-body ul,html[data-sys] body .page-body ol{display:grid;gap:10px;padding:0;list-style:none}
+html[data-sys] body .page-body ul li,html[data-sys] body .page-body ol li{
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;padding:12px 15px!important;color:#22364f!important;font-size:15px;line-height:1.85;
+  box-shadow:0 8px 18px rgba(2,8,18,.26)!important}
+/* الشبكات: الكارت هو اللينك نفسه */
+html[data-sys] body .page-body :is(.sgrid,.grid){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;gap:12px!important;padding:0!important;margin:0!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a{
+  display:block!important;padding:14px 16px!important;
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;color:#0d2b4e!important;font-weight:800!important;
+  box-shadow:0 10px 22px rgba(2,8,18,.3)!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a:hover{transform:translateY(-2px);border-color:#c9a227!important;box-shadow:0 16px 30px rgba(2,8,18,.42)!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a :is(span,small,b,strong,i){color:inherit!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a small{display:block;color:#5c6b80!important;font-weight:600;margin-top:3px}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .sn,html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .n{color:#8a6d1f!important;font-family:"JD",serif;font-weight:800}
+/* الجداول */
+html[data-sys] body .page-body table{width:100%;border-collapse:separate!important;border-spacing:0;background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:14px;overflow:hidden}
+html[data-sys] body .page-body th{background:#f3e7cd!important;color:#0d2b4e!important;font-weight:800!important;border-bottom:1px solid rgba(201,162,39,.35)!important;padding:10px 12px!important}
+html[data-sys] body .page-body td{color:#22364f!important;border-bottom:1px solid rgba(201,162,39,.22)!important;padding:10px 12px!important}
+/* اللينكات والأزرار */
+html[data-sys] body .page-body a{color:#8a6d1f!important;font-weight:700;text-decoration:none}
+html[data-sys] body .page-body a:hover{color:#0d2b4e!important}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]){
+  background:#0d2b4e!important;color:#f7ecd2!important;border:0!important;border-radius:12px!important;
+  padding:10px 18px!important;font-weight:700!important;box-shadow:0 8px 18px rgba(13,43,78,.3)}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]):hover{filter:brightness(1.08)}
+/* الحقول */
+html[data-sys] body .page-body :is(input,select,textarea){
+  background:#fffdf7!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.55)!important;
+  border-radius:12px!important;padding:10px 12px!important;font:inherit}
+html[data-sys] body .page-body label{color:#d9cfb4!important}
+html[data-sys] body .page-body img{max-width:100%;border-radius:12px}
+/* صفحات السور */
+.sura-meta{margin-bottom:14px}
+.sura-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sura-stats>div{background:#f7efdd;border:1px solid rgba(201,162,39,.45);border-radius:12px;padding:10px 8px;text-align:center}
+.sura-stats small{display:block;font-size:.75rem;color:#7a6a4a!important;margin-bottom:3px}
+.sura-stats b{font-family:"JD",serif;font-size:1.2rem;color:#0d2b4e!important}
+.sura-text .a{font-family:"JD",serif;font-size:1.45rem;line-height:2.5;color:#0d2b4e!important;border-bottom:1px dashed rgba(201,162,39,.35);padding:9px 0;margin:0}
+.sura-text .a:last-child{border-bottom:0}
+.sura-text .a b{color:#8a6d1f!important;font-size:.95rem;margin:0 6px}
+.sura-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sura-nav a{background:#0d2b4e!important;color:#f7ecd2!important;padding:11px 20px!important;border-radius:12px!important;font-weight:800!important}
+.sura-nav a:hover{background:#12395f!important;color:#fff!important}
+@media(max-width:700px){
+ .sura-stats{grid-template-columns:repeat(2,1fr)}
+ .sura-text .a{font-size:1.12rem;line-height:2.25}
+ html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+}
+/* صفوف السور: رقم في مربع ذهبي + الاسم والبيانات */
+html[data-sys] body .page-body .srow{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:right!important}
+html[data-sys] body .page-body .srow .sn{flex:0 0 auto;min-width:38px;text-align:center;font-family:"JD",serif;font-size:1.05rem;color:#8a6d1f!important;background:#f3e7cd!important;border:1px solid rgba(201,162,39,.45)!important;border-radius:10px;padding:4px 8px}
+html[data-sys] body .page-body .srow .sm{flex:1 1 auto;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;min-width:0}
+html[data-sys] body .page-body .srow .sm b{font-size:1rem;color:#0d2b4e!important;font-weight:800;line-height:1.4}
+html[data-sys] body .page-body .srow .sm small{font-size:.78rem;color:#5c6b80!important;font-weight:600}
+html[data-sys] body .page-body .srow .sm bdi{color:#5c6b80!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a.srow{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;text-align:right!important}
+html[data-sys] body .page-body .srow{direction:rtl!important}
 </style>
-<link rel="stylesheet" href="/brand/jannat-v1/reading.css?v=20261229g">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="/assets/css/jn-typography.css?v=20261229d">
-<link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/hifz/index.html"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/hifz/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/hifz/index.html"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<script>addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
-<meta name="color-scheme" content="light"><style>:root{color-scheme:light}</style><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><style id="jn-rwd-guard">html,body{max-width:100%;overflow-x:hidden}main,.wrap,.card,header,footer{max-width:100%}img,svg,video,iframe,canvas{max-width:100%;height:auto}</style></head>
+<style id="v15x">/* ===== v15.3: إصلاحات الموبايل + الهيدر + لوحة اللغات ===== */
+/* الهيدر: أيقونات اللغات والألوان ظاهرة وبنفس الحجم */
+.hdr .ibtn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto}
+.hdr .ibtn .ico,.hdr .lang-btn .ico{width:18px!important;height:18px!important;min-width:18px!important;display:block!important;color:inherit!important;stroke:currentColor}
+.hdr .lang-btn{width:auto!important;padding:0 12px!important;gap:6px!important;display:inline-flex!important;align-items:center!important}
+.hdr .lang-btn .lang-t{display:inline-block!important}
+.hdr #c-open{display:inline-flex!important}
+@media(max-width:760px){
+ .hdr .lang-btn .lang-t{display:none!important}
+ .hdr .lang-btn{padding:0 9px!important}
+ .hdr .ibtn{width:32px!important;height:32px!important}
+}
+/* الموبايل: صفحة واحدة عمودية، مفيش خروج نص برّا الكروت */
+@media(max-width:760px){
+ html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:1fr!important;gap:10px!important}
+ html[data-sys] body .page-body .sura-stats{grid-template-columns:repeat(2,1fr)!important}
+}
+html[data-sys] body .page-body :is(.sgrid,.grid)>li>a,
+html[data-sys] body .page-body :is(.card,.box,.panel,.tile,.pcard,.app-surface,.zk,.bab){
+ min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+html[data-sys] body .page-body .srow{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html[data-sys] body .page-body .srow .sm{min-width:0!important;flex:1 1 auto!important;overflow:hidden}
+html[data-sys] body .page-body .srow .sm :is(b,small,span){white-space:normal!important;overflow-wrap:anywhere!important}
+html[data-sys] body .page-body .srow .sn{flex:0 0 auto!important;max-width:46px!important;overflow:hidden}
+html[data-sys] body .page-body table{table-layout:fixed!important;width:100%!important;max-width:100%!important}
+html[data-sys] body .page-body :is(td,th){overflow-wrap:anywhere!important;word-break:break-word}
+html[data-sys] body .page-body :is(img,video,iframe,object,embed,svg){max-width:100%!important}
+html[data-sys] body .page-body :is(p,li,div,span,b,strong,small,h1,h2,h3,h4,a){overflow-wrap:anywhere}
+/* لوحة اللغات: كحلي على كريمي */
+.sheet .panel{background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.6)!important}
+.sheet .panel .phead h2{color:#0d2b4e!important}
+.sheet .panel .ibtn.x{background:#f3e7cd!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.5)!important}
+.langs a{color:#0d2b4e!important;background:#fffdf7!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:12px;font-weight:700;padding:12px 14px;text-align:center;display:block}
+.langs a[aria-current],.langs a.on,.langs a.is-active{background:#f3e7cd!important;border:2px solid #c9a227!important;color:#0d2b4e!important;font-weight:800}
+.langs a:hover{border-color:#c9a227!important;background:#fdf3dd!important}
+.pals .pal{color:#0d2b4e!important;background:#fffdf7!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:12px;font-weight:700}
+/* كروت الأقسام اللي ملهاش صورة: أيقونة ذهبية على كحلي */
+.card .cimg.nopic{display:flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(180deg,#0d2b4e,#071527)!important}
+.card .cimg.nopic::before{content:none!important}
+.card .cimg.nopic .ico{width:46px;height:46px;color:#d8b25c}
+
+/* ===== v15.4: هوامش الصفحات الداخلية + شبكة الرئيسية + لغات CJK ===== */
+html[data-sys] body .page-body{padding:22px 16px 46px!important;max-width:1240px!important;margin:0 auto!important;box-sizing:border-box!important}
+html[data-sys] body .page-body > *{max-width:100%}
+/* الرئيسية: ٥ في الصف على الشاشة الكبيرة، ٢ على الموبايل */
+main#sections .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important}
+@media(max-width:1180px){main#sections .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:940px){main#sections .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ main#sections .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ main#sections .card .cbody b{font-size:.92rem!important}
+ main#sections .card .cbody small{font-size:.72rem!important}
+ main#sections .card .cbtn{padding:6px 10px!important;font-size:.72rem!important}
+}
+/* أسماء اللغات اللي مش في خط عربي */
+.langs a[lang="ko"],.langs a[lang="ja"],.langs a[lang="zh"],.langs a[lang="bn"],.langs a[lang="hi"]{font-family:system-ui,"Noto Sans","Noto Sans CJK SC","Noto Sans Devanagari",sans-serif!important}
+</style>
+<style id="kr">.langs a[lang="ko"]{font-family:"KRSub","Noto Sans KR",system-ui,sans-serif!important}</style>
+</head>
 <body>
-<header><a href="/">→ الرئيسية</a><b>شجرة الحفظ</b><a href="/quran.html">المصحف</a></header>
-<main>
- <section class="card" style="margin:14px 0">
-  <h2>أدوات الحفظ</h2>
-  <ul style="line-height:2;font-size:16px"><li><a href="https://samisaleh875-ai.github.io/muraja3a/">التسميع</a></li><li><a href="https://samisaleh875-ai.github.io/khatma/">ختمة العائلة</a></li><li><a href="https://samisaleh875-ai.github.io/moallem/">ورقة حفظ ومراجعة</a></li></ul>
- </section>
-<h1>شجرة الحفظ</h1>
-<p class="intro">اضغط على أي سورة تبدّل حالتها: <b>لم تبدأ</b> ← <b>قيد الحفظ</b> ← <b>محفوظة</b>. وتُحسب النسبة بعدد الآيات المحفوظة من إجمالي المصحف، والحالة محفوظة على جهازك وحده.</p>
-
-<div class="card">
-  <div class="pct" id="pct">…</div>
-  <div class="bar"><i id="fill"></i></div>
-  <div class="legend" id="leg"></div>
-  <p class="next" id="next"></p>
-</div>
-
-<div class="card">
-  <div class="grid" id="grid"><a class="s" data-st="0" data-n="1" href="/quran/1"><b>١. ٱلْفَاتِحَةِ</b><small>٧ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="2" href="/quran/2"><b>٢. البَقَرَةِ</b><small>٢٨٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="3" href="/quran/3"><b>٣. آلِ عِمۡرَانَ</b><small>٢٠٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="4" href="/quran/4"><b>٤. النِّسَاءِ</b><small>١٧٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="5" href="/quran/5"><b>٥. المَائـِدَةِ</b><small>١٢٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="6" href="/quran/6"><b>٦. الأَنۡعَامِ</b><small>١٦٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="7" href="/quran/7"><b>٧. الأَعۡرَافِ</b><small>٢٠٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="8" href="/quran/8"><b>٨. الأَنفَالِ</b><small>٧٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="9" href="/quran/9"><b>٩. التَّوۡبَةِ</b><small>١٢٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="10" href="/quran/10"><b>١٠. يُونُسَ</b><small>١٠٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="11" href="/quran/11"><b>١١. هُودٍ</b><small>١٢٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="12" href="/quran/12"><b>١٢. يُوسُفَ</b><small>١١١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="13" href="/quran/13"><b>١٣. الرَّعۡدِ</b><small>٤٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="14" href="/quran/14"><b>١٤. إِبۡرَاهِيمَ</b><small>٥٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="15" href="/quran/15"><b>١٥. الحِجۡرِ</b><small>٩٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="16" href="/quran/16"><b>١٦. النَّحۡلِ</b><small>١٢٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="17" href="/quran/17"><b>١٧. الإِسۡرَاءِ</b><small>١١١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="18" href="/quran/18"><b>١٨. الكَهۡفِ</b><small>١١٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="19" href="/quran/19"><b>١٩. مَرۡيَمَ</b><small>٩٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="20" href="/quran/20"><b>٢٠. طه</b><small>١٣٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="21" href="/quran/21"><b>٢١. الأَنبِيَاءِ</b><small>١١٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="22" href="/quran/22"><b>٢٢. الحَجِّ</b><small>٧٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="23" href="/quran/23"><b>٢٣. المُؤۡمِنُونَ</b><small>١١٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="24" href="/quran/24"><b>٢٤. النُّورِ</b><small>٦٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="25" href="/quran/25"><b>٢٥. الفُرۡقَانِ</b><small>٧٧ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="26" href="/quran/26"><b>٢٦. الشُّعَرَاءِ</b><small>٢٢٧ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="27" href="/quran/27"><b>٢٧. النَّمۡلِ</b><small>٩٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="28" href="/quran/28"><b>٢٨. القَصَصِ</b><small>٨٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="29" href="/quran/29"><b>٢٩. العَنكَبُوتِ</b><small>٦٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="30" href="/quran/30"><b>٣٠. الرُّومِ</b><small>٦٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="31" href="/quran/31"><b>٣١. لُقۡمَانَ</b><small>٣٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="32" href="/quran/32"><b>٣٢. السَّجۡدَةِ</b><small>٣٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="33" href="/quran/33"><b>٣٣. الأَحۡزَابِ</b><small>٧٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="34" href="/quran/34"><b>٣٤. سَبَإٍ</b><small>٥٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="35" href="/quran/35"><b>٣٥. فَاطِرٍ</b><small>٤٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="36" href="/quran/36"><b>٣٦. يسٓ</b><small>٨٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="37" href="/quran/37"><b>٣٧. الصَّافَّاتِ</b><small>١٨٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="38" href="/quran/38"><b>٣٨. صٓ</b><small>٨٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="39" href="/quran/39"><b>٣٩. الزُّمَرِ</b><small>٧٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="40" href="/quran/40"><b>٤٠. غَافِرٍ</b><small>٨٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="41" href="/quran/41"><b>٤١. فُصِّلَتۡ</b><small>٥٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="42" href="/quran/42"><b>٤٢. الشُّورَىٰ</b><small>٥٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="43" href="/quran/43"><b>٤٣. الزُّخۡرُفِ</b><small>٨٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="44" href="/quran/44"><b>٤٤. الدُّخَانِ</b><small>٥٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="45" href="/quran/45"><b>٤٥. الجَاثِيَةِ</b><small>٣٧ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="46" href="/quran/46"><b>٤٦. الأَحۡقَافِ</b><small>٣٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="47" href="/quran/47"><b>٤٧. مُحَمَّدٍ</b><small>٣٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="48" href="/quran/48"><b>٤٨. الفَتۡحِ</b><small>٢٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="49" href="/quran/49"><b>٤٩. الحُجُرَاتِ</b><small>١٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="50" href="/quran/50"><b>٥٠. قٓ</b><small>٤٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="51" href="/quran/51"><b>٥١. الذَّارِيَاتِ</b><small>٦٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="52" href="/quran/52"><b>٥٢. الطُّورِ</b><small>٤٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="53" href="/quran/53"><b>٥٣. النَّجۡمِ</b><small>٦٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="54" href="/quran/54"><b>٥٤. القَمَرِ</b><small>٥٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="55" href="/quran/55"><b>٥٥. الرَّحۡمَٰن</b><small>٧٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="56" href="/quran/56"><b>٥٦. الوَاقِعَةِ</b><small>٩٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="57" href="/quran/57"><b>٥٧. الحَدِيدِ</b><small>٢٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="58" href="/quran/58"><b>٥٨. المُجَادلَةِ</b><small>٢٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="59" href="/quran/59"><b>٥٩. الحَشۡرِ</b><small>٢٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="60" href="/quran/60"><b>٦٠. المُمۡتَحنَةِ</b><small>١٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="61" href="/quran/61"><b>٦١. الصَّفِّ</b><small>١٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="62" href="/quran/62"><b>٦٢. الجُمُعَةِ</b><small>١١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="63" href="/quran/63"><b>٦٣. المُنَافِقُونَ</b><small>١١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="64" href="/quran/64"><b>٦٤. التَّغَابُنِ</b><small>١٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="65" href="/quran/65"><b>٦٥. الطَّلَاقِ</b><small>١٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="66" href="/quran/66"><b>٦٦. التَّحۡرِيمِ</b><small>١٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="67" href="/quran/67"><b>٦٧. المُلۡكِ</b><small>٣٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="68" href="/quran/68"><b>٦٨. القَلَمِ</b><small>٥٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="69" href="/quran/69"><b>٦٩. الحَاقَّةِ</b><small>٥٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="70" href="/quran/70"><b>٧٠. المَعَارِجِ</b><small>٤٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="71" href="/quran/71"><b>٧١. نُوحٍ</b><small>٢٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="72" href="/quran/72"><b>٧٢. الجِنِّ</b><small>٢٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="73" href="/quran/73"><b>٧٣. المُزَّمِّلِ</b><small>٢٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="74" href="/quran/74"><b>٧٤. المُدَّثِّرِ</b><small>٥٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="75" href="/quran/75"><b>٧٥. القِيَامَةِ</b><small>٤٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="76" href="/quran/76"><b>٧٦. الإِنسَانِ</b><small>٣١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="77" href="/quran/77"><b>٧٧. المُرۡسَلَاتِ</b><small>٥٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="78" href="/quran/78"><b>٧٨. النَّبَإِ</b><small>٤٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="79" href="/quran/79"><b>٧٩. النَّازِعَاتِ</b><small>٤٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="80" href="/quran/80"><b>٨٠. عَبَسَ</b><small>٤٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="81" href="/quran/81"><b>٨١. التَّكۡوِيرِ</b><small>٢٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="82" href="/quran/82"><b>٨٢. الانفِطَارِ</b><small>١٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="83" href="/quran/83"><b>٨٣. المُطَفِّفِينَ</b><small>٣٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="84" href="/quran/84"><b>٨٤. الانشِقَاقِ</b><small>٢٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="85" href="/quran/85"><b>٨٥. البُرُوجِ</b><small>٢٢ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="86" href="/quran/86"><b>٨٦. الطَّارِقِ</b><small>١٧ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="87" href="/quran/87"><b>٨٧. الأَعۡلَىٰ</b><small>١٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="88" href="/quran/88"><b>٨٨. الغَاشِيَةِ</b><small>٢٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="89" href="/quran/89"><b>٨٩. الفَجۡرِ</b><small>٣٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="90" href="/quran/90"><b>٩٠. البَلَدِ</b><small>٢٠ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="91" href="/quran/91"><b>٩١. الشَّمۡسِ</b><small>١٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="92" href="/quran/92"><b>٩٢. اللَّيۡلِ</b><small>٢١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="93" href="/quran/93"><b>٩٣. الضُّحَىٰ</b><small>١١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="94" href="/quran/94"><b>٩٤. الشَّرۡحِ</b><small>٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="95" href="/quran/95"><b>٩٥. التِّينِ</b><small>٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="96" href="/quran/96"><b>٩٦. العَلَقِ</b><small>١٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="97" href="/quran/97"><b>٩٧. القَدۡرِ</b><small>٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="98" href="/quran/98"><b>٩٨. البَيِّنَةِ</b><small>٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="99" href="/quran/99"><b>٩٩. الزَّلۡزَلَةِ</b><small>٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="100" href="/quran/100"><b>١٠٠. العَادِيَاتِ</b><small>١١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="101" href="/quran/101"><b>١٠١. القَارِعَةِ</b><small>١١ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="102" href="/quran/102"><b>١٠٢. التَّكَاثُرِ</b><small>٨ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="103" href="/quran/103"><b>١٠٣. العَصۡرِ</b><small>٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="104" href="/quran/104"><b>١٠٤. الهُمَزَةِ</b><small>٩ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="105" href="/quran/105"><b>١٠٥. الفِيلِ</b><small>٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="106" href="/quran/106"><b>١٠٦. قُرَيۡشٍ</b><small>٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="107" href="/quran/107"><b>١٠٧. المَاعُونِ</b><small>٧ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="108" href="/quran/108"><b>١٠٨. الكَوۡثَرِ</b><small>٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="109" href="/quran/109"><b>١٠٩. الكَافِرُونَ</b><small>٦ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="110" href="/quran/110"><b>١١٠. النَّصۡرِ</b><small>٣ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="111" href="/quran/111"><b>١١١. المَسَدِ</b><small>٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="112" href="/quran/112"><b>١١٢. الإِخۡلَاصِ</b><small>٤ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="113" href="/quran/113"><b>١١٣. الفَلَقِ</b><small>٥ آية</small><span class="tag">لم تبدأ</span></a><a class="s" data-st="0" data-n="114" href="/quran/114"><b>١١٤. النَّاسِ</b><small>٦ آية</small><span class="tag">لم تبدأ</span></a></div>
-</div>
-<div class="card" id="hf2">
-<h2>هدفك الأسبوعي</h2>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-fs-plus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M17.2 9.5v7M13.7 13h7"/></symbol>
+<symbol id="i-fs-minus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M13.7 13h7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.6V20h11V9.6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5h6.2a1.8 1.8 0 0 1 1.8 1.8V19a1.6 1.6 0 0 0-1.6-1.6H4z"/><path d="M20 5.5h-6.2A1.8 1.8 0 0 0 12 7.3V19a1.6 1.6 0 0 1 1.6-1.6H20z"/></symbol>
+<symbol id="i-mushaf" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15"/><path d="M6.5 9h3M14.5 9h3M6.5 12.5h3M14.5 12.5h3"/></symbol>
+<symbol id="i-mosque" viewBox="0 0 24 24"><path d="M4 20V12a8 8 0 0 1 16 0v8"/><path d="M9.5 20v-4.2a2.5 2.5 0 0 1 5 0V20"/><path d="M2.5 20h19"/><path d="M12 2.5v1.8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.6 12 20 12 20z"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4z"/><path d="M16.4 5.6l3.6 1 -3.2 13.2-3.6-1z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.6 6 .5-4.5 4 1.4 5.9-5.4-3.2-5.4 3.2 1.4-5.9-4.5-4 6-.5z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5L3.5 6.6v13L9 17.5l6 2.1 5.5-2.1v-13L15 6.6z"/><path d="M9 4.5v13M15 6.6v13"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l3.6-.8L19 7.8a2 2 0 0 0-2.8-2.8L4.8 16.4z"/><path d="M14.6 6.6l2.8 2.8"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19.5c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 15.4c1.8.6 2.9 2 3.4 4.1"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2z"/><path d="M6 4a2 2 0 0 0-2 2v1.5h2"/><path d="M9.5 9h6M9.5 12.5h6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.4"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2l-1.9 5.6-5.7 1.9 1.9-5.6z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M12 6l6 1.6M12 6L6 7.6"/><path d="M4 15a2.6 2.6 0 0 0 4 0l-2-5.4zM16 15a2.6 2.6 0 0 0 4 0l-2-5.4z"/></symbol>
+<symbol id="i-beads" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="17.5" cy="7.5" r="1.6"/><circle cx="19.5" cy="13" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><circle cx="11" cy="19.5" r="1.6"/><circle cx="6" cy="17" r="1.6"/><circle cx="4.5" cy="11.5" r="1.6"/><circle cx="7.5" cy="6.8" r="1.6"/></symbol>
+<symbol id="i-heartpulse" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3C19.5 15.6 12 20 12 20z"/><path d="M7.5 12h2.2l1.3-2 1.7 3.6 1.2-1.6h2.6"/></symbol>
+<symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0"/><path d="M12 4v3M5 8l2 2M19 8l-2 2"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3.5l4 5.5h-2.4l3.4 4.6h-10l3.4-4.6H8z"/><path d="M12 13.6V21M9 21h6"/></symbol>
+<symbol id="i-grid-book" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="7" height="15" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.6"/><path d="M6 8.5h2M16 8.5h2"/></symbol>
+<symbol id="i-mosque-star" viewBox="0 0 24 24"><path d="M3.5 20V12a5.5 5.5 0 0 1 11 0v8"/><path d="M2 20h14"/><path d="M18.5 6.5l1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.2-2.1 1.2.5-2.2-1.7-1.5 2.3-.2z"/></symbol>
+<symbol id="i-kaaba" viewBox="0 0 24 24"><rect x="4.5" y="6" width="15" height="13" rx="1.6"/><path d="M4.5 10.5h15"/><path d="M9 13.5h6"/></symbol>
+<symbol id="i-prayer" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M8 19v-4.5a4 4 0 0 1 8 0V19"/><path d="M12 6.5V4"/><path d="M9.5 8.5A3 3 0 0 1 12 6.2a3 3 0 0 1 2.5 2.3"/></symbol>
+<symbol id="i-moon-star" viewBox="0 0 24 24"><path d="M17 14.8A6.8 6.8 0 1 1 9.4 5.6a5.4 5.4 0 0 0 7.6 9.2z"/><path d="M18.5 4.2l.8 1.7 1.9.2-1.4 1.3.4 1.9-1.7-1-1.7 1 .4-1.9-1.4-1.3 1.9-.2z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="10.5" rx="1.6"/><path d="M3 9.5h18M12 9.5V20"/><path d="M12 9.5S10.4 4 8.2 4a2.2 2.2 0 0 0 0 5.5zM12 9.5S13.6 4 15.8 4a2.2 2.2 0 0 1 0 5.5z"/></symbol>
+<symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6.5 20v-3.5a5.5 5.5 0 0 1 11 0V20"/><path d="M9.5 12.5L7 20M14.5 12.5L17 20"/></symbol>
+<symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5"/><path d="M5 20V10.5M9.5 20V10.5M14.5 20V10.5M19 20V10.5"/><path d="M3 20h18"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h16"/><path d="M8 16V11M12.5 16V7.5M17 16v-6"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 7.5h8"/><circle cx="9" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="9" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a3.5 3.5 0 0 0 4.6 4.6L21 13l-8 8-2-2 7-7"/><path d="M9.5 4.5l-5 5 3 3 5-5z"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><path d="M3.5 6.5h9M8 4.5v2"/><path d="M11 6.5c-.6 4-3 7-6.5 8.6"/><path d="M5.5 10.5c1 2.6 3 4.2 5.5 4.6"/><path d="M13 20l4-10 4 10M14.6 16.5h4.8"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 20V4.5h12l-2.5 4.5L18 13.5H6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.8a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.2a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v6c0 4-3 7-7 8.5-4-1.5-7-4.5-7-8.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4"/><path d="M5 5a10 10 0 0 0 0 14M19 19a10 10 0 0 0 0-14"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 10.4a6 6 0 0 1-12 0C6 10.1 12 3.5 12 3.5z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-feather" viewBox="0 0 24 24"><path d="M4 20l6-6"/><path d="M20 4c-6 0-11 4.5-11 11v3h3C18.5 18 20 11.5 20 4z"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1.2"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><path d="M10 12.5h4"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6"/><path d="M10 20.5h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3 10.1V17h6v-3.4a5.5 5.5 0 0 0-3-10.1z"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4.5h4v2.2a2 2 0 1 0 3 1.8V10h2.5v4H17a2 2 0 1 0-2 3v2.5h-4V17a2 2 0 1 0-3-2H4.5v-4H7a2 2 0 1 0 2-3V4.5z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="9.1" cy="9.1" r="1.35"/><circle cx="14.9" cy="9.1" r="1.35"/><circle cx="9.1" cy="14.9" r="1.35"/><circle cx="14.9" cy="14.9" r="1.35"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.6 12S6 6.4 12 6.4 21.4 12 21.4 12 18 17.6 12 17.6 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.6 11.2 12 15.6l4.4-4.4"/><path d="M5 19.4h14"/></symbol>
+</defs></svg>
+<header class="hdr" id="hdr">
+ <div class="wrap hdr-in">
+  <a class="brand" href="/" aria-label="جَنَّةُ القُرءانِ">
+   <span class="mark mark-sm"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.2" opacity=".55"/><path d="M15.5 34.5V23.4a8.5 8.5 0 0 1 17 0v11.1"/><path d="M11.6 34.5h24.8"/><path d="M24 12.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="24" cy="24.4" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M15.5 38.2h17" opacity=".5"/></svg></span>
+   <span class="wm"><b>جَنَّةُ القُرءانِ</b><small>موسوعةٌ إسلاميةٌ شاملة</small></span>
+  </a>
+  <nav class="nav" aria-label="الأقسام">
+   <a href="/" aria-current="page">الرئيسية</a>
+   <a href="#sections">الأقسام</a>
+   <a href="/adawat/">الأدوات</a>
+   <a href="/maktaba/">المكتبة</a>
+   <a href="/#top">التطبيق</a>
+  </nav>
+  <div class="tools"><button class="ibtn" id="u-btn" type="button" aria-label="حسابي" title="حسابي"><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg></button><button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ico" aria-hidden="true" id="t-ico"><use href="#i-moon"/></svg></button><button class="ibtn" id="c-open" type="button" aria-label="ألوان الموقع" title="ألوان الموقع"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><circle cx="8.9" cy="10.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="8.3" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.1" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg></button><button class="ibtn lang-btn" id="l-open" type="button" aria-label="كل اللغات ومترجموها" title="كل اللغات ومترجموها"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang-t">العربية</span></button><button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button><button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button><button class="ibtn" id="inst" type="button" aria-label="ثبّت التطبيق" title="ثبّت التطبيق"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg></button><button class="ibtn" id="fs-up" type="button" aria-label="تكبير الخط" title="تكبير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-plus"/></svg></button><button class="ibtn" id="fs-down" type="button" aria-label="تصغير الخط" title="تصغير الخط"><svg class="ico" aria-hidden="true"><use href="#i-fs-minus"/></svg></button></div>
+ </div>
+</header>
+<script>window.__HDR__=document.querySelector('header.hdr').innerHTML;</script>
+<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a><span>›</span><b>شجرة حفظ القرآن الكريم</b></nav>
+   <h1 class="ptitle">شجرة حفظ القرآن الكريم</h1>
+   
+  </div>
+ </div>
+ <div class="wrap page-body">
+<h2 class="sh2">أدوات الحفظ</h2>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/muraja3a/">التسميع</a></li><li><a href="https://samisaleh875-ai.github.io/khatma/">ختمة العائلة</a></li><li><a href="https://samisaleh875-ai.github.io/moallem/">ورقة حفظ ومراجعة</a></li></ul>
+<p>اضغط على أي سورة تبدّل حالتها: <b>لم تبدأ</b> ← <b>قيد الحفظ</b> ← <b>محفوظة</b>. وتُحسب النسبة بعدد الآيات المحفوظة من إجمالي المصحف، والحالة محفوظة على جهازك وحده.</p>
+<p>…</p>
+<ul class="sgrid"><li><a href="/quran/1.html"><b>١. ٱلْفَاتِحَةِ</b>٧ آيةلم تبدأ</a></li><li><a href="/quran/2.html"><b>٢. البَقَرَةِ</b>٢٨٦ آيةلم تبدأ</a></li><li><a href="/quran/3.html"><b>٣. آلِ عِمۡرَانَ</b>٢٠٠ آيةلم تبدأ</a></li><li><a href="/quran/4.html"><b>٤. النِّسَاءِ</b>١٧٦ آيةلم تبدأ</a></li><li><a href="/quran/5.html"><b>٥. المَائـِدَةِ</b>١٢٠ آيةلم تبدأ</a></li><li><a href="/quran/6.html"><b>٦. الأَنۡعَامِ</b>١٦٥ آيةلم تبدأ</a></li><li><a href="/quran/7.html"><b>٧. الأَعۡرَافِ</b>٢٠٦ آيةلم تبدأ</a></li><li><a href="/quran/8.html"><b>٨. الأَنفَالِ</b>٧٥ آيةلم تبدأ</a></li><li><a href="/quran/9.html"><b>٩. التَّوۡبَةِ</b>١٢٩ آيةلم تبدأ</a></li><li><a href="/quran/10.html"><b>١٠. يُونُسَ</b>١٠٩ آيةلم تبدأ</a></li><li><a href="/quran/11.html"><b>١١. هُودٍ</b>١٢٣ آيةلم تبدأ</a></li><li><a href="/quran/12.html"><b>١٢. يُوسُفَ</b>١١١ آيةلم تبدأ</a></li><li><a href="/quran/13.html"><b>١٣. الرَّعۡدِ</b>٤٣ آيةلم تبدأ</a></li><li><a href="/quran/14.html"><b>١٤. إِبۡرَاهِيمَ</b>٥٢ آيةلم تبدأ</a></li><li><a href="/quran/15.html"><b>١٥. الحِجۡرِ</b>٩٩ آيةلم تبدأ</a></li><li><a href="/quran/16.html"><b>١٦. النَّحۡلِ</b>١٢٨ آيةلم تبدأ</a></li><li><a href="/quran/17.html"><b>١٧. الإِسۡرَاءِ</b>١١١ آيةلم تبدأ</a></li><li><a href="/quran/18.html"><b>١٨. الكَهۡفِ</b>١١٠ آيةلم تبدأ</a></li><li><a href="/quran/19.html"><b>١٩. مَرۡيَمَ</b>٩٨ آيةلم تبدأ</a></li><li><a href="/quran/20.html"><b>٢٠. طه</b>١٣٥ آيةلم تبدأ</a></li><li><a href="/quran/21.html"><b>٢١. الأَنبِيَاءِ</b>١١٢ آيةلم تبدأ</a></li><li><a href="/quran/22.html"><b>٢٢. الحَجِّ</b>٧٨ آيةلم تبدأ</a></li><li><a href="/quran/23.html"><b>٢٣. المُؤۡمِنُونَ</b>١١٨ آيةلم تبدأ</a></li><li><a href="/quran/24.html"><b>٢٤. النُّورِ</b>٦٤ آيةلم تبدأ</a></li><li><a href="/quran/25.html"><b>٢٥. الفُرۡقَانِ</b>٧٧ آيةلم تبدأ</a></li><li><a href="/quran/26.html"><b>٢٦. الشُّعَرَاءِ</b>٢٢٧ آيةلم تبدأ</a></li><li><a href="/quran/27.html"><b>٢٧. النَّمۡلِ</b>٩٣ آيةلم تبدأ</a></li><li><a href="/quran/28.html"><b>٢٨. القَصَصِ</b>٨٨ آيةلم تبدأ</a></li><li><a href="/quran/29.html"><b>٢٩. العَنكَبُوتِ</b>٦٩ آيةلم تبدأ</a></li><li><a href="/quran/30.html"><b>٣٠. الرُّومِ</b>٦٠ آيةلم تبدأ</a></li><li><a href="/quran/31.html"><b>٣١. لُقۡمَانَ</b>٣٤ آيةلم تبدأ</a></li><li><a href="/quran/32.html"><b>٣٢. السَّجۡدَةِ</b>٣٠ آيةلم تبدأ</a></li><li><a href="/quran/33.html"><b>٣٣. الأَحۡزَابِ</b>٧٣ آيةلم تبدأ</a></li><li><a href="/quran/34.html"><b>٣٤. سَبَإٍ</b>٥٤ آيةلم تبدأ</a></li><li><a href="/quran/35.html"><b>٣٥. فَاطِرٍ</b>٤٥ آيةلم تبدأ</a></li><li><a href="/quran/36.html"><b>٣٦. يسٓ</b>٨٣ آيةلم تبدأ</a></li><li><a href="/quran/37.html"><b>٣٧. الصَّافَّاتِ</b>١٨٢ آيةلم تبدأ</a></li><li><a href="/quran/38.html"><b>٣٨. صٓ</b>٨٨ آيةلم تبدأ</a></li><li><a href="/quran/39.html"><b>٣٩. الزُّمَرِ</b>٧٥ آيةلم تبدأ</a></li><li><a href="/quran/40.html"><b>٤٠. غَافِرٍ</b>٨٥ آيةلم تبدأ</a></li><li><a href="/quran/41.html"><b>٤١. فُصِّلَتۡ</b>٥٤ آيةلم تبدأ</a></li><li><a href="/quran/42.html"><b>٤٢. الشُّورَىٰ</b>٥٣ آيةلم تبدأ</a></li><li><a href="/quran/43.html"><b>٤٣. الزُّخۡرُفِ</b>٨٩ آيةلم تبدأ</a></li><li><a href="/quran/44.html"><b>٤٤. الدُّخَانِ</b>٥٩ آيةلم تبدأ</a></li><li><a href="/quran/45.html"><b>٤٥. الجَاثِيَةِ</b>٣٧ آيةلم تبدأ</a></li><li><a href="/quran/46.html"><b>٤٦. الأَحۡقَافِ</b>٣٥ آيةلم تبدأ</a></li><li><a href="/quran/47.html"><b>٤٧. مُحَمَّدٍ</b>٣٨ آيةلم تبدأ</a></li><li><a href="/quran/48.html"><b>٤٨. الفَتۡحِ</b>٢٩ آيةلم تبدأ</a></li><li><a href="/quran/49.html"><b>٤٩. الحُجُرَاتِ</b>١٨ آيةلم تبدأ</a></li><li><a href="/quran/50.html"><b>٥٠. قٓ</b>٤٥ آيةلم تبدأ</a></li><li><a href="/quran/51.html"><b>٥١. الذَّارِيَاتِ</b>٦٠ آيةلم تبدأ</a></li><li><a href="/quran/52.html"><b>٥٢. الطُّورِ</b>٤٩ آيةلم تبدأ</a></li><li><a href="/quran/53.html"><b>٥٣. النَّجۡمِ</b>٦٢ آيةلم تبدأ</a></li><li><a href="/quran/54.html"><b>٥٤. القَمَرِ</b>٥٥ آيةلم تبدأ</a></li><li><a href="/quran/55.html"><b>٥٥. الرَّحۡمَٰن</b>٧٨ آيةلم تبدأ</a></li><li><a href="/quran/56.html"><b>٥٦. الوَاقِعَةِ</b>٩٦ آيةلم تبدأ</a></li><li><a href="/quran/57.html"><b>٥٧. الحَدِيدِ</b>٢٩ آيةلم تبدأ</a></li><li><a href="/quran/58.html"><b>٥٨. المُجَادلَةِ</b>٢٢ آيةلم تبدأ</a></li><li><a href="/quran/59.html"><b>٥٩. الحَشۡرِ</b>٢٤ آيةلم تبدأ</a></li><li><a href="/quran/60.html"><b>٦٠. المُمۡتَحنَةِ</b>١٣ آيةلم تبدأ</a></li><li><a href="/quran/61.html"><b>٦١. الصَّفِّ</b>١٤ آيةلم تبدأ</a></li><li><a href="/quran/62.html"><b>٦٢. الجُمُعَةِ</b>١١ آيةلم تبدأ</a></li><li><a href="/quran/63.html"><b>٦٣. المُنَافِقُونَ</b>١١ آيةلم تبدأ</a></li><li><a href="/quran/64.html"><b>٦٤. التَّغَابُنِ</b>١٨ آيةلم تبدأ</a></li><li><a href="/quran/65.html"><b>٦٥. الطَّلَاقِ</b>١٢ آيةلم تبدأ</a></li><li><a href="/quran/66.html"><b>٦٦. التَّحۡرِيمِ</b>١٢ آيةلم تبدأ</a></li><li><a href="/quran/67.html"><b>٦٧. المُلۡكِ</b>٣٠ آيةلم تبدأ</a></li><li><a href="/quran/68.html"><b>٦٨. القَلَمِ</b>٥٢ آيةلم تبدأ</a></li><li><a href="/quran/69.html"><b>٦٩. الحَاقَّةِ</b>٥٢ آيةلم تبدأ</a></li><li><a href="/quran/70.html"><b>٧٠. المَعَارِجِ</b>٤٤ آيةلم تبدأ</a></li><li><a href="/quran/71.html"><b>٧١. نُوحٍ</b>٢٨ آيةلم تبدأ</a></li><li><a href="/quran/72.html"><b>٧٢. الجِنِّ</b>٢٨ آيةلم تبدأ</a></li><li><a href="/quran/73.html"><b>٧٣. المُزَّمِّلِ</b>٢٠ آيةلم تبدأ</a></li><li><a href="/quran/74.html"><b>٧٤. المُدَّثِّرِ</b>٥٦ آيةلم تبدأ</a></li><li><a href="/quran/75.html"><b>٧٥. القِيَامَةِ</b>٤٠ آيةلم تبدأ</a></li><li><a href="/quran/76.html"><b>٧٦. الإِنسَانِ</b>٣١ آيةلم تبدأ</a></li><li><a href="/quran/77.html"><b>٧٧. المُرۡسَلَاتِ</b>٥٠ آيةلم تبدأ</a></li><li><a href="/quran/78.html"><b>٧٨. النَّبَإِ</b>٤٠ آيةلم تبدأ</a></li><li><a href="/quran/79.html"><b>٧٩. النَّازِعَاتِ</b>٤٦ آيةلم تبدأ</a></li><li><a href="/quran/80.html"><b>٨٠. عَبَسَ</b>٤٢ آيةلم تبدأ</a></li><li><a href="/quran/81.html"><b>٨١. التَّكۡوِيرِ</b>٢٩ آيةلم تبدأ</a></li><li><a href="/quran/82.html"><b>٨٢. الانفِطَارِ</b>١٩ آيةلم تبدأ</a></li><li><a href="/quran/83.html"><b>٨٣. المُطَفِّفِينَ</b>٣٦ آيةلم تبدأ</a></li><li><a href="/quran/84.html"><b>٨٤. الانشِقَاقِ</b>٢٥ آيةلم تبدأ</a></li><li><a href="/quran/85.html"><b>٨٥. البُرُوجِ</b>٢٢ آيةلم تبدأ</a></li><li><a href="/quran/86.html"><b>٨٦. الطَّارِقِ</b>١٧ آيةلم تبدأ</a></li><li><a href="/quran/87.html"><b>٨٧. الأَعۡلَىٰ</b>١٩ آيةلم تبدأ</a></li><li><a href="/quran/88.html"><b>٨٨. الغَاشِيَةِ</b>٢٦ آيةلم تبدأ</a></li><li><a href="/quran/89.html"><b>٨٩. الفَجۡرِ</b>٣٠ آيةلم تبدأ</a></li><li><a href="/quran/90.html"><b>٩٠. البَلَدِ</b>٢٠ آيةلم تبدأ</a></li><li><a href="/quran/91.html"><b>٩١. الشَّمۡسِ</b>١٥ آيةلم تبدأ</a></li><li><a href="/quran/92.html"><b>٩٢. اللَّيۡلِ</b>٢١ آيةلم تبدأ</a></li><li><a href="/quran/93.html"><b>٩٣. الضُّحَىٰ</b>١١ آيةلم تبدأ</a></li><li><a href="/quran/94.html"><b>٩٤. الشَّرۡحِ</b>٨ آيةلم تبدأ</a></li><li><a href="/quran/95.html"><b>٩٥. التِّينِ</b>٨ آيةلم تبدأ</a></li><li><a href="/quran/96.html"><b>٩٦. العَلَقِ</b>١٩ آيةلم تبدأ</a></li><li><a href="/quran/97.html"><b>٩٧. القَدۡرِ</b>٥ آيةلم تبدأ</a></li><li><a href="/quran/98.html"><b>٩٨. البَيِّنَةِ</b>٨ آيةلم تبدأ</a></li><li><a href="/quran/99.html"><b>٩٩. الزَّلۡزَلَةِ</b>٨ آيةلم تبدأ</a></li><li><a href="/quran/100.html"><b>١٠٠. العَادِيَاتِ</b>١١ آيةلم تبدأ</a></li><li><a href="/quran/101.html"><b>١٠١. القَارِعَةِ</b>١١ آيةلم تبدأ</a></li><li><a href="/quran/102.html"><b>١٠٢. التَّكَاثُرِ</b>٨ آيةلم تبدأ</a></li><li><a href="/quran/103.html"><b>١٠٣. العَصۡرِ</b>٣ آيةلم تبدأ</a></li><li><a href="/quran/104.html"><b>١٠٤. الهُمَزَةِ</b>٩ آيةلم تبدأ</a></li><li><a href="/quran/105.html"><b>١٠٥. الفِيلِ</b>٥ آيةلم تبدأ</a></li><li><a href="/quran/106.html"><b>١٠٦. قُرَيۡشٍ</b>٤ آيةلم تبدأ</a></li><li><a href="/quran/107.html"><b>١٠٧. المَاعُونِ</b>٧ آيةلم تبدأ</a></li><li><a href="/quran/108.html"><b>١٠٨. الكَوۡثَرِ</b>٣ آيةلم تبدأ</a></li><li><a href="/quran/109.html"><b>١٠٩. الكَافِرُونَ</b>٦ آيةلم تبدأ</a></li><li><a href="/quran/110.html"><b>١١٠. النَّصۡرِ</b>٣ آيةلم تبدأ</a></li><li><a href="/quran/111.html"><b>١١١. المَسَدِ</b>٥ آيةلم تبدأ</a></li><li><a href="/quran/112.html"><b>١١٢. الإِخۡلَاصِ</b>٤ آيةلم تبدأ</a></li><li><a href="/quran/113.html"><b>١١٣. الفَلَقِ</b>٥ آيةلم تبدأ</a></li><li><a href="/quran/114.html"><b>١١٤. النَّاسِ</b>٦ آيةلم تبدأ</a></li></ul>
+<h2 class="sh2">هدفك الأسبوعي</h2>
 <p>اختر كم آية تريد أن تحفظ في الأسبوع، والخطة تقترح عليك سورًا من غير المحفوظ، تبدأ بالأقصر حتى تكفي الهدف.</p>
-<div class="hfrow"><label for="hf-goal">آيات في الأسبوع</label><input id="hf-goal" type="number" inputmode="numeric" min="1" step="1" value="7"></div>
-<p class="hfout" id="hf-plan">اختر الهدف لتظهر الخطة.</p>
-<div id="hf-list"></div>
-<h2>تصدير حالتك واستيرادها</h2>
+<p>اختر الهدف لتظهر الخطة.</p>
+<h2 class="sh2">تصدير حالتك واستيرادها</h2>
 <p>صدّر ما حفظته ملفًّا على جهازك، أو استورده في جهاز آخر.</p>
-<div class="hfbar"><button type="button" id="hf-csv">تصدير CSV</button><button type="button" id="hf-json">تصدير JSON</button><label class="hffile" for="hf-in">استيراد ملف</label><input id="hf-in" type="file" accept=".csv,.json"></div>
-<p class="hfout" id="hf-msg" aria-live="polite"></p>
-<h2>روابط</h2>
-<div class="hfbar"><a class="hfbtn" href="/moallem/">ورقة حفظ ومراجعة</a><a class="hfbtn" href="/khatma/">ختمة العائلة</a><a class="hfbtn" href="/quran/1">فهرس السور</a></div>
-</div>
-<style>
-#hf2{max-width:100%;box-sizing:border-box;overflow:hidden}
-#hf2 h2{font-size:22px;color:#0a5b73;margin:16px 0 6px}
-.hfout,.hfrow label{overflow-wrap:anywhere}
-.hfrow{max-width:100%}
-.hfbar{max-width:100%}
-#hf-in{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.hffile{cursor:pointer}
-.hfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.hfrow label{flex:1 1 45%;font-size:17px}
-.hfrow input{flex:1 1 45%;min-height:46px;font:inherit;font-size:17px;padding:8px 10px;border:1px solid #d8e3e6;border-radius:12px;background:#fff}
-.hfout{font-size:18px;font-weight:800;color:#0a5b73;margin:6px 0}
-.hfbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.hfbar button,.hfbtn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:16px;font-weight:700;padding:8px 14px;border-radius:12px;border:1.5px solid #0e7490;background:#fff;color:#0e7490;cursor:pointer;text-decoration:none}
-#hf-in{position:absolute;width:1px;height:1px;opacity:0}
-#hf-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-#hf-list a{font-size:16px;padding:6px 11px;border:1px solid #9cc7dc;border-radius:10px;color:#0b5f7a;text-decoration:none;background:#f6fbf9}
-</style></main>
+<h2 class="sh2">روابط</h2>
+<p>ورقة حفظ ومراجعة</p>
+<p>ختمة العائلة</p>
+<p>فهرس السور</p>
+ </div>
+</main>
+
+
+
+
+
+
+<script src="/i18n/lang.js" defer></script>
 <script>
 (function(){
-  var KEY="jq.hifz.v1";
-  var st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
-  var META=null;
-  function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
-  function el(i){return document.getElementById(i)}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-  function paint(){
-    var g=el("grid");if(!META)return;
-    var tot=0,done=0,doing=0,notStarted=0,html="";
-    META.forEach(function(s){
-      var n=s.numberOfAyahs;tot+=n;
-      var v=st[s.number]||0;
-      if(v===2){done+=n}else if(v===1){doing++;notStarted++}else{notStarted++}
-      html+='<button class="s" data-st="'+v+'" data-n="'+s.number+'" type="button"><b>'+ar(s.number)+'. '+s.name.replace("سُورَةُ ","")+'</b><small>'+ar(n)+' آية</small><span class="tag">'+(v===2?"محفوظة":v===1?"قيد الحفظ":"لم تبدأ")+'</span></button>';
+  document.querySelectorAll('main.page-main .page-body nav.crumb, main.page-main .page-body .crumb, main.page-main .page-body h1').forEach(function(e){e.remove();});
+  document.querySelectorAll('#jnav,.jnav,.jnav-bar,#jnbar,.jn-bar,#tabbar,.tabbar,.jnf,header.jnf,footer.jnf,#samiBig,.bigmode,.bigmode-btn').forEach(function(e){e.remove();});
+  var keep={HEADER:1,MAIN:1,FOOTER:1,SCRIPT:1,STYLE:1,SVG:1,LINK:1,NOSCRIPT:1};
+  function scrub(){
+    Array.prototype.slice.call(document.body.children).forEach(function(el){
+      var cn=' '+(el.className||'')+' ';
+      if(!keep[(el.tagName||'').toUpperCase()] || cn.indexOf(' jnf ')>=0 || cn.indexOf(' jnav ')>=0){ el.remove(); return; }
+      if(el.tagName==='HEADER' && el.id!=='hdr' && !el.classList.contains('hdr')) el.remove();
+      if(el.tagName==='FOOTER' && cn.indexOf(' hdr ')<0 && el.querySelector('.flinks')===null && el.parentElement===document.body && el.id!=='') el.remove();
     });
-    g.innerHTML=html;
-    var pct=tot?Math.round(done*100/tot*10)/10:0;
-    el("pct").textContent="حفظت "+ar(pct)+"% من المصحف ("+ar(done)+" آية من "+ar(tot)+")";
-    el("fill").style.width=pct+"%";
-    el("leg").textContent="قيد الحفظ: "+ar(doing)+" سورة · لم تبدأ: "+ar(notStarted)+" سورة";
-    var nxt=null;
-    for(var i=0;i<META.length;i++){var s2=META[i];if((st[s2.number]||0)<2){nxt=s2;break}}
-    el("next").textContent=nxt?("الخطوة القادمة: سورة "+nxt.name.replace("سُورَةُ ","")+" ("+ar(nxt.numberOfAyahs)+" آية)"):"ما شاء الله، كل السور محفوظة.";
-    [].forEach.call(g.children,function(b){
-      b.onclick=function(){
-        var n=+b.getAttribute("data-n");var v=st[n]||0;v=(v+1)%3;st[n]=v;save();paint();
-      };
-    });
+    var h=document.querySelector('header.hdr');
+    if(h && window.__HDR__ && h.innerHTML!==window.__HDR__) h.innerHTML=window.__HDR__;
+    if(h){ h.style.setProperty('display','flex','important'); h.style.setProperty('visibility','visible','important'); h.style.setProperty('position','sticky','important'); h.style.setProperty('top','0','important'); h.style.setProperty('z-index','9999','important'); }
   }
-  fetch("https://api.alquran.cloud/v1/meta").then(function(r){return r.json()}).then(function(d){
-    var arr=(d.data&&d.data.surahs&&d.data.surahs.references)||[];
-    if(!arr.length)throw 0;
-    META=arr;localStorage.setItem("jq.hifz.meta",JSON.stringify(arr));paint();
-  }).catch(function(){
-    try{META=JSON.parse(localStorage.getItem("jq.hifz.meta")||"null")}catch(e){META=null}
-    if(META&&META.length)paint();
-    else el("grid").innerHTML='<span class="state">محتاج نت مرة واحدة عشان نجيب أسماء السور وعدد آياتها.</span>';
-  });
+  scrub(); [250,600,1000,1500,2200,3000,4000,5500].forEach(function(t){setTimeout(scrub,t)});
 })();
 </script>
-<script src="/js/site-nav.js?v=20261229d" defer></script><script src="/js/jn-bar.js?v=20261229g" defer></script>
-<link rel="stylesheet" href="/janna-theme.css?v=20261229g"><div style="text-align:center;padding:16px 8px;font-size:16px"></div><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=20261229c" data-site="jannat" data-name="جنة القرءان" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><div class="jfoot-lite" style="text-align:center"><style id="flinks-css">.flinks{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px auto 4px;max-width:640px}.flinks a{color:var(--brand,#0b2035);font-weight:700;text-decoration:none;padding:6px 4px;font-size:16px}</style><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="https://samisaleh875-ai.github.io/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk?v=20261229">تطبيق الأندرويد</a></nav></div><script src="../fresh-check.js" defer></script><script>
-(function(){
-  var KEY="jq.hifz.v1", GKEY="jnq_hifz_goal";
-  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-  function st(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
-  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-  var cards=[].slice.call(document.querySelectorAll('#grid a.s')).map(function(a){
-    var small=a.querySelector('small'); var m=small?small.textContent.match(/[٠-٩0-9]+/):null;
-    var n=0; if(m){n=parseInt(m[0].translate?m[0]:m[0],10); if(isNaN(n)){n=parseInt(m[0].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10);} }
-    return {n:+a.dataset.n, name:a.querySelector('b')?a.querySelector('b').textContent:'', ayah:n||0, href:a.getAttribute('href')};
-  });
-  var g=document.getElementById('hf-goal'), plan=document.getElementById('hf-plan'), list=document.getElementById('hf-list'), msg=document.getElementById('hf-msg');
-  try{var gv=localStorage.getItem(GKEY); if(gv) g.value=gv;}catch(e){}
-  function buildPlan(){
-    var goal=Math.max(1,parseInt(g.value||'7',10)||7);
-    try{localStorage.setItem(GKEY,String(goal));}catch(e){}
-    var s=st(), out=[], sum=0;
-    cards.filter(function(c){return !(s[c.n]>=2);}).sort(function(a,b){return (a.ayah||999)-b.ayah||a.n-b.n;})
-      .forEach(function(c){ if(sum<goal){ out.push(c); sum+=(c.ayah||0);} });
-    list.innerHTML='';
-    out.forEach(function(c){var a=document.createElement('a');a.href=c.href;a.textContent=c.name;list.appendChild(a);});
-    plan.textContent=out.length? ('الخطة: '+ar(out.length)+' سورة، مجموع آياتها '+ar(sum)+' من هدف '+ar(goal)+' آية.'):'لا سور متبقية غير محفوظة — أكملت المصحف.';
-  }
-  g.addEventListener('input',buildPlan);
-  function dl(name,text,type){
-    var b=new Blob([text],{type:type||'text/plain;charset=utf-8'});var a=document.createElement('a');
-    a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
-  }
-  document.getElementById('hf-csv').onclick=function(){
-    var s=st(), rows=['surah,state']; cards.forEach(function(c){rows.push(c.n+','+(s[c.n]||0));});
-    dl('hifz-state.csv',rows.join('\n'),'text/csv;charset=utf-8'); msg.textContent='صُدّر ملف CSV.';
-  };
-  document.getElementById('hf-json').onclick=function(){
-    dl('hifz-state.json',JSON.stringify(st(),null,1),'application/json'); msg.textContent='صُدّر ملف JSON.';
-  };
-  document.getElementById('hf-in').onchange=function(e){
-    var f=e.target.files&&e.target.files[0]; if(!f) return;
-    var r=new FileReader();
-    r.onload=function(){
-      var t=String(r.result||''), o={}, n=0;
-      if(f.name.slice(-4)==='.json'){ try{o=JSON.parse(t)}catch(err){msg.textContent='الملف غير صالح.';return} }
-      else { t.split(/\r?\n/).forEach(function(l){var p=l.split(','); if(p.length<2||p[0]==='surah')return; var k=+p[0], v=+p[1]; if(k>=1&&k<=114&&v>=0&&v<=2){o[k]=v;n++;}}); }
-      save(o); msg.textContent='استُوردت الحالة ('+ar(Object.keys(o).length)+' سورة). تُحدَّث الصفحة…';
-      setTimeout(function(){location.reload();},600);
-    };
-    r.readAsText(f,'utf-8');
-  };
-  buildPlan();
+<script>
+(function(){var b=document.getElementById('t-btn');var u=document.querySelector('#t-ico use');
+function ic(){if(u)u.setAttribute('href',document.documentElement.getAttribute('data-theme')==='light'?'#i-moon':'#i-sun');}
+ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{var t=localStorage.getItem('jn.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+if(b)b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{localStorage.setItem('jn.theme',n)}catch(e){}});
 })();
-</script></body>
+</script>
+</body>
 </html>
