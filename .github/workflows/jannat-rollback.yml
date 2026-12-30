@@ -1,0 +1,111 @@
+name: jannat-rollback
+
+# الطبقة ٤ من منظومة حماية جَنَّة — الرجوع التلقائي.
+#
+# ليه workflow مستقل؟ لأن `deploy-pages` بيرفض لو لقى أكتر من artifact اسمه
+# `github-pages` في نفس الـrun. لما الرجوع كان job جوه `pages`، كان بيرفع artifact
+# تاني جنب اللي البناء رفعه → «Multiple artifacts named github-pages» → الرجوع يفشل.
+# هنا الـrun جديد وفيه artifact واحد بس.
+#
+# بيرجع بس لما يكون النشر **وصل فعلًا** وبعدها الفحص هو اللي فشل
+# (deploy = success و verify = failure). لو البناء وقف قبل النشر، الموقع ما اتغيّرش
+# أصلاً ومفيش حاجة نرجّعها.
+
+on:
+  workflow_run:
+    workflows: ["pages"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: jannat-rollback
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: هل النشر وصل للموقع؟
+        id: need
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          JOBS=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" "$API/actions/runs/$RUN/jobs?per_page=100")
+          DEPLOY=$(echo "$JOBS" | jq -r '[.jobs[] | select(.name=="deploy")][0].conclusion // "none"')
+          VERIFY=$(echo "$JOBS" | jq -r '[.jobs[] | select(.name=="verify")][0].conclusion // "none"')
+          echo "deploy=$DEPLOY · verify=$VERIFY"
+          if [ "$DEPLOY" = "success" ] && [ "$VERIFY" = "failure" ]; then
+            echo "rollback=yes" >> "$GITHUB_OUTPUT"
+            echo "::warning::النشر وصل والفحص فشل — هيرجع آخر نسخة ناجحة."
+          else
+            echo "rollback=no" >> "$GITHUB_OUTPUT"
+            echo "مش محتاج رجوع: الموقع ما اتغيّرش أو العطل مش في الموقع المنشور."
+          fi
+
+      - name: هات آخر نشر ناجح ونزّل نسخته
+        if: ${{ steps.need.outputs.rollback == 'yes' }}
+        id: last
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BAD_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          # آخر run ناجح لـpages قبل اللي فشل
+          RUN=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" \
+            "$API/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=20" \
+            | jq -r --arg bad "$BAD_RUN" '[.workflow_runs[] | select((.id|tostring) != $bad)][0].id // empty')
+          if [ -z "$RUN" ]; then
+            echo "::error::مفيش أي نشر ناجح قديم أرجع له — مش هعمل حاجة."
+            exit 1
+          fi
+          URL=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" "$API/actions/runs/$RUN/artifacts" \
+            | jq -r '[.artifacts[] | select(.name=="github-pages")][0].archive_download_url // empty')
+          if [ -z "$URL" ]; then
+            echo "::error::النسخة $RUN ملهاش artifact (ممكن يكون انتهت مدته)."
+            exit 1
+          fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          curl -sfL -H "Authorization: Bearer $GH_TOKEN" "$URL" -o prev.zip
+          mkdir -p _site _prev
+          unzip -q -o prev.zip -d _prev
+          tar -xf _prev/artifact.tar -C _site
+          N=$(find _site -name '*.html' | wc -l)
+          echo "النسخة اللي هرجع لها: $RUN — $N صفحة"
+          if [ "$N" -lt 100 ]; then echo "::error::النسخة فيها $N صفحة بس — مش هرفعها"; exit 1; fi
+
+      - uses: actions/configure-pages@v5
+        if: ${{ steps.need.outputs.rollback == 'yes' }}
+
+      - uses: actions/upload-pages-artifact@v5
+        if: ${{ steps.need.outputs.rollback == 'yes' }}
+        with:
+          path: _site
+
+      - id: deployment
+        if: ${{ steps.need.outputs.rollback == 'yes' }}
+        uses: actions/deploy-pages@v5
+
+      - name: تسجيل الرجوع
+        if: ${{ steps.need.outputs.rollback == 'yes' }}
+        run: |
+          {
+            echo "### ⏪ الموقع رجع لآخر نسخة ناجحة"
+            echo ""
+            echo "- الـrun اللي فشل: ${{ github.event.workflow_run.id }}"
+            echo "- النسخة اللي رجعنا لها: ${{ steps.last.outputs.run }}"
+            echo "- الموقع: ${{ steps.deployment.outputs.page_url }}"
+          } >> "$GITHUB_STEP_SUMMARY"
