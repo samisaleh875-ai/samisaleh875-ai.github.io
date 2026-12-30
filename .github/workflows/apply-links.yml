@@ -1,0 +1,53 @@
+name: apply-links
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: تحقق من الحزمة
+        run: |
+          set -euo pipefail
+          TAR="patches/jn-root-links.tar.gz"
+          test -f "$TAR" || { echo "::error::مفيش الحزمة"; exit 1; }
+          echo "md5: $(md5sum "$TAR" | cut -d' ' -f1)"
+          test "$(md5sum "$TAR" | cut -d' ' -f1)" = "53575eba649b2dfe73e2cbbb2d040365" || { echo "::error::md5 غلط"; exit 1; }
+          echo "shuyukh في الحزمة: $(tar -tzf "$TAR" | grep -c '^\./shuyukh/' || true)"
+      - name: قياس /shuyukh/ قبل
+        run: |
+          echo "صفحات shuyukh في الشجرة: $(find shuyukh -name '*.html' 2>/dev/null | wc -l)"
+          echo "بايت index: $(stat -c%s shuyukh/index.html 2>/dev/null || echo 0)"
+      - name: تطبيق (overlay)
+        run: |
+          set -euo pipefail
+          git ls-files | sort > /tmp/before.txt
+          tar -xzf patches/jn-root-links.tar.gz -C .
+          rm -f patches/jn-root-links.tar.gz
+          git ls-files | sort > /tmp/after.txt
+          echo "--- جديد:"; comm -13 /tmp/before.txt /tmp/after.txt | head -20
+          echo "عدد الجديد: $(comm -13 /tmp/before.txt /tmp/after.txt | wc -l)"
+          echo "--- ضايع:"; comm -23 /tmp/before.txt /tmp/after.txt | head -20
+          echo "عدد الضايع: $(comm -23 /tmp/before.txt /tmp/after.txt | wc -l)"
+      - name: إصلاح اللينكات القديمة
+        run: |
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwppbXBvcnQgcmUsIHN5cwpkZWYgcGF0Y2gocGF0aCwgcGFpcnMpOgogICAgdHJ5OiBzPW9wZW4ocGF0aCxlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIGV4Y2VwdCBGaWxlTm90Rm91bmRFcnJvcjogcHJpbnQoJ9mF2LQg2YXZiNis2YjYrzonLHBhdGgpOyByZXR1cm4KICAgIG89cwogICAgZm9yIGEsYiBpbiBwYWlyczogcz1zLnJlcGxhY2UoYSxiKQogICAgaWYgcyE9bzoKICAgICAgICBvcGVuKHBhdGgsJ3cnLGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpOyBwcmludCgn2KfYqti12YTYrTonLHBhdGgpCiAgICBlbHNlOgogICAgICAgIHByaW50KCfZhdmB2YrYtCDYqti62YrZitixOicscGF0aCkKcGF0Y2goJ2FwcHMvaW5kZXguaHRtbCcsWygnaHJlZj0iL2FkaGthci5odG1sIicsJ2hyZWY9Ii9hZGhrYXIvIicpXSkKcGF0Y2goJ2VuL3Rhc2JlZWguaHRtbCcsWwogKCdodHRwczovL3NhbWlzYWxlaDg3NS1haS5naXRodWIuaW8vYWRoa2FyLmh0bWwnLCdodHRwczovL3NhbWlzYWxlaDg3NS1haS5naXRodWIuaW8vYWRoa2FyLycpLAogKCdodHRwczovL3NhbWlzYWxlaDg3NS1haS5naXRodWIuaW8vcnVxeWEuaHRtbCcsJ2h0dHBzOi8vc2FtaXNhbGVoODc1LWFpLmdpdGh1Yi5pby9ydXF5YS8nKSwKXSkKIyDZgdit2LUg2LnYp9mFOiDYo9mKINil2LTYp9ix2Kkg2KjYp9mC2YrYqQppbXBvcnQgc3VicHJvY2VzcwpyPXN1YnByb2Nlc3MucnVuKFsnZ3JlcCcsJy1ybCcsJy0taW5jbHVkZT0qLmh0bWwnLCctLWluY2x1ZGU9Ki5qcycsJy0taW5jbHVkZT0qLmpzb24nLCctLWluY2x1ZGU9Ki54bWwnLCctZScsJ2FkaGthci5odG1sJywnLWUnLCdydXF5YS5odG1sJywnLiddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlKQpwcmludCgn2YXZhNmB2KfYqiDZhNiz2Ycg2YHZitmH2Kcg2KXYtNin2LHYqTonKTsgcHJpbnQoci5zdGRvdXRbOjYwMF0gb3IgJ9mF2YHZiti0JykK' | base64 -d > /tmp/fix_links.py
+          python3 /tmp/fix_links.py
+      - name: سايت ماب
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '_shuyukh_src' ./ _site/
+          if [ -f tools/gen-sitemap.mjs ]; then node tools/gen-sitemap.mjs --site _site --out _site/sitemap.xml && cp _site/sitemap.xml sitemap.xml; fi
+          rm -rf _site
+      - name: commit + push
+        run: |
+          set -euo pipefail
+          git config user.name "jannat-apply"; git config user.email "apply@local"
+          git add -A
+          git commit -m "apply: links package (overlay) + old-link fixes + sitemap" || echo "لا جديد"
+          for i in 1 2 3; do git pull --rebase --autostash origin main || true; if git push origin HEAD:main; then echo PUSHED; exit 0; fi; sleep $((i*5)); done
+          echo "::error::push فشل"; exit 1
