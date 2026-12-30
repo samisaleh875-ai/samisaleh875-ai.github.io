@@ -207,10 +207,10 @@ MEASURE_JS = r"""
     const s = getComputedStyle(el);
     const r = el.getBoundingClientRect();
 
-    // ٢) نص مقطوع
+    // ٢) نص مقطوع — صندوق عرضه ١–٢px ده نمط «مخفي للقارئ» (a11y)، مش نص مقطوع
     if (nClip < MAX_PER_KIND && ownText(el) && s.display !== 'inline') {
       const ox = s.overflowX;
-      if ((ox === 'hidden' || ox === 'clip') && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+      if ((ox === 'hidden' || ox === 'clip') && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 2) {
         nClip++;
         out.push({
           check: 'clip',

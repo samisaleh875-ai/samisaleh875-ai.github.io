@@ -37,7 +37,6 @@ EXTERNAL_MAPS = [
     BASE + "/rawabti/sitemap.xml",
     BASE + "/withaq/sitemap.xml",
     BASE + "/bawsala-tools/sitemap.xml",
-    BASE + "/sami-apps/sitemap.xml",
 ]
 
 

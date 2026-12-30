@@ -871,3 +871,6 @@ html:not([data-night="1"]) .plist .prow.nextrow .pt{ color:#0b5a6e; }           
 /* الصفوف اللي فاتت وقتها: opacity ‏٠٫٥٥ كانت بتنزّل النص لـ٢٫٦٢ (فاتح) و٣٫٨٥ (غامق) */
 html:not([data-night="1"]) .plist li.past{ opacity:.82; }                           /* ٢٫٦٢ → ٤٫٦٢ (أقل قيمة بتعدّي) */
 html[data-night="1"] .plist li.past{ opacity:.62; }                                 /* ٣٫٨٥ → ٤٫٥٤ (أقل قيمة بتعدّي) */
+
+/* ٣٠ ديسمبر: زر «حمّل ملف APK» كان ذهبي على تركواز فاتح = ١٫٥٤:١ — اللينك ما كانش بياخد لون الزر (--on-brand) زي زرار «ثبّت التطبيق» جنبه. */
+.installsec a.insbtn,.installsec a.insbtn:visited,.installsec a.insbtn:hover{color:var(--on-brand)!important;text-decoration:none}

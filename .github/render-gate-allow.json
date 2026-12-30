@@ -226,13 +226,6 @@
    "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
   },
   {
-   "check": "clip",
-   "page": "/about/",
-   "el": "div#jnBar > button#jnSceneToggle > span",
-   "value": "88px محتاج / 1px متاح",
-   "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
-  },
-  {
    "check": "card",
    "page": "/about/",
    "el": "main > section.card.jn-reveal > div.appnote",

@@ -559,9 +559,12 @@ def cmd_daily(args):
 
     # ١) بوابة العرض على الرئيسية + عيّنة صفحة يومية متغيّرة
     day = datetime.now(timezone.utc).timetuple().tm_yday
+    # عيّنة من كل نوع صفحة، مش الرئيسية بس — تغيير في ستايل مشترك بيكسر كل حاجة
     ns2 = argparse.Namespace(site_dir=args.site_dir, out=os.path.join(args.out, "render"),
                              allow_file=args.allow_file, max_pages=args.max_pages,
-                             changed_file=None, page=[])
+                             changed_file=None,
+                             page=["/", "/quran/", "/quran/1.html", "/hadith/", "/adhkar/",
+                                   "/kids/", "/app/", "/about/"])
     layer("render", cmd_render, ns2)
 
     # ٢ب) رندر شريحة يومية — كل صفحة بتترندر مرة كل args.rotation يوم
@@ -585,6 +588,23 @@ def cmd_daily(args):
         except Exception as e:
             faults.append(fault("daily", "SITEMAP_BAD", "/" + f, "", "XML مكسور", "XML سليم",
                                 str(e)[:160]))
+
+    # السايت ماب مقابل اللي اتبني فعلًا: أي رابط في الخريطة ومش موجود = صفحة ميتة بتتبعت لجوجل
+    built = set(site_urls(args.site_dir))
+    p_map = os.path.join(args.root, "sitemap.xml")
+    if os.path.isfile(p_map):
+        try:
+            locs = [e.text for e in ET.parse(p_map).iter() if e.tag.endswith("loc")]
+            dead = [u for u in locs if u and "samisaleh875-ai.github.io" in u
+                    and (u.split("samisaleh875-ai.github.io", 1)[1] or "/") not in built]
+            stats["sitemap/sitemap.xml"] = "%d رابط · %d مش موجود في البناء" % (len(locs), len(dead))
+            for u in dead[:20]:
+                rel = u.split("samisaleh875-ai.github.io", 1)[1] or "/"
+                faults.append(fault("daily", "SITEMAP_DEAD", rel, u, "مش في البناء",
+                                    "صفحة موجودة", "السايت ماب بيبعت جوجل لصفحة مش موجودة"))
+        except Exception as e:
+            faults.append(fault("daily", "SITEMAP_BAD", "/sitemap.xml", "", "XML مكسور",
+                                "XML سليم", str(e)[:160]))
 
     # ٢) الحي — كل رابط
     if args.base:

@@ -647,6 +647,10 @@ try{
   });
   // real counters: عداد جَنَّة (sami-counters) — رقم واحد حيّ، ومفيش عدّ لسامي ولا للمساعد
   var SVC='https://sami-counters.samisaleh875.workers.dev', SITE='jannat';
+  /* التنزيلات بتتسجل على مفتاح quran (js/counter-hit.js بيرسل type=download لـquran)،
+     والقراءة كانت من jannat اللي مابترجّعش downloads خالص → العداد يفضل شرطة.
+     ٣٠ ديسمبر ٢٠٢٦: بنقرا التنزيلات من المفتاح اللي بيسجّل فعلًا. */
+  var DL_SITE='quran';
   // سامي وأنا مش بنتعدّ خالص: الصفحة تحطّ علامة على الأجهزة المعروفة وتبعت nocount=1 مع كل طلب،
   // والـWorker كمان بيعرف الأجهزة بالبصمة، فحتى لو اتمسح المتصفح مايتعدّش.
   var OWNER_UA=/(Windows NT 6\.1[\s\S]*Chrome\/109)|(itel[\s_ -]?A70)/i;
@@ -666,13 +670,33 @@ try{
     if(a && typeof v==='number') a.textContent=fmt(v);
     if(b && typeof d==='number') b.textContent=fmt(d);
   }
+  /* آخر رقم معروف على الجهاز: لو الخدمة وقعت أو الشبكة قطعت، بنعرضه بدل ما نسيب شرطة.
+     شرطة مكان رقم معناها عند سامي إن الموقع باظ. */
+  function lastKnown(){ try{ return JSON.parse(localStorage.getItem('jn.ctr')||'null'); }catch(e){ return null; } }
+  function remember(v,d){
+    try{
+      var o=lastKnown()||{};
+      if(typeof v==='number') o.v=v;
+      if(typeof d==='number') o.d=d;
+      localStorage.setItem('jn.ctr',JSON.stringify(o));
+    }catch(e){}
+  }
   try{
     var vid=localStorage.getItem('jn.vid');
     if(!vid){ vid='j'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('jn.vid',vid); }
     // رقم واحد من الـWorker مباشرة — مفيش counters.json ثابت بيتعرض
     fetch(SVC+'/api/count?site='+SITE+(OWN?'&nocount=1':''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-      if(d && typeof d.views==='number') paint(d.views, d.downloads);
-    }).catch(function(){});
+      var v=(d && typeof d.views==='number')?d.views:null;
+      var dl=(d && typeof d.downloads==='number')?d.downloads:null;
+      paint(v,dl); remember(v,dl);
+      if(dl!==null) return null;
+      return fetch(SVC+'/api/count?site='+DL_SITE,{cache:'no-store'}).then(function(r){return r.json()}).then(function(q){
+        var qd=(q && typeof q.downloads==='number')?q.downloads:null;
+        if(qd!==null){ paint(null,qd); remember(null,qd); }
+      });
+    }).catch(function(){
+      var c=lastKnown(); if(c) paint(c.v,c.d);
+    });
     if(!OWN && !sessionStorage.getItem('jn.v')){
       fetch(SVC+'/api/count?site='+SITE+'&hit=1&vid='+encodeURIComponent(vid),{cache:'no-store'}).then(function(r){return r.json()}).then(function(){
         sessionStorage.setItem('jn.v','1');

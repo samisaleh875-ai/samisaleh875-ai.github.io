@@ -186,7 +186,7 @@
 
     var inst = document.createElement('p');
     inst.className = 'jnf-inst';
-    inst.innerHTML = 'ثبّت جَنَّة على جهازك: <a href="/app/jannat-1.1.0.apk?v=20261229" download>أندرويد (APK)</a> · <a href="/app/">آيفون وأي جهاز (تثبيت من المتصفح)</a>';
+    inst.innerHTML = 'ثبّت جَنَّة على جهازك: <a href="/app/jannat-alquran.apk" download>أندرويد (APK)</a> · <a href="/app/">آيفون وأي جهاز (تثبيت من المتصفح)</a>';
 
     var rights = document.createElement('p');
     rights.className = 'jnf-rights';
