@@ -1,0 +1,61 @@
+/* ============================================================
+   طقم أيقونات سامي — ملف واحد لكل المواقع والتطبيقات
+   المصدر: Lucide 1.96.0 (رخصة ISC) — عائلة واحدة، مفيش خلط
+   الشبكة 24 · سماكة الخط 1.75 · أطراف وزوايا مستديرة · currentColor
+   الاستخدام:
+     <svg class="i i-24" aria-hidden="true"><use href="sprite.svg#i-home"></use></svg>
+     أو داخل المستند: <use href="#i-home"></use>
+   ============================================================ */
+:root{
+  --ic-navy:#08192a;
+  --ic-navy-2:#0d2438;
+  --ic-gold:#d9b45a;
+  --ic-gold-2:#f2d998;
+  --ic-cream:#f6efdf;
+  --ic-cream-2:#efe4cb;
+  --ic-stroke:1.75;
+}
+.i{
+  --ic-size:24px;
+  width:var(--ic-size);height:var(--ic-size);
+  display:inline-block;flex:0 0 auto;vertical-align:-.15em;
+  fill:none;stroke:currentColor;
+  stroke-width:var(--ic-stroke);
+  stroke-linecap:round;stroke-linejoin:round;
+  overflow:visible;
+}
+.i-16{--ic-size:16px}.i-20{--ic-size:20px}.i-24{--ic-size:24px}
+.i-28{--ic-size:28px}.i-32{--ic-size:32px}.i-40{--ic-size:40px}
+
+/* الألوان: ذهبي على كحلي، وكحلي على كريمي */
+.surface-navy{background:var(--ic-navy);color:var(--ic-gold)}
+.surface-navy-2{background:var(--ic-navy-2);color:var(--ic-gold-2)}
+.surface-cream{background:var(--ic-cream);color:var(--ic-navy)}
+.ic-gold{color:var(--ic-gold)}
+.ic-gold-2{color:var(--ic-gold-2)}
+.ic-navy{color:var(--ic-navy)}
+.ic-muted{color:#7d8fa0}
+
+/* لمس 44px لكل أيقونة تفاعلية */
+.ic-tap{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:14px;border:0;background:transparent;
+  color:inherit;cursor:pointer;padding:0;
+  -webkit-tap-highlight-color:transparent;transition:background .15s ease;
+}
+.ic-tap:hover{background:rgba(217,180,90,.16)}
+.ic-tap:active{transform:scale(.96)}
+.ic-tap:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.surface-cream .ic-tap:hover{background:rgba(8,25,42,.08)}
+
+/* شريحة أيقونة داخل مربع */
+.ic-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:14px;
+  background:rgba(217,180,90,.14);color:var(--ic-gold);
+}
+.surface-cream .ic-chip{background:rgba(8,25,42,.06);color:var(--ic-navy)}
+
+/* خلفية الأيقونة في الوضع النهاري */
+[data-theme="cream"]{background:var(--ic-cream);color:var(--ic-navy)}
+@media (prefers-reduced-motion:reduce){.ic-tap{transition:none}}
