@@ -1,0 +1,33 @@
+name: app-151b
+# One-shot: install the 1.5.1 updater under its canonical name.
+on:
+  push:
+    paths:
+      - '.github/workflows/app-151b.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rename updater
+        run: |
+          set -euo pipefail
+          if [ -f app/download/app-update-151.js ]; then
+            mv -f app/download/app-update-151.js app/download/app-update.js
+            echo "renamed; bytes: $(stat -c%s app/download/app-update.js)"
+          else
+            echo "source missing"; exit 1
+          fi
+          git config user.name 'instinct-app'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git commit -m 'app: install the 1.5.1 updater as app-update.js'
+          git push origin HEAD
+          git rm -q .github/workflows/app-151b.yml
+          git commit -m 'chore: drop one-shot updater rename workflow'
+          git push origin HEAD
+          echo done
