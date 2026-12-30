@@ -670,12 +670,12 @@ jobs:
           SELFTEST: ${{ inputs.selftest }}
         run: |
           set +e
-          BASE=reports/regression/references.json
+          BASE=gate/jannat-baseline.json
           if [ "$SELFTEST" = "true" ]; then
             python3 - <<'PYST'
           import json
-          d = json.load(open('reports/regression/references.json', encoding='utf-8'))
-          d['sites']['jannah']['pages'][0]['ids'].append('__gate_selftest_missing__')
+          d = json.load(open('gate/jannat-baseline.json', encoding='utf-8'))
+          d['pages'][0]['ids'].append('__gate_selftest_missing__')
           json.dump(d, open('/tmp/ref-selftest.json', 'w'), ensure_ascii=False)
           print('selftest: حقنت عنصر ناقص في المرجع')
           PYST
@@ -683,9 +683,9 @@ jobs:
           fi
           ALLOW=$(git log -1 --pretty=%B | grep -o 'gate-allow:[^|]*' | sed 's/gate-allow://' | tr -d ' \n' || true)
           if [ -n "$ALLOW" ]; then
-            node tools/regression-check.mjs --baseline "$BASE" --site jannah --candidate _site --json regression.json --allow-remove "$ALLOW"
+            node gate/jannat-gate.mjs --baseline "$BASE" --candidate _site --json regression.json --allow-remove "$ALLOW"
           else
-            node tools/regression-check.mjs --baseline "$BASE" --site jannah --candidate _site --json regression.json
+            node gate/jannat-gate.mjs --baseline "$BASE" --candidate _site --json regression.json
           fi
           rc=$?
           set -e
