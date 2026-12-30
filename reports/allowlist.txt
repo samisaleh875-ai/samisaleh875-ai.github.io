@@ -503,3 +503,6 @@ radio/
 maqalat/
 sections/index.html
 en/maqalat/
+
+# ٣١ ديسمبر ٢٠٢٦ — مسح قديم التطبيق الثاني (أمر سامي الصريح)
+-downloads/quran-qibla-1.0.3.apk
