@@ -1,0 +1,41 @@
+name: preview-apply4
+# One-shot: replace /preview/ with the latest v15.6 preview package. Touches nothing else.
+on:
+  push:
+    paths:
+      - '.github/workflows/preview-apply4.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: replace preview/
+        run: |
+          set -euo pipefail
+          PKG=patches/preview-d.tar.gz
+          test -f "$PKG"
+          echo "sha256: $(sha256sum "$PKG" | cut -d' ' -f1)"
+          echo "entries: $(tar tzf "$PKG" | wc -l)"
+          apk_before=$(stat -c%s app/quran-qibla.apk)
+          rm -rf preview
+          mkdir -p preview
+          tar xzf "$PKG" -C preview
+          echo "files in preview/: $(find preview -type f | wc -l)"
+          echo "apk before=$apk_before after=$(stat -c%s app/quran-qibla.apk)"
+          test "$apk_before" = "$(stat -c%s app/quran-qibla.apk)"
+          rm -f "$PKG"
+          git config user.name 'instinct-preview'
+          git config user.email 'agent@instinct.com'
+          git add preview
+          git add -A
+          git diff --cached --stat | tail -2
+          git commit -m 'preview: apply v15.6 package (ce8834a0) — preview/ only'
+          git push origin HEAD
+          git rm -q .github/workflows/preview-apply4.yml
+          git commit -m 'chore: drop one-shot preview workflow'
+          git push origin HEAD
+          echo done
