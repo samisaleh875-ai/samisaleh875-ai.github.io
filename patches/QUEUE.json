@@ -1,0 +1,10 @@
+{
+  "extract_path": "patches/sysv15.5-preview3.tar.gz",
+  "remove_paths": [],
+  "message": "معاينة v15.5 على /preview/: 20 قسمًا ظاهرًا و42 جوّه «المزيد من الأقسام» (المجموع 62 = العدّاد)، المسبحة ظاهرة في الأقسام وفيها بلوك jn-tasbih في الهيرو، «٦٢ قسمًا» في الـmeta، وبانر جديد من صورة سامي المرجعية. الحي مايتلمسش.",
+  "target_dir": "preview/",
+  "archive_root": "preview/",
+  "replaces": "كل الملفات تحت preview/ بنفس المسارات",
+  "adds": "preview/ كامل (نسخة من system/ بمسارات /preview/)",
+  "deletes": "لا شيء خارج preview/"
+}
