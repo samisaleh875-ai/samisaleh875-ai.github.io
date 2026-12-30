@@ -1,9 +1,0 @@
-{
-  "extract_path": "patches/sysv15.5-preview2.tar.gz",
-  "target_dir": "preview/",
-  "archive_root": "preview/",
-  "remove_paths": [],
-  "message": "preview v15.5 (build 2): العدّاد ٦٢ في الميتا — الحي مايتلمسش",
-  "replaces": "كل الملفات تحت preview/ بنفس المسارات",
-  "deletes": "لا شيء خارج preview/"
-}
