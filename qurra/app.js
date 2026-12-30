@@ -10,7 +10,7 @@
   var PAGE = 72;
 
   var $ = function (id) { return document.getElementById(id); };
-  function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function ar(x) { return String(x); } /* أرقام لاتينية زي قاعدة الموقع */
   function pad3(n) { return ('00' + n).slice(-3); }
   function norm(s) {
     return String(s || '')
@@ -230,6 +230,7 @@
     $('pSur').textContent = 'سورة ' + N[s - 1] + (splitName(t).type ? ' · ' + splitName(t).type : '');
     $('player').hidden = false;
     document.body.classList.add('playing');
+    var nt0 = $('nowTile'); if (nt0) nt0.textContent = 'جارٍ العرض…';
     markTile(s);
     if ('mediaSession' in navigator) {
       try {
@@ -258,9 +259,9 @@
     if (j < 0 || j >= l.length) return;
     play(cur.rec, cur.til, l[j]);
   }
-  $('pPrev').addEventListener('click', function () { step(-1); });
-  $('pNext').addEventListener('click', function () { step(1); });
-  $('pDl').addEventListener('click', function () {
+  ($('pPrev')||{addEventListener:function(){}}).addEventListener('click', function () { step(-1); });
+  ($('pNext')||{addEventListener:function(){}}).addEventListener('click', function () { step(1); });
+  ($('pDl')||{addEventListener:function(){}}).addEventListener('click', function () {
     if (!cur || !cur.surah) return;
     var t = tile(cur.surah);
     startDownload(cur.rec, cur.til, cur.surah, t ? t.querySelector('.dl') : null);
@@ -357,7 +358,7 @@
         : ('تم تحميل كل سور هذه التلاوة (' + ar(todo.length) + ' سورة).');
     });
   }
-  $('shAll').addEventListener('click', downloadAll);
+  ($('shAll')||{addEventListener:function(){}}).addEventListener('click', downloadAll);
 
   /* ---------- التنزيلات ---------- */
   function keysForRec() { return Object.keys(dl); }
@@ -397,7 +398,7 @@
 
   /* ---------- التهيئة ---------- */
   function boot() {
-    fetch('/qurra/reciters.json', { cache: 'no-cache' }).then(function (r) {
+    fetch('reciters.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (d) {
@@ -417,23 +418,24 @@
       if (m && byId[m[1]]) openSheet(byId[m[1]]);
       window.__qurraStats = { reciters: DATA.r.length, tilawat: til, tracks: surahs };
     }).catch(function (e) {
-      $('count').textContent = 'تعذّر تحميل قائمة القرّاء. أعد تحميل الصفحة.';
+      var ce = $('count'); if (ce) ce.textContent = 'تعذّر تحميل قائمة القرّاء. أعد تحميل الصفحة.';
     });
   }
 
   var qt = null;
-  $('q').addEventListener('input', function (e) {
+  ($('q')||{addEventListener:function(){}}).addEventListener('input', function (e) {
     var v = e.target.value;
     clearTimeout(qt);
     qt = setTimeout(function () { state.q = v; state.shown = PAGE; render(); }, 140);
   });
-  $('sort').addEventListener('change', function (e) { state.sort = e.target.value; state.shown = PAGE; render(); });
-  $('rew').addEventListener('change', function (e) { state.rew = e.target.value; state.shown = PAGE; render(); });
-  $('more').addEventListener('click', function () { state.shown += PAGE; render(); });
-  $('shClose').addEventListener('click', closeSheet);
-  $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
-  audio.addEventListener('ended', function () { step(1); });
+  ($('sort')||{addEventListener:function(){}}).addEventListener('change', function (e) { state.sort = e.target.value; state.shown = PAGE; render(); });
+  ($('rew')||{addEventListener:function(){}}).addEventListener('change', function (e) { state.rew = e.target.value; state.shown = PAGE; render(); });
+  ($('more')||{addEventListener:function(){}}).addEventListener('click', function () { state.shown += PAGE; render(); });
+  ($('shClose')||{addEventListener:function(){}}).addEventListener('click', closeSheet);
+  ($('sheet')||{addEventListener:function(){}}).addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('sheet') && !$('sheet').hidden) closeSheet(); });
+  if (audio) audio.addEventListener('ended', function () { step(1); });
+  if (audio) audio.addEventListener('error', function () { var nt1 = $('nowTile'); if (nt1) nt1.textContent = 'لم تختر قارئًا بعد'; });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

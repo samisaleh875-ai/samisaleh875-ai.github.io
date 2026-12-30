@@ -134,4 +134,38 @@
       if (a.getAttribute('href') === '?lang=' + cur) a.setAttribute('aria-current', 'true');
     });
   } catch (e) {}
+
+  /* ---------- لوحة الخطوط ---------- */
+  (function () {
+    var panel = document.getElementById('jn-fontpanel');
+    var btn = document.getElementById('jn-fontbtn');
+    if (!panel || !btn) return;
+    function close() { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function open() { panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+    btn.addEventListener('click', function (e) { e.preventDefault(); panel.hidden ? open() : close(); });
+    document.addEventListener('click', function (e) {
+      if (panel.hidden) return;
+      if (panel.contains(e.target) || btn.contains(e.target)) return;
+      close();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+    function applyFont(f) {
+      if (!f || f === 'jt') d.removeAttribute('data-font');
+      else d.setAttribute('data-font', f);
+      var bs = panel.querySelectorAll('[data-font-set]');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-font-set') === (f || 'jt') ? 'true' : 'false');
+      }
+      try { localStorage.setItem('jn.font', f || 'jt'); } catch (err) {}
+    }
+    var saved = 'jt';
+    try { saved = localStorage.getItem('jn.font') || 'jt'; } catch (err) {}
+    applyFont(saved);
+    panel.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-font-set]') : null;
+      if (!t) return;
+      applyFont(t.getAttribute('data-font-set'));
+    });
+  })();
 })();

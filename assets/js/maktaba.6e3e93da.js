@@ -230,7 +230,7 @@
       if (token !== renderToken) return;
       var html = [], k;
       for (k = 0; k < gis.length; k++) html.push(cardHTML(all[gis[k]]));
-      listEl.innerHTML = html.join("");
+      if (listEl) listEl.innerHTML = html.join("");
       if (pinfoEl) {
         pinfoEl.textContent = "صفحة " + ar(state.page) + " من " + ar(pages) +
           " · من " + ar(start + 1) + " إلى " + ar(end) + " من " + fmt(total);
@@ -312,6 +312,7 @@
   var lastTotal = 0;
 
   function buildFacetsUI() {
+    if (!catRow || !subSel || !srcSel) return;
     var html = ['<button type="button" class="chip" data-c="" aria-pressed="true">كل التصنيفات</button>'];
     for (var i = 0; i < M.cats.length; i++) {
       var c = M.cats[i];
@@ -337,6 +338,7 @@
   }
 
   function applyHashToUI() {
+    if (!catRow || !subSel || !srcSel || !qEl) return;
     qEl.value = state.q;
     var chips = catRow.querySelectorAll(".chip");
     for (var i = 0; i < chips.length; i++) {
@@ -347,6 +349,7 @@
   }
 
   function bind() {
+    if (!catRow || !subSel || !srcSel || !qEl) return;
     qEl.addEventListener("input", function () {
       clearTimeout(debTimer);
       var v = qEl.value;
