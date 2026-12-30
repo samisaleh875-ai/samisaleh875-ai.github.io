@@ -1,0 +1,51 @@
+name: seo-en-index
+# One-shot: index the two real English content pages (they are not redirect stubs).
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-en-index.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: patch
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import pathlib, re
+          changed = []
+          targets = ['en/cards/copyright.html', 'en/rights-new/index.html']
+          for rel in targets:
+              p = pathlib.Path(rel)
+              s = p.read_text(encoding='utf-8'); o = s
+              s = re.sub(r'\s*<meta[^>]+name=["\']robots["\'][^>]*>', '', s, flags=re.I)
+              if s != o:
+                  p.write_text(s, encoding='utf-8'); changed.append(rel)
+          sm = pathlib.Path('sitemap.xml')
+          x = sm.read_text(encoding='utf-8'); ox = x
+          for u in ['https://samisaleh875-ai.github.io/en/cards/copyright.html']:
+              if u not in x:
+                  x = x.replace('</urlset>', ' <url><loc>' + u + '</loc><changefreq>weekly</changefreq></url>\n</urlset>')
+          if x != ox:
+              sm.write_text(x, encoding='utf-8'); changed.append('sitemap.xml')
+          print('changed:', changed)
+          print('sitemap locs:', x.count('<loc>'))
+          assert 'name="robots"' not in pathlib.Path('en/cards/copyright.html').read_text(encoding='utf-8')
+          assert 'name="robots"' not in pathlib.Path('en/rights-new/index.html').read_text(encoding='utf-8')
+          PYEOF
+          git config user.name 'instinct-seo'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git commit -m 'seo: index the two real English content pages (cards/copyright, rights-new)'
+          git push origin HEAD:refs/heads/main
+      - name: self-delete
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/seo-en-index.yml
+          git commit -m 'chore: drop one-shot seo-en-index workflow'
+          git push origin HEAD:refs/heads/main
