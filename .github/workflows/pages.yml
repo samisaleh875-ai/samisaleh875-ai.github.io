@@ -670,6 +670,7 @@ jobs:
         id: regression
         env:
           SELFTEST: ${{ inputs.selftest }}
+          SITEMAP_ENFORCE: '0'   # '0' = شرط الخريطة تحذير. رجّعه '1' لما الخريطة المتولّدة من الملفات تنزل.
         run: |
           set +e
           BASE=gate/jannat-baseline.json
