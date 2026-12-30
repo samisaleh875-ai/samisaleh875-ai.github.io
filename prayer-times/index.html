@@ -48,7 +48,45 @@ try{
 
 <meta name="twitter:image:alt" content="مواقيت الصلاة — المواقيت والآذان بدقة">
 
-<link rel="stylesheet" href="/assets/css/core-inline.css?v=97b170a7"><link rel="stylesheet" href="/assets/css/tokens.css?v=efd6dc2a"><link rel="stylesheet" href="/assets/css/layer.css?v=2447071d"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="manifest" href="/manifest.webmanifest"></head>
+<link rel="stylesheet" href="/assets/css/core-inline.css?v=97b170a7"><link rel="stylesheet" href="/assets/css/tokens.css?v=efd6dc2a"><link rel="stylesheet" href="/assets/css/layer.css?v=2447071d"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="manifest" href="/manifest.webmanifest"><style id="pt-console-css">
+.console{display:block;margin:14px 0 18px;padding:14px 16px;border:1px solid rgba(233,196,111,.30);border-radius:20px;background:linear-gradient(158deg,rgba(23,43,76,.96),rgba(7,19,40,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 44px -22px rgba(0,0,0,.9);color:#eef3fb}
+.console .cw{display:flex;gap:22px;align-items:center;width:100%}
+.console .cwL{flex:0 0 auto;min-width:260px;text-align:center;white-space:nowrap}
+.console .lbl{font-size:.76rem;color:#b7c9e4;display:block}
+.console .clock{font-size:clamp(1.45rem,3.3vw,2.4rem);font-weight:700;color:#ffeec0;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.console .cd{font-size:.84rem;color:#b7c9e4;line-height:1.7;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.console .cd.g{color:#9fb4d4}
+.console .cwR{flex:1 1 0;min-width:0}
+.console .cd,.console #jndNext,.console .clock,.console .jnd-t .n{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.console .ptimes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.console .jnd-t{text-align:center;border:1px solid rgba(233,196,111,.22);border-radius:12px;padding:8px 4px;background:rgba(255,255,255,.03)}
+.console .jnd-t .n{font-size:.76rem;color:#b7c9e4}
+.console .jnd-t .h{font-size:1.02rem;font-weight:700;color:#ffeec0;line-height:1.4}
+.console .jnd-t .p{font-size:.68rem;color:#b7c9e4}
+.console .ptimes-city{font-size:.78rem;color:#b7c9e4;margin-top:9px}
+.console .ptimes-city a{color:#ffeec0}
+.console .psrc{font-size:.72rem;line-height:1.7;opacity:.72;margin-top:5px;color:#b7c9e4}
+.console .pcity{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap;font-size:.8rem;color:#b7c9e4}
+.console .pcity select{background:#0b1a33;color:#eef3fb;border:1px solid rgba(233,196,111,.35);border-radius:10px;padding:6px 8px;font-family:inherit}
+.console .pgeo{background:rgba(233,196,111,.16);border:1px solid rgba(233,196,111,.45);color:#ffeec0;border-radius:10px;padding:7px 11px;cursor:pointer;font-family:inherit;font-size:.8rem}
+.console .clock,.console .cd,.console .jnd-t .h,.console .jnd-t .p{font-family:"JT","Segoe UI",Tahoma,sans-serif}
+.console .cw{flex-direction:column;gap:12px;align-items:stretch}
+.console .cwL{min-width:0;white-space:normal;flex:1 1 auto}
+.console .clock{white-space:normal;font-size:clamp(1.6rem,6.4vw,2.2rem)}
+.console .ptimes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ptimes-city{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pct-w{color:#b7c9e4}
+.pct-wrap{position:relative;display:inline-flex;align-items:center}
+.pct-arw{position:absolute;left:9px;top:50%;transform:translateY(-50%);pointer-events:none;stroke:#ffeec0;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pct-all{color:#ffeec0}
+.jnd-t'); for(var ti=0;ti<tiles.length;ti++){ tiles[ti].classList.toggle('is-next', ti===best.idx); }
+.ptimes-city'); if(pc) pc.classList.add('no-city');
+  }
+  function ph(){
+    if(!need) return;
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value==='') return; }
+</style>
+</head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" width="20" height="20"><defs>
 <symbol id="i-fs-plus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M17.2 9.5v7M13.7 13h7"/></symbol>
@@ -131,6 +169,8 @@ try{
 </header>
 <script>window.__HDR__=document.querySelector('header.hdr').innerHTML;</script>
 <main class="page-main" id="main">
+<section class="console glass rv"> <div class="cw"> <div class="cwL"> <span class="lbl">الوقت الآن</span> <div class="clock" id="clock">٧:٠١ ص</div> <div class="cd" id="hdate">الاربعاء، ٢١ رجب ١٤٤٨ هـ</div> <div class="cd" id="jndNext">باقي على الظهر ٠٤:٥٨:٤٨</div> <div class="cd g" id="gdate">الاربعاء، ٣٠ ديسمبر ٢٠٢٦</div> </div> <div class="cwR"> <div class="ptimes" id="jndTimes" aria-label="مواقيت الصلاة"> <div class="jnd-t" data-k="Fajr" data-jnk="Fajr"><div class="n">الفجر</div><div class="h">٥:٢٢</div><div class="p">ص</div></div> <div class="jnd-t" data-k="Sunrise" data-jnk="Sunrise"><div class="n">الشروق</div><div class="h">٦:٥٥</div><div class="p">ص</div></div> <div class="jnd-t" data-k="Dhuhr" data-jnk="Dhuhr"><div class="n">الظهر</div><div class="h">١٢:٠٠</div><div class="p">م</div></div> <div class="jnd-t" data-k="Asr" data-jnk="Asr"><div class="n">العصر</div><div class="h">٢:٤٦</div><div class="p">م</div></div> <div class="jnd-t" data-k="Maghrib" data-jnk="Maghrib"><div class="n">المغرب</div><div class="h">٥:٠٥</div><div class="p">م</div></div> <div class="jnd-t" data-k="Isha" data-jnk="Isha"><div class="n">العشاء</div><div class="h">٦:٢٨</div><div class="p">م</div></div> </div> <div class="ptimes-city"><span class="pct-w">بتوقيت</span> <span class="pct-wrap" id="pCityWrap"><select id="pCitySel" aria-label="اختر مدينتك"></select><svg class="pct-arw" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></span> <b class="jnd-city-src" id="jndCity">دسوق</b> <button type="button" class="pgeo" id="pGeo">موقعي</button> <a class="pct-all" href="https://samisaleh875-ai.github.io/prayer-times/">عرض الكل</a></div> <div class="psrc" id="jndSrc">الطريقة: الهيئة المصرية العامة للمساحة</div> </div> </div> </section>
+
  <div class="pband">
   <div class="wrap">
    <a class="pback" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></a>
@@ -288,5 +328,83 @@ if(b)b.addEventListener('click',function(){var d=document.documentElement;var n=
 <script src="/assets/js/jn-state.a10e4e15.js" defer></script>
 <script src="/assets/js/jn-ui.21544b5b.js" defer></script>
 <script src="/fresh-check.js" defer></script>
+<script src="/cities.dd242c31.js"></script>
+<script src="/jn-time.e7b21465.js"></script>
+<script id="jn-clock-live">
+(function(){
+ 'use strict';
+ var AR='٠١٢٣٤٥٦٧٨٩';
+ function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR.charAt(+d);});}
+ function pad(n){return (n<10?'0':'')+n;}
+ function clock(){
+  var e=document.getElementById('clock'); if(!e) return;
+  var d=new Date();
+  try{
+   var s=d.toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }catch(x){ var s=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
+  var p=s.split(':'), h=parseInt(p[0],10)%24, h12=h%12||12;
+  e.textContent=ar(h12)+':'+ar(p[1])+':'+ar(p[2])+(h>=12?' م':' ص');
+ }
+ function rows(){
+  var box=document.getElementById('jndTimes'); if(!box) return [];
+  var out=[];
+  ['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){
+   var r=box.querySelector('[data-jnk="'+k+'"]')||box.querySelector('[data-k="'+k+'"]'); if(!r) return;
+   var h=r.querySelector('.h'), p=r.querySelector('.p');
+   if(!h||!p) return;
+   var t=h.textContent.replace(/[^0-9٠-٩:]/g,'');
+   var ar2en={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+   t=t.replace(/[٠-٩]/g,function(c){return ar2en[c];});
+   var q=t.split(':'); if(q.length<2) return;
+   var hh=parseInt(q[0],10), mm=parseInt(q[1],10);
+   if(!isFinite(hh)||!isFinite(mm)) return;
+   if(p.textContent.indexOf('م')>-1 && hh<12) hh+=12;
+   if(p.textContent.indexOf('ص')>-1 && hh===12) hh=0;
+   out.push({k:k,h:hh,m:mm});
+  });
+  return out;
+ }
+ var NAMES={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+ function tick(){
+  var e=document.getElementById('jndNext'); if(!e) return;
+  var list=rows(); if(!list.length) return;
+  var now=new Date();
+  var best=null;
+  for(var i=0;i<list.length;i++){
+   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),list[i].h,list[i].m,0,0);
+   if(d-now>0){ best={n:NAMES[list[i].k],k:list[i].k,idx:i,d:d}; break; }
+  }
+  if(!best){ var f=list[0]; var d2=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,f.h,f.m,0,0); best={n:NAMES[f.k],k:f.k,idx:0,d:d2}; }
+  try{ var tiles=document.querySelectorAll('#jndTimes .jnd-t'); for(var ti=0;ti<tiles.length;ti++){ tiles[ti].classList.toggle('is-next', ti===best.idx); } }catch(e){}
+  var s=Math.floor((best.d-now)/1000);
+  var hh=Math.floor(s/3600), mm=Math.floor((s%3600)/60), ss=s%60;
+  e.textContent='باقي على '+best.n+' '+ar(pad(hh))+':'+ar(pad(mm))+':'+ar(pad(ss));
+ }
+ function start(){ clock(); tick(); setInterval(clock,1000); setInterval(tick,1000); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+<script id="pt-cityfill">
+(function(){
+  function fill(){
+    var sel=document.getElementById('pCitySel');
+    if(!sel||!window.CITIES||!window.CITIES.length) return false;
+    if(sel.options.length>1) return true;
+    var f=document.createDocumentFragment();
+    var o0=document.createElement('option'); o0.value=''; o0.textContent='اختر مدينتك'; f.appendChild(o0);
+    for(var i=0;i<window.CITIES.length;i++){
+      var c=window.CITIES[i], o=document.createElement('option');
+      o.value=String(i); o.textContent=c[0]; f.appendChild(o);
+    }
+    sel.appendChild(f);
+    sel.addEventListener('change',function(){
+      var c=window.CITIES[+sel.value];
+      if(c&&window.__jnTime&&window.__jnTime.setPlace) window.__jnTime.setPlace({label:c[0],lat:+c[2],lng:+c[3]},'pick');
+    });
+    return true;
+  }
+  if(!fill()){ var n=0,t=setInterval(function(){ if(fill()||++n>60) clearInterval(t); },250); }
+})();
+</script>
 </body>
 </html>

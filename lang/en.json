@@ -1,334 +1,2077 @@
 {
- "brand": "Shatranj Pro",
- "lang_aria": "Change language",
- "skip": "Skip to content",
- "nav_home": "Home",
- "nav_puzzles": "Puzzles",
- "nav_download": "Download the app",
- "nav_vip": "VIP",
- "nav_about": "About the app",
- "menu": "Menu",
- "footer_tagline": "Shatranj Pro — completely free",
- "footer_rights": "Sami Saleh — All rights reserved.",
- "home_title": "Play Chess Free — Puzzles, Openings and Champions | Shatranj Pro",
- "home_desc": "Play chess against the computer with no sign-up and no ads, solve a daily chess puzzle, and learn openings, tactics and the games of the world champions.",
- "home_h1": "Play chess and learn every day",
- "home_lead": "Play chess in your browser with nothing to install, solve a daily puzzle, and learn from the champions.",
- "cta_download": "Download the app",
- "cta_puzzle": "Try a puzzle now",
- "home_c1_t": "Puzzles in the browser",
- "home_c1_b": "Pick a level, look at the board and find the best move. The puzzle is solved step by step with instant correction.",
- "home_c1_l": "Start solving ←",
- "home_c2_t": "A light Android app",
- "home_c2_b": "Only {size} MB, an Arabic interface with large type, and full board and clock settings.",
- "home_c2_l": "Download and install ←",
- "home_c3_t": "Optional VIP subscription",
- "home_c3_b": "The site and the app are free. VIP unlocks the higher levels and unlimited hints.",
- "home_c3_l": "Details and prices ←",
- "home_sections_t": "Sections of the encyclopedia",
- "home_sections_b": "The site is being built one section at a time. This stage has the app and the puzzles; next comes the beginner rules.",
- "sec_rules_t": "Rules for beginners",
- "sec_rules_b": "How each piece moves, castling, promotion and checkmate, explained from the start.",
- "sec_history_t": "History of chess",
- "sec_history_b": "From ancient India to modern tournaments, and the milestones along the way.",
- "sec_library_t": "Books and library",
- "sec_library_b": "Chess books that are legally free to read or download, with no unauthorised copies.",
- "sec_tournaments_t": "Tournaments and champions",
- "sec_tournaments_b": "The main tournaments and their champions, with analysis of the champions' games.",
- "sec_videos_t": "Videos and lessons",
- "sec_videos_b": "A selection of chess lesson channels, embedded from their source.",
- "badge_soon": "Coming soon",
- "home_inside_t": "What is in the app",
- "home_li1": "Play against the computer at different levels.",
- "home_li2": "Training puzzles.",
- "home_li3": "Full board settings: piece size, last-move highlight, coordinates, arrows, move confirmation, touch dragging and vibration.",
- "home_li4": "A large, clear clock.",
- "home_li5": "A fully Arabic interface in large type.",
- "home_version": "Current version",
- "home_help_t": "Need help installing?",
- "home_help_b": "The download page has the steps in detail, plus the file size and the SHA-256 checksum so you can confirm the download is intact.",
- "home_help_btn": "Install steps",
- "puzzles_title": "Chess puzzles in the browser — Shatranj Pro",
- "puzzles_desc": "Chess puzzles you can play in the browser without downloading anything, in four levels, each with a hint and a solution.",
- "puz_h1": "Chess puzzles",
- "puz_lead": "Choose a level, tap a piece and then the square you want to move it to. A correct move continues the puzzle; a wrong one lets you try again.",
- "tier_all": "All",
- "tier_easy": "Easy",
- "tier_medium": "Medium",
- "tier_hard": "Hard",
- "tier_expert": "Expert",
- "solved_label": "Puzzles solved:",
- "btn_new": "New puzzle",
- "btn_hint": "Hint",
- "btn_solution": "Show solution",
- "puz_source": "The puzzles come from an open puzzle collection released for public use (CC0).",
- "puz_cta_t": "Want more puzzles?",
- "puz_cta_b": "The app has training puzzles, full board settings and a large clock, and it is only {size} MB.",
- "puz_cta_btn": "Download the app",
- "puz_tip_t": "Quick tip",
- "puz_tip_b": "Before every move, check where each of your opponent's pieces can go, and look for one that is undefended. Most puzzles are solved by a double attack or a pin.",
- "puzzleYourTurn": "Your turn: look for the best move.",
- "puzzleWrong": "Not this move. Try again.",
- "puzzleGood": "Correct! Keep going.",
- "puzzleSolved": "Well done! The puzzle is solved.",
- "puzzleHint": "This is the piece that needs to move.",
- "puzzleSolution": "Solution:",
- "movesToFind": "Moves to find: {n}",
- "download_title": "Download the chess app",
- "download_desc": "Download the chess app: a {size} MB APK that installs over the old version, with install steps and the file checksum.",
- "dl_h1": "Download the app",
- "dl_lead": "The app is a standalone build of Shatranj Pro that installs on your phone and opens straight from its icon: chess, puzzles, openings and endgames in Arabic, with no browser and no account.",
- "dl_app_title": "Shatranj Pro",
- "dl_meta": "Android file (APK) — {size} MB — if you already have an older copy installed, remove it first, then install this one (the signing key changed).",
- "dl_btn": "Download the latest version",
- "dl_note": "The link opens the download. If your phone warns that the file comes from an unknown source, that is normal because it is not from Google Play.",
- "dl_steps_t": "Install steps",
- "dl_step1": "Open the link on the phone itself.",
- "dl_step2": "If a message about installing from unknown sources appears, allow it for the browser you are downloading with.",
- "dl_step3": "Open the downloaded file and choose Install.",
- "dl_step4": "If you already have an older version, the update replaces it.",
- "dl_details_t": "File details",
- "th_version": "Version",
- "th_size": "Size",
- "th_size_val": "bytes",
- "th_filename": "File name",
- "th_sha": "SHA-256",
- "th_platform": "Platform",
- "th_platform_val": "Android",
- "dl_sha_note": "This checksum lets you confirm the file you got is exactly the one that was published.",
- "vip_title": "VIP subscription | Shatranj Encyclopedia",
- "vip_desc": "Shatranj Pro — learn chess from the basics to mastery, with a library, openings and puzzles.",
- "vip_h1": "VIP membership",
- "vip_lead": "Shatranj Pro is free to use. The paid subscription is coming soon: unlimited puzzles and hints, stronger computer levels, and deeper analysis.",
- "vip_features_t": "What VIP gives you",
- "vip_f1": "Unlimited puzzles and hints.",
- "vip_f2": "The strongest computer levels.",
- "vip_f3": "Detailed analysis of your games.",
- "vip_f4": "Premium boards and pieces",
- "vip_monthly": "Monthly",
- "vip_monthly_price": "EGP / month",
- "vip_monthly_note": "The subscription runs for 30 days from activation.",
- "vip_yearly": "Yearly",
- "vip_yearly_price": "EGP / year",
- "vip_yearly_note": "The subscription runs for a full year and saves 201 EGP against the monthly plan.",
- "vip_best": "Best value",
- "vip_how_t": "How to subscribe",
- "vip_wa_btn": "Request a VIP code",
- "vip_note": "Prices are in Egyptian pounds. Payment on the site is not open yet, and no amount is charged right now.",
- "about_title": "About the app — Shatranj Pro",
- "about_desc": "About the chess app: a light Arabic Android app for chess with full board settings and a large clock, no ads and no sign-up.",
- "ab_h1": "About the app",
- "ab_lead": "The chess app is a simple, fast Arabic chess app built for old and new phones alike. It opens straight onto the board, with no account and no ads.",
- "ab_why_t": "What sets it apart",
- "ab_li1": "A fully Arabic interface in large, clear type.",
- "ab_li2": "Full board settings: piece size, last-move highlight, coordinates, arrows, move confirmation, touch dragging and vibration.",
- "ab_li3": "A large, clear clock that pauses while you review an earlier move.",
- "ab_li4": "Small: only {size} MB.",
- "ab_details_t": "App details",
- "ab_th_package": "Package name",
- "ab_th_updates": "Updates",
- "ab_updates_val": "Installs over the previous version.",
- "ab_privacy_t": "Privacy",
- "ab_privacy_b": "No sign-up, no account and no ads. The site uses no trackers or analytics, and the app keeps your settings and progress on your own device.",
- "ab_puzzles_t": "Puzzles",
- "ab_puzzles_b": "The puzzles on the site come from an open puzzle collection released for public use (CC0), and are played on a full-rules board: castling, promotion and en passant.",
- "ab_cta": "Download the app",
- "err_title": "Page not found",
- "err_body": "The link you opened does not exist. You can go back to the home page or try a puzzle.",
- "err_home": "Home",
- "err_puzzles": "Puzzles",
- "th_date": "Date",
- "visitors_label": "Visitor number",
- "ab_privacy_counter": "The footer also has a simple visitor counter that counts visits only, with no personal data.",
- "nav_glossary": "Glossary",
- "glos_title": "Chess terms in Arabic and English — Shatranj Pro",
- "glos_desc": "A chess glossary: a short explanation of each term in Arabic and English, with a board example.",
- "glos_h1": "Chess terms",
- "glos_lead": "Every term in Arabic and English, with a short explanation and a board example where it helps.",
- "glos_note": "The explanations are written in Arabic and English together.",
- "glos_search": "Search for a term…",
- "glos_empty": "No term matches that.",
- "sec_glossary_t": "Chess terms",
- "sec_glossary_b": "A short explanation of each term in Arabic and English, with a board example.",
- "glos_open": "Open the glossary →",
- "nav_rules": "Rules",
- "open_link": "Open →",
- "vip_closed": "Payment will open soon.",
- "vip_how_p": "Until payment opens, you can request a VIP code on WhatsApp and we will reply when activation starts.",
- "daily_t": "Puzzle of the day",
- "daily_b": "One new puzzle every day, changing after midnight. Try it without installing anything.",
- "daily_more": "All puzzles →",
- "daily_rating": "Puzzle rating:",
- "nav_play": "Play now",
- "play_t": "Play",
- "play_b": "Play against the computer in the browser — legal moves and a working clock, with no download.",
- "tc_bullet": "Bullet",
- "tc_blitz": "Blitz",
- "tc_rapid": "Rapid",
- "play_online": "Play online",
- "lvl_easy": "Easy",
- "lvl_medium": "Medium",
- "lvl_hard": "Advanced",
- "lvl_max": "Strongest level",
- "play_level": "Computer level",
- "play_new": "New game",
- "play_resign": "Resign",
- "play_undo": "Undo",
- "play_undone": "You took your move back. It is your turn. This game will not count for your rating.",
- "play_note": "The computer thinks in your browser. The clock runs, and if your time runs out you lose.",
- "side_white": "White (you)",
- "side_black": "Black (computer)",
- "play_start": "Choose the time and press \"Play now\", then make your first move.",
- "play_turn": "Your turn — move a piece.",
- "play_thinking": "The computer is thinking…",
- "play_check": "Check! You must protect your king.",
- "play_mate_win": "Checkmate — you won.",
- "play_mate_lose": "Checkmate — the computer won.",
- "play_stale": "Draw — no legal moves.",
- "play_draw50": "Draw — fifty moves without a capture or a pawn move.",
- "play_repeat": "Draw — the same position occurred three times.",
- "play_timeout_win": "The computer ran out of time — you won.",
- "play_timeout_lose": "You ran out of time — you lost.",
- "play_resigned": "You resigned — the computer won.",
- "play_promo": "Choose a piece",
- "nav_history": "History",
- "nav_champions": "Champions",
- "nav_tournaments": "Tournaments",
- "nav_channels": "Channels",
- "pc_title": "Play like a champion",
- "pc_lead": "Put yourself in a world champion’s seat: look at the position and pick the move you would play. Pick the champion’s move and we tell you why. Pick another and we tell you what it was missing.",
- "pc_score": "Your score",
- "pc_turn_w": "White to move",
- "pc_turn_b": "Black to move",
- "pc_pick": "Tap one of your pieces, then tap the square you want to move it to.",
- "pc_hint": "Hint",
- "pc_retry": "Try again",
- "pc_show": "Show the champion’s move",
- "pc_after": "What happened next",
- "pc_ok": "Yes, that is the champion's move.",
- "pc_bad": "That is not the champion's move. Look at the position again and try.",
- "pc_games": "Open the full game",
- "nav_search": "Search",
- "search_title": "Search the site",
- "search_lead": "Type anything and find it: a champion's name, a game with commentary, a term, a rule, or a page.",
- "search_ph": "Search: a champion, a term, a game…",
- "search_none": "No results. Try a shorter or a different word.",
- "search_results": "Results",
- "search_start": "Type a word in the box above and you will find everything about it on the site.",
- "kind_champ": "World champions",
- "kind_game": "Games",
- "kind_term": "Terms",
- "kind_rule": "Rules",
- "kind_hist": "History",
- "kind_chan": "Channels",
- "kind_page": "Pages",
- "sq_title": "Your style fingerprint",
- "sq_lead": "Five questions and you will know your chess style and the world champion closest to it, with a card you can download and share.",
- "sq_progress": "Answered",
- "sq_show": "Show my result",
- "sq_result": "Your result",
- "sq_closest": "Your closest style:",
- "sq_play": "Play like a champion",
- "sq_again": "Start over",
- "sq_card": "Result card",
- "sq_download": "Download the card",
- "sq_share": "Share",
- "sq_cardnote": "The card is an image ready to share on WhatsApp or any other app.",
- "nav_openings": "Openings encyclopedia",
- "kind_open": "Openings",
- "theme_toggle": "Switch light and dark mode",
- "dm_title": "Move of the day",
- "dm_sub": "A real position from a famous game, with one move to find, new every day.",
- "dm_q": "Which move was played in this position?",
- "dm_played": "Move played:",
- "dm_ok": "Correct! That is the move that was actually played.",
- "dm_no": "Not this one. See the right move below.",
- "dm_more": "See the full game ←",
- "play_now": "Play now",
- "play_honest": "Play in the browser with nothing to install. Pick a time control, then play the computer or a real player online — the same time controls apply to both.",
- "tc_classical": "Classical",
- "play_vs_cpu": "Play the computer",
- "play_challenge": "Challenge yourself",
- "nav_back": "Back",
- "nav_forward": "Forward",
- "nav_replay": "Game replayer",
- "nav_mate3": "Mate in 3",
- "nav_coords": "Coordinate trainer",
- "nav_rights": "Copyright",
- "mt_note": "- nav_books: «كتب» → Books",
- "nav_tactics": "Champions' Tactics",
- "nav_mistakes": "Common Mistakes",
- "nav_quiz": "Piece Quiz",
- "nav_analyze": "Analysis",
- "nav_coach": "Coach",
- "nav_games": "Games",
- "nav_duel": "Two players",
- "nav_speed": "Speed run",
- "nav_news": "News",
- "nav_legends": "Legends",
- "nav_rush": "Puzzle Rush",
- "nav_impossible": "Impossible Position",
- "nav_level": "My level",
- "nav_oquiz": "Guess the opening",
- "nav_wallpapers": "Wallpapers",
- "nav_account": "My account",
- "nav_leaderboard": "Leaderboard",
- "nav_museum": "Museum",
- "nav_opening_tree": "Opening tree",
- "install_btn": "Install the app on your device",
- "install_ios": "In Safari: tap the share button, then \"Add to Home Screen\".",
- "dev_badge": "Under development",
- "play_variant": "Chess variant",
- "play_v_classic": "Standard",
- "play_v_960": "960",
- "play_pieces": "Piece style",
- "play_p_classic": "Classic",
- "play_p_vip": "VIP set",
- "vip_code_t": "Have an activation code?",
- "vip_code_p": "Enter your phone number and the code you received on WhatsApp, and the subscription activates immediately. The code works once only and is tied to the number.",
- "vip_code_btn": "Activate the code",
- "vip_phone_ph": "01xxxxxxxxx",
- "pz_rating_l": "Your puzzle rating",
- "pz_streak_l": "Day streak",
- "pz_theme_l": "Theme",
- "pz_dash_t": "Your progress",
- "nav_review": "Game review",
- "nav_stats": "Stats",
- "nav_tools": "All tools",
- "nav_endgames": "Endgames",
- "navg_learn": "Learn",
- "navg_play": "Play",
- "navg_tools": "Tools",
- "navg_account": "Account",
- "navg_puzzles": "Puzzles",
- "navg_watch": "Watch",
- "nav_privacy": "Privacy",
- "nav_terms": "Terms",
- "nav_contact": "Contact",
- "hero_play": "Start playing",
- "play_loading": "Loading the engine…",
- "index_01": "446 copies of 361 public-domain books",
- "gv_play": "▶ Play",
- "gv_stop": "⏸ Stop",
- "gv_hint_start": "Press Next or Play to start the game.",
- "gv_hint_mid": "Go move by move and the commentary appears here.",
- "gv_move": "Move {n} of {t}",
- "vip_soon_t": "The subscription is not open for payment yet",
- "vip_soon_p": "This page shows what VIP will include and exactly what it will cost. As soon as the subscription opens, Vodafone Cash payment will appear here. Until then there is no payment, no transfer and no activation code.",
- "dl_what_t": "What the app does",
- "dl_what1": "Play full chess on a large, clear board against the computer, from easy to the strongest levels.",
- "dl_what2": "Puzzles, tactics, endgames and openings explained in Arabic, with \"your turn\" exercises.",
- "dl_what3": "A chess clock and full board settings (colours, size, sounds).",
- "dl_what4": "A fully Arabic interface with large type, and no ads, no sign-up and no account.",
- "dl_what5": "Only 4.1 MB, and updates install over the old version without losing anything.",
- "lvl_beginner": "Beginner",
- "play_human": "Play a real player",
- "play_online_t": "Play a real player online",
- "play_online_create": "Create a room and share the link",
- "play_online_search": "Find an opponent",
- "play_learn": "Learn chess from scratch",
- "hero_enc": "Open the encyclopedia",
- "vols_t": "Volumes",
- "vols_lead": "Five volumes in learning order, each lesson complete with explained positions and exercises.",
- "vols_all": "All encyclopedia lessons"
+ "meta": {
+  "version": "20261230a",
+  "scope": "Jannat Al-Qur'an interface strings: Arabic -> English",
+  "note": "by_key follows /i18n/ui.ar.json and /i18n/ui.en.json; by_arabic is a flat Arabic string -> English map for pages that translate in place.",
+  "counts": {
+   "by_key": 417,
+   "by_arabic": 394
+  }
+ },
+ "by_key": {
+  "action.all": {
+   "ar": "الكل",
+   "en": "All"
+  },
+  "action.browse_sections": {
+   "ar": "تصفَّح الأبواب",
+   "en": "Browse the sections"
+  },
+  "action.font_larger": {
+   "ar": "أ+",
+   "en": "A+"
+  },
+  "action.font_smaller": {
+   "ar": "أ−",
+   "en": "A−"
+  },
+  "action.fonts": {
+   "ar": "الخطوط",
+   "en": "Fonts"
+  },
+  "action.language_arabic": {
+   "ar": "العربية",
+   "en": "Arabic"
+  },
+  "action.next_dhikr": {
+   "ar": "الذكر اللي بعده",
+   "en": "Next dhikr"
+  },
+  "action.radio": {
+   "ar": "الإذاعة",
+   "en": "Radio"
+  },
+  "action.reset": {
+   "ar": "تصفير",
+   "en": "Reset"
+  },
+  "action.search": {
+   "ar": "بحث",
+   "en": "Search"
+  },
+  "action.see_all": {
+   "ar": "عرض الكل",
+   "en": "See all"
+  },
+  "action.share_page": {
+   "ar": "مشاركة الصفحة",
+   "en": "Share the page"
+  },
+  "action.start_mushaf": {
+   "ar": "ابدأ من المصحف",
+   "en": "Start with the Mushaf"
+  },
+  "action.tab_family": {
+   "ar": "الأسرة والمجتمع",
+   "en": "Family and society"
+  },
+  "action.tab_hadith": {
+   "ar": "الحديث والعلم والتاريخ",
+   "en": "Hadith, knowledge and history"
+  },
+  "action.tab_hifz": {
+   "ar": "الحفظ والتسميع",
+   "en": "Memorization and recitation"
+  },
+  "action.tab_library": {
+   "ar": "المكتبة والتطبيقات",
+   "en": "Library and apps"
+  },
+  "action.tab_more": {
+   "ar": "المزيد من الأقسام والصفحات",
+   "en": "More sections and pages"
+  },
+  "action.tab_quran": {
+   "ar": "القرآن وعلومه",
+   "en": "The Quran and its sciences"
+  },
+  "action.tab_worship": {
+   "ar": "العبادة والمواقيت",
+   "en": "Worship and prayer times"
+  },
+  "action.undo": {
+   "ar": "تراجع",
+   "en": "Undo"
+  },
+  "action.use_my_location": {
+   "ar": "استخدم موقعي",
+   "en": "Use my location"
+  },
+  "footer.about": {
+   "ar": "حول المشروع",
+   "en": "About the project"
+  },
+  "footer.adhkar": {
+   "ar": "أذكار الصباح والمساء",
+   "en": "Morning and evening adhkar"
+  },
+  "footer.app-jannat-alquranapk": {
+   "ar": "تطبيق الأندرويد",
+   "en": "Android app"
+  },
+  "footer.apps": {
+   "ar": "تطبيق القرءان والقبلة",
+   "en": "Quran and qibla app"
+  },
+  "footer.contact": {
+   "ar": "اتصل بنا",
+   "en": "Contact us"
+  },
+  "footer.copyright": {
+   "ar": "حقوق الملكية",
+   "en": "Copyright"
+  },
+  "footer.favorites": {
+   "ar": "المفضلة",
+   "en": "Favorites"
+  },
+  "footer.hadith": {
+   "ar": "الحديث الشريف",
+   "en": "The noble Hadith"
+  },
+  "footer.home": {
+   "ar": "الرئيسية",
+   "en": "Home"
+  },
+  "footer.maktaba": {
+   "ar": "المكتبة",
+   "en": "Library"
+  },
+  "footer.masader": {
+   "ar": "المصادر",
+   "en": "Sources"
+  },
+  "footer.prayer": {
+   "ar": "مواقيت الصلاة واتجاه القبلة",
+   "en": "Prayer times and qibla direction"
+  },
+  "footer.privacy": {
+   "ar": "سياسة الخصوصية",
+   "en": "Privacy policy"
+  },
+  "footer.quran": {
+   "ar": "القرءان الكريم كامل بالرسم العثماني",
+   "en": "The complete Holy Quran in the Uthmani script"
+  },
+  "footer.radio": {
+   "ar": "إذاعة القرءان الكريم مباشر",
+   "en": "Live Quran radio"
+  },
+  "footer.rawabti": {
+   "ar": "روابطي",
+   "en": "My links"
+  },
+  "footer.sections": {
+   "ar": "الأقسام",
+   "en": "Sections"
+  },
+  "footer.tafsir": {
+   "ar": "تفسير القرءان الكريم",
+   "en": "Commentary of the Holy Quran"
+  },
+  "footer.terms": {
+   "ar": "الشروط والأحكام",
+   "en": "Terms and conditions"
+  },
+  "full.001": {
+   "ar": "الموسوعة الإسلامية الشاملة",
+   "en": "The Comprehensive Islamic Encyclopedia"
+  },
+  "full.003": {
+   "ar": "خط",
+   "en": "Font"
+  },
+  "full.004": {
+   "ar": "المسبحة",
+   "en": "Tasbih counter"
+  },
+  "full.006": {
+   "ar": "الذكر اللي بعده",
+   "en": "Next Dhikr"
+  },
+  "full.007": {
+   "ar": "تراجع",
+   "en": "Undo"
+  },
+  "full.008": {
+   "ar": "تصفير",
+   "en": "Reset"
+  },
+  "full.009": {
+   "ar": "موسوعةٌ إسلاميةٌ شاملة",
+   "en": "A Comprehensive Islamic Encyclopedia"
+  },
+  "full.010": {
+   "ar": "كلُّ أبوابِ العلمِ الشرعيِّ في منظومةٍ واحدة",
+   "en": "All branches of Islamic knowledge in one unified platform"
+  },
+  "full.011": {
+   "ar": "المصحفُ كاملًا، وتفسيرُه، وعلومُ القرءان، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: ٦٠ بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.",
+   "en": "The complete Quran, its Tafsir, Quranic sciences, Hadith, the Prophetic biography, Adhkar and Ruqyah, the library and lessons: 60 sections accessible from one place, free of charge and without advertisements."
+  },
+  "full.012": {
+   "ar": "ابدأ من المصحف",
+   "en": "Start with the Quran"
+  },
+  "full.013": {
+   "ar": "تصفَّح الأبواب",
+   "en": "Browse Sections"
+  },
+  "full.014": {
+   "ar": "المصحف",
+   "en": "Quran"
+  },
+  "full.015": {
+   "ar": "المواقيت",
+   "en": "Prayer Times"
+  },
+  "full.016": {
+   "ar": "الأذكار",
+   "en": "Adhkar"
+  },
+  "full.017": {
+   "ar": "الإذاعة",
+   "en": "Radio"
+  },
+  "full.018": {
+   "ar": "المكتبة",
+   "en": "Library"
+  },
+  "full.019": {
+   "ar": "الأطلس",
+   "en": "Atlas"
+  },
+  "full.020": {
+   "ar": "الوقت الآن",
+   "en": "Current Time"
+  },
+  "full.021": {
+   "ar": "٩:٥٠:٢٢ م",
+   "en": "9:50:22 PM"
+  },
+  "full.022": {
+   "ar": "الثلاثاء، ٢٠ رجب ١٤٤٨ هـ",
+   "en": "Tuesday, 20 Rajab 1448 AH"
+  },
+  "full.023": {
+   "ar": "باقي على الفجر ٠٧:٣٠:٣٧",
+   "en": "Time until Fajr: 07:30:37"
+  },
+  "full.024": {
+   "ar": "الثلاثاء، ٢٩ ديسمبر ٢٠٢٦",
+   "en": "Tuesday, December 29, 2026"
+  },
+  "full.025": {
+   "ar": "الفجر",
+   "en": "Fajr"
+  },
+  "full.026": {
+   "ar": "ص",
+   "en": "AM"
+  },
+  "full.027": {
+   "ar": "الشروق",
+   "en": "Sunrise"
+  },
+  "full.028": {
+   "ar": "الظهر",
+   "en": "Dhuhr"
+  },
+  "full.029": {
+   "ar": "العصر",
+   "en": "Asr"
+  },
+  "full.030": {
+   "ar": "م",
+   "en": "PM"
+  },
+  "full.031": {
+   "ar": "المغرب",
+   "en": "Maghrib"
+  },
+  "full.032": {
+   "ar": "العشاء",
+   "en": "Isha"
+  },
+  "full.033": {
+   "ar": "بتوقيت",
+   "en": "Time zone"
+  },
+  "full.034": {
+   "ar": "عرض الكل",
+   "en": "View All"
+  },
+  "full.035": {
+   "ar": "الطريقة: الهيئة المصرية العامة للمساحة",
+   "en": "Method: Egyptian General Authority of Survey"
+  },
+  "full.036": {
+   "ar": "المدينة",
+   "en": "City"
+  },
+  "full.037": {
+   "ar": "استخدم موقعي",
+   "en": "Use My Location"
+  },
+  "full.038": {
+   "ar": "الموسوعة",
+   "en": "Encyclopedia"
+  },
+  "full.039": {
+   "ar": "٦٠ بابًا في العلوم الشرعية، كلُّها ظاهرة هنا وتفتحُ من مكانٍ واحد.",
+   "en": "60 sections covering Islamic sciences, all displayed here and accessible from one place."
+  },
+  "full.040": {
+   "ar": "الكل",
+   "en": "All"
+  },
+  "full.041": {
+   "ar": "القرآن وعلومه",
+   "en": "The Quran and Its Sciences"
+  },
+  "full.042": {
+   "ar": "الحديث والعلم والتاريخ",
+   "en": "Hadith, Knowledge and History"
+  },
+  "full.043": {
+   "ar": "العبادة والمواقيت",
+   "en": "Worship and Prayer Times"
+  },
+  "full.044": {
+   "ar": "الأسرة والمجتمع",
+   "en": "Family and Society"
+  },
+  "full.045": {
+   "ar": "المزيد من الأقسام والصفحات",
+   "en": "More Sections and Pages"
+  },
+  "full.046": {
+   "ar": "١٥ بابًا",
+   "en": "15 Sections"
+  },
+  "full.047": {
+   "ar": "المصحف بالرسم العثماني، القراءات، التجويد، وأسباب النزول، ثم التفسير.",
+   "en": "The Quran in Uthmani script, Qira'at, Tajweed, reasons for revelation, and Tafsir."
+  },
+  "full.048": {
+   "ar": "أطلس جنة",
+   "en": "Jannat Atlas"
+  },
+  "full.049": {
+   "ar": "محاور التدبّر لكل سورة",
+   "en": "Contemplative Themes for Each Surah"
+  },
+  "full.050": {
+   "ar": "القراءات",
+   "en": "Quranic Readings"
+  },
+  "full.051": {
+   "ar": "حفص · ورش · قالون · الدوري",
+   "en": "Hafs · Warsh · Qalun · Al-Duri"
+  },
+  "full.052": {
+   "ar": "القرّاء",
+   "en": "Quran Reciters"
+  },
+  "full.053": {
+   "ar": "استمع لأي سورة بأصوات القراء",
+   "en": "Listen to Any Surah in the Voices of Quran Reciters"
+  },
+  "full.054": {
+   "ar": "التجويد",
+   "en": "Tajweed"
+  },
+  "full.055": {
+   "ar": "أحكام التلاوة مبسّطة",
+   "en": "Simplified Rules of Quran Recitation"
+  },
+  "full.056": {
+   "ar": "علوم القرءان",
+   "en": "Quranic Sciences"
+  },
+  "full.057": {
+   "ar": "التجويد والقراءات وعلومه",
+   "en": "Tajweed, Qira'at and Related Sciences"
+  },
+  "full.058": {
+   "ar": "أسباب النزول",
+   "en": "Reasons for Revelation"
+  },
+  "full.059": {
+   "ar": "٥٦٤ سببًا في ٨٢ سورة — الواحدي",
+   "en": "564 Reports Across 82 Surahs — Al-Wahidi"
+  },
+  "full.060": {
+   "ar": "معجم",
+   "en": "Dictionary"
+  },
+  "full.061": {
+   "ar": "معاني كلمات القرآن",
+   "en": "Meanings of Quranic Words"
+  },
+  "full.062": {
+   "ar": "أسماء الله الحسنى",
+   "en": "The Most Beautiful Names of Allah"
+  },
+  "full.063": {
+   "ar": "التسعة والتسعون مع معانيها",
+   "en": "The 99 Names and Their Meanings"
+  },
+  "full.064": {
+   "ar": "آية الأسبوع",
+   "en": "Verse of the Week"
+  },
+  "full.065": {
+   "ar": "الأرشيف",
+   "en": "Archive"
+  },
+  "full.066": {
+   "ar": "شجرة الحفظ",
+   "en": "Quran Memorization Tree"
+  },
+  "full.067": {
+   "ar": "حفظ القرآن خطوة بخطوة",
+   "en": "Memorize the Quran Step by Step"
+  },
+  "full.068": {
+   "ar": "التسميع",
+   "en": "Recitation Practice"
+  },
+  "full.069": {
+   "ar": "استمع للقرءان بصوت كبار القراء",
+   "en": "Listen to the Quran Recited by Renowned Reciters"
+  },
+  "full.070": {
+   "ar": "ختمة العائلة",
+   "en": "Family Quran Completion"
+  },
+  "full.071": {
+   "ar": "وزّع الأجزاء وتابعوا الختمة",
+   "en": "Distribute the Parts and Track Your Completion"
+  },
+  "full.072": {
+   "ar": "التفسير",
+   "en": "Tafsir"
+  },
+  "full.073": {
+   "ar": "أشهر التفاسير الموثقة",
+   "en": "Renowned Authenticated Tafsir Works"
+  },
+  "full.074": {
+   "ar": "تفسير الآية",
+   "en": "Verse Interpretation"
+  },
+  "full.075": {
+   "ar": "١٤ بابًا",
+   "en": "14 Sections"
+  },
+  "full.076": {
+   "ar": "الحديث الشريف، موسوعة العلماء، السيرة، والأعلام والأماكن.",
+   "en": "Hadith, the Encyclopedia of Scholars, the Prophetic Biography, notable figures and places."
+  },
+  "full.077": {
+   "ar": "الحديث الشريف",
+   "en": "Prophetic Hadith"
+  },
+  "full.078": {
+   "ar": "أحاديث صحيحة وشروحها",
+   "en": "Authentic Hadiths and Their Explanations"
+  },
+  "full.079": {
+   "ar": "موسوعة العلماء",
+   "en": "Encyclopedia of Scholars"
+  },
+  "full.080": {
+   "ar": "تراث وسير أعلام الأمة",
+   "en": "The Heritage and Biographies of Prominent Muslim Figures"
+  },
+  "full.081": {
+   "ar": "معارف إسلامية متنوعة",
+   "en": "A Variety of Islamic Knowledge"
+  },
+  "full.082": {
+   "ar": "موسوعة الشيوخ",
+   "en": "Encyclopedia of Shaykhs"
+  },
+  "full.083": {
+   "ar": "تعريفات ودروس وفتاوى العلماء",
+   "en": "Biographies, Lessons and Fatwas by Scholars"
+  },
+  "full.084": {
+   "ar": "محطات السيرة",
+   "en": "Milestones in the Prophetic Biography"
+  },
+  "full.085": {
+   "ar": "حياة الرسول ﷺ وسير الصحابة",
+   "en": "The Life of the Prophet ﷺ and the Biographies of His Companions"
+  },
+  "full.086": {
+   "ar": "السيرة",
+   "en": "Prophetic Biography"
+  },
+  "full.087": {
+   "ar": "أحداث ومواقف",
+   "en": "Events and Key Moments"
+  },
+  "full.088": {
+   "ar": "رجال حول الرسول",
+   "en": "The Men Around the Prophet"
+  },
+  "full.089": {
+   "ar": "أصحاب النبي صلى الله عليه وسلم وحلقات السلسلة",
+   "en": "The Companions of the Prophet ﷺ and Episodes in Their Series"
+  },
+  "full.090": {
+   "ar": "قصص الأنبياء",
+   "en": "Stories of the Prophets"
+  },
+  "full.091": {
+   "ar": "قصص الأنبياء والرسل من القرءان الكريم",
+   "en": "Stories of the Prophets and Messengers from the Holy Quran"
+  },
+  "full.092": {
+   "ar": "المقالات والدراسات",
+   "en": "Articles and Studies"
+  },
+  "full.093": {
+   "ar": "بحوث ومقالات موثقة",
+   "en": "Documented Research and Articles"
+  },
+  "full.094": {
+   "ar": "الدروس والمحاضرات",
+   "en": "Lessons and Lectures"
+  },
+  "full.095": {
+   "ar": "دروس مرئية ومسموعة",
+   "en": "Video and Audio Lessons"
+  },
+  "full.096": {
+   "ar": "أعلام وأماكن القرءان",
+   "en": "People and Places Mentioned in the Quran"
+  },
+  "full.097": {
+   "ar": "كل اسم ومكان في القرءان وآياته",
+   "en": "Every Name and Place in the Quran and Its Related Verses"
+  },
+  "full.098": {
+   "ar": "معالم إسلامية",
+   "en": "Islamic Landmarks"
+  },
+  "full.099": {
+   "ar": "مساجد وقباب وأماكن موثقة، لكل معلم موضعه وعصره ودليله ومصادره",
+   "en": "Documented Mosques, Domes and Historic Sites, with each landmark's location, era, evidence and sources"
+  },
+  "full.100": {
+   "ar": "فتاوى موثقة",
+   "en": "Documented Fatwas"
+  },
+  "full.101": {
+   "ar": "فتاوى موثوقة وإرشادات فقهية لحياة المسلم",
+   "en": "Reliable Fatwas and Jurisprudential Guidance for Muslim Life"
+  },
+  "full.102": {
+   "ar": "جهات الفتوى الرسمية",
+   "en": "Official Fatwa Authorities"
+  },
+  "full.103": {
+   "ar": "أين تسأل عن فتواك",
+   "en": "Where to Ask for a Fatwa"
+  },
+  "full.104": {
+   "ar": "١٠ أبواب",
+   "en": "10 Sections"
+  },
+  "full.105": {
+   "ar": "مواقيت الصلاة والقبلة، الأذكار والأدعية، الرقية، الإذاعة، والصيام والحج والزكاة.",
+   "en": "Prayer times and Qibla, Adhkar and supplications, Ruqyah, radio, fasting, Hajj and Zakat."
+  },
+  "full.106": {
+   "ar": "مواقيت الصلاة والتقويم",
+   "en": "Prayer Times and Calendar"
+  },
+  "full.107": {
+   "ar": "مواقيت دقيقة حسب موقعك، والتواريخ الهجرية والمناسبات",
+   "en": "Accurate Prayer Times Based on Your Location, Hijri Dates and Islamic Occasions"
+  },
+  "full.108": {
+   "ar": "الأذكار والأدعية",
+   "en": "Adhkar and Supplications"
+  },
+  "full.109": {
+   "ar": "أذكار اليوم والليلة، وأدعية الأنبياء وحصن المسلم",
+   "en": "Daily and Nightly Remembrances, Prophetic Supplications and Hisn al-Muslim"
+  },
+  "full.110": {
+   "ar": "أدعية الأنبياء",
+   "en": "Supplications of the Prophets"
+  },
+  "full.111": {
+   "ar": "أدعية مأثورة من القرءان الكريم للأنبياء عليهم السلام",
+   "en": "Reported Supplications of the Prophets from the Holy Quran"
+  },
+  "full.112": {
+   "ar": "الرقية الشرعية",
+   "en": "Islamic Ruqyah"
+  },
+  "full.113": {
+   "ar": "رقية بالقرءان والسنة",
+   "en": "Ruqyah from the Quran and Sunnah"
+  },
+  "full.114": {
+   "ar": "آيات الصلاة والحفظ",
+   "en": "Verses on Prayer and Memorization"
+  },
+  "full.115": {
+   "ar": "آيات مختارة في الصلاة والمقصد الشرعي والتزكية",
+   "en": "Selected verses on prayer, the Shar'i intent and self-purification"
+  },
+  "full.116": {
+   "ar": "إذاعات القرءان",
+   "en": "Quran Radio Stations"
+  },
+  "full.117": {
+   "ar": "بث مباشر لأشهر الإذاعات",
+   "en": "Live Broadcasts from Popular Radio Stations"
+  },
+  "full.118": {
+   "ar": "مخطط رمضان",
+   "en": "Ramadan Planner"
+  },
+  "full.119": {
+   "ar": "٣٠ يوم تتابع فيها عبادتك",
+   "en": "30 Days to Track Your Worship"
+  },
+  "full.120": {
+   "ar": "دليل الحج والعمرة",
+   "en": "Hajj and Umrah Guide"
+  },
+  "full.121": {
+   "ar": "خطوة بخطوة",
+   "en": "Step by Step"
+  },
+  "full.122": {
+   "ar": "الزكاة والصدقة",
+   "en": "Zakat and Charity"
+  },
+  "full.123": {
+   "ar": "حاسبة الزكاة، والجمعيات الخيرية الموثوقة",
+   "en": "Zakat Calculator and Trusted Charities"
+  },
+  "full.124": {
+   "ar": "الجمعيات الخيرية",
+   "en": "Charitable Organizations"
+  },
+  "full.125": {
+   "ar": "جهات موثوقة للصدقة والوقف",
+   "en": "Trusted Charities and Waqf Organizations"
+  },
+  "full.126": {
+   "ar": "١ باب",
+   "en": "1 Section"
+  },
+  "full.127": {
+   "ar": "معرفة أسرية وتربوية موثقة: بناء الأسرة، الزواج، التربية، مراحل العمر، الصحة، إدارة المنزل، القيم، التقنية، المجتمع، والأزمات.",
+   "en": "Reliable family and educational knowledge: family building, marriage, parenting, life stages, health, home management, values, technology, society and crises."
+  },
+  "full.128": {
+   "ar": "الزواج والتربية والحياة الأسرية",
+   "en": "Marriage, Parenting and Family Life"
+  },
+  "full.129": {
+   "ar": "٥ أبواب",
+   "en": "5 Sections"
+  },
+  "full.130": {
+   "ar": "كتب إسلامية مجانية قانونًا، ومكتبات ومصادر، وركن الأطفال.",
+   "en": "Islamic books legally available for free, libraries and resources, and a children's corner."
+  },
+  "full.131": {
+   "ar": "المكتبة الإسلامية",
+   "en": "Islamic Library"
+  },
+  "full.132": {
+   "ar": "آلاف الكتب في مختلف العلوم",
+   "en": "Thousands of Books Across Various Disciplines"
+  },
+  "full.133": {
+   "ar": "الكتب",
+   "en": "Books"
+  },
+  "full.134": {
+   "ar": "كتب إسلامية للقراءة والتحميل",
+   "en": "Islamic Books for Reading and Download"
+  },
+  "full.135": {
+   "ar": "المكتبات والمصادر",
+   "en": "Libraries and Resources"
+  },
+  "full.136": {
+   "ar": "دليل مكتبات العالم الرسمية",
+   "en": "Directory of Official Libraries Worldwide"
+  },
+  "full.137": {
+   "ar": "متاحف ومصادر تراثية",
+   "en": "Museums and Heritage Resources"
+  },
+  "full.138": {
+   "ar": "روابط لمتاحف ومصادر تراثية مصرية رسمية.",
+   "en": "Links to Official Egyptian Museums and Heritage Resources."
+  },
+  "full.139": {
+   "ar": "ركن الأطفال",
+   "en": "Children's Corner"
+  },
+  "full.140": {
+   "ar": "تعليم القرءان والقيم الإسلامية",
+   "en": "Learning the Quran and Islamic Values"
+  },
+  "full.141": {
+   "ar": "أقسام وصفحات إضافية من الموقع.",
+   "en": "Additional Sections and Pages on the Website."
+  },
+  "full.142": {
+   "ar": "أدوات إسلامية",
+   "en": "Islamic Tools"
+  },
+  "full.143": {
+   "ar": "مواقيت وقبلة وأذكار وسبحة",
+   "en": "Prayer Times, Qibla, Adhkar and Prayer Beads"
+  },
+  "full.144": {
+   "ar": "الفقه الإسلامي",
+   "en": "Islamic Jurisprudence"
+  },
+  "full.145": {
+   "ar": "أحكام العبادات والمعاملات",
+   "en": "Rulings on Worship and Transactions"
+  },
+  "full.146": {
+   "ar": "الأربعون النووية",
+   "en": "Al-Nawawi's Forty Hadith"
+  },
+  "full.147": {
+   "ar": "شرح الأحاديث الأربعين للإمام النووي مع الفوائد",
+   "en": "An Explanation of Imam Al-Nawawi's Forty Hadith, with Their Lessons"
+  },
+  "full.148": {
+   "ar": "بوابة المهتدين الجدد",
+   "en": "New Muslims Portal"
+  },
+  "full.149": {
+   "ar": "دليل متكامل للتعرف على الإسلام وتعلم أساسياته",
+   "en": "A Comprehensive Guide to Discovering Islam and Learning Its Basics"
+  },
+  "full.150": {
+   "ar": "ابحث بمشكلتك",
+   "en": "Search by Your Problem"
+  },
+  "full.151": {
+   "ar": "حلول شرعية عملية للمشكلات الشائعة",
+   "en": "Practical Islamic Guidance for Common Problems"
+  },
+  "full.152": {
+   "ar": "أسئلة وأجوبة إسلامية",
+   "en": "Islamic Questions and Answers"
+  },
+  "full.153": {
+   "ar": "إجابات موثوقة ومدعومة بأدلة من القرءان والسنة",
+   "en": "Reliable Answers Supported by Evidence from the Quran and Sunnah"
+  },
+  "full.154": {
+   "ar": "وصايا نبوية مختصرة",
+   "en": "Brief Prophetic Counsels"
+  },
+  "full.155": {
+   "ar": "مختارات من وصايا النبي ﷺ في العقيدة والعبادة والأخلاق",
+   "en": "Selected Teachings of the Prophet ﷺ on Faith, Worship and Morals"
+  },
+  "full.156": {
+   "ar": "مواقع إسلامية مفيدة",
+   "en": "Useful Islamic Websites"
+  },
+  "full.157": {
+   "ar": "مختارات نرشّحها",
+   "en": "Selected Recommendations"
+  },
+  "full.158": {
+   "ar": "المفضلة",
+   "en": "Favorites"
+  },
+  "full.159": {
+   "ar": "حاسبة الميراث: الفروض والتعصيب والحجب بأمثلة",
+   "en": "Inheritance Calculator: Prescribed Shares, Residuary Heirs and Exclusion, with Examples"
+  },
+  "full.160": {
+   "ar": "شرح مبسّط لعلم المواريث: أصحاب الفروض",
+   "en": "A Simple Explanation of Islamic Inheritance: Quranic Heirs with Prescribed Shares"
+  },
+  "full.161": {
+   "ar": "لطائف لغوية",
+   "en": "Linguistic Subtleties"
+  },
+  "full.162": {
+   "ar": "الفرق بين كلمتين متقاربتين في القرءان",
+   "en": "The Difference Between Two Similar Words in the Quran"
+  },
+  "full.163": {
+   "ar": "خريطة المصحف",
+   "en": "Quran Map"
+  },
+  "full.164": {
+   "ar": "١١٤ سورة: مكية ومدنية وعدد الآيات",
+   "en": "114 Surahs: Meccan and Medinan, with Verse Counts"
+  },
+  "full.165": {
+   "ar": "ورقة حفظ ومراجعة",
+   "en": "Memorization and Revision Sheet"
+  },
+  "full.166": {
+   "ar": "أداة للمعلّم وولي الأمر",
+   "en": "A Tool for Teachers and Parents"
+  },
+  "full.167": {
+   "ar": "فهرس السور",
+   "en": "Surah Index"
+  },
+  "full.168": {
+   "ar": "فهرس سور القرآن الكريم كاملًا — ١١٤ سورة بالترتيب.",
+   "en": "Complete Index of the Holy Quran — All 114 Surahs in Order."
+  },
+  "full.169": {
+   "ar": "عدّ التسبيح على جهازك",
+   "en": "Count Your Tasbih on Your Device"
+  },
+  "full.170": {
+   "ar": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
+   "en": "Ongoing charity on behalf of Sami Saleh, his parents and siblings. May Allah accept it from them."
+  },
+  "full.171": {
+   "ar": "ثبّت جَنَّة على جهازك:",
+   "en": "Install Jannat on Your Device:"
+  },
+  "full.172": {
+   "ar": "أندرويد (APK)",
+   "en": "Android (APK)"
+  },
+  "full.173": {
+   "ar": "آيفون وأي جهاز (تثبيت من المتصفح)",
+   "en": "iPhone and Any Device (Install from Browser)"
+  },
+  "full.174": {
+   "ar": "التطبيق",
+   "en": "App"
+  },
+  "full.175": {
+   "ar": "تطبيقاتي",
+   "en": "My Apps"
+  },
+  "full.176": {
+   "ar": "روابطي",
+   "en": "My Links"
+  },
+  "full.177": {
+   "ar": "المصادر والحقوق",
+   "en": "Sources and Copyright"
+  },
+  "full.178": {
+   "ar": "الخصوصية",
+   "en": "Privacy"
+  },
+  "full.179": {
+   "ar": "شروط الاستخدام",
+   "en": "Terms of Use"
+  },
+  "full.180": {
+   "ar": "اتصل بنا",
+   "en": "Contact Us"
+  },
+  "full.181": {
+   "ar": "سامي صالح — جميع الحقوق محفوظة",
+   "en": "Sami Saleh — All Rights Reserved"
+  },
+  "full.182": {
+   "ar": "زائر",
+   "en": "Visitor"
+  },
+  "full.183": {
+   "ar": "اليوم",
+   "en": "Today"
+  },
+  "full.184": {
+   "ar": "تحميل",
+   "en": "Download"
+  },
+  "full.185": {
+   "ar": "الرئيسية",
+   "en": "Home"
+  },
+  "full.186": {
+   "ar": "رجوع",
+   "en": "Back"
+  },
+  "full.187": {
+   "ar": "المشهد الحي",
+   "en": "Live View"
+  },
+  "full.188": {
+   "ar": "القرءان الكريم",
+   "en": "The Holy Quran"
+  },
+  "full.189": {
+   "ar": "حاسبة الميراث",
+   "en": "Inheritance Calculator"
+  },
+  "full.190": {
+   "ar": "الأقسام",
+   "en": "Sections"
+  },
+  "full.191": {
+   "ar": "المصادر",
+   "en": "Sources"
+  },
+  "full.192": {
+   "ar": "عن الموقع",
+   "en": "About the Website"
+  },
+  "full.193": {
+   "ar": "الشروط",
+   "en": "Terms"
+  },
+  "full.194": {
+   "ar": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة · صدقة جارية عن سامي صالح ووالديه وإخوته.",
+   "en": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة · صدقة جارية عن سامي صالح ووالديه وإخوته."
+  },
+  "full.195": {
+   "ar": "شبكة المعرفة",
+   "en": "Knowledge Network"
+  },
+  "full.196": {
+   "ar": "مِعراج",
+   "en": "Miraj"
+  },
+  "full.197": {
+   "ar": "موسوعة الشطرنج",
+   "en": "Chess Encyclopedia"
+  },
+  "full.199": {
+   "ar": "باقي على",
+   "en": "Time left until"
+  },
+  "full.200": {
+   "ar": "ابحث في الموسوعة…",
+   "en": "Search the encyclopedia…"
+  },
+  "nav.app-jannat-alquranapk": {
+   "ar": "جَنَّةُ القُرءانِ — ١٫١٫٠",
+   "en": "جَنَّةُ القُرءانِ — 1.1.0"
+  },
+  "nav.index": {
+   "ar": "جَنَّةُ القُرءَانِ الموسوعة الإسلامية الشاملة",
+   "en": "جَنَّةُ القُرءَانِ — The Comprehensive Islamic Encyclopedia"
+  },
+  "nav.langs": {
+   "ar": "كل اللغات ومترجموها",
+   "en": "All languages and their translators"
+  },
+  "nav.langs-lang-bn": {
+   "ar": "البنغالية",
+   "en": "Bengali"
+  },
+  "nav.langs-lang-de": {
+   "ar": "الألمانية",
+   "en": "German"
+  },
+  "nav.langs-lang-en": {
+   "ar": "الإنجليزية",
+   "en": "English"
+  },
+  "nav.langs-lang-es": {
+   "ar": "الإسبانية",
+   "en": "Spanish"
+  },
+  "nav.langs-lang-fa": {
+   "ar": "الفارسية",
+   "en": "Persian"
+  },
+  "nav.langs-lang-fr": {
+   "ar": "الفرنسية",
+   "en": "French"
+  },
+  "nav.langs-lang-hi": {
+   "ar": "الهندية",
+   "en": "Hindi"
+  },
+  "nav.langs-lang-id": {
+   "ar": "الإندونيسية",
+   "en": "Indonesian"
+  },
+  "nav.langs-lang-it": {
+   "ar": "الإيطالية",
+   "en": "Italian"
+  },
+  "nav.langs-lang-ja": {
+   "ar": "اليابانية",
+   "en": "Japanese"
+  },
+  "nav.langs-lang-ko": {
+   "ar": "الكورية",
+   "en": "Korean"
+  },
+  "nav.langs-lang-ms": {
+   "ar": "الملايوية",
+   "en": "Malay"
+  },
+  "nav.langs-lang-nl": {
+   "ar": "الهولندية",
+   "en": "Dutch"
+  },
+  "nav.langs-lang-pt": {
+   "ar": "البرتغالية",
+   "en": "Portuguese"
+  },
+  "nav.langs-lang-ru": {
+   "ar": "الروسية",
+   "en": "Russian"
+  },
+  "nav.langs-lang-sv": {
+   "ar": "السويدية",
+   "en": "Swedish"
+  },
+  "nav.langs-lang-sw": {
+   "ar": "السواحيلية",
+   "en": "Swahili"
+  },
+  "nav.langs-lang-tr": {
+   "ar": "التركية",
+   "en": "Turkish"
+  },
+  "nav.langs-lang-ur": {
+   "ar": "الأردية",
+   "en": "Urdu"
+  },
+  "nav.langs-lang-zh": {
+   "ar": "الصينية",
+   "en": "Chinese"
+  },
+  "nav.quran-reader": {
+   "ar": "أنماط القراءة",
+   "en": "Reading modes"
+  },
+  "nav.radio": {
+   "ar": "الإذاعة",
+   "en": "Radio"
+  },
+  "search.placeholder": {
+   "ar": "ابحث في الموسوعة…",
+   "en": "Search the encyclopedia…"
+  },
+  "sections.ad3iya": {
+   "ar": "أدعية الأنبياء",
+   "en": "Prayers of the Prophets"
+  },
+  "sections.ad3iya.desc": {
+   "ar": "أدعية مأثورة من القرءان الكريم للأنبياء عليهم السلام",
+   "en": "Supplications from the Holy Quran for the Prophets, peace be upon them"
+  },
+  "sections.adawat": {
+   "ar": "أدوات إسلامية",
+   "en": "Islamic tools"
+  },
+  "sections.adawat.desc": {
+   "ar": "مواقيت وقبلة وأذكار وسبحة",
+   "en": "Prayer times, qibla, adhkar and tasbih counter"
+  },
+  "sections.adhkar": {
+   "ar": "الأذكار",
+   "en": "Adhkar"
+  },
+  "sections.adhkar.desc": {
+   "ar": "أذكار اليوم والليلة وذكر الله",
+   "en": "Morning and evening remembrances and the remembrance of Allah"
+  },
+  "sections.alam": {
+   "ar": "أعلام وأماكن القرءان",
+   "en": "Names and places of the Quran"
+  },
+  "sections.alam.desc": {
+   "ar": "كل اسم ومكان في القرءان وآياته",
+   "en": "Every name and place in the Quran and its verses"
+  },
+  "sections.app": {
+   "ar": "التطبيق الرسمي",
+   "en": "Official app"
+  },
+  "sections.app.desc": {
+   "ar": "للأندرويد (APK)",
+   "en": "For Android (APK)"
+  },
+  "sections.apps": {
+   "ar": "تطبيقاتي",
+   "en": "My apps"
+  },
+  "sections.apps.desc": {
+   "ar": "كل تطبيقاتي في مكان واحد",
+   "en": "All my apps in one place"
+  },
+  "sections.articles": {
+   "ar": "المقالات والدراسات",
+   "en": "Articles and studies"
+  },
+  "sections.articles.desc": {
+   "ar": "بحوث ومقالات موثقة",
+   "en": "Documented research and articles"
+  },
+  "sections.asbab": {
+   "ar": "أسباب النزول",
+   "en": "Reasons of revelation"
+  },
+  "sections.asbab.desc": {
+   "ar": "٥٦٤ سببًا في ٨٢ سورة — الواحدي",
+   "en": "564 reasons across 82 surahs — al-Wahidi"
+  },
+  "sections.asma": {
+   "ar": "أسماء الله الحسنى",
+   "en": "The Beautiful Names of Allah"
+  },
+  "sections.asma.desc": {
+   "ar": "التسعة والتسعون مع معانيها",
+   "en": "The ninety-nine with their meanings"
+  },
+  "sections.atlas": {
+   "ar": "أطلس جنة",
+   "en": "Jannat Atlas"
+  },
+  "sections.atlas.desc": {
+   "ar": "محاور التدبّر لكل سورة",
+   "en": "Reflection themes for every surah"
+  },
+  "sections.ayah": {
+   "ar": "تفسير الآية",
+   "en": "Verse commentary"
+  },
+  "sections.ayah-week": {
+   "ar": "آية الأسبوع",
+   "en": "Verse of the week"
+  },
+  "sections.ayah-week.desc": {
+   "ar": "الأرشيف",
+   "en": "Archive"
+  },
+  "sections.balad": {
+   "ar": "بوابة بلدك — جهة الفتوى الرسمية ومواقيت الصلاة",
+   "en": "Your country portal — official fatwa body and prayer times"
+  },
+  "sections.balad.desc": {
+   "ar": "اختر بلدك لتعرف جهة الفتوى الرسمية فيه ومواقيت الصلاة اليوم في عاصمته.",
+   "en": "Choose your country to find its official fatwa authority and today's prayer times in its capital."
+  },
+  "sections.books": {
+   "ar": "الكتب",
+   "en": "Books"
+  },
+  "sections.books.desc": {
+   "ar": "كتب إسلامية للقراءة والتحميل",
+   "en": "Islamic books to read and download"
+  },
+  "sections.charity": {
+   "ar": "الجمعيات الخيرية",
+   "en": "Charities"
+  },
+  "sections.charity.desc": {
+   "ar": "جهات موثوقة للصدقة والوقف",
+   "en": "Trusted bodies for charity and endowment"
+  },
+  "sections.duaa": {
+   "ar": "الأدعية",
+   "en": "Supplications"
+  },
+  "sections.duaa.desc": {
+   "ar": "أدعية الأنبياء وأدعية حصن المسلم",
+   "en": "Prayers of the Prophets and the Fortress of the Muslim"
+  },
+  "sections.durus": {
+   "ar": "الدروس والمحاضرات",
+   "en": "Lessons and lectures"
+  },
+  "sections.durus.desc": {
+   "ar": "دروس مرئية ومسموعة",
+   "en": "Video and audio lessons"
+  },
+  "sections.fatawa": {
+   "ar": "الفتاوى والإرشادات",
+   "en": "Fatwas and guidance"
+  },
+  "sections.fatawa.desc": {
+   "ar": "فتاوى موثوقة وإرشادات فقهية لحياة المسلم",
+   "en": "Reliable fatwas and legal guidance for a Muslim's life"
+  },
+  "sections.fatwa": {
+   "ar": "جهات الفتوى الرسمية",
+   "en": "Official fatwa bodies"
+  },
+  "sections.fatwa.desc": {
+   "ar": "أين تسأل عن فتواك",
+   "en": "Where to ask about your fatwa"
+  },
+  "sections.favorites": {
+   "ar": "المفضلة",
+   "en": "Favorites"
+  },
+  "sections.favorites.desc": {
+   "ar": "أقسامك المفضلة في جنة القرءان محفوظة على جهازك",
+   "en": "Your favorite sections in Jannat al-Quran, saved on your device"
+  },
+  "sections.fiqh": {
+   "ar": "الفقه الإسلامي",
+   "en": "Islamic jurisprudence"
+  },
+  "sections.fiqh.desc": {
+   "ar": "أحكام العبادات والمعاملات",
+   "en": "Rulings on worship and transactions"
+  },
+  "sections.hadith": {
+   "ar": "الحديث الشريف",
+   "en": "The noble Hadith"
+  },
+  "sections.hadith.desc": {
+   "ar": "أحاديث صحيحة وشروحها",
+   "en": "Authentic hadiths with their commentaries"
+  },
+  "sections.heritage": {
+   "ar": "متاحف ومصادر تراثية",
+   "en": "Museums and heritage sources"
+  },
+  "sections.heritage.desc": {
+   "ar": "روابط لمتاحف ومصادر تراثية مصرية رسمية.",
+   "en": "Links to official Egyptian museums and heritage sources."
+  },
+  "sections.hifz": {
+   "ar": "شجرة الحفظ",
+   "en": "Memorization tree"
+  },
+  "sections.hifz.desc": {
+   "ar": "حفظ القرآن خطوة بخطوة",
+   "en": "Memorize the Quran step by step"
+  },
+  "sections.irth": {
+   "ar": "حاسبة الميراث: الفروض والتعصيب والحجب بأمثلة",
+   "en": "Inheritance calculator: fixed shares, residuaries and exclusion, with examples"
+  },
+  "sections.irth.desc": {
+   "ar": "شرح مبسّط لعلم المواريث: أصحاب الفروض",
+   "en": "A simple explanation of the law of inheritance: the fixed-share heirs"
+  },
+  "sections.khaled-mohamed-khaled": {
+   "ar": "خالد محمد خالد: كتبه وأماكن إتاحتها",
+   "en": "Khaled Mohamed Khaled: his books and where to find them"
+  },
+  "sections.khatma": {
+   "ar": "ختمة العائلة",
+   "en": "Family khatma"
+  },
+  "sections.khatma.desc": {
+   "ar": "وزّع الأجزاء وتابعوا الختمة",
+   "en": "Share out the parts and follow the khatma together"
+  },
+  "sections.kids": {
+   "ar": "ركن الأطفال",
+   "en": "Children's corner"
+  },
+  "sections.kids.desc": {
+   "ar": "تعليم القرءان والقيم الإسلامية",
+   "en": "Teaching the Quran and Islamic values"
+  },
+  "sections.langs": {
+   "ar": "اللغات",
+   "en": "Languages"
+  },
+  "sections.langs.desc": {
+   "ar": "القرءان الكريم بأربع عشرة لغة",
+   "en": "The Holy Quran in fourteen languages"
+  },
+  "sections.lugha": {
+   "ar": "لطائف لغوية",
+   "en": "Language gems"
+  },
+  "sections.lugha.desc": {
+   "ar": "الفرق بين كلمتين متقاربتين في القرءان",
+   "en": "The difference between two close words in the Quran"
+  },
+  "sections.m3jam": {
+   "ar": "معجم",
+   "en": "Lexicon"
+  },
+  "sections.m3jam.desc": {
+   "ar": "معاني كلمات القرآن",
+   "en": "Meanings of Quranic words"
+  },
+  "sections.ma3alim": {
+   "ar": "معالم إسلامية",
+   "en": "Islamic landmarks"
+  },
+  "sections.ma3alim.desc": {
+   "ar": "مساجد وقباب وأماكن موثقة، لكل معلم موضعه وعصره ودليله ومصادره",
+   "en": "Mosques, domes and documented places, each with its location, era, evidence and sources"
+  },
+  "sections.maktaba": {
+   "ar": "المكتبة الإسلامية",
+   "en": "Islamic library"
+  },
+  "sections.maktaba.desc": {
+   "ar": "آلاف الكتب في مختلف العلوم",
+   "en": "Thousands of books across the sciences"
+  },
+  "sections.manasik": {
+   "ar": "دليل الحج والعمرة",
+   "en": "Hajj and Umrah guide"
+  },
+  "sections.manasik.desc": {
+   "ar": "خطوة بخطوة",
+   "en": "Step by step"
+  },
+  "sections.map": {
+   "ar": "خريطة المصحف",
+   "en": "Quran map"
+  },
+  "sections.map.desc": {
+   "ar": "١١٤ سورة: مكية ومدنية وعدد الآيات",
+   "en": "114 surahs: Meccan and Medinan, and the number of verses"
+  },
+  "sections.masader": {
+   "ar": "المكتبات والمصادر",
+   "en": "Libraries and sources"
+  },
+  "sections.masader.desc": {
+   "ar": "دليل مكتبات العالم الرسمية",
+   "en": "A guide to the world's official libraries"
+  },
+  "sections.mawsu": {
+   "ar": "الموسوعة الإسلامية",
+   "en": "The Islamic encyclopedia"
+  },
+  "sections.mawsu.desc": {
+   "ar": "معارف إسلامية متنوعة",
+   "en": "Varied Islamic knowledge"
+  },
+  "sections.moallem": {
+   "ar": "ورقة حفظ ومراجعة",
+   "en": "Memorization and review sheet"
+  },
+  "sections.moallem.desc": {
+   "ar": "أداة للمعلّم وولي الأمر",
+   "en": "A tool for teachers and parents"
+  },
+  "sections.muhtadi": {
+   "ar": "بوابة المهتدين الجدد",
+   "en": "New Muslims portal"
+  },
+  "sections.muhtadi.desc": {
+   "ar": "دليل متكامل للتعرف على الإسلام وتعلم أساسياته",
+   "en": "A complete guide to discovering Islam and learning its basics"
+  },
+  "sections.muraja3a": {
+   "ar": "التسميع",
+   "en": "Recitation"
+  },
+  "sections.muraja3a.desc": {
+   "ar": "استمع للقرءان بصوت كبار القراء",
+   "en": "Listen to the Quran in the voices of the great reciters"
+  },
+  "sections.nawawi": {
+   "ar": "الأربعون النووية",
+   "en": "The Forty of al-Nawawi"
+  },
+  "sections.nawawi.desc": {
+   "ar": "شرح الأحاديث الأربعين للإمام النووي مع الفوائد",
+   "en": "Al-Nawawi's commentary on forty hadiths with their lessons"
+  },
+  "sections.prayer-times": {
+   "ar": "مواقيت الصلاة",
+   "en": "Prayer times"
+  },
+  "sections.prayer-times.desc": {
+   "ar": "مواقيت دقيقة حسب موقعك",
+   "en": "Accurate times for your location"
+  },
+  "sections.problems": {
+   "ar": "ابحث بمشكلتك — كلام بسيط وآية تخص اللي إنت فيه",
+   "en": "Search by your problem — plain words and a verse for your situation"
+  },
+  "sections.problems.desc": {
+   "ar": "حلول شرعية عملية للمشكلات الشائعة",
+   "en": "Practical Islamic answers to common problems"
+  },
+  "sections.qaall": {
+   "ar": "أسئلة وأجوبة إسلامية موثّقة — ١٧٩ سؤالًا بمصادرها",
+   "en": "Documented Islamic questions and answers — 179 questions with their sources"
+  },
+  "sections.qaall.desc": {
+   "ar": "إجابات موثوقة ومدعومة بأدلة من القرءان والسنة",
+   "en": "Reliable answers backed by evidence from the Quran and the Sunnah"
+  },
+  "sections.qasas": {
+   "ar": "قصص الأنبياء",
+   "en": "Stories of the Prophets"
+  },
+  "sections.qasas.desc": {
+   "ar": "قصص الأنبياء والرسل من القرءان الكريم",
+   "en": "Stories of the Prophets and Messengers from the Holy Quran"
+  },
+  "sections.qiraat": {
+   "ar": "القراءات",
+   "en": "Qira'at"
+  },
+  "sections.qiraat.desc": {
+   "ar": "حفص · ورش · قالون · الدوري",
+   "en": "Hafs · Warsh · Qalun · al-Duri"
+  },
+  "sections.quran": {
+   "ar": "القرءان الكريم",
+   "en": "The Holy Quran"
+  },
+  "sections.qurra": {
+   "ar": "القرّاء",
+   "en": "Reciters"
+  },
+  "sections.qurra.desc": {
+   "ar": "استمع لأي سورة بأصوات القراء",
+   "en": "Listen to any surah in the reciters' voices"
+  },
+  "sections.radio": {
+   "ar": "إذاعات القرءان",
+   "en": "Quran radio"
+  },
+  "sections.radio.desc": {
+   "ar": "بث مباشر لأشهر الإذاعات",
+   "en": "Live streaming of the best-known stations"
+  },
+  "sections.ramadan": {
+   "ar": "مخطط رمضان",
+   "en": "Ramadan planner"
+  },
+  "sections.ramadan.desc": {
+   "ar": "٣٠ يوم تتابع فيها عبادتك",
+   "en": "30 days to follow your worship"
+  },
+  "sections.rijal": {
+   "ar": "رجال حول الرسول",
+   "en": "Men around the Messenger"
+  },
+  "sections.rijal.desc": {
+   "ar": "أصحاب النبي صلى الله عليه وسلم وحلقات السلسلة",
+   "en": "The Prophet's companions, peace be upon him, and the series episodes"
+  },
+  "sections.ruqya": {
+   "ar": "الرقية الشرعية",
+   "en": "Ruqyah"
+  },
+  "sections.ruqya.desc": {
+   "ar": "رقية بالقرءان والسنة",
+   "en": "Healing recitation from the Quran and the Sunnah"
+  },
+  "sections.salahayat": {
+   "ar": "آيات الصلاة والحفظ",
+   "en": "Verses of prayer and memorization"
+  },
+  "sections.salahayat.desc": {
+   "ar": "آيات مختارة في الصلاة والمقصد الشرعي والتزكية",
+   "en": "Selected verses on prayer, purpose and purification"
+  },
+  "sections.seera": {
+   "ar": "محطات السيرة",
+   "en": "Stations of the Seerah"
+  },
+  "sections.seera.desc": {
+   "ar": "حياة الرسول ﷺ وسير الصحابة",
+   "en": "The life of the Prophet ﷺ and the lives of the companions"
+  },
+  "sections.shuyukh": {
+   "ar": "موسوعة الشيوخ",
+   "en": "Encyclopedia of scholars"
+  },
+  "sections.shuyukh.desc": {
+   "ar": "تعريفات ودروس وفتاوى العلماء",
+   "en": "Profiles, lessons and fatwas of the scholars"
+  },
+  "sections.sira": {
+   "ar": "السيرة",
+   "en": "Seerah"
+  },
+  "sections.sira.desc": {
+   "ar": "أحداث ومواقف",
+   "en": "Events and situations"
+  },
+  "sections.sites": {
+   "ar": "مواقع إسلامية مفيدة",
+   "en": "Useful Islamic sites"
+  },
+  "sections.sites.desc": {
+   "ar": "مختارات نرشّحها",
+   "en": "A selection we recommend"
+  },
+  "sections.surah": {
+   "ar": "فهرس السور",
+   "en": "Surah index"
+  },
+  "sections.surah.desc": {
+   "ar": "فهرس سور القرآن الكريم كاملًا — ١١٤ سورة بالترتيب.",
+   "en": "The complete index of the Holy Quran — 114 surahs in order."
+  },
+  "sections.tafsir": {
+   "ar": "التفسير",
+   "en": "Tafsir"
+  },
+  "sections.tafsir.desc": {
+   "ar": "أشهر التفاسير الموثقة",
+   "en": "The best-known documented commentaries"
+  },
+  "sections.tajweed": {
+   "ar": "التجويد",
+   "en": "Tajweed"
+  },
+  "sections.tajweed.desc": {
+   "ar": "أحكام التلاوة مبسّطة",
+   "en": "Rules of recitation made simple"
+  },
+  "sections.taqweem": {
+   "ar": "التقويم الإسلامي",
+   "en": "Islamic calendar"
+  },
+  "sections.taqweem.desc": {
+   "ar": "التواريخ الهجرية والمناسبات",
+   "en": "Hijri dates and occasions"
+  },
+  "sections.tasbih": {
+   "ar": "المسبحة",
+   "en": "Tasbih counter"
+  },
+  "sections.tasbih.desc": {
+   "ar": "عدّ التسبيح على جهازك",
+   "en": "Count your remembrance on your device"
+  },
+  "sections.ulama": {
+   "ar": "موسوعة العلماء",
+   "en": "Encyclopedia of the scholars"
+  },
+  "sections.ulama.desc": {
+   "ar": "تراث وسير أعلام الأمة",
+   "en": "Heritage and lives of the leading figures of the Ummah"
+  },
+  "sections.ulum": {
+   "ar": "علوم القرءان",
+   "en": "Quranic sciences"
+  },
+  "sections.ulum.desc": {
+   "ar": "التجويد والقراءات وعلومه",
+   "en": "Tajweed, Qira'at and their sciences"
+  },
+  "sections.usra": {
+   "ar": "الأسرة والمجتمع",
+   "en": "Family and society"
+  },
+  "sections.usra-help": {
+   "ar": "دليل طلب المساعدة",
+   "en": "Guide to seeking help"
+  },
+  "sections.usra-help.desc": {
+   "ar": "الجهة المناسبة وأرقام الطوارئ",
+   "en": "The right body to contact and emergency numbers"
+  },
+  "sections.usra-m-masar-al-usra-al-mubtadia": {
+   "ar": "مسار الأسرة المبتدئة",
+   "en": "Newly married path"
+  },
+  "sections.usra-m-masar-al-usra-al-mubtadia.desc": {
+   "ar": "ست خطوات في ستة أسابيع",
+   "en": "Six steps over six weeks"
+  },
+  "sections.usra-tools": {
+   "ar": "أدوات أسرية",
+   "en": "Family tools"
+  },
+  "sections.usra-tools.desc": {
+   "ar": "تعمل في جهازك بلا إرسال بيانات",
+   "en": "Works on your device without sending any data"
+  },
+  "sections.usra.desc": {
+   "ar": "الزواج والتربية والحياة الأسرية",
+   "en": "Marriage, upbringing and family life"
+  },
+  "sections.wasaya": {
+   "ar": "وصايا نبوية مختصرة",
+   "en": "Brief prophetic counsels"
+  },
+  "sections.wasaya.desc": {
+   "ar": "مختارات من وصايا النبي ﷺ في العقيدة والعبادة والأخلاق",
+   "en": "Selections from the Prophet's ﷺ counsels on belief, worship and character"
+  },
+  "sections.zakat": {
+   "ar": "الزكاة والصدقة",
+   "en": "Zakat and charity"
+  },
+  "sections.zakat.desc": {
+   "ar": "حاسبة الزكاة، والجمعيات الخيرية الموثوقة",
+   "en": "Zakat calculator and trusted charities"
+  },
+  "sys.close": {
+   "ar": "إغلاق",
+   "en": "Close"
+  },
+  "sys.fsminus": {
+   "ar": "تصغير الخط",
+   "en": "Smaller text"
+  },
+  "sys.fsplus": {
+   "ar": "تكبير الخط",
+   "en": "Larger text"
+  },
+  "sys.menu": {
+   "ar": "القائمة",
+   "en": "Menu"
+  },
+  "sys.noresults": {
+   "ar": "لا يوجد قسم بهذا الاسم",
+   "en": "No section by that name"
+  },
+  "sys.rights": {
+   "ar": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
+   "en": "© 2026 Sami Saleh — All rights reserved"
+  },
+  "sys.stat.ayahs": {
+   "ar": "آية",
+   "en": "verses"
+  },
+  "sys.stat.langs": {
+   "ar": "لغة",
+   "en": "languages"
+  },
+  "sys.stat.materials": {
+   "ar": "مادة علمية",
+   "en": "scientific entries"
+  },
+  "sys.stat.sections": {
+   "ar": "قسمًا رئيسيًا",
+   "en": "main sections"
+  },
+  "sys.stat.surahs": {
+   "ar": "سورة",
+   "en": "surahs"
+  },
+  "sys.theme": {
+   "ar": "الوضع الليلي والنهاري",
+   "en": "Night and day mode"
+  },
+  "text.install": {
+   "ar": "ثبّت جَنَّة على جهازك: أندرويد (APK) · آيفون وأي جهاز (تثبيت من المتصفح)",
+   "en": "Install Jannat on your device: Android (APK) · iPhone and any device (install from the browser)"
+  },
+  "text.legal": {
+   "ar": "التطبيق · تطبيقاتي · روابطي · المصادر والحقوق · الخصوصية · شروط الاستخدام · اتصل بنا",
+   "en": "App · My apps · My links · Sources and rights · Privacy · Terms of use · Contact us"
+  },
+  "text.rights": {
+   "ar": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
+   "en": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة"
+  },
+  "text.sadaqa": {
+   "ar": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
+   "en": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم."
+  }
+ },
+ "by_arabic": {
+  "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة",
+  "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة · صدقة جارية عن سامي صالح ووالديه وإخوته.": "© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة · صدقة جارية عن سامي صالح ووالديه وإخوته.",
+  "آلاف الكتب في مختلف العلوم": "Thousands of books across the sciences",
+  "آيات الصلاة والحفظ": "Verses of prayer and memorization",
+  "آيات مختارة في الصلاة والمقصد الشرعي والتزكية": "Selected verses on prayer, purpose and purification",
+  "آية": "verses",
+  "آية الأسبوع": "Verse of the week",
+  "آيفون وأي جهاز (تثبيت من المتصفح)": "iPhone and Any Device (Install from Browser)",
+  "أ+": "A+",
+  "أبريل": "April",
+  "أبوظبي": "Abu Dhabi",
+  "أحاديث صحيحة وشروحها": "Authentic hadiths with their commentaries",
+  "أحداث ومواقف": "Events and situations",
+  "أحكام التلاوة مبسّطة": "Rules of recitation made simple",
+  "أحكام العبادات والمعاملات": "Rulings on worship and transactions",
+  "أداة للمعلّم وولي الأمر": "A tool for teachers and parents",
+  "أدعية الأنبياء": "Prayers of the Prophets",
+  "أدعية الأنبياء وأدعية حصن المسلم": "Prayers of the Prophets and the Fortress of the Muslim",
+  "أدعية مأثورة من القرءان الكريم للأنبياء عليهم السلام": "Supplications from the Holy Quran for the Prophets, peace be upon them",
+  "أدوات أسرية": "Family tools",
+  "أدوات إسلامية": "Islamic tools",
+  "أذكار الصباح والمساء": "Morning and evening adhkar",
+  "أذكار اليوم والليلة وذكر الله": "Morning and evening remembrances and the remembrance of Allah",
+  "أذكار اليوم والليلة، وأدعية الأنبياء وحصن المسلم": "Daily and Nightly Remembrances, Prophetic Supplications and Hisn al-Muslim",
+  "أسئلة وأجوبة إسلامية": "Islamic Questions and Answers",
+  "أسئلة وأجوبة إسلامية موثّقة — ١٧٩ سؤالًا بمصادرها": "Documented Islamic questions and answers — 179 questions with their sources",
+  "أسباب النزول": "Reasons of revelation",
+  "أسماء الله الحسنى": "The Beautiful Names of Allah",
+  "أسوان": "Aswan",
+  "أسيوط": "Asyut",
+  "أشهر التفاسير الموثقة": "The best-known documented commentaries",
+  "أصحاب النبي صلى الله عليه وسلم وحلقات السلسلة": "The Prophet's companions, peace be upon him, and the series episodes",
+  "أطلس جنة": "Jannat Atlas",
+  "أعلام وأماكن القرءان": "Names and places of the Quran",
+  "أغسطس": "August",
+  "أقسام وصفحات إضافية من الموقع.": "Additional Sections and Pages on the Website.",
+  "أقسامك المفضلة في جنة القرءان محفوظة على جهازك": "Your favorite sections in Jannat al-Quran, saved on your device",
+  "أكتوبر": "October",
+  "أندرويد (APK)": "Android (APK)",
+  "أنماط القراءة": "Reading modes",
+  "أين تسأل عن فتواك": "Where to ask about your fatwa",
+  "أ−": "A−",
+  "إجابات موثوقة ومدعومة بأدلة من القرءان والسنة": "Reliable answers backed by evidence from the Quran and the Sunnah",
+  "إذاعات القرءان": "Quran radio",
+  "إذاعة القرءان الكريم مباشر": "Live Quran radio",
+  "إستانبول": "Istanbul",
+  "إغلاق": "Close",
+  "ابحث بمشكلتك": "Search by Your Problem",
+  "ابحث بمشكلتك — كلام بسيط وآية تخص اللي إنت فيه": "Search by your problem — plain words and a verse for your situation",
+  "ابحث في الموسوعة…": "Search the encyclopedia…",
+  "ابدأ من المصحف": "Start with the Mushaf",
+  "اتصل بنا": "Contact us",
+  "اختر بلدك لتعرف جهة الفتوى الرسمية فيه ومواقيت الصلاة اليوم في عاصمته.": "Choose your country to find its official fatwa authority and today's prayer times in its capital.",
+  "استخدم موقعي": "Use my location",
+  "استمع لأي سورة بأصوات القراء": "Listen to any surah in the reciters' voices",
+  "استمع للقرءان بصوت كبار القراء": "Listen to the Quran in the voices of the great reciters",
+  "الأحد": "Sunday",
+  "الأدعية": "Supplications",
+  "الأذكار": "Adhkar",
+  "الأذكار والأدعية": "Adhkar and Supplications",
+  "الأربعاء": "Wednesday",
+  "الأربعون النووية": "The Forty of al-Nawawi",
+  "الأردية": "Urdu",
+  "الأرشيف": "Archive",
+  "الأسرة والمجتمع": "Family and society",
+  "الأطفال": "Kids",
+  "الأطلس": "Atlas",
+  "الأقسام": "Sections",
+  "الأقصر": "Luxor",
+  "الألمانية": "German",
+  "الإذاعة": "Radio",
+  "الإسبانية": "Spanish",
+  "الإسكندرية": "Alexandria",
+  "الإسماعيلية": "Ismailia",
+  "الإنجليزية": "English",
+  "الإندونيسية": "Indonesian",
+  "الإيطالية": "Italian",
+  "الاثنين": "Monday",
+  "الاحد": "Sunday",
+  "الباقي من الشهر": "Days left in the month",
+  "البرتغالية": "Portuguese",
+  "البنغالية": "Bengali",
+  "التاريخ الهجري": "Hijri date",
+  "التجويد": "Tajweed",
+  "التجويد والقراءات وعلومه": "Tajweed, Qira'at and their sciences",
+  "التركية": "Turkish",
+  "التسعة والتسعون مع معانيها": "The ninety-nine with their meanings",
+  "التسميع": "Recitation",
+  "التطبيق": "App",
+  "التطبيق · تطبيقاتي · روابطي · المصادر والحقوق · الخصوصية · شروط الاستخدام · اتصل بنا": "App · My apps · My links · Sources and rights · Privacy · Terms of use · Contact us",
+  "التطبيق الرسمي": "Official app",
+  "التفسير": "Tafsir",
+  "التقويم الإسلامي": "Islamic calendar",
+  "التواريخ الهجرية والمناسبات": "Hijri dates and occasions",
+  "الثلاثاء": "Tuesday",
+  "الثلاثاء، ٢٠ رجب ١٤٤٨ هـ": "Tuesday, 20 Rajab 1448 AH",
+  "الثلاثاء، ٢٩ ديسمبر ٢٠٢٦": "Tuesday, December 29, 2026",
+  "الجزائر": "Algiers",
+  "الجمعة": "Friday",
+  "الجمعيات الخيرية": "Charities",
+  "الجهة المناسبة وأرقام الطوارئ": "The right body to contact and emergency numbers",
+  "الجيزة": "Giza",
+  "الحديث": "Hadith",
+  "الحديث الشريف": "The noble Hadith",
+  "الحديث الشريف، موسوعة العلماء، السيرة، والأعلام والأماكن.": "Hadith, the Encyclopedia of Scholars, the Prophetic Biography, notable figures and places.",
+  "الحديث والعلم والتاريخ": "Hadith, knowledge and history",
+  "الحفظ والتسميع": "Memorization and recitation",
+  "الخرطوم": "Khartoum",
+  "الخصوصية": "Privacy",
+  "الخطوط": "Fonts",
+  "الخميس": "Thursday",
+  "الدروس والمحاضرات": "Lessons and lectures",
+  "الدمام": "Dammam",
+  "الدوحة": "Doha",
+  "الذكر اللي بعده": "Next dhikr",
+  "الرئيسية": "Home",
+  "الراديو": "Radio",
+  "الرباط": "Rabat",
+  "الرقية الشرعية": "Ruqyah",
+  "الروسية": "Russian",
+  "الرياض": "Riyadh",
+  "الزقازيق": "Zagazig",
+  "الزكاة والصدقة": "Zakat and charity",
+  "الزواج والتربية والحياة الأسرية": "Marriage, upbringing and family life",
+  "السبت": "Saturday",
+  "السعودية": "Saudi Arabia",
+  "السواحيلية": "Swahili",
+  "السويدية": "Swedish",
+  "السويس": "Suez",
+  "السيرة": "Seerah",
+  "الشروط": "Terms",
+  "الشروط والأحكام": "Terms and conditions",
+  "الشروق": "Sunrise",
+  "الشهر الميلادي": "Gregorian month",
+  "الشهر الهجري": "Hijri month",
+  "الصينية": "Chinese",
+  "الطريقة: الهيئة المصرية العامة للمساحة": "Method: Egyptian General Authority of Survey",
+  "الظهر": "Dhuhr",
+  "العاشر من رمضان": "10th of Ramadan City",
+  "العبادة والمواقيت": "Worship and prayer times",
+  "العربية": "Arabic",
+  "العشاء": "Isha",
+  "العصر": "Asr",
+  "الغردقة": "Hurghada",
+  "الفارسية": "Persian",
+  "الفتاوى والإرشادات": "Fatwas and guidance",
+  "الفجر": "Fajr",
+  "الفرق بين كلمتين متقاربتين في القرءان": "The difference between two close words in the Quran",
+  "الفرنسية": "French",
+  "الفقه الإسلامي": "Islamic jurisprudence",
+  "الفيوم": "Fayoum",
+  "القائمة": "Menu",
+  "القاهرة": "Cairo",
+  "القدس": "Jerusalem",
+  "القرءان": "Qur'an",
+  "القرءان الكريم": "The Holy Quran",
+  "القرءان الكريم بأربع عشرة لغة": "The Holy Quran in fourteen languages",
+  "القرءان الكريم كامل بالرسم العثماني": "The complete Holy Quran in the Uthmani script",
+  "القرآن": "Qur'an",
+  "القرآن وعلومه": "The Quran and its sciences",
+  "القراءات": "Qira'at",
+  "القرّاء": "Reciters",
+  "الكتب": "Books",
+  "الكل": "All",
+  "الكورية": "Korean",
+  "الكويت": "Kuwait City",
+  "اللغات": "Languages",
+  "المتصفح مش بيسمح بتحديد الموقع": "Your browser does not allow location access",
+  "المدينة": "City",
+  "المدينة المنورة": "Madinah",
+  "المزيد من الأقسام والصفحات": "More sections and pages",
+  "المسبحة": "Tasbih counter",
+  "المشهد الحي": "Live view",
+  "المصادر": "Sources",
+  "المصادر والحقوق": "Sources and Copyright",
+  "المصحف": "Mushaf",
+  "المصحف بالرسم العثماني، القراءات، التجويد، وأسباب النزول، ثم التفسير.": "The Quran in Uthmani script, Qira'at, Tajweed, reasons for revelation, and Tafsir.",
+  "المصحفُ كاملًا، وتفسيرُه، وعلومُ القرءان، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: ٦٠ بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.": "The complete Quran, its Tafsir, Quranic sciences, Hadith, the Prophetic biography, Adhkar and Ruqyah, the library and lessons: 60 sections accessible from one place, free of charge and without advertisements.",
+  "المغرب": "Maghrib",
+  "المفضلة": "Favorites",
+  "المقالات والدراسات": "Articles and studies",
+  "المكتبات والمصادر": "Libraries and sources",
+  "المكتبة": "Library",
+  "المكتبة الإسلامية": "Islamic library",
+  "المكتبة والتطبيقات": "Library and apps",
+  "الملايوية": "Malay",
+  "المنامة": "Manama",
+  "المنصورة": "Mansoura",
+  "المنيا": "Minya",
+  "المواقيت": "Prayer times",
+  "الموسوعة": "Encyclopedia",
+  "الموسوعة الإسلامية": "The Islamic encyclopedia",
+  "الموسوعة الإسلامية الشاملة": "The Comprehensive Islamic Encyclopedia",
+  "الهندية": "Hindi",
+  "الهولندية": "Dutch",
+  "الوضع الليلي والنهاري": "Night and day mode",
+  "الوقت الآن": "Current Time",
+  "اليابانية": "Japanese",
+  "اليوم": "Today",
+  "باريس": "Paris",
+  "باقي على": "Time left until",
+  "باقي على الفجر ٠٧:٣٠:٣٧": "Time until Fajr: 07:30:37",
+  "بتوقيت": "Time zone",
+  "بث مباشر لأشهر الإذاعات": "Live streaming of the best-known stations",
+  "بحث": "Search",
+  "بحث في الموقع": "Search the site",
+  "بحوث ومقالات موثقة": "Documented research and articles",
+  "برلين": "Berlin",
+  "بغداد": "Baghdad",
+  "بنجيب موقعك...": "Getting your location…",
+  "بنجيب موقعك…": "Getting your location…",
+  "بنها": "Banha",
+  "بني سويف": "Beni Suef",
+  "بوابة المهتدين الجدد": "New Muslims portal",
+  "بوابة بلدك — جهة الفتوى الرسمية ومواقيت الصلاة": "Your country portal — official fatwa body and prayer times",
+  "بورسعيد": "Port Said",
+  "بيروت": "Beirut",
+  "تحميل": "Download",
+  "تراث وسير أعلام الأمة": "Heritage and lives of the leading figures of the Ummah",
+  "تراجع": "Undo",
+  "تصغير الخط": "Smaller text",
+  "تصفير": "Reset",
+  "تصفَّح الأبواب": "Browse the sections",
+  "تطبيق الأندرويد": "Android app",
+  "تطبيق القرءان والقبلة": "Quran and qibla app",
+  "تطبيقاتي": "My apps",
+  "تعريفات ودروس وفتاوى العلماء": "Profiles, lessons and fatwas of the scholars",
+  "تعليم القرءان والقيم الإسلامية": "Teaching the Quran and Islamic values",
+  "تعمل في جهازك بلا إرسال بيانات": "Works on your device without sending any data",
+  "تفسير الآية": "Verse commentary",
+  "تفسير القرءان الكريم": "Commentary of the Holy Quran",
+  "تكبير الخط": "Larger text",
+  "تم نسخ رابط الصفحة": "Page link copied",
+  "تونس": "Tunis",
+  "ثبّت جَنَّة على جهازك:": "Install Jannat on Your Device:",
+  "ثبّت جَنَّة على جهازك: أندرويد (APK) · آيفون وأي جهاز (تثبيت من المتصفح)": "Install Jannat on your device: Android (APK) · iPhone and any device (install from the browser)",
+  "جدة": "Jeddah",
+  "جمادى الآخرة": "Jumada al-Akhira",
+  "جمادى الأولى": "Jumada al-Ula",
+  "جنة القرءان": "Jannat Al-Qur'an",
+  "جهات الفتوى الرسمية": "Official fatwa bodies",
+  "جهات موثوقة للصدقة والوقف": "Trusted bodies for charity and endowment",
+  "جَنَّةُ القُرءانِ — ١٫١٫٠": "جَنَّةُ القُرءانِ — 1.1.0",
+  "جَنَّةُ القُرءَانِ الموسوعة الإسلامية الشاملة": "جَنَّةُ القُرءَانِ — The Comprehensive Islamic Encyclopedia",
+  "حاسبة الزكاة، والجمعيات الخيرية الموثوقة": "Zakat calculator and trusted charities",
+  "حاسبة الميراث": "Inheritance Calculator",
+  "حاسبة الميراث: الفروض والتعصيب والحجب بأمثلة": "Inheritance calculator: fixed shares, residuaries and exclusion, with examples",
+  "حفص · ورش · قالون · الدوري": "Hafs · Warsh · Qalun · al-Duri",
+  "حفظ القرآن خطوة بخطوة": "Memorize the Quran step by step",
+  "حقوق الملكية": "Copyright",
+  "حلول شرعية عملية للمشكلات الشائعة": "Practical Islamic answers to common problems",
+  "حول المشروع": "About the project",
+  "حياة الرسول ﷺ وسير الصحابة": "The life of the Prophet ﷺ and the lives of the companions",
+  "خالد محمد خالد: كتبه وأماكن إتاحتها": "Khaled Mohamed Khaled: his books and where to find them",
+  "ختمة العائلة": "Family khatma",
+  "خريطة المصحف": "Quran map",
+  "خط": "Font",
+  "خطوة بخطوة": "Step by step",
+  "دبي": "Dubai",
+  "دروس مرئية ومسموعة": "Video and audio lessons",
+  "دسوق": "Desouk",
+  "دليل الحج والعمرة": "Hajj and Umrah guide",
+  "دليل طلب المساعدة": "Guide to seeking help",
+  "دليل متكامل للتعرف على الإسلام وتعلم أساسياته": "A complete guide to discovering Islam and learning its basics",
+  "دليل مكتبات العالم الرسمية": "A guide to the world's official libraries",
+  "دمشق": "Damascus",
+  "دمنهور": "Damanhur",
+  "دمياط": "Damietta",
+  "ديسمبر": "December",
+  "ذو الحجة": "Dhu al-Hijja",
+  "ذو القعدة": "Dhu al-Qa'da",
+  "ربيع الآخر": "Rabi al-Thani",
+  "ربيع الأول": "Rabi al-Awwal",
+  "رجال حول الرسول": "Men around the Messenger",
+  "رجب": "Rajab",
+  "رجوع": "Back",
+  "رقية بالقرءان والسنة": "Healing recitation from the Quran and the Sunnah",
+  "ركن الأطفال": "Children's corner",
+  "رمضان": "Ramadan",
+  "روابط لمتاحف ومصادر تراثية مصرية رسمية.": "Links to official Egyptian museums and heritage sources.",
+  "روابطي": "My links",
+  "زائر": "Visitor",
+  "سامي صالح — جميع الحقوق محفوظة": "Sami Saleh — All Rights Reserved",
+  "سبتمبر": "September",
+  "ست خطوات في ستة أسابيع": "Six steps over six weeks",
+  "سورة": "surahs",
+  "سوهاج": "Sohag",
+  "سياسة الخصوصية": "Privacy policy",
+  "شبرا الخيمة": "Shubra El Kheima",
+  "شبكة المعرفة": "Knowledge Network",
+  "شجرة الحفظ": "Memorization tree",
+  "شرح الأحاديث الأربعين للإمام النووي مع الفوائد": "Al-Nawawi's commentary on forty hadiths with their lessons",
+  "شرح مبسّط لعلم المواريث: أصحاب الفروض": "A simple explanation of the law of inheritance: the fixed-share heirs",
+  "شرم الشيخ": "Sharm El Sheikh",
+  "شروط الاستخدام": "Terms of Use",
+  "شوال": "Shawwal",
+  "ص": "AM",
+  "صباحًا": "AM",
+  "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.": "صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.",
+  "صفر": "Safar",
+  "طرابلس": "Tripoli",
+  "طنطا": "Tanta",
+  "عدد أيام الشهر الهجري": "Days in the Hijri month",
+  "عدّ التسبيح على جهازك": "Count your remembrance on your device",
+  "عرض الكل": "See all",
+  "علوم القرءان": "Quranic sciences",
+  "عمّان": "Amman",
+  "عن الموقع": "About the site",
+  "غزة": "Gaza",
+  "فبراير": "February",
+  "فتاوى موثقة": "Documented Fatwas",
+  "فتاوى موثوقة وإرشادات فقهية لحياة المسلم": "Reliable fatwas and legal guidance for a Muslim's life",
+  "فهرس السور": "Surah index",
+  "فهرس سور القرآن الكريم كاملًا — ١١٤ سورة بالترتيب.": "The complete index of the Holy Quran — 114 surahs in order.",
+  "قسمًا رئيسيًا": "main sections",
+  "قصص الأنبياء": "Stories of the Prophets",
+  "قصص الأنبياء والرسل من القرءان الكريم": "Stories of the Prophets and Messengers from the Holy Quran",
+  "قنا": "Qena",
+  "كتب إسلامية للقراءة والتحميل": "Islamic books to read and download",
+  "كتب إسلامية مجانية قانونًا، ومكتبات ومصادر، وركن الأطفال.": "Islamic books legally available for free, libraries and resources, and a children's corner.",
+  "كفر الشيخ": "Kafr El Sheikh",
+  "كل اسم ومكان في القرءان وآياته": "Every name and place in the Quran and its verses",
+  "كل اللغات ومترجموها": "All languages and their translators",
+  "كل تطبيقاتي في مكان واحد": "All my apps in one place",
+  "كلُّ أبوابِ العلمِ الشرعيِّ في منظومةٍ واحدة": "All branches of Islamic knowledge in one unified platform",
+  "لا يوجد قسم بهذا الاسم": "No section by that name",
+  "لطائف لغوية": "Language gems",
+  "لغة": "languages",
+  "للأندرويد (APK)": "For Android (APK)",
+  "لندن": "London",
+  "م": "PM",
+  "مادة علمية": "scientific entries",
+  "مارس": "March",
+  "مايو": "May",
+  "متاحف ومصادر تراثية": "Museums and heritage sources",
+  "محاور التدبّر لكل سورة": "Reflection themes for every surah",
+  "محرم": "Muharram",
+  "محسوب": "Calculated",
+  "محطات السيرة": "Stations of the Seerah",
+  "مختارات من وصايا النبي ﷺ في العقيدة والعبادة والأخلاق": "Selections from the Prophet's ﷺ counsels on belief, worship and character",
+  "مختارات نرشّحها": "A selection we recommend",
+  "مختلف فيه": "Disputed",
+  "مخطط رمضان": "Ramadan planner",
+  "مرسى مطروح": "Marsa Matruh",
+  "مساءً": "PM",
+  "مساجد وقباب وأماكن موثقة، لكل معلم موضعه وعصره ودليله ومصادره": "Mosques, domes and documented places, each with its location, era, evidence and sources",
+  "مسار الأسرة المبتدئة": "Newly married path",
+  "مسقط": "Muscat",
+  "مشاركة الصفحة": "Share the page",
+  "مشهور": "Well known",
+  "مصر": "Egypt",
+  "معارف إسلامية متنوعة": "Varied Islamic knowledge",
+  "معالم إسلامية": "Islamic landmarks",
+  "معاني كلمات القرآن": "Meanings of Quranic words",
+  "معجم": "Lexicon",
+  "معرفة أسرية وتربوية موثقة: بناء الأسرة، الزواج، التربية، مراحل العمر، الصحة، إدارة المنزل، القيم، التقنية، المجتمع، والأزمات.": "Reliable family and educational knowledge: family building, marriage, parenting, life stages, health, home management, values, technology, society and crises.",
+  "مقدرناش نحدد موقعك، اختار المدينة من القايمة": "We could not detect your location. Please choose your city from the list.",
+  "مكانك": "your location",
+  "مكة المكرمة": "Makkah",
+  "مواقع إسلامية مفيدة": "Useful Islamic sites",
+  "مواقيت الصلاة": "Prayer times",
+  "مواقيت الصلاة واتجاه القبلة": "Prayer times and qibla direction",
+  "مواقيت الصلاة والتقويم": "Prayer Times and Calendar",
+  "مواقيت الصلاة والقبلة، الأذكار والأدعية، الرقية، الإذاعة، والصيام والحج والزكاة.": "Prayer times and Qibla, Adhkar and supplications, Ruqyah, radio, fasting, Hajj and Zakat.",
+  "مواقيت دقيقة حسب موقعك": "Accurate times for your location",
+  "مواقيت دقيقة حسب موقعك، والتواريخ الهجرية والمناسبات": "Accurate Prayer Times Based on Your Location, Hijri Dates and Islamic Occasions",
+  "مواقيت وقبلة وأذكار وسبحة": "Prayer times, qibla, adhkar and tasbih counter",
+  "موسوعة": "Encyclopedia",
+  "موسوعة الشطرنج": "Chess Encyclopedia",
+  "موسوعة الشيوخ": "Preachers Encyclopedia",
+  "موسوعة العلماء": "Encyclopedia of the scholars",
+  "موسوعةٌ إسلاميةٌ شاملة": "A Comprehensive Islamic Encyclopedia",
+  "موقعي": "My location",
+  "مِعراج": "Mi'raj",
+  "نواكشوط": "Nouakchott",
+  "نوفمبر": "November",
+  "نيويورك": "New York",
+  "ورقة حفظ ومراجعة": "Memorization and review sheet",
+  "وزّع الأجزاء وتابعوا الختمة": "Share out the parts and follow the khatma together",
+  "وصايا نبوية مختصرة": "Brief prophetic counsels",
+  "يناير": "January",
+  "يوليو": "July",
+  "يومًا": "days",
+  "يونيو": "June",
+  "١ باب": "1 Section",
+  "١٠ أبواب": "10 Sections",
+  "١١٤ سورة: مكية ومدنية وعدد الآيات": "114 surahs: Meccan and Medinan, and the number of verses",
+  "١٤ بابًا": "14 Sections",
+  "١٥ بابًا": "15 Sections",
+  "٣٠ يوم تتابع فيها عبادتك": "30 days to follow your worship",
+  "٥ أبواب": "5 Sections",
+  "٥٦٤ سببًا في ٨٢ سورة — الواحدي": "564 reasons across 82 surahs — al-Wahidi",
+  "٦٠ بابًا في العلوم الشرعية، كلُّها ظاهرة هنا وتفتحُ من مكانٍ واحد.": "60 sections covering Islamic sciences, all displayed here and accessible from one place.",
+  "٩:٥٠:٢٢ م": "9:50:22 PM"
+ }
 }
