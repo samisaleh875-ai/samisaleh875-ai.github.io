@@ -83,7 +83,7 @@
   function ar(v) {
     return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   }
-  function spread() { return window.innerWidth > 760; }
+  function spread() { return window.innerWidth > 559; }
   function surahOf(p) {
     var map = window.PAGE2SURAH, list = window.SURAHS;
     if (!map || !list) return '';
