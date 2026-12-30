@@ -153,7 +153,7 @@ html[data-theme="light"] .hdr{background:linear-gradient(180deg,rgba(255,255,255
 .hero .aurora i{
   position:absolute;display:block;border-radius:50%;filter:blur(60px);opacity:.5;
   background:radial-gradient(circle,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),0) 70%);
-  animation:drift 22s var(--ease) infinite alternate;
+  animation:none; /* كانت drift ٢٢ ثانية لا نهائية — اتشالت بقرار سامي ٣٠ ديسمبر */
 }
 .hero .aurora i:nth-child(1){width:420px;height:420px;top:-160px;inset-inline-start:8%}
 .hero .aurora i:nth-child(2){width:340px;height:340px;top:-120px;inset-inline-end:12%;animation-delay:-8s;opacity:.32}

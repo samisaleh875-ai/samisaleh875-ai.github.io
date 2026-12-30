@@ -1,0 +1,15 @@
+حزمة «صفر حركة لا نهائية» — جَنَّة
+====================================
+٥ ملفات CSS، سطر واحد في كل ملف:
+  assets/css/system.0c98d71b.css
+  assets/css/system.57a3837d.css
+  assets/css/system.5b165853.css
+  assets/css/system.6d5777c1.css
+  assets/css/system.css
+
+  .hero .aurora i{ animation:drift 22s var(--ease) infinite alternate; }
+  →
+  .hero .aurora i{ animation:none; }
+
+الهالات نفسها باقية في مكانها — الحركة بس اللي اتشالت.
+مفيش أي حركة لا نهائية تانية في أي ملف CSS على الموقع.
