@@ -1,0 +1,45 @@
+name: oneshot-privacy
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: offline wording
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          old_ar = "<p>ويحفظ الموقع نسخة من صفحاته على جهازك (service worker) ليعمل أسرع وبلا إنترنت. هذه النسخة على جهازك وحده.</p>"
+          new_ar = "<p>يسجّل الموقع خدمة صغيرة تعمل في الخلفية وتحفظ نسخة من صفحاته وملفاته على جهازك، فيفتح أسرع ويعمل عند انقطاع الإنترنت. وطالما الإنترنت متاح، يجلب الموقع أحدث نسخة من الشبكة أولًا، ولا يستعمل النسخة المحفوظة إلا إذا تعذّر الوصول إلى الشبكة. النسخة تبقى على جهازك وحده، ويمكنك حذفها من إعدادات المتصفح في أي وقت.</p>"
+          old_en = "<p>The site also keeps a copy of its pages on your device (service worker) so it opens faster and works offline. That copy stays on your device.</p>"
+          new_en = "<p>The site registers a small background service that keeps a copy of its pages and files on your device, so it opens faster and works when the internet is down. While the internet is available, the site always fetches the newest copy from the network first, and only uses the saved copy when the network cannot be reached. That copy stays on your device alone, and you can delete it from your browser settings at any time.</p>"
+          hit = 0
+          other = []
+          for p in pathlib.Path('.').rglob('*.html'):
+              if p.parts[0] == '.git':
+                  continue
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if old_ar not in s and old_en not in s:
+                  continue
+              s2 = s.replace(old_ar, new_ar).replace(old_en, new_en)
+              p.write_text(s2, encoding='utf-8')
+              hit += 1
+              if str(p) != 'privacy.html':
+                  other.append(str(p))
+          print('PATCHED', hit, 'OTHER', other)
+          PY
+      - name: commit
+        run: |
+          set -euo pipefail
+          git config user.name jannat-nav
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "privacy: describe real offline behaviour (network first, cache only when offline)"
+          git push
