@@ -42,6 +42,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--block-classes') opt.blockClasses = true;
   else if (a === '--block-pages') opt.blockPages = true;
   else if (a === '--required-list') opt.requiredList = argv[++i];
+  else if (a === '--warn-page') (opt.warnPages ||= []).push(argv[++i]);
   else if (a === '--quiet') opt.quiet = true;
   else if (a === '--max-pages') opt.maxPages = parseInt(argv[++i], 10) || 0;
   else if (a === '-h' || a === '--help') { console.log('node regression-check.mjs --save f.json --ref URL | --baseline f.json --candidate _site [--allow-remove id:x,text:y]'); process.exit(0); }
@@ -224,6 +225,17 @@ for (const p of requiredPages) {
       if (opt.blockPages) faults.push(f); else warnings.push(f);
     }
   }
+}
+
+// صفحات المعاينة: أعطالها تحذير مش منع
+if (opt.warnPages && opt.warnPages.length) {
+  const keep = [];
+  for (const f of faults) {
+    if (opt.warnPages.some((w) => String(f.page || '').startsWith(w))) warnings.push({ ...f, rule: f.rule + '_WARN' });
+    else keep.push(f);
+  }
+  faults.length = 0;
+  faults.push(...keep);
 }
 
 const byRule = {};
