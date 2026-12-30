@@ -645,8 +645,21 @@ try{
     var o=e.target.closest && e.target.closest('[data-close]'); if(o){ var sh=document.getElementById(o.getAttribute('data-close')); if(sh) sh.classList.remove('open'); return; }
     if(e.target.closest && e.target.closest('#c-open,#c-open-m')){ var s2=document.getElementById('c-sheet'); if(s2){ var mm=document.getElementById('m-sheet'); if(mm) mm.classList.remove('open'); s2.classList.add('open'); } }
   });
-  // real counters: عداد الموقع الرسمي (sami-counters) — قراءة + زيادة مشاهدة مرة لكل جلسة
-  var SVC='https://sami-counters.samisaleh875.workers.dev', SITE='quran';
+  // real counters: عداد جَنَّة (sami-counters) — رقم واحد حيّ، ومفيش عدّ لسامي ولا للمساعد
+  var SVC='https://sami-counters.samisaleh875.workers.dev', SITE='jannat';
+  // سامي وأنا مش بنتعدّ خالص: الصفحة تحطّ علامة على الأجهزة المعروفة وتبعت nocount=1 مع كل طلب،
+  // والـWorker كمان بيعرف الأجهزة بالبصمة، فحتى لو اتمسح المتصفح مايتعدّش.
+  var OWNER_UA=/(Windows NT 6\.1[\s\S]*Chrome\/109)|(itel[\s_ -]?A70)/i;
+  function isOwner(){
+    try{
+      if(localStorage.getItem('sami_me')==='1') return true;
+      if(/(^|;\s*)sami_me=1/.test(document.cookie)) return true;
+      if(/[?&](me=1|internal=1)\b/.test(location.search)) return true;
+      if(OWNER_UA.test(navigator.userAgent)){ try{ localStorage.setItem('sami_me','1'); }catch(e){} return true; }
+    }catch(e){}
+    return false;
+  }
+  var OWN=isOwner();
   function fmt(n){ return (n||0).toLocaleString('en-US'); }
   function paint(v,d){
     var a=document.getElementById('ctr-visits'), b=document.getElementById('ctr-dl');
@@ -656,17 +669,12 @@ try{
   try{
     var vid=localStorage.getItem('jn.vid');
     if(!vid){ vid='j'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('jn.vid',vid); }
-    // ١) نفس الأصل: /counters.json — مضمون، مفيش CORS ولا شهادة
-    fetch('/counters.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      if(j && typeof j.total==='number') paint(j.total, j.dl);
-    }).catch(function(){});
-    // ٢) الـWorker للأرقام الحيّة — لو رجع بيكتب فوق الستاتيك
-    fetch(SVC+'/api/count?site='+SITE).then(function(r){return r.json()}).then(function(d){
+    // رقم واحد من الـWorker مباشرة — مفيش counters.json ثابت بيتعرض
+    fetch(SVC+'/api/count?site='+SITE+(OWN?'&nocount=1':''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
       if(d && typeof d.views==='number') paint(d.views, d.downloads);
     }).catch(function(){});
-    if(!sessionStorage.getItem('jn.v')){
-      fetch(SVC+'/api/count?site='+SITE+'&type=view&n=1&vid='+encodeURIComponent(vid)).then(function(r){return r.json()}).then(function(d){
-        if(d && typeof d.views==='number'){ paint(d.views, d.downloads); }
+    if(!OWN && !sessionStorage.getItem('jn.v')){
+      fetch(SVC+'/api/count?site='+SITE+'&hit=1&vid='+encodeURIComponent(vid),{cache:'no-store'}).then(function(r){return r.json()}).then(function(){
         sessionStorage.setItem('jn.v','1');
       }).catch(function(){});
     }
