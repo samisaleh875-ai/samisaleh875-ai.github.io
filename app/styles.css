@@ -880,7 +880,8 @@ html[data-night="1"] .plist li.past{ opacity:.62; }                             
 @media(max-width:400px){header.hdr .hdrh1{min-width:0}header.hdr .hdrh1>span{font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}}
 
 /* ٣١ ديسمبر: قاعدة عامة بتلوّن كل اللينكات ذهبي بـ!important بتغلب .installsec a.insbtn.
-   بنطابق تخصيصها ونحمّل بعدها، فالزرار ياخد --on-brand زي زرار «ثبّت» (١٫٥٤:١ ← ١١٫٧٦:١). */
-html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .installsec a.insbtn,
-html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .installsec a.insbtn:visited,
-html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .installsec a.insbtn:hover{color:var(--on-brand)!important;text-decoration:none}
+   styles.css بيتحمّل قبل janna-theme.css، فالتخصيص المتساوي ماكفاش — زوّدنا درجة (.installsec.installsec).
+   الزرار ١٫٥٤:١ ← ١١٫٧٦:١ زي زرار «ثبّت». */
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .installsec.installsec a.insbtn,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .installsec.installsec a.insbtn:visited,
+html[data-jqt]:not([data-jn-warm]):not([data-rd="1"]) .installsec.installsec a.insbtn:hover{color:var(--on-brand)!important;text-decoration:none}
