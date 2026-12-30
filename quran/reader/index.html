@@ -84,6 +84,34 @@ background:#f3ead7;border:1px solid #ddc58e;color:#765a28;font:14px Tahoma,sans-
  h1{font-size:30px}
  .stage{padding:18px}
 }
+/* --- المصحف بالصورة: صفحتان متقابلتان، والصفحة تنقلب --- */
+.jn-book{position:relative;display:grid;grid-template-columns:1fr 1fr;direction:ltr;margin:0 auto;width:100%;
+ max-width:min(880px,98vh);overflow:hidden;border-radius:8px;background:#efe8d6;
+ box-shadow:0 12px 26px rgba(21,34,56,.18),0 1px 0 rgba(21,34,56,.08);
+ perspective:2400px;perspective-origin:50% 50%}
+.jn-leaf{position:relative;min-width:0;background:#fffdf7}
+.jn-leaf img{display:block;width:100%;height:auto}
+.jn-leaf.blank{background:linear-gradient(180deg,#f7f2e3,#ece4d0)}
+.jn-book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:24px;margin-left:-12px;
+ pointer-events:none;z-index:3;
+ background:linear-gradient(90deg,rgba(21,34,56,0) 0%,rgba(21,34,56,.14) 46%,rgba(21,34,56,.24) 50%,rgba(21,34,56,.14) 54%,rgba(21,34,56,0) 100%)}
+.jn-turner{position:absolute;top:0;height:100%;width:50%;display:none;z-index:4;
+ transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.jn-turner.on{display:block}
+.jn-turner.r{right:0;transform-origin:left center}
+.jn-turner.l{left:0;transform-origin:right center}
+.jn-face{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;background:#fffdf7;
+ box-shadow:0 6px 18px rgba(21,34,56,.20);
+ -webkit-backface-visibility:hidden;backface-visibility:hidden}
+.jn-face img{display:block;width:100%;height:auto}
+.jn-face.b{transform:rotateY(180deg)}
+.jn-turner.turning{transition:transform .62s cubic-bezier(.32,.06,.28,1)}
+@media(max-width:559px){
+ .jn-book{grid-template-columns:1fr;max-width:min(520px,100%)}
+ .jn-leaf.l{display:none}
+ .jn-turner{width:100%;left:0;right:auto;transform-origin:left center}
+ .jn-book::after{display:none}
+}
 html.bm{--fs:31px}
 </style>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -178,13 +206,20 @@ html.bm{--fs:31px}
         </div>
       </div>
       <div class="view" id="v-image">
-        <div class="page" style="max-width:620px">
+        <div class="page" style="max-width:960px">
           <div class="row" style="justify-content:space-between;margin-bottom:10px">
             <button class="btn" type="button" id="imPrev">الصفحة السابقة</button>
             <span class="status" id="imNum">—</span>
             <button class="btn" type="button" id="imNext">الصفحة التالية</button>
           </div>
-          <img id="imImg" alt="صفحة من مصحف المدينة النبوية" style="width:100%;height:auto;display:block;border-radius:8px" loading="lazy">
+          <div class="jn-book" id="imBook">
+            <div class="jn-leaf l" id="imLeafL"><img id="imImgL" alt="صفحة من مصحف المدينة النبوية"></div>
+            <div class="jn-leaf r" id="imLeafR"><img id="imImgR" alt="صفحة من مصحف المدينة النبوية"></div>
+            <div class="jn-turner" id="imTurner" aria-hidden="true">
+              <div class="jn-face f"><img id="imFaceF" alt=""></div>
+              <div class="jn-face b"><img id="imFaceB" alt=""></div>
+            </div>
+          </div>
           <p class="src" style="margin-top:10px">صفحات مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص عن عاصم. الصورة للعرض، والنص للقراءة والبحث والتظليل.</p>
         </div>
       </div>
@@ -367,10 +402,88 @@ function pageOfAyah(s,a){
   }
   return best;
 }
+var imBusy=false, imPending=1, IM_TURN_MS=620;
+function imWide(){ return (document.documentElement.clientWidth||window.innerWidth)>=560; }
+function spreadOf(p){
+  p=Math.min(604,Math.max(1,p||1));
+  var r = (p===604)? 0 : ((p===1)? 1 : ((p%2)? p : p+1));
+  return {r:r, l:(r>1? r-1 : (r? 0 : 604))};
+}
+function imSrc(p){ return p? '/mushaf/hafs/'+pad3(p)+'.webp' : ''; }
+function imPaint(side,page){
+  var leaf=$(side==='r'?'imLeafR':'imLeafL'), img=$(side==='r'?'imImgR':'imImgL');
+  if(!page){ leaf.className='jn-leaf '+side+' blank'; img.removeAttribute('src'); img.style.display='none'; return; }
+  leaf.className='jn-leaf '+side; img.style.display='';
+  var s=imSrc(page);
+  if(img.getAttribute('src')!==s) img.src=s;
+}
+function imPreload(p){
+  if(!p) return;
+  for(var i=-2;i<=3;i++){ var n=p+i; if(n>=1&&n<=604){ var o=new Image(); o.src=imSrc(n); } }
+}
 function renderImage(p){
   state.imgPage = Math.min(604, Math.max(1, p || state.imgPage || 1));
-  $('imImg').src='/mushaf/hafs/'+pad3(state.imgPage)+'.webp';
-  $('imNum').textContent='الصفحة '+ar(state.imgPage)+' من '+ar(604);
+  if(!imWide()){
+    imPaint('r',state.imgPage); imPaint('l',0);
+    $('imNum').textContent='الصفحة '+ar(state.imgPage)+' من '+ar(604);
+    imPreload(state.imgPage);
+    return;
+  }
+  var sp=spreadOf(state.imgPage);
+  imPaint('l',sp.l); imPaint('r',sp.r);
+  $('imNum').textContent = (sp.r && sp.l)
+    ? 'الصفحتان '+ar(sp.l)+' – '+ar(sp.r)+' من '+ar(604)
+    : 'الصفحة '+ar(sp.r||sp.l)+' من '+ar(604);
+  imPreload(sp.r||sp.l);
+}
+function imNextPage(dir){
+  var p=state.imgPage;
+  if(!imWide()){ return dir>0 ? (p<604? p+1 : 0) : (p>1? p-1 : 0); }
+  var sp=spreadOf(p);
+  if(dir>0){ if(!sp.r) return 0; if(sp.r>=603) return 604; return sp.r+2; }
+  if(sp.r===1) return 0;
+  if(!sp.r) return 603;
+  return sp.r-2;
+}
+function turn(dir){
+  if(imBusy) return;
+  var next=imNextPage(dir);
+  if(!next) return;
+  var reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce){ state.imgPage=next; renderImage(next); syncURL(); return; }
+  var wide=imWide(), p=state.imgPage, side='r', front, back, after, t=$('imTurner');
+  if(wide){
+    var before=spreadOf(p); after=spreadOf(next);
+    if(dir>0){ side='r'; front=before.r; back=after.l; imPaint('r',after.r); }
+    else { side='l'; front=before.l; back=after.r; imPaint('l',after.l); }
+  } else {
+    after={r:next,l:0};
+    if(dir>0){ front=p; back=next; imPaint('r',next); }
+    else { front=next; back=p; }
+  }
+  var start, end;
+  if(dir>0){ start='rotateY(0deg)'; end='rotateY(-180deg)'; }
+  else if(wide){ start='rotateY(0deg)'; end='rotateY(180deg)'; }
+  else { start='rotateY(-180deg)'; end='rotateY(0deg)'; }
+  imBusy=true; imPending=next;
+  t.className='jn-turner on '+side;
+  $('imFaceF').src=imSrc(front);
+  $('imFaceB').src=imSrc(back);
+  t.style.transform=start;
+  void t.offsetWidth;
+  t.classList.add('turning');
+  t.style.transform=end;
+  var done=false;
+  var fin=function(){
+    if(done) return; done=true;
+    t.removeEventListener('transitionend',onEnd);
+    t.className='jn-turner'; t.style.transform='';
+    imBusy=false; state.imgPage=imPending;
+    renderImage(state.imgPage); syncURL();
+  };
+  var onEnd=function(e){ if(e.target===t && e.propertyName==='transform') fin(); };
+  t.addEventListener('transitionend',onEnd);
+  setTimeout(fin, IM_TURN_MS+160);
 }
 
 /* ---------- التفسير بنقرة، ورابط مشاركة للحالة ---------- */
@@ -455,8 +568,8 @@ $('prevA').addEventListener('click', function(){ state.mem=Math.max(0,state.mem-
 $('nextA').addEventListener('click', function(){ state.mem=Math.min(state.ayat.length-1,state.mem+1); state.shown=false; renderMem(); syncURL(); });
 $('tPrev').addEventListener('click', function(){ state.tIdx=Math.max(0,state.tIdx-1); renderTafsir(); syncURL(); });
 $('tNext').addEventListener('click', function(){ state.tIdx=Math.min(state.ayat.length-1,state.tIdx+1); renderTafsir(); syncURL(); });
-$('imPrev').addEventListener('click', function(){ if(state.imgPage>1){ state.imgPage--; renderImage(state.imgPage); syncURL(); } });
-$('imNext').addEventListener('click', function(){ if(state.imgPage<604){ state.imgPage++; renderImage(state.imgPage); syncURL(); } });
+$('imPrev').addEventListener('click', function(){ turn(-1); });
+$('imNext').addEventListener('click', function(){ turn(1); });
 $('tPlay').addEventListener('click', function(){ var v=state.ayat[state.tIdx]; if(!v) return; setMode('audio'); state.playing=true; playAyah(v.a); });
 $('trPrev').addEventListener('click', function(){ state.trIdx=Math.max(0,state.trIdx-1); renderTrans(); syncURL(); });
 $('trNext').addEventListener('click', function(){ state.trIdx=Math.min(state.ayat.length-1,state.trIdx+1); renderTrans(); syncURL(); });
@@ -487,6 +600,29 @@ document.addEventListener('click', function(e){
   }
 });
 
+/* ---------- التقليب من لوحة المفاتيح وباللمس ---------- */
+document.addEventListener('keydown', function(e){
+  if(state.mode!=='image') return;
+  var t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA')) return;
+  if(e.key==='ArrowLeft' || e.key==='PageDown'){ turn(1); e.preventDefault(); }
+  else if(e.key==='ArrowRight' || e.key==='PageUp'){ turn(-1); e.preventDefault(); }
+});
+(function(){
+  var b=$('imBook'), x0=null, y0=null;
+  b.addEventListener('touchstart', function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; }, {passive:true});
+  b.addEventListener('touchend', function(e){
+    if(x0===null) return;
+    var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0;
+    x0=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.4){ turn(dx<0? 1 : -1); }
+  }, {passive:true});
+})();
+var imLastWide=null;
+window.addEventListener('resize', function(){
+  if(state.mode!=='image') return;
+  var w=imWide(); if(imLastWide!==w){ imLastWide=w; if(!imBusy) renderImage(state.imgPage); }
+});
+
 /* ---------- البداية ---------- */
 (function init(){
   var m=read(MODE_KEY); if(m && MODE_NAMES[m]) state.mode=m;
@@ -512,6 +648,7 @@ document.addEventListener('click', function(e){
       if(el && el.scrollIntoView){ try{ el.scrollIntoView({block:'center'}); }catch(e){} }
     }
     setMode(state.mode, true);
+    if(state.mode==='image'){ try{ window.scrollTo(0,0); }catch(e){} }
   });
 })();
 })();
