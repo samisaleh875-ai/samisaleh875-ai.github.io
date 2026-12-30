@@ -1,0 +1,48 @@
+name: apps-root-fix
+# One-shot: /sami-apps/ root is gone; point its remaining references at /apps/.
+on:
+  push:
+    paths:
+      - '.github/workflows/apps-root-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: repoint sami-apps root
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          targets = ['sites.json', 'status/index.html']
+          n = 0
+          for t in targets:
+              p = pathlib.Path(t)
+              if not p.exists():
+                  print('missing', t)
+                  continue
+              s = p.read_text(encoding='utf-8')
+              o = s
+              s = s.replace('github.io/sami-apps/"', 'github.io/apps/"')
+              s = s.replace('path:"/sami-apps/"', 'path:"/apps/"')
+              if s != o:
+                  p.write_text(s, encoding='utf-8')
+                  n += 1
+                  print('fixed', t)
+          print('files changed:', n)
+          PY
+          git config user.name 'instinct-links'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; else
+            git commit -m 'links: point the removed /sami-apps/ root at /apps/'
+            git push origin HEAD
+          fi
+          git rm -q .github/workflows/apps-root-fix.yml
+          git commit -m 'chore: drop one-shot apps root workflow'
+          git push origin HEAD
+          echo done
