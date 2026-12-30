@@ -95,7 +95,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 function card(b){
   const badge = b.status==='verified'
     ? (b.permission_status==='PUBLIC_DOMAIN_VERIFIED' ? '<span class="badge b-ok">متحقق · ملكية عامة</span>' : '<span class="badge b-link">قراءة خارجية</span>')
-    : '<span class="badge b-wait">قيد المراجعة</span>';
+    : '<span class="badge b-wait">بيانات ببليوغرافية فقط</span>';
   const y=b.year_num?AR(b.year_num):'';
   const pub=b.publisher?`<span dir="ltr" style="unicode-bidi:isolate">${esc(b.publisher)}</span>`:'';
   const ed=[y?('سنة الطبعة: '+y):'', pub?('الناشر: '+pub):''].filter(Boolean).join('<br>');
@@ -103,8 +103,9 @@ function card(b){
   <div class="meta">${esc(b.author)}<br>${esc(b.category)}${b.subcategory?' — '+esc(b.subcategory):''}</div>
   ${ed?`<div class="meta">${ed}</div>`:''}
   <div>${badge}</div>
+  ${b.status==='verified'?'':'<div class="biblio">بيانات ببليوغرافية فقط — غير متاح للتحميل</div>'}
   <div class="rights">${esc(b.rights_basis||'')}</div>
-  ${b.source_record_url?`<a class="go" href="${esc(b.source_record_url)}" target="_blank" rel="noopener">${b.status==='verified'?'فتح سجل النسخة على ACO':'بحث السجل في ACO'}&nbsp;↗</a>`:''}
+  ${(b.status==='verified'&&b.source_record_url)?`<a class="go" href="${esc(b.source_record_url)}" target="_blank" rel="noopener">فتح سجل النسخة على ACO&nbsp;↗</a>`:''}
   </article>`;
 }
 function render(){
