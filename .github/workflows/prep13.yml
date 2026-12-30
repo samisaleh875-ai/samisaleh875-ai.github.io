@@ -1,0 +1,65 @@
+name: prep13
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: تطبيق حزمة التباين على الجذر (overlay)
+        run: |
+          set -euo pipefail
+          ls -l patches/jn-root-contrast.tar.gz
+          tar -xzf patches/jn-root-contrast.tar.gz -C .
+          rm -f patches/jn-root-contrast.tar.gz patches/jn-root-rq.tar.gz
+          echo "ruqya: $(ls -l ruqya/index.html | awk '{print $5}') بايت"
+      - name: نسخة التطبيق vc4
+        run: |
+          set -euo pipefail
+          cat > app/jannat-version.json <<'JSON'
+          {
+           "schema": 1,
+           "app": "جَنَّة القرءان",
+           "package": "com.samisaleh.jannatalquran",
+           "versionCode": 4,
+           "versionName": "1.2.0",
+           "apk": "/app/jannat-alquran.apk",
+           "bytes": 3840115,
+           "sha256": "765ce5ed95d73f0a87b52a8f6b3e97640d85f80b57e0d56b5072d6a039ab1fa5",
+           "updated": "2026-12-30",
+           "notes": "نسخة أوفلاين كاملة — المصحف والتفسير والأذكار جوّه التطبيق"
+          }
+          JSON
+          python3 -c "import json;d=json.load(open('app/jannat-version.json'));print('versionCode',d['versionCode'])"
+          sha256sum app/jannat-alquran.apk || echo "APK مش موجود"
+      - name: commit + push + تحقق من الشجرة
+        run: |
+          set -euo pipefail
+          git config user.name "jannat-prep"
+          git config user.email "prep@local"
+          git add -A
+          git add -f app/jannat-version.json app/jannat-alquran.apk
+          git commit -m "batch: contrast package + ruqya + jannat-version.json vc4" || echo "لا جديد"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSHED; break; fi
+            sleep $((i*5))
+          done
+          git fetch -q origin main
+          echo "--- الشجرة:"
+          git show origin/main:app/jannat-version.json | python3 -c "import json,sys;d=json.load(sys.stdin);print('versionCode',d['versionCode'])"
+          git ls-tree -r origin/main --name-only | grep '^app/jannat' || true
+          echo "ruqya في الشجرة: $(git ls-tree -r origin/main --name-only | grep -c '^ruqya/index.html$')"
+      - name: حذف الـworkflow
+        if: always()
+        run: |
+          git rm -q .github/workflows/prep13.yml .github/workflows/prep12.yml 2>/dev/null || true
+          git commit -m "chore: drop prep13 [skip ci]" || true
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then break; fi
+            sleep $((i*5))
+          done
