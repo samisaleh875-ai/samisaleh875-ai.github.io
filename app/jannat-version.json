@@ -1,12 +1,12 @@
 {
-  "schema": 1,
-  "app": "جَنَّة القرءان",
-  "package": "com.samisaleh.jannatalquran",
-  "versionCode": 3,
-  "versionName": "1.1.0",
-  "apk": "/app/jannat-alquran.apk",
-  "bytes": 480703,
-  "sha256": "dc7c91a00f8d18a2d18512dc2f0275fc20ddc8f941469483fd2aeedb528bb9dd",
-  "updated": "2026-12-29",
-  "notes": ""
+ "schema": 1,
+ "app": "جَنَّة القرءان",
+ "package": "com.samisaleh.jannatalquran",
+ "versionCode": 4,
+ "versionName": "1.2.0",
+ "apk": "/app/jannat-alquran.apk",
+ "bytes": 3840115,
+ "sha256": "765ce5ed95d73f0a87b52a8f6b3e97640d85f80b57e0d56b5072d6a039ab1fa5",
+ "updated": "2026-12-30",
+ "notes": "نسخة أوفلاين كاملة — المصحف والتفسير والأذكار جوّه التطبيق"
 }
