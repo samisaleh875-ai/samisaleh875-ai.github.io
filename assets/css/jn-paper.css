@@ -93,3 +93,8 @@ html[data-rd="1"] #out p{color:#12202e !important;font-size:26px !important;line
 html[data-rd="1"] #out p b{color:#8a6a2a !important;font-size:.6em !important}
 html[data-rd="1"] #out h2{color:#71562b !important;font-size:22px !important}
 @media(max-width:480px){html[data-rd="1"] #out p{font-size:23px !important;line-height:2.1 !important}}
+
+/* ---------- /quran/hifz.html: الحفظ والمراجعة، نفس الورق ---------- */
+html[data-rd="1"] .hz-card{background:#fffdf7 !important;border-color:#e2d9c2 !important;color-scheme:light}
+html[data-rd="1"] .hz-text{font-size:26px !important;line-height:2.15 !important;color:#12202e !important}
+@media(max-width:480px){html[data-rd="1"] .hz-text{font-size:23px !important;line-height:2.1 !important}}
