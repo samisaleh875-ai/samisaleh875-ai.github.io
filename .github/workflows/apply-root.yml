@@ -1,0 +1,71 @@
+name: apply-root
+# تطبيق حزمة جذر على الحي (overlay) — مسار النشر المتكرر.
+on:
+  workflow_dispatch:
+    inputs:
+      tar:
+        description: "اسم ملف الحزمة داخل patches/ (مثال: jn-root-1234.tar.gz)"
+        required: true
+        type: string
+      md5:
+        description: "md5 المتوقع (اختياري — لو اتحط يتأكد)"
+        required: false
+        default: ""
+        type: string
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: تحقق من الحزمة
+        run: |
+          set -euo pipefail
+          TAR="patches/${{ inputs.tar }}"
+          test -f "$TAR" || { echo "::error::مفيش $TAR"; exit 1; }
+          ls -l "$TAR"
+          echo "md5: $(md5sum "$TAR" | cut -d' ' -f1)"
+          if [ -n "${{ inputs.md5 }}" ]; then
+            test "$(md5sum "$TAR" | cut -d' ' -f1)" = "${{ inputs.md5 }}" || { echo "::error::md5 مش مطابق"; exit 1; }
+            echo "md5 مطابق"
+          fi
+          echo "مداخل: $(tar -tzf "$TAR" | wc -l)"
+          tar -tzf "$TAR" | sed 's|^\./||' | grep -v '/$' | grep -v '^$' | sort > /tmp/before_pkg.txt
+      - name: تطبيق (overlay)
+        run: |
+          set -euo pipefail
+          git ls-files | sort > /tmp/before_repo.txt
+          tar -xzf "patches/${{ inputs.tar }}" -C .
+          rm -f "patches/${{ inputs.tar }}"
+          git ls-files | sort > /tmp/after_repo.txt
+          echo "--- ملفات جديدة دخلت الشجرة:"
+          comm -13 /tmp/before_repo.txt /tmp/after_repo.txt | head -30
+          echo "عدد الجديد: $(comm -13 /tmp/before_repo.txt /tmp/after_repo.txt | wc -l)"
+          echo "--- ملفات ضاعت من الشجرة:"
+          comm -23 /tmp/before_repo.txt /tmp/after_repo.txt | head -30
+          echo "عدد الضايع: $(comm -23 /tmp/before_repo.txt /tmp/after_repo.txt | wc -l)"
+      - name: سايت ماب من مخرجات البناء
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '_shuyukh_src' ./ _site/
+          if [ -f tools/gen-sitemap.mjs ]; then
+            node tools/gen-sitemap.mjs --site _site --out _site/sitemap.xml && cp _site/sitemap.xml sitemap.xml
+          fi
+          rm -rf _site
+      - name: commit + push
+        run: |
+          set -euo pipefail
+          git config user.name "jannat-apply"
+          git config user.email "apply@local"
+          git add -A
+          git commit -m "apply: ${{ inputs.tar }} (overlay) + sitemap" || echo "لا جديد"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            sleep $((i*5))
+          done
+          echo "::error::push فشل"; exit 1
