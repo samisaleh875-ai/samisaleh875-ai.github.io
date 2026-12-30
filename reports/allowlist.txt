@@ -512,3 +512,6 @@ en/maqalat/
 
 # ٣١ ديسمبر ٢٠٢٦ — app/sw.js بقى مفتاح إيقاف بينضّف الكاش القديم ويلغي التسجيل
 app/sw.js
+
+# ٣١ ديسمبر ٢٠٢٦ — معاينة /preview/features/ (noindex، مفيش لينك من الموقع)
+preview/features/assets/js/jn-extras.js
