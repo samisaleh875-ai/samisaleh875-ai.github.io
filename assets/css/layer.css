@@ -381,3 +381,6 @@ body .page-body .slist>li>a:hover,body .page-body .sgrid>li>a:hover{color:#4A3D1
 #main .page-body .app-surface a,#main .page-body .app-surface a:visited{color:#1E1C19!important;text-decoration:underline;text-decoration-color:#C9A24D;text-decoration-thickness:2px}
 #main .page-body .app-surface{color:#1E1C19!important}
 #main .page-body .app-surface :is(p,li,span,b,strong,small,div){color:#1E1C19!important}
+#main .page-body .rq-notice{background:#FFF8E6!important;border:2px solid #C9A24D!important}
+#main .page-body .rq-notice .rq-h{color:#7A4B00!important}
+#main .page-body .rq-notice .rq-note{color:#3A2A10!important;font-size:16px;line-height:1.95}
