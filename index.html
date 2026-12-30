@@ -242,7 +242,7 @@ try{
 .jnd-city-src{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pct-all{color:#ffeec0}
 @keyframes pcityPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,212,121,.16)}50%{box-shadow:0 0 0 7px rgba(255,212,121,.05)}}
-#pCityWrap.needs-city #pCitySel{border-color:#ffd479;animation:pcityPulse 1.9s ease-in-out infinite}
+#pCityWrap.needs-city #pCitySel{border-color:#ffd479;animation:pcityPulse 1.9s ease-in-out 3}
 
 /* زر «باقي أقسام المجموعة» على الموبايل */
 .gtoggle{display:none;width:100%;margin:10px 0 0;padding:11px 16px;border-radius:14px;cursor:pointer;
@@ -252,7 +252,7 @@ try{
 @media(max-width:559px){.gtoggle{display:block}}
 </style>
 
-<link rel="stylesheet" href="/assets/css/core-inline.css"><link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/layer.css?v=22a518a5"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="preload" href="/assets/fonts/jn-arabic-ext.woff2" as="font" type="font/woff2" crossorigin></head>
+<link rel="stylesheet" href="/assets/css/core-inline.css"><link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/layer.css"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="preload" href="/assets/fonts/jn-arabic-ext.woff2" as="font" type="font/woff2" crossorigin></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" width="20" height="20"><defs>
 <symbol id="i-fs-plus" viewBox="0 0 24 24"><path d="M3.5 19l4.6-13 4.6 13M5 14.6h6.2"/><path d="M17.2 9.5v7M13.7 13h7"/></symbol>
@@ -656,6 +656,11 @@ try{
   try{
     var vid=localStorage.getItem('jn.vid');
     if(!vid){ vid='j'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('jn.vid',vid); }
+    // ١) نفس الأصل: /counters.json — مضمون، مفيش CORS ولا شهادة
+    fetch('/counters.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(j && typeof j.total==='number') paint(j.total, j.dl);
+    }).catch(function(){});
+    // ٢) الـWorker للأرقام الحيّة — لو رجع بيكتب فوق الستاتيك
     fetch(SVC+'/api/count?site='+SITE).then(function(r){return r.json()}).then(function(d){
       if(d && typeof d.views==='number') paint(d.views, d.downloads);
     }).catch(function(){});
