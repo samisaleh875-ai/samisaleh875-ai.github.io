@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /preview/
-Disallow: /system/
-Disallow: /stats
-Disallow: /miraj/preview-
-
-Sitemap: https://samisaleh875-ai.github.io/sitemap.xml
