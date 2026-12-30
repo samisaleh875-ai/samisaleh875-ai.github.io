@@ -1,0 +1,42 @@
+name: app-151
+# One-shot: publish quran-qibla 1.5.1 (build 86) under the canonical APK path and rewrite version.json.
+on:
+  push:
+    paths:
+      - '.github/workflows/app-151.yml'
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: install 1.5.1
+        run: |
+          set -euo pipefail
+          NEW=app/quran-qibla-86.apk
+          test -f "$NEW"
+          echo "bytes: $(stat -c%s "$NEW")"
+          echo "sha256: $(sha256sum "$NEW" | cut -d' ' -f1)"
+          rm -f app/quran-qibla.apk
+          mv -f "$NEW" app/quran-qibla.apk
+          for f in app/*.apk; do
+            case "$f" in
+              app/quran-qibla.apk) ;;
+              *) echo "removing stray $f"; rm -f "$f" ;;
+            esac
+          done
+          printf '%s\n' '{"schema":1,"app":"القرءان والقبلة","package":"com.samisaleh.quranqibla","versionCode":86,"versionName":"1.5.1","apk":"/app/quran-qibla.apk","bytes":9363205,"sha256":"550da8ff8284392901059bc5a1e22e2e0f2e2c7d8cf6622c034e98fc26ff4dd0","updated":"2026-12-30","notes":"تحديث من جوّه التطبيق شغال فعلاً"}' > app/download/version.json
+          cat app/download/version.json
+          ls -la app/*.apk
+          git config user.name 'instinct-app'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git commit -m 'app: quran-qibla 1.5.1 (build 86) — signed APK, updater and version.json'
+          git push origin HEAD
+          git rm -q .github/workflows/app-151.yml
+          git commit -m 'chore: drop one-shot 1.5.1 workflow'
+          git push origin HEAD
+          echo done
