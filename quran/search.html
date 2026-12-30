@@ -27,11 +27,11 @@ footer{margin:18px 0 8px;font-size:16px;color:#4a6572;text-align:center}
 <p class="meta">بالمرجع أو باسم السورة أو بكلمة من النص</p>
 <main>
 <form id="f" role="search" style="margin:16px 0">
-<label for="q" style="display:block;font-size:16px;color:#5b7784;margin-bottom:6px">اكتب مرجع الآية أو كلمة</label>
+<label for="q" style="display:block;font-size:16px;color:#4f6b78;margin-bottom:6px">اكتب مرجع الآية أو كلمة</label>
 <input id="q" name="q" type="search" autocomplete="off" placeholder="مثال: 2:255 · البقرة ٢٥٥ · الرحمن · الصلاة"
- style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid #cfe0e6;font-size:18px;background:#fff;color:#12313a">
+ style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid #7fa9bd;font-size:18px;background:#fff;color:#12313a">
 <div style="margin-top:10px">
-<select id="scope" aria-label="نطاق البحث" style="width:100%;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:16px;background:#fff;color:#12313a">
+<select id="scope" aria-label="نطاق البحث" style="width:100%;padding:11px;border-radius:12px;border:1px solid #7fa9bd;font-size:16px;background:#fff;color:#12313a">
 <option value="ar">في النص العربي</option>
 <option value="tafsir">في التفسير (الميسر)</option>
 <option value="en">في الترجمة الإنجليزية (بيكثال)</option>
@@ -39,7 +39,7 @@ footer{margin:18px 0 8px;font-size:16px;color:#4a6572;text-align:center}
 </select>
 </div>
 <div style="margin-top:10px">
-<select id="mode" style="width:100%;padding:11px;border-radius:12px;border:1px solid #cfe0e6;font-size:16px;background:#fff;color:#12313a">
+<select id="mode" style="width:100%;padding:11px;border-radius:12px;border:1px solid #7fa9bd;font-size:16px;background:#fff;color:#12313a">
 <option value="any">أي موضع في الآية</option>
 <option value="word">كلمة كاملة</option>
 <option value="start">بداية كلمة</option>
@@ -47,10 +47,10 @@ footer{margin:18px 0 8px;font-size:16px;color:#4a6572;text-align:center}
 </div>
 <div style="display:flex;gap:8px;margin-top:10px">
 <button type="submit" style="flex:1;padding:13px;border:0;border-radius:14px;background:#8a6a2a;color:#fff;font-size:17px;font-weight:700;cursor:pointer">ابحث</button>
-<button type="button" id="clr" style="padding:13px 18px;border:1px solid #cfe0e6;border-radius:14px;background:#fff;color:#12313a;font-size:16px;cursor:pointer">مسح</button>
+<button type="button" id="clr" style="padding:13px 18px;border:1px solid #7fa9bd;border-radius:14px;background:#fff;color:#12313a;font-size:16px;cursor:pointer">مسح</button>
 </div>
 </form>
-<div id="hint" style="font-size:16px;color:#5b7784;line-height:1.9">أمثلة: <b>2:255</b> · <b>البقرة ٢٥٥</b> · <b>يس</b> · <b>الرحمن</b> · <b>الصلاة</b></div>
+<div id="hint" style="font-size:16px;color:#4f6b78;line-height:1.9">أمثلة: <b>2:255</b> · <b>البقرة ٢٥٥</b> · <b>يس</b> · <b>الرحمن</b> · <b>الصلاة</b></div>
 <div id="out" aria-live="polite"></div>
 </main>
 <script>
@@ -130,7 +130,7 @@ function surahName(s){ return NAMES[s-1]||('سورة '+s); }
 function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
 function out(){ return document.getElementById('out'); }
 function clear(){ out().innerHTML=''; }
-function msg(t){ clear(); var p=el('p',null,t); p.style.cssText='padding:12px;color:#5b7784;font-size:16px'; out().appendChild(p); }
+function msg(t){ clear(); var p=el('p',null,t); p.style.cssText='padding:12px;color:#4f6b78;font-size:16px'; out().appendChild(p); }
 function show(nodes){ clear(); nodes.forEach(function(n){ out().appendChild(n); }); }
 function linkFor(s,a){
   var p=el('p'); p.style.cssText='margin:14px 0 0';
@@ -285,7 +285,7 @@ function runSources(qRaw, scope){
     });
     if(!total){ msg('مفيش نتيجة لـ«'+q+'» في '+({ar:'النص العربي',tafsir:'التفسير',en:'الترجمة',all:'النص والتفسير والترجمة'}[scope]||'')+'. جرّب كلمة أقصر أو بدون تشكيل.'); return; }
     var top=el('p',null,'الإجمالي في المعروض: '+ar(total)+' — كل نتيجة بتفتح الآية وتفسيرها مع بعض.');
-    top.style.cssText='font-size:16px;color:#5b7784;margin:8px 0 12px';
+    top.style.cssText='font-size:16px;color:#4f6b78;margin:8px 0 12px';
     nodes.unshift(top);
     show(nodes);
     document.title=q+' — بحث في القرءان والتفسير | جنة القرءان';
@@ -366,7 +366,7 @@ function run(qRaw){
     if(!hits.length){ if(pre.length){ show(pre); return; } msg('مفيش نتيجة لـ«'+q+'». جرّب كلمة أقصر أو بدون تشكيل.'); return; }
     var MODEN={any:'أي موضع',word:'كلمة كاملة',start:'بداية كلمة'};
     var head=el('p',null,(hits.length>=200?'أول ٢٠٠ نتيجة':'عدد النتائج: '+ar(hits.length))+' — '+MODEN[mode]+(loose?' · بحث موسّع (تجاهل حروف المد)':''));
-    head.style.cssText='font-size:16px;color:#5b7784;margin:14px 0 4px';
+    head.style.cssText='font-size:16px;color:#4f6b78;margin:14px 0 4px';
     var nodes=pre.concat([head]);
     hits.forEach(function(v){ nodes.push(linkFor(v.s,v.a)); nodes.push(verseBox(v.text)); });
     show(nodes);
