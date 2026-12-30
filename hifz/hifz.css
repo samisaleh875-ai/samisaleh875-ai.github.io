@@ -1,0 +1,35 @@
+/* صفحات الحفظ — جَنَّة القُرءان */
+.hz{max-width:860px;margin:0 auto;padding:18px 16px 48px;color:#eef3f8}
+.hz h1{font-size:26px;line-height:1.45;margin:0 0 6px;color:#e8cf94}
+.hz .sub{color:#c3d1e0;margin:0 0 14px;font-size:15px;line-height:1.8}
+.hz .nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.hz .nav a{padding:8px 14px;border-radius:999px;border:1px solid #2b3f57;color:#dfe8f2;text-decoration:none;font-size:14px}
+.hz .nav a.on{background:#c9a24a;color:#0b1a2b;border-color:#c9a24a;font-weight:800}
+.hz .card{margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(#fdf9ee,#f6efdd);border:1px solid #e3d7bd;color:#12202e}
+.hz .q{font-size:20px;line-height:1.95;margin:0 0 14px}
+.hz .opt{display:block;width:100%;text-align:right;margin:8px 0;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid #e3d7bd;background:#fffdf7;color:#12202e;cursor:pointer}
+.hz .opt.ok{background:#e8f5e9;border-color:#7fb07f}
+.hz .opt.no{background:#fdecea;border-color:#d98f8f}
+.hz .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden;margin:12px 0}
+.hz .bar i{display:block;height:100%;background:#c9a24a;width:0;transition:width .25s}
+.hz .go{font:inherit;padding:10px 16px;border-radius:12px;border:0;background:#c9a24a;color:#0b1a2b;font-weight:800;cursor:pointer}
+.hz select{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid #e3d7bd;background:#fffdf7;color:#12202e}
+.hz label{color:#c3d1e0}
+.hz .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hz .msg{margin:10px 0 0;font-weight:800;min-height:1.4em}
+.hz .msg.y{color:#8ee0a4}
+.hz .msg.n{color:#f3a8a2}
+.hz .big{font-size:22px;font-weight:800;color:#12202e}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+.mem button{font:inherit;font-size:13px;line-height:1.3;padding:8px 4px;border-radius:12px;border:1px solid #2b3f57;background:#12283f;color:#c9d6e4;cursor:pointer;min-height:58px}
+.mem button.l1{background:#4a3a12;border-color:#c9a24a;color:#f3e3b8}
+.mem button.l2{background:#123a22;border-color:#3f9b63;color:#c8f0d5}
+.mem .num{display:block;font-size:11px;opacity:.75}
+.mem .nm{display:block;font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:13px;color:#c3d1e0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bd div{padding:12px;border-radius:14px;border:1px solid #2b3f57;background:#12283f;color:#8fa3b8;text-align:center;font-size:13px;line-height:1.7}
+.bd div.got{border-color:#c9a24a;background:#1d2b17;color:#f3e3b8}
+.bd b{display:block;font-size:15px}
+@media(max-width:420px){.mem{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.mem button{font-size:12px;min-height:52px}.hz h1{font-size:22px}.hz .q{font-size:18px}}

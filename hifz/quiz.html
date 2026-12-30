@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-jn-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار الحفظ — جَنَّةُ القُرءان</title>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/layer.css">
+<link rel="stylesheet" href="/assets/css/system.6d5777c1.css">
+<link rel="stylesheet" href="/hifz/hifz.css?v=20261231b">
+</head>
+<body>
+<main class="hz">
+  <h1>اختبار الحفظ</h1>
+  <p class="sub">أسئلة من نص المصحف نفسه — بلا أي خدمة خارجية. ١٠ أسئلة في كل جولة.</p>
+  <nav class="nav">
+    <a href="/hifz/">الحفظ</a>
+    <a href="/hifz/quiz.html" class="on">الاختبار</a>
+    <a href="/hifz/mem.html">خريطة المحفوظ</a>
+    <a href="/hifz/review.html">المراجعة</a>
+    <a href="/hifz/badges.html">الشارات</a>
+  </nav>
+  <div class="row">
+    <label for="qz-surah">السورة:</label>
+    <select id="qz-surah"></select>
+    <button class="go" id="qz-start" type="button">ابدأ الاختبار</button>
+  </div>
+  <div class="bar"><i id="qz-prog"></i></div>
+  <p class="sub" id="qz-score"></p>
+  <div class="card" id="qz-body" hidden></div>
+  <p class="msg" id="qz-msg"></p>
+</main>
+<script src="/hifz/names.js?v=20261231b"></script>
+<script src="/hifz/store.js?v=20261231b"></script>
+<script src="/hifz/quiz.js?v=20261231b"></script>
+</body>
+</html>
