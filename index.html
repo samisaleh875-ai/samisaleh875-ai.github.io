@@ -216,9 +216,9 @@ try{
 .sh-sub{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.7}
 .sh-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .sh-item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;border-radius:16px;
- border:1px solid rgba(233,196,111,.26);background:rgba(255,255,255,.045);color:var(--ink);
- text-decoration:none;text-align:center;transition:border-color .18s,background .18s,transform .18s}
-.sh-item:hover,.sh-item:focus-visible{border-color:var(--gold);background:rgba(233,196,111,.12);transform:translateY(-1px)}
+ border:1px solid rgba(233,196,111,.62);background:rgba(255,255,255,.11);box-shadow:0 3px 12px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);
+ text-decoration:none;text-align:center;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.sh-item:hover,.sh-item:focus-visible{border-color:rgba(233,196,111,1);background:rgba(233,196,111,.22);box-shadow:0 8px 22px rgba(0,0,0,.40),inset 0 0 0 1px rgba(233,196,111,.30);transform:translateY(-1px)}
 .sh-item svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;flex:none}
 .sh-item b{font-size:.92rem;line-height:1.4}
 .sh-item small{font-size:.72rem;color:var(--muted);line-height:1.4}
@@ -619,7 +619,6 @@ try{
   <a href="#sections"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-grid"/></svg>الأقسام</a>
   <a href="/adawat/"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-tools"/></svg>الأدوات</a>
   <a href="/maktaba/"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-library"/></svg>المكتبة</a>
-  <a href="/#top"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-book"/></svg>التطبيق</a>
   </div>
   <div class="fsrow">
    <span>الخطوط</span>
