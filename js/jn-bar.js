@@ -123,7 +123,9 @@
     + 'html[data-jn-theme="light"] .jn-bar .jn-brand svg{color:#8a6a2a}'
     + 'html[data-jn-theme="light"] .jn-bar a,html[data-jn-theme="light"] .jn-bar button{background:#fffdf7;color:#8a6420;border-color:#c9a24e}'
     + 'html[data-jn-theme="light"] .jn-bar a,html[data-jn-theme="light"] .jn-bar a span,html[data-jn-theme="light"] .jn-bar a b,html[data-jn-theme="light"] .jn-bar button,html[data-jn-theme="light"] .jn-bar button span{color:#7a5a1c!important}'
-    + 'html[data-jn-theme="light"] .jn-bar a:hover,html[data-jn-theme="light"] .jn-bar a:hover span{color:#5f4514!important}';
+    + 'html[data-jn-theme="light"] .jn-bar a:hover,html[data-jn-theme="light"] .jn-bar a:hover span{color:#5f4514!important}'
+    + '.jn-bar a#jnLangSwitch{color:#e9c46f!important}'
+    + '@media(max-width:520px){.jn-scene-toggle span{display:none}}';
 var darkCss=''
  + 'html[data-jn-theme="dark"]{--bg:#0b1524;--card:#111f33;--ink:#e8f0f8;--muted:#9fb3c8;--line:#22344a;--chip:#16263c;--brand:#7fd3e3;--sky:#0b1524;--sky2:#0e1c30;--gold:#ffd777}'
  + 'html[data-jn-theme="dark"] body{background:#0b1524!important;color:#e8f0f8!important}'
