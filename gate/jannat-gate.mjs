@@ -1,19 +1,23 @@
 #!/usr/bin/env node
 // بوابة جَنَّة — الحاجز اللي أي نشر على جَنَّة لازم يعدّي منه.
 //
-// بتقارن النسخة الجديدة (شجرة أو URL) بالمرجع المحفوظ في gate/jannat-baseline.json
-// (ماخود من اللايف بطلب no-store). أي عنصر كان موجود واختفى = فشل = النشر يتوقف.
-// وبتضيف فوقه العناصر الحرجة والإزالات المصرّح بها من gate/jannat-critical.json.
+// بتعمل تلات فحوص:
+//   ١) انحدار بنيوي: أي id/href/aria/h2/script كان موجود واختفى = فشل (الجذر).
+//      و/  بيفضل مانع، /preview/ تحذير بس (منطقة تجربة).
+//   ٢) وجود الصفحات: أي صفحة كانت في شجرة الكوميت السابق واختفى ملفها = فشل.
+//   ٣) الخريطة: كل <loc> في sitemap.xml لازم يقابل ملف في مخرجات البناء = فشل.
+//
+// المرجع: gate/jannat-baseline.json (من اللايف بطلب no-store)
+// العناصر الحرجة والإزالات المصرّح بها: gate/jannat-critical.json
 //
 // استخدام:
 //   node gate/jannat-gate.mjs --candidate _site
 //   node gate/jannat-gate.mjs --candidate _site --required-list /tmp/required-pages.txt --block-pages
-//   node gate/jannat-gate.mjs --candidate https://example/preview/
 //
-// الخروج: 0 = سليم، 1 = عنصر اختفى (النشر يتوقف)، 2 = خطأ في البوابة نفسها.
+// الخروج: 0 = سليم، 1 = عطل (النشر يتوقف)، 2 = خطأ في البوابة نفسها.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,14 +34,19 @@ if (!existsSync(checker) || !existsSync(baseline)) {
 }
 
 const args = process.argv.slice(2);
+const candIdx = args.indexOf('--candidate');
+const candidate = candIdx >= 0 ? args[candIdx + 1] : null;
+const isDir = candidate && existsSync(candidate) && statSync(candidate).isDirectory();
 
-// ١) نبني مرجع تشغيل مؤقت = المرجع المحفوظ + العناصر الحرجة + الإزالات المصرّح بها
+let failed = false;
+
+// ---------- ١) الانحدار البنيوي ----------
 let runBaseline = baseline;
 const allow = [];
 try {
   const crit = JSON.parse(readFileSync(criticalFile, 'utf8'));
   const doc = JSON.parse(readFileSync(baseline, 'utf8'));
-  const page0 = (doc.pages || [])[0];
+  const page0 = (doc.pages || []).find((p) => p.page === '/') || (doc.pages || [])[0];
   if (page0) {
     page0.ids = [...new Set([...(page0.ids || []), ...(crit.required_ids || [])])];
     page0.scripts = [...new Set([...(page0.scripts || []), ...(crit.required_scripts || [])])];
@@ -53,11 +62,52 @@ try {
   process.exit(2);
 }
 
-// ٢) نمرّر كل حاجة للمحرّك المشترك
-const isSave = args.includes('--save');
-const pass = isSave
-  ? args
-  : ['--baseline', runBaseline, '--site', 'jannah', ...args, ...(allow.length ? ['--allow-remove', allow.join(',')] : [])];
+if (!args.includes('--save')) {
+  const pass = ['--baseline', runBaseline, '--site', 'jannah', ...args,
+    '--warn-page', '/preview/',
+    ...(allow.length ? ['--allow-remove', allow.join(',')] : [])];
+  const res = spawnSync(process.execPath, [checker, ...pass], { stdio: 'inherit', cwd: root });
+  if (res.status !== 0) failed = true;
+  if (res.status === 2) process.exit(2);
+} else {
+  const res = spawnSync(process.execPath, [checker, ...args], { stdio: 'inherit', cwd: root });
+  process.exit(res.status === null ? 2 : res.status);
+}
 
-const res = spawnSync(process.execPath, [checker, ...pass], { stdio: 'inherit', cwd: root });
-process.exit(res.status === null ? 2 : res.status);
+// ---------- ٣) الخريطة: كل <loc> لازم يقابل ملف في المخرجات ----------
+if (isDir) {
+  const smCandidates = [path.join(candidate, 'sitemap.xml'), path.join(root, 'sitemap.xml')];
+  const smPath = smCandidates.find((p) => existsSync(p));
+  if (!smPath) {
+    console.error('::warning::بوابة جَنَّة: مفيش sitemap.xml — فحص الخريطة اتخطّى.');
+  } else {
+    const xml = readFileSync(smPath, 'utf8');
+    const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map((m) => m[1]);
+    let missing = [];
+    for (const u of locs) {
+      let p;
+      try { p = new URL(u).pathname; } catch { continue; }
+      const rel = decodeURIComponent(p.replace(/^\//, ''));
+      const cands = (p.endsWith('/') || rel === '')
+        ? [path.join(candidate, rel, 'index.html')]
+        : [path.join(candidate, rel), path.join(candidate, rel, 'index.html'), path.join(candidate, rel + '.html')];
+      const ok = cands.some((c) => { try { return statSync(c).isFile(); } catch { return false; } });
+      if (!ok) missing.push(p);
+    }
+    const pct = locs.length ? Math.round((missing.length / locs.length) * 100) : 0;
+    console.error('فحص الخريطة: ' + locs.length + ' لينك · مش موجود في المخرجات: ' + missing.length + ' (' + pct + '%)');
+    const enforce = process.env.SITEMAP_ENFORCE !== '0';
+    if (missing.length && !enforce) {
+      console.error('::warning::بوابة جَنَّة: ' + missing.length + ' لينك في sitemap.xml ملهمش ملف — تحذير بس (SITEMAP_ENFORCE=0).');
+    } else if (missing.length) {
+      console.error('::error::بوابة جَنَّة: ' + missing.length + ' لينك في sitemap.xml ملهمش ملف في مخرجات البناء — النشر اتوقف.');
+      for (const m of missing.slice(0, 20)) console.error('  - ' + m);
+      if (missing.length > 20) console.error('  … و' + (missing.length - 20) + ' كمان');
+      failed = true;
+    } else {
+      console.error('فحص الخريطة: كل لينك له ملف. ✓');
+    }
+  }
+}
+
+process.exit(failed ? 1 : 0);
