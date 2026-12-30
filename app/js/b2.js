@@ -6083,6 +6083,7 @@
   }
 
   function cached() { try { var o = JSON.parse(localStorage.getItem(LS) || "null"); if (o && o.day === day()) return o; } catch (e) {} return null; }
+  function lastAny() { try { var o = JSON.parse(localStorage.getItem(LS) || "null"); return (o && typeof o.v === "number") ? o : null; } catch (e) { return null; } }
   function save(v, d) { try { localStorage.setItem(LS, JSON.stringify({ day: day(), v: v, d: d })); } catch (e) {} }
   function vid() {
     var K = "app.vid", v = "";
@@ -6105,33 +6106,19 @@
       if (v === null) { hide(); return; }
       return get(D + "&_=" + Date.now()).then(function (dl) {
         var d = num(dl, ["installs", "downloads", "dlTotal"]);
+        if (d === null || d === 0) {
+          return get(BASE + "?site=quran&_=" + Date.now()).then(function (q) {
+            var qd = num(q, ["downloads", "dlTotal", "installs"]);
+            if (qd !== null) { paint(v, qd); save(v, qd); } else { paint(v, d); }
+          });
+        }
         paint(v, d);
-        if (d !== null) save(v, d);
+        save(v, d);
       });
-    }).catch(function () { hide(); });
+    }).catch(function () { var c = lastAny(); if (c) paint(c.v, c.d); else hide(); });
   }
 
-  /* التنزيل: نبضة واحدة في الجلسة + زيادة فورية في الرقم المعروض */
-  function countApk(a) {
-    var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
-    if (!APK || u.pathname !== APK) return;
-    var K = "app.dl.counted";
-    try { if (sessionStorage.getItem(K) === "1") return; sessionStorage.setItem(K, "1"); } catch (e) {}
-    var c = sd();
-    if (c) {
-      var m = (c.textContent || "").match(/[٠-٩]+/);
-      if (m) {
-        var cur = Number(m[0].replace(/[٠-٩]/g, function (ch) { return "٠١٢٣٤٥٦٧٨٩".indexOf(ch); })) || 0;
-        c.textContent = "التنزيلات " + ar(cur + 1);
-      }
-    }
-    var q = D + "&hit=1&vid=" + encodeURIComponent(vid()) + "&type=download&f=app.apk";
-    try { if (!navigator.sendBeacon || !navigator.sendBeacon(q)) fetch(q, { mode: "cors", cache: "no-store", keepalive: true }); } catch (e) {}
-  }
-  document.addEventListener("click", function (ev) {
-    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
-    if (a) countApk(a);
-  }, true);
-
+  /* عدّاد التنزيل بقى في js/jn-apk.js (النسخة القديمة هنا كانت بتقارن مسار غلط
+     وبتعدّ على app-dl الميّت وبنبضة واحدة في الجلسة، فما كانتش بتعدّ خالص). */
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();

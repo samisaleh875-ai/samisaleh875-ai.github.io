@@ -678,3 +678,58 @@ var darkCss=''
   setTimeout(mount, 700);
   setTimeout(mount, 1800);
 })();
+
+/* ===== عدّاد تنزيل التطبيق — ٣٠ ديسمبر ٢٠٢٦ =====
+   js/counter-hit.js (اللي كان بيسجّل التنزيلات) مش محمّل في أي صفحة، فالعدّاد
+   وقف على ٥٧ ومابقاش بيزيد. ده بيسجّل ضغطة التحميل الحقيقية على أي صفحة فيها
+   لينك APK — من غير أي عدّ زيارات، عشان رقم الزيارات ما يتغيّرش.
+   - بيكتب على نفس المفتاح quran، فالرقم بيكمل من ٥٧ وما بيبدأش من الصفر.
+   - تنزيلات بس: لينك .apk أو data-apk-download، مش كتب ولا ملفات ولا زيارات.
+   - ضغطة واحدة = زيادة واحدة (حارس window.__jnApkCount).
+   - الضغطة بتتحفظ في طابور على الجهاز، ولو الخدمة واقعة بتتبعت أول ما ترجع. */
+(function () {
+  if (window.__jnApkCount) return; window.__jnApkCount = 1;
+  var SVC = 'https://sami-counters.samisaleh875.workers.dev/api/count';
+  var SITE = 'quran';
+  var QK = 'jn.apk.q';
+
+  function vid() {
+    try {
+      var v = localStorage.getItem('jn_vid_v1');
+      if (!v) { v = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem('jn_vid_v1', v); }
+      return v;
+    } catch (e) { return ''; }
+  }
+  function readQ() { try { return Number(localStorage.getItem(QK)) || 0; } catch (e) { return 0; } }
+  function writeQ(n) { try { localStorage.setItem(QK, String(n)); } catch (e) {} }
+
+  var flushing = false, tries = 0;
+  function flush() {
+    var n = readQ();
+    if (!n || flushing) return;
+    flushing = true;
+    var url = SVC + '?site=' + SITE + '&type=download&n=' + n + '&vid=' + encodeURIComponent(vid());
+    fetch(url, { method: 'POST', mode: 'cors', cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('bad');
+        writeQ(Math.max(0, readQ() - n));   /* بنخصم بعد ما الإرسال ينجح، مش قبله */
+        tries = 0; flushing = false;
+      })
+      .catch(function () {
+        flushing = false;                   /* الطابور بيفضل زي ما هو */
+        if (tries < 20) { tries++; setTimeout(flush, Math.min(60000, 5000 * tries)); }
+      });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (!(/\.apk(\?|$)/i.test(h) || a.hasAttribute('data-apk-download'))) return;
+    writeQ(readQ() + 1);
+    flush();
+  }, true);
+
+  window.addEventListener('online', flush);
+  flush();                                  /* أي ضغطة قديمة ما اتبعتتش تتبعت دلوقتي */
+})();

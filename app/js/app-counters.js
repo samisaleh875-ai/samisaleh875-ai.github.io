@@ -34,6 +34,9 @@
   }
 
   function cached() { try { var o = JSON.parse(localStorage.getItem(LS) || "null"); if (o && o.day === day()) return o; } catch (e) {} return null; }
+  /* آخر رقم معروف مهما كان اليوم: لو الخدمة واقعة بنعرضه بدل ما نخفي السطر.
+     رقم ثابت أهون عند سامي من سطر بيختفي أو شرطة. */
+  function lastAny() { try { var o = JSON.parse(localStorage.getItem(LS) || "null"); return (o && typeof o.v === "number") ? o : null; } catch (e) { return null; } }
   function save(v, d) { try { localStorage.setItem(LS, JSON.stringify({ day: day(), v: v, d: d })); } catch (e) {} }
   function vid() {
     var K = "app.vid", v = "";
@@ -56,10 +59,22 @@
       if (v === null) { hide(); return; }
       return get(D + "&_=" + Date.now()).then(function (dl) {
         var d = num(dl, ["installs", "downloads", "dlTotal"]);
+        /* مفتاح app-dl بيفضل صفر لأن التنزيلات الحقيقية بتتسجل على quran.
+           ٣٠ ديسمبر ٢٠٢٦: لو الصفر أو مفيش قيمة، نقرا الرقم الحقيقي. */
+        if (d === null || d === 0) {
+          return get(BASE + "?site=quran&_=" + Date.now()).then(function (q) {
+            var qd = num(q, ["downloads", "dlTotal", "installs"]);
+            if (qd !== null) { paint(v, qd); save(v, qd); }
+            else { paint(v, d); }
+          });
+        }
         paint(v, d);
-        if (d !== null) save(v, d);
+        save(v, d);
       });
-    }).catch(function () { hide(); });
+    }).catch(function () {
+      var c = lastAny();
+      if (c) paint(c.v, c.d); else hide();
+    });
   }
 
   /* التنزيل: نبضة واحدة في الجلسة + زيادة فورية في الرقم المعروض */
