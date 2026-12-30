@@ -10,7 +10,12 @@
   var V = BASE + "?site=app";
   var D = BASE + "?site=app-dl";
   var LS = "app.counters.v3";
-  var APK = "quran-qibla.apk";
+  /* ٣١ ديسمبر: مفيش اسم ملف APK ثابت هنا. المصدر /app/jannat-version.json،
+     والقيمة دي احتياطي بس لو المانيفست مش موجود. */
+  var APK = "jannat-alquran.apk";
+  try { fetch("/app/jannat-version.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && typeof j.apk === "string" && j.apk.indexOf(".apk") > 0) APK = j.apk.split("/").pop(); })
+    .catch(function () {}); } catch (e) {}
 
   function day() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }); }
@@ -80,7 +85,7 @@
   /* التنزيل: نبضة واحدة في الجلسة + زيادة فورية في الرقم المعروض */
   function countApk(a) {
     var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
-    if (!APK || u.pathname !== APK) return;
+    if (!APK || u.pathname.indexOf(APK) < 0) return;
     var K = "app.dl.counted";
     try { if (sessionStorage.getItem(K) === "1") return; sessionStorage.setItem(K, "1"); } catch (e) {}
     var c = sd();
