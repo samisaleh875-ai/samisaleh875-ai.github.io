@@ -1,0 +1,36 @@
+name: prep14
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: تشخيص jannat-stage-preview
+        run: |
+          echo "ملفات في الشجرة: $(git ls-files | grep -c 'jannat-stage-preview' || true)"
+          git ls-files | grep 'jannat-stage-preview' | head -10 || true
+          echo "--- في أي مكان في المخرجات؟"
+          ls -la jannat-stage-preview 2>/dev/null | head -5 || echo "المجلد مش موجود"
+          echo "--- إشارات في ملفات الجذر:"
+          grep -rl 'jannat-stage-preview' --include='*.html' --include='*.js' --include='*.json' --include='*.xml' . 2>/dev/null | head -10 || echo "مفيش"
+      - name: مسح لو موجود
+        run: |
+          set -euo pipefail
+          if [ "$(git ls-files | grep -c 'jannat-stage-preview' || true)" -gt 0 ]; then
+            git rm -r -q jannat-stage-preview
+            git config user.name "jannat-prep"; git config user.email "prep@local"
+            git commit -m "cleanup: drop jannat-stage-preview"
+            for i in 1 2 3; do git pull --rebase --autostash origin main || true; if git push origin HEAD:main; then echo PUSHED; break; fi; sleep $((i*5)); done
+          else
+            echo "مش في الشجرة — مش هينفع يتحذف من هنا"
+          fi
+      - name: حذف الـworkflow
+        if: always()
+        run: |
+          git rm -q .github/workflows/prep14.yml 2>/dev/null || true
+          git commit -m "chore: drop prep14 [skip ci]" || true
+          for i in 1 2 3; do git pull --rebase --autostash origin main || true; if git push origin HEAD:main; then break; fi; sleep $((i*5)); done
