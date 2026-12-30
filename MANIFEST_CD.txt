@@ -1,0 +1,15 @@
+حزمة «النبضة كل ثانية» — جَنَّة (ملف واحد)
+============================================
+index.html فقط — تعديلات CSS داخلية:
+
+١) .console .cd   → أضيف font-variant-numeric:tabular-nums + font-feature-settings:'tnum' 1
+٢) .console .clock → نفس الإضافة
+٣) #clock          → نفس الإضافة
+٤) #jndNext        → display:inline-block; min-width:13ch + tabular-nums
+٥) .console .cwL   → min-width: 220px → 260px
+
+السبب: #clock و#jndNext بيتحدّثوا كل ثانية (setInterval 1000ms). بأرقام proportional
+عرض السطر بيتغيّر كل ثانية → .cwL (flex:0 0 auto) بيتغيّر عرضه → صف اللوحة بيتزحزح.
+tabular-nums بيخلّي كل الأرقام بنفس العرض → العرض ثابت مهما تغيّر الرقم.
+
+مفيش تعديل على المحتوى. مفيش حذف.
