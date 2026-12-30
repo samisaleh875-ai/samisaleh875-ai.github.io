@@ -48,23 +48,86 @@ try{
 <meta name="description" content="تصفح سور القرآن الكريم الـ١١٤ بالترتيب، وتعرف إلى أسماء السور ومكيتها ومدنيتها وعدد آياتها وأجزائها.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/surah/">
 
-<style>/* ---- legacy content normalisation: content pages look like the system ---- */
-html[data-sys] body .page-body{position:relative;z-index:1}
+<style id="norm151">/* ---- v15.1: الصفحات الداخلية بنفس لغة كروت الرئيسية (كريمي + كحلي + ذهبي) ---- */
+html[data-sys] body .page-body{position:relative;z-index:1;padding:22px 0 46px}
 html[data-sys] body .page-body > *:first-child{margin-top:0!important}
 html[data-sys] body .page-body .wrap,html[data-sys] body .page-body .pbody,html[data-sys] body .page-body .container{max-width:none!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
-html[data-sys] body .page-body [class*="card"],html[data-sys] body .page-body .box,html[data-sys] body .page-body .panel,html[data-sys] body .page-body .tile,html[data-sys] body .page-body section{
-  background:rgba(255,255,255,.045)!important;border:1px solid var(--line)!important;border-radius:16px!important;
-  box-shadow:none!important;color:var(--txt)!important;padding:16px 18px}
-[data-theme="light"] html[data-sys] body .page-body [class*="card"],[data-theme="light"] html[data-sys] body .page-body .box,[data-theme="light"] html[data-sys] body .page-body .panel,[data-theme="light"] html[data-sys] body .page-body .tile,[data-theme="light"] html[data-sys] body .page-body section{
-  background:#fff!important;border-color:rgba(11,27,44,.10)!important;color:#12202e!important}
-html[data-sys] body .page-body h1,html[data-sys] body .page-body h2,html[data-sys] body .page-body h3,html[data-sys] body .page-body h4{color:var(--gold)!important}
-html[data-sys] body .page-body a{color:var(--gold2)!important}
-html[data-sys] body .page-body input,html[data-sys] body .page-body select,html[data-sys] body .page-body textarea{
-  background:rgba(255,255,255,.06)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 12px!important}
-[data-theme="light"] html[data-sys] body .page-body input,[data-theme="light"] html[data-sys] body .page-body select,[data-theme="light"] html[data-sys] body .page-body textarea{background:#fff!important;color:#12202e!important}
+/* عنوان الصفحة فوق الخلفية الكحلية */
+.pband .ptitle{color:#f2d693!important;font-family:"JD",serif!important}
+.pband .pdesc{color:#d9cfb4!important}
+.pband .pcrumb,.pband .pcrumb a{color:#c9bfa4!important}
+.pband .pcta a{background:linear-gradient(180deg,#f2d693,#c9a227)!important;color:#241a05!important;border:0!important;border-radius:12px!important;padding:9px 16px!important;font-weight:800!important;display:inline-block}
+/* الأسطح الكريمية */
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab){
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;
+  border:1px solid rgba(201,162,39,.55)!important;border-radius:16px!important;
+  box-shadow:0 14px 30px rgba(2,8,18,.4)!important;color:#0d2b4e!important;padding:16px 18px}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(p,li,td,th,small,span,b,strong,em,div,label,figcaption){color:#22364f!important}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(h1,h2,h3,h4){color:#8a6d1f!important}
+/* العناوين الفرعية ذهبية */
+html[data-sys] body .page-body :is(h1,h2,h3){color:#e8cd8c!important;font-family:"JD",serif!important}
+html[data-sys] body .page-body h2.sh2,html[data-sys] body .page-body .sh2{color:#e8cd8c!important;border:0!important;background:transparent!important;padding:0!important;margin:22px 0 12px!important;font-size:clamp(19px,2.1vw,25px)!important}
+/* القوائم ككروت كريمية */
+html[data-sys] body .page-body ul,html[data-sys] body .page-body ol{display:grid;gap:10px;padding:0;list-style:none}
+html[data-sys] body .page-body ul li,html[data-sys] body .page-body ol li{
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;padding:12px 15px!important;color:#22364f!important;font-size:15px;line-height:1.85;
+  box-shadow:0 8px 18px rgba(2,8,18,.26)!important}
+/* الشبكات: الكارت هو اللينك نفسه */
+html[data-sys] body .page-body :is(.sgrid,.grid){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;gap:12px!important;padding:0!important;margin:0!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a{
+  display:block!important;padding:14px 16px!important;
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;color:#0d2b4e!important;font-weight:800!important;
+  box-shadow:0 10px 22px rgba(2,8,18,.3)!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a:hover{transform:translateY(-2px);border-color:#c9a227!important;box-shadow:0 16px 30px rgba(2,8,18,.42)!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a :is(span,small,b,strong,i){color:inherit!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a small{display:block;color:#5c6b80!important;font-weight:600;margin-top:3px}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .sn,html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .n{color:#8a6d1f!important;font-family:"JD",serif;font-weight:800}
+/* الجداول */
+html[data-sys] body .page-body table{width:100%;border-collapse:separate!important;border-spacing:0;background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:14px;overflow:hidden}
+html[data-sys] body .page-body th{background:#f3e7cd!important;color:#0d2b4e!important;font-weight:800!important;border-bottom:1px solid rgba(201,162,39,.35)!important;padding:10px 12px!important}
+html[data-sys] body .page-body td{color:#22364f!important;border-bottom:1px solid rgba(201,162,39,.22)!important;padding:10px 12px!important}
+/* اللينكات والأزرار */
+html[data-sys] body .page-body a{color:#8a6d1f!important;font-weight:700;text-decoration:none}
+html[data-sys] body .page-body a:hover{color:#0d2b4e!important}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]){
+  background:#0d2b4e!important;color:#f7ecd2!important;border:0!important;border-radius:12px!important;
+  padding:10px 18px!important;font-weight:700!important;box-shadow:0 8px 18px rgba(13,43,78,.3)}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]):hover{filter:brightness(1.08)}
+/* الحقول */
+html[data-sys] body .page-body :is(input,select,textarea){
+  background:#fffdf7!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.55)!important;
+  border-radius:12px!important;padding:10px 12px!important;font:inherit}
+html[data-sys] body .page-body label{color:#d9cfb4!important}
 html[data-sys] body .page-body img{max-width:100%;border-radius:12px}
-html[data-sys] body .page-body table{width:100%;border-collapse:collapse}
-html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color:var(--line)!important;color:var(--txt)!important;padding:8px 10px}
+/* صفحات السور */
+.sura-meta{margin-bottom:14px}
+.sura-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sura-stats>div{background:#f7efdd;border:1px solid rgba(201,162,39,.45);border-radius:12px;padding:10px 8px;text-align:center}
+.sura-stats small{display:block;font-size:.75rem;color:#7a6a4a!important;margin-bottom:3px}
+.sura-stats b{font-family:"JD",serif;font-size:1.2rem;color:#0d2b4e!important}
+.sura-text .a{font-family:"JD",serif;font-size:1.45rem;line-height:2.5;color:#0d2b4e!important;border-bottom:1px dashed rgba(201,162,39,.35);padding:9px 0;margin:0}
+.sura-text .a:last-child{border-bottom:0}
+.sura-text .a b{color:#8a6d1f!important;font-size:.95rem;margin:0 6px}
+.sura-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sura-nav a{background:#0d2b4e!important;color:#f7ecd2!important;padding:11px 20px!important;border-radius:12px!important;font-weight:800!important}
+.sura-nav a:hover{background:#12395f!important;color:#fff!important}
+@media(max-width:700px){
+ .sura-stats{grid-template-columns:repeat(2,1fr)}
+ .sura-text .a{font-size:1.12rem;line-height:2.25}
+ html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+}
+/* صفوف السور: رقم في مربع ذهبي + الاسم والبيانات */
+html[data-sys] body .page-body .srow{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:right!important}
+html[data-sys] body .page-body .srow .sn{flex:0 0 auto;min-width:38px;text-align:center;font-family:"JD",serif;font-size:1.05rem;color:#8a6d1f!important;background:#f3e7cd!important;border:1px solid rgba(201,162,39,.45)!important;border-radius:10px;padding:4px 8px}
+html[data-sys] body .page-body .srow .sm{flex:1 1 auto;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;min-width:0}
+html[data-sys] body .page-body .srow .sm b{font-size:1rem;color:#0d2b4e!important;font-weight:800;line-height:1.4}
+html[data-sys] body .page-body .srow .sm small{font-size:.78rem;color:#5c6b80!important;font-weight:600}
+html[data-sys] body .page-body .srow .sm bdi{color:#5c6b80!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a.srow{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;text-align:right!important}
+html[data-sys] body .page-body .srow{direction:rtl!important}
 </style>
 </head>
 <body>
@@ -137,8 +200,8 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
   <nav class="nav" aria-label="الأقسام">
    <a href="/system/" aria-current="page">الرئيسية</a>
    <a href="#sections">الأقسام</a>
-   <a href="/adawat/">الأدوات</a>
-   <a href="/maktaba/">المكتبة</a>
+   <a href="/system/adawat/">الأدوات</a>
+   <a href="/system/maktaba/">المكتبة</a>
    <a href="/system/#top">التطبيق</a>
   </nav>
   <div class="tools">
@@ -168,346 +231,346 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <p>١١٤ سورة</p>
 <p>مكية</p>
 <p>· آياتها ٧ · الجزء ١ · ترتيب النزول ٥</p>
-<ul class="sgrid"><li><a href="/surah/1.html">السورة مكتوبة</a></li><li><a href="/surah/1.html#a1">التفسير</a></li><li><a href="/map/s/s-001.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/1.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/1.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-001.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٢٨٦ · الجزء من ١ إلى ٣ · ترتيب النزول ٨٧</p>
-<ul class="sgrid"><li><a href="/surah/2.html">السورة مكتوبة</a></li><li><a href="/surah/2.html#a1">التفسير</a></li><li><a href="/map/s/s-002.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/2.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/2.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-002.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٢٠٠ · الجزء من ٣ إلى ٤ · ترتيب النزول ٨٩</p>
-<ul class="sgrid"><li><a href="/surah/3.html">السورة مكتوبة</a></li><li><a href="/surah/3.html#a1">التفسير</a></li><li><a href="/map/s/s-003.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/3.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/3.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-003.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٧٦ · الجزء من ٤ إلى ٦ · ترتيب النزول ٩٢</p>
-<ul class="sgrid"><li><a href="/surah/4.html">السورة مكتوبة</a></li><li><a href="/surah/4.html#a1">التفسير</a></li><li><a href="/map/s/s-004.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/4.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/4.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-004.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٢٠ · الجزء من ٦ إلى ٧ · ترتيب النزول ١١٢</p>
-<ul class="sgrid"><li><a href="/surah/5.html">السورة مكتوبة</a></li><li><a href="/surah/5.html#a1">التفسير</a></li><li><a href="/map/s/s-005.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/5.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/5.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-005.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٦٥ · الجزء من ٧ إلى ٨ · ترتيب النزول ٥٥</p>
-<ul class="sgrid"><li><a href="/surah/6.html">السورة مكتوبة</a></li><li><a href="/surah/6.html#a1">التفسير</a></li><li><a href="/map/s/s-006.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/6.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/6.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-006.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٠٦ · الجزء من ٨ إلى ٩ · ترتيب النزول ٣٩</p>
-<ul class="sgrid"><li><a href="/surah/7.html">السورة مكتوبة</a></li><li><a href="/surah/7.html#a1">التفسير</a></li><li><a href="/map/s/s-007.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/7.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/7.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-007.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٧٥ · الجزء من ٩ إلى ١٠ · ترتيب النزول ٨٨</p>
-<ul class="sgrid"><li><a href="/surah/8.html">السورة مكتوبة</a></li><li><a href="/surah/8.html#a1">التفسير</a></li><li><a href="/map/s/s-008.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/8.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/8.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-008.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٢٩ · الجزء من ١٠ إلى ١١ · ترتيب النزول ١١٣</p>
-<ul class="sgrid"><li><a href="/surah/9.html">السورة مكتوبة</a></li><li><a href="/surah/9.html#a1">التفسير</a></li><li><a href="/map/s/s-009.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/9.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/9.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-009.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٠٩ · الجزء ١١ · ترتيب النزول ٥١</p>
-<ul class="sgrid"><li><a href="/surah/10.html">السورة مكتوبة</a></li><li><a href="/surah/10.html#a1">التفسير</a></li><li><a href="/map/s/s-010.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/10.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/10.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-010.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٢٣ · الجزء من ١١ إلى ١٢ · ترتيب النزول ٥٢</p>
-<ul class="sgrid"><li><a href="/surah/11.html">السورة مكتوبة</a></li><li><a href="/surah/11.html#a1">التفسير</a></li><li><a href="/map/s/s-011.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/11.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/11.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-011.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١١ · الجزء من ١٢ إلى ١٣ · ترتيب النزول ٥٣</p>
-<ul class="sgrid"><li><a href="/surah/12.html">السورة مكتوبة</a></li><li><a href="/surah/12.html#a1">التفسير</a></li><li><a href="/map/s/s-012.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/12.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/12.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-012.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٤٣ · الجزء ١٣ · ترتيب النزول ٩٦</p>
-<ul class="sgrid"><li><a href="/surah/13.html">السورة مكتوبة</a></li><li><a href="/surah/13.html#a1">التفسير</a></li><li><a href="/map/s/s-013.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/13.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/13.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-013.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٢ · الجزء ١٣ · ترتيب النزول ٧٢</p>
-<ul class="sgrid"><li><a href="/surah/14.html">السورة مكتوبة</a></li><li><a href="/surah/14.html#a1">التفسير</a></li><li><a href="/map/s/s-014.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/14.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/14.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-014.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٩٩ · الجزء ١٤ · ترتيب النزول ٥٤</p>
-<ul class="sgrid"><li><a href="/surah/15.html">السورة مكتوبة</a></li><li><a href="/surah/15.html#a1">التفسير</a></li><li><a href="/map/s/s-015.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/15.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/15.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-015.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٢٨ · الجزء ١٤ · ترتيب النزول ٧٠</p>
-<ul class="sgrid"><li><a href="/surah/16.html">السورة مكتوبة</a></li><li><a href="/surah/16.html#a1">التفسير</a></li><li><a href="/map/s/s-016.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/16.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/16.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-016.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١١ · الجزء ١٥ · ترتيب النزول ٥٠</p>
-<ul class="sgrid"><li><a href="/surah/17.html">السورة مكتوبة</a></li><li><a href="/surah/17.html#a1">التفسير</a></li><li><a href="/map/s/s-017.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/17.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/17.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-017.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١٠ · الجزء من ١٥ إلى ١٦ · ترتيب النزول ٦٩</p>
-<ul class="sgrid"><li><a href="/surah/18.html">السورة مكتوبة</a></li><li><a href="/surah/18.html#a1">التفسير</a></li><li><a href="/map/s/s-018.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/18.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/18.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-018.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٩٨ · الجزء ١٦ · ترتيب النزول ٤٤</p>
-<ul class="sgrid"><li><a href="/surah/19.html">السورة مكتوبة</a></li><li><a href="/surah/19.html#a1">التفسير</a></li><li><a href="/map/s/s-019.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/19.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/19.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-019.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٣٥ · الجزء ١٦ · ترتيب النزول ٤٥</p>
-<ul class="sgrid"><li><a href="/surah/20.html">السورة مكتوبة</a></li><li><a href="/surah/20.html#a1">التفسير</a></li><li><a href="/map/s/s-020.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/20.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/20.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-020.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١٢ · الجزء ١٧ · ترتيب النزول ٧٣</p>
-<ul class="sgrid"><li><a href="/surah/21.html">السورة مكتوبة</a></li><li><a href="/surah/21.html#a1">التفسير</a></li><li><a href="/map/s/s-021.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/21.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/21.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-021.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٧٨ · الجزء ١٧ · ترتيب النزول ١٠٣</p>
-<ul class="sgrid"><li><a href="/surah/22.html">السورة مكتوبة</a></li><li><a href="/surah/22.html#a1">التفسير</a></li><li><a href="/map/s/s-022.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/22.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/22.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-022.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١٨ · الجزء ١٨ · ترتيب النزول ٧٤</p>
-<ul class="sgrid"><li><a href="/surah/23.html">السورة مكتوبة</a></li><li><a href="/surah/23.html#a1">التفسير</a></li><li><a href="/map/s/s-023.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/23.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/23.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-023.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٦٤ · الجزء ١٨ · ترتيب النزول ١٠٢</p>
-<ul class="sgrid"><li><a href="/surah/24.html">السورة مكتوبة</a></li><li><a href="/surah/24.html#a1">التفسير</a></li><li><a href="/map/s/s-024.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/24.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/24.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-024.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٧٧ · الجزء من ١٨ إلى ١٩ · ترتيب النزول ٤٢</p>
-<ul class="sgrid"><li><a href="/surah/25.html">السورة مكتوبة</a></li><li><a href="/surah/25.html#a1">التفسير</a></li><li><a href="/map/s/s-025.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/25.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/25.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-025.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٢٧ · الجزء ١٩ · ترتيب النزول ٤٧</p>
-<ul class="sgrid"><li><a href="/surah/26.html">السورة مكتوبة</a></li><li><a href="/surah/26.html#a1">التفسير</a></li><li><a href="/map/s/s-026.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/26.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/26.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-026.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٩٣ · الجزء من ١٩ إلى ٢٠ · ترتيب النزول ٤٨</p>
-<ul class="sgrid"><li><a href="/surah/27.html">السورة مكتوبة</a></li><li><a href="/surah/27.html#a1">التفسير</a></li><li><a href="/map/s/s-027.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/27.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/27.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-027.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨٨ · الجزء ٢٠ · ترتيب النزول ٤٩</p>
-<ul class="sgrid"><li><a href="/surah/28.html">السورة مكتوبة</a></li><li><a href="/surah/28.html#a1">التفسير</a></li><li><a href="/map/s/s-028.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/28.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/28.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-028.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٦٩ · الجزء من ٢٠ إلى ٢١ · ترتيب النزول ٨٥</p>
-<ul class="sgrid"><li><a href="/surah/29.html">السورة مكتوبة</a></li><li><a href="/surah/29.html#a1">التفسير</a></li><li><a href="/map/s/s-029.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/29.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/29.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-029.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٦٠ · الجزء ٢١ · ترتيب النزول ٨٤</p>
-<ul class="sgrid"><li><a href="/surah/30.html">السورة مكتوبة</a></li><li><a href="/surah/30.html#a1">التفسير</a></li><li><a href="/map/s/s-030.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/30.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/30.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-030.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣٤ · الجزء ٢١ · ترتيب النزول ٥٧</p>
-<ul class="sgrid"><li><a href="/surah/31.html">السورة مكتوبة</a></li><li><a href="/surah/31.html#a1">التفسير</a></li><li><a href="/map/s/s-031.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/31.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/31.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-031.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣٠ · الجزء ٢١ · ترتيب النزول ٧٥</p>
-<ul class="sgrid"><li><a href="/surah/32.html">السورة مكتوبة</a></li><li><a href="/surah/32.html#a1">التفسير</a></li><li><a href="/map/s/s-032.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/32.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/32.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-032.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٧٣ · الجزء من ٢١ إلى ٢٢ · ترتيب النزول ٩٠</p>
-<ul class="sgrid"><li><a href="/surah/33.html">السورة مكتوبة</a></li><li><a href="/surah/33.html#a1">التفسير</a></li><li><a href="/map/s/s-033.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/33.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/33.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-033.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٤ · الجزء ٢٢ · ترتيب النزول ٥٨</p>
-<ul class="sgrid"><li><a href="/surah/34.html">السورة مكتوبة</a></li><li><a href="/surah/34.html#a1">التفسير</a></li><li><a href="/map/s/s-034.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/34.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/34.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-034.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٥ · الجزء ٢٢ · ترتيب النزول ٤٣</p>
-<ul class="sgrid"><li><a href="/surah/35.html">السورة مكتوبة</a></li><li><a href="/surah/35.html#a1">التفسير</a></li><li><a href="/map/s/s-035.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/35.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/35.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-035.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨٣ · الجزء من ٢٢ إلى ٢٣ · ترتيب النزول ٤١</p>
-<ul class="sgrid"><li><a href="/surah/36.html">السورة مكتوبة</a></li><li><a href="/surah/36.html#a1">التفسير</a></li><li><a href="/map/s/s-036.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/36.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/36.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-036.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٨٢ · الجزء ٢٣ · ترتيب النزول ٥٦</p>
-<ul class="sgrid"><li><a href="/surah/37.html">السورة مكتوبة</a></li><li><a href="/surah/37.html#a1">التفسير</a></li><li><a href="/map/s/s-037.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/37.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/37.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-037.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨٨ · الجزء ٢٣ · ترتيب النزول ٣٨</p>
-<ul class="sgrid"><li><a href="/surah/38.html">السورة مكتوبة</a></li><li><a href="/surah/38.html#a1">التفسير</a></li><li><a href="/map/s/s-038.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/38.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/38.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-038.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٧٥ · الجزء من ٢٣ إلى ٢٤ · ترتيب النزول ٥٩</p>
-<ul class="sgrid"><li><a href="/surah/39.html">السورة مكتوبة</a></li><li><a href="/surah/39.html#a1">التفسير</a></li><li><a href="/map/s/s-039.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/39.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/39.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-039.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨٥ · الجزء ٢٤ · ترتيب النزول ٦٠</p>
-<ul class="sgrid"><li><a href="/surah/40.html">السورة مكتوبة</a></li><li><a href="/surah/40.html#a1">التفسير</a></li><li><a href="/map/s/s-040.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/40.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/40.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-040.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٤ · الجزء من ٢٤ إلى ٢٥ · ترتيب النزول ٦١</p>
-<ul class="sgrid"><li><a href="/surah/41.html">السورة مكتوبة</a></li><li><a href="/surah/41.html#a1">التفسير</a></li><li><a href="/map/s/s-041.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/41.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/41.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-041.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٣ · الجزء ٢٥ · ترتيب النزول ٦٢</p>
-<ul class="sgrid"><li><a href="/surah/42.html">السورة مكتوبة</a></li><li><a href="/surah/42.html#a1">التفسير</a></li><li><a href="/map/s/s-042.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/42.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/42.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-042.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨٩ · الجزء ٢٥ · ترتيب النزول ٦٣</p>
-<ul class="sgrid"><li><a href="/surah/43.html">السورة مكتوبة</a></li><li><a href="/surah/43.html#a1">التفسير</a></li><li><a href="/map/s/s-043.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/43.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/43.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-043.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٩ · الجزء ٢٥ · ترتيب النزول ٦٤</p>
-<ul class="sgrid"><li><a href="/surah/44.html">السورة مكتوبة</a></li><li><a href="/surah/44.html#a1">التفسير</a></li><li><a href="/map/s/s-044.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/44.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/44.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-044.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣٧ · الجزء ٢٥ · ترتيب النزول ٦٥</p>
-<ul class="sgrid"><li><a href="/surah/45.html">السورة مكتوبة</a></li><li><a href="/surah/45.html#a1">التفسير</a></li><li><a href="/map/s/s-045.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/45.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/45.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-045.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣٥ · الجزء ٢٦ · ترتيب النزول ٦٦</p>
-<ul class="sgrid"><li><a href="/surah/46.html">السورة مكتوبة</a></li><li><a href="/surah/46.html#a1">التفسير</a></li><li><a href="/map/s/s-046.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/46.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/46.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-046.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٣٨ · الجزء ٢٦ · ترتيب النزول ٩٥</p>
-<ul class="sgrid"><li><a href="/surah/47.html">السورة مكتوبة</a></li><li><a href="/surah/47.html#a1">التفسير</a></li><li><a href="/map/s/s-047.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/47.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/47.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-047.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٢٩ · الجزء ٢٦ · ترتيب النزول ١١١</p>
-<ul class="sgrid"><li><a href="/surah/48.html">السورة مكتوبة</a></li><li><a href="/surah/48.html#a1">التفسير</a></li><li><a href="/map/s/s-048.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/48.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/48.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-048.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٨ · الجزء ٢٦ · ترتيب النزول ١٠٦</p>
-<ul class="sgrid"><li><a href="/surah/49.html">السورة مكتوبة</a></li><li><a href="/surah/49.html#a1">التفسير</a></li><li><a href="/map/s/s-049.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/49.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/49.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-049.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٥ · الجزء ٢٦ · ترتيب النزول ٣٤</p>
-<ul class="sgrid"><li><a href="/surah/50.html">السورة مكتوبة</a></li><li><a href="/surah/50.html#a1">التفسير</a></li><li><a href="/map/s/s-050.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/50.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/50.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-050.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٦٠ · الجزء من ٢٦ إلى ٢٧ · ترتيب النزول ٦٧</p>
-<ul class="sgrid"><li><a href="/surah/51.html">السورة مكتوبة</a></li><li><a href="/surah/51.html#a1">التفسير</a></li><li><a href="/map/s/s-051.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/51.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/51.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-051.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٩ · الجزء ٢٧ · ترتيب النزول ٧٦</p>
-<ul class="sgrid"><li><a href="/surah/52.html">السورة مكتوبة</a></li><li><a href="/surah/52.html#a1">التفسير</a></li><li><a href="/map/s/s-052.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/52.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/52.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-052.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٦٢ · الجزء ٢٧ · ترتيب النزول ٢٣</p>
-<ul class="sgrid"><li><a href="/surah/53.html">السورة مكتوبة</a></li><li><a href="/surah/53.html#a1">التفسير</a></li><li><a href="/map/s/s-053.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/53.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/53.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-053.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٥ · الجزء ٢٧ · ترتيب النزول ٣٧</p>
-<ul class="sgrid"><li><a href="/surah/54.html">السورة مكتوبة</a></li><li><a href="/surah/54.html#a1">التفسير</a></li><li><a href="/map/s/s-054.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/54.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/54.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-054.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٧٨ · الجزء ٢٧ · ترتيب النزول ٩٧</p>
-<ul class="sgrid"><li><a href="/surah/55.html">السورة مكتوبة</a></li><li><a href="/surah/55.html#a1">التفسير</a></li><li><a href="/map/s/s-055.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/55.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/55.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-055.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٩٦ · الجزء ٢٧ · ترتيب النزول ٤٦</p>
-<ul class="sgrid"><li><a href="/surah/56.html">السورة مكتوبة</a></li><li><a href="/surah/56.html#a1">التفسير</a></li><li><a href="/map/s/s-056.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/56.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/56.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-056.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٢٩ · الجزء ٢٧ · ترتيب النزول ٩٤</p>
-<ul class="sgrid"><li><a href="/surah/57.html">السورة مكتوبة</a></li><li><a href="/surah/57.html#a1">التفسير</a></li><li><a href="/map/s/s-057.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/57.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/57.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-057.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٢٢ · الجزء ٢٨ · ترتيب النزول ١٠٥</p>
-<ul class="sgrid"><li><a href="/surah/58.html">السورة مكتوبة</a></li><li><a href="/surah/58.html#a1">التفسير</a></li><li><a href="/map/s/s-058.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/58.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/58.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-058.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٢٤ · الجزء ٢٨ · ترتيب النزول ١٠١</p>
-<ul class="sgrid"><li><a href="/surah/59.html">السورة مكتوبة</a></li><li><a href="/surah/59.html#a1">التفسير</a></li><li><a href="/map/s/s-059.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/59.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/59.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-059.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٣ · الجزء ٢٨ · ترتيب النزول ٩١</p>
-<ul class="sgrid"><li><a href="/surah/60.html">السورة مكتوبة</a></li><li><a href="/surah/60.html#a1">التفسير</a></li><li><a href="/map/s/s-060.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/60.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/60.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-060.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٤ · الجزء ٢٨ · ترتيب النزول ١٠٩</p>
-<ul class="sgrid"><li><a href="/surah/61.html">السورة مكتوبة</a></li><li><a href="/surah/61.html#a1">التفسير</a></li><li><a href="/map/s/s-061.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/61.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/61.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-061.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١١ · الجزء ٢٨ · ترتيب النزول ١١٠</p>
-<ul class="sgrid"><li><a href="/surah/62.html">السورة مكتوبة</a></li><li><a href="/surah/62.html#a1">التفسير</a></li><li><a href="/map/s/s-062.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/62.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/62.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-062.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١١ · الجزء ٢٨ · ترتيب النزول ١٠٤</p>
-<ul class="sgrid"><li><a href="/surah/63.html">السورة مكتوبة</a></li><li><a href="/surah/63.html#a1">التفسير</a></li><li><a href="/map/s/s-063.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/63.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/63.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-063.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٨ · الجزء ٢٨ · ترتيب النزول ١٠٨</p>
-<ul class="sgrid"><li><a href="/surah/64.html">السورة مكتوبة</a></li><li><a href="/surah/64.html#a1">التفسير</a></li><li><a href="/map/s/s-064.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/64.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/64.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-064.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٢ · الجزء ٢٨ · ترتيب النزول ٩٩</p>
-<ul class="sgrid"><li><a href="/surah/65.html">السورة مكتوبة</a></li><li><a href="/surah/65.html#a1">التفسير</a></li><li><a href="/map/s/s-065.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/65.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/65.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-065.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ١٢ · الجزء ٢٨ · ترتيب النزول ١٠٧</p>
-<ul class="sgrid"><li><a href="/surah/66.html">السورة مكتوبة</a></li><li><a href="/surah/66.html#a1">التفسير</a></li><li><a href="/map/s/s-066.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/66.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/66.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-066.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣٠ · الجزء ٢٩ · ترتيب النزول ٧٧</p>
-<ul class="sgrid"><li><a href="/surah/67.html">السورة مكتوبة</a></li><li><a href="/surah/67.html#a1">التفسير</a></li><li><a href="/map/s/s-067.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/67.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/67.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-067.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٢ · الجزء ٢٩ · ترتيب النزول ٢</p>
-<ul class="sgrid"><li><a href="/surah/68.html">السورة مكتوبة</a></li><li><a href="/surah/68.html#a1">التفسير</a></li><li><a href="/map/s/s-068.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/68.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/68.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-068.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٢ · الجزء ٢٩ · ترتيب النزول ٧٨</p>
-<ul class="sgrid"><li><a href="/surah/69.html">السورة مكتوبة</a></li><li><a href="/surah/69.html#a1">التفسير</a></li><li><a href="/map/s/s-069.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/69.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/69.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-069.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٤ · الجزء ٢٩ · ترتيب النزول ٧٩</p>
-<ul class="sgrid"><li><a href="/surah/70.html">السورة مكتوبة</a></li><li><a href="/surah/70.html#a1">التفسير</a></li><li><a href="/map/s/s-070.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/70.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/70.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-070.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٨ · الجزء ٢٩ · ترتيب النزول ٧١</p>
-<ul class="sgrid"><li><a href="/surah/71.html">السورة مكتوبة</a></li><li><a href="/surah/71.html#a1">التفسير</a></li><li><a href="/map/s/s-071.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/71.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/71.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-071.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٨ · الجزء ٢٩ · ترتيب النزول ٤٠</p>
-<ul class="sgrid"><li><a href="/surah/72.html">السورة مكتوبة</a></li><li><a href="/surah/72.html#a1">التفسير</a></li><li><a href="/map/s/s-072.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/72.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/72.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-072.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٠ · الجزء ٢٩ · ترتيب النزول ٣</p>
-<ul class="sgrid"><li><a href="/surah/73.html">السورة مكتوبة</a></li><li><a href="/surah/73.html#a1">التفسير</a></li><li><a href="/map/s/s-073.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/73.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/73.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-073.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٦ · الجزء ٢٩ · ترتيب النزول ٤</p>
-<ul class="sgrid"><li><a href="/surah/74.html">السورة مكتوبة</a></li><li><a href="/surah/74.html#a1">التفسير</a></li><li><a href="/map/s/s-074.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/74.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/74.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-074.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٠ · الجزء ٢٩ · ترتيب النزول ٣١</p>
-<ul class="sgrid"><li><a href="/surah/75.html">السورة مكتوبة</a></li><li><a href="/surah/75.html#a1">التفسير</a></li><li><a href="/map/s/s-075.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/75.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/75.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-075.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٣١ · الجزء ٢٩ · ترتيب النزول ٩٨</p>
-<ul class="sgrid"><li><a href="/surah/76.html">السورة مكتوبة</a></li><li><a href="/surah/76.html#a1">التفسير</a></li><li><a href="/map/s/s-076.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/76.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/76.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-076.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥٠ · الجزء ٢٩ · ترتيب النزول ٣٣</p>
-<ul class="sgrid"><li><a href="/surah/77.html">السورة مكتوبة</a></li><li><a href="/surah/77.html#a1">التفسير</a></li><li><a href="/map/s/s-077.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/77.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/77.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-077.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٠ · الجزء ٣٠ · ترتيب النزول ٨٠</p>
-<ul class="sgrid"><li><a href="/surah/78.html">السورة مكتوبة</a></li><li><a href="/surah/78.html#a1">التفسير</a></li><li><a href="/map/s/s-078.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/78.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/78.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-078.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٦ · الجزء ٣٠ · ترتيب النزول ٨١</p>
-<ul class="sgrid"><li><a href="/surah/79.html">السورة مكتوبة</a></li><li><a href="/surah/79.html#a1">التفسير</a></li><li><a href="/map/s/s-079.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/79.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/79.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-079.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤٢ · الجزء ٣٠ · ترتيب النزول ٢٤</p>
-<ul class="sgrid"><li><a href="/surah/80.html">السورة مكتوبة</a></li><li><a href="/surah/80.html#a1">التفسير</a></li><li><a href="/map/s/s-080.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/80.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/80.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-080.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٩ · الجزء ٣٠ · ترتيب النزول ٧</p>
-<ul class="sgrid"><li><a href="/surah/81.html">السورة مكتوبة</a></li><li><a href="/surah/81.html#a1">التفسير</a></li><li><a href="/map/s/s-081.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/81.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/81.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-081.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٩ · الجزء ٣٠ · ترتيب النزول ٨٢</p>
-<ul class="sgrid"><li><a href="/surah/82.html">السورة مكتوبة</a></li><li><a href="/surah/82.html#a1">التفسير</a></li><li><a href="/map/s/s-082.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/82.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/82.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-082.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣٦ · الجزء ٣٠ · ترتيب النزول ٨٦</p>
-<ul class="sgrid"><li><a href="/surah/83.html">السورة مكتوبة</a></li><li><a href="/surah/83.html#a1">التفسير</a></li><li><a href="/map/s/s-083.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/83.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/83.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-083.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٥ · الجزء ٣٠ · ترتيب النزول ٨٣</p>
-<ul class="sgrid"><li><a href="/surah/84.html">السورة مكتوبة</a></li><li><a href="/surah/84.html#a1">التفسير</a></li><li><a href="/map/s/s-084.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/84.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/84.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-084.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٢ · الجزء ٣٠ · ترتيب النزول ٢٧</p>
-<ul class="sgrid"><li><a href="/surah/85.html">السورة مكتوبة</a></li><li><a href="/surah/85.html#a1">التفسير</a></li><li><a href="/map/s/s-085.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/85.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/85.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-085.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٧ · الجزء ٣٠ · ترتيب النزول ٣٦</p>
-<ul class="sgrid"><li><a href="/surah/86.html">السورة مكتوبة</a></li><li><a href="/surah/86.html#a1">التفسير</a></li><li><a href="/map/s/s-086.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/86.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/86.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-086.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٩ · الجزء ٣٠ · ترتيب النزول ٨</p>
-<ul class="sgrid"><li><a href="/surah/87.html">السورة مكتوبة</a></li><li><a href="/surah/87.html#a1">التفسير</a></li><li><a href="/map/s/s-087.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/87.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/87.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-087.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٦ · الجزء ٣٠ · ترتيب النزول ٦٨</p>
-<ul class="sgrid"><li><a href="/surah/88.html">السورة مكتوبة</a></li><li><a href="/surah/88.html#a1">التفسير</a></li><li><a href="/map/s/s-088.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/88.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/88.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-088.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣٠ · الجزء ٣٠ · ترتيب النزول ١٠</p>
-<ul class="sgrid"><li><a href="/surah/89.html">السورة مكتوبة</a></li><li><a href="/surah/89.html#a1">التفسير</a></li><li><a href="/map/s/s-089.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/89.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/89.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-089.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢٠ · الجزء ٣٠ · ترتيب النزول ٣٥</p>
-<ul class="sgrid"><li><a href="/surah/90.html">السورة مكتوبة</a></li><li><a href="/surah/90.html#a1">التفسير</a></li><li><a href="/map/s/s-090.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/90.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/90.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-090.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٥ · الجزء ٣٠ · ترتيب النزول ٢٦</p>
-<ul class="sgrid"><li><a href="/surah/91.html">السورة مكتوبة</a></li><li><a href="/surah/91.html#a1">التفسير</a></li><li><a href="/map/s/s-091.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/91.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/91.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-091.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٢١ · الجزء ٣٠ · ترتيب النزول ٩</p>
-<ul class="sgrid"><li><a href="/surah/92.html">السورة مكتوبة</a></li><li><a href="/surah/92.html#a1">التفسير</a></li><li><a href="/map/s/s-092.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/92.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/92.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-092.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١ · الجزء ٣٠ · ترتيب النزول ١١</p>
-<ul class="sgrid"><li><a href="/surah/93.html">السورة مكتوبة</a></li><li><a href="/surah/93.html#a1">التفسير</a></li><li><a href="/map/s/s-093.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/93.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/93.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-093.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨ · الجزء ٣٠ · ترتيب النزول ١٢</p>
-<ul class="sgrid"><li><a href="/surah/94.html">السورة مكتوبة</a></li><li><a href="/surah/94.html#a1">التفسير</a></li><li><a href="/map/s/s-094.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/94.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/94.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-094.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨ · الجزء ٣٠ · ترتيب النزول ٢٨</p>
-<ul class="sgrid"><li><a href="/surah/95.html">السورة مكتوبة</a></li><li><a href="/surah/95.html#a1">التفسير</a></li><li><a href="/map/s/s-095.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/95.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/95.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-095.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١٩ · الجزء ٣٠ · ترتيب النزول ١</p>
-<ul class="sgrid"><li><a href="/surah/96.html">السورة مكتوبة</a></li><li><a href="/surah/96.html#a1">التفسير</a></li><li><a href="/map/s/s-096.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/96.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/96.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-096.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥ · الجزء ٣٠ · ترتيب النزول ٢٥</p>
-<ul class="sgrid"><li><a href="/surah/97.html">السورة مكتوبة</a></li><li><a href="/surah/97.html#a1">التفسير</a></li><li><a href="/map/s/s-097.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/97.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/97.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-097.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٨ · الجزء ٣٠ · ترتيب النزول ١٠٠</p>
-<ul class="sgrid"><li><a href="/surah/98.html">السورة مكتوبة</a></li><li><a href="/surah/98.html#a1">التفسير</a></li><li><a href="/map/s/s-098.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/98.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/98.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-098.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٨ · الجزء ٣٠ · ترتيب النزول ٩٣</p>
-<ul class="sgrid"><li><a href="/surah/99.html">السورة مكتوبة</a></li><li><a href="/surah/99.html#a1">التفسير</a></li><li><a href="/map/s/s-099.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/99.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/99.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-099.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١ · الجزء ٣٠ · ترتيب النزول ١٤</p>
-<ul class="sgrid"><li><a href="/surah/100.html">السورة مكتوبة</a></li><li><a href="/surah/100.html#a1">التفسير</a></li><li><a href="/map/s/s-100.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/100.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/100.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-100.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ١١ · الجزء ٣٠ · ترتيب النزول ٣٠</p>
-<ul class="sgrid"><li><a href="/surah/101.html">السورة مكتوبة</a></li><li><a href="/surah/101.html#a1">التفسير</a></li><li><a href="/map/s/s-101.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/101.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/101.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-101.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٨ · الجزء ٣٠ · ترتيب النزول ١٦</p>
-<ul class="sgrid"><li><a href="/surah/102.html">السورة مكتوبة</a></li><li><a href="/surah/102.html#a1">التفسير</a></li><li><a href="/map/s/s-102.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/102.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/102.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-102.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣ · الجزء ٣٠ · ترتيب النزول ١٣</p>
-<ul class="sgrid"><li><a href="/surah/103.html">السورة مكتوبة</a></li><li><a href="/surah/103.html#a1">التفسير</a></li><li><a href="/map/s/s-103.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/103.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/103.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-103.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٩ · الجزء ٣٠ · ترتيب النزول ٣٢</p>
-<ul class="sgrid"><li><a href="/surah/104.html">السورة مكتوبة</a></li><li><a href="/surah/104.html#a1">التفسير</a></li><li><a href="/map/s/s-104.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/104.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/104.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-104.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥ · الجزء ٣٠ · ترتيب النزول ١٩</p>
-<ul class="sgrid"><li><a href="/surah/105.html">السورة مكتوبة</a></li><li><a href="/surah/105.html#a1">التفسير</a></li><li><a href="/map/s/s-105.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/105.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/105.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-105.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤ · الجزء ٣٠ · ترتيب النزول ٢٩</p>
-<ul class="sgrid"><li><a href="/surah/106.html">السورة مكتوبة</a></li><li><a href="/surah/106.html#a1">التفسير</a></li><li><a href="/map/s/s-106.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/106.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/106.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-106.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٧ · الجزء ٣٠ · ترتيب النزول ١٧</p>
-<ul class="sgrid"><li><a href="/surah/107.html">السورة مكتوبة</a></li><li><a href="/surah/107.html#a1">التفسير</a></li><li><a href="/map/s/s-107.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/107.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/107.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-107.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٣ · الجزء ٣٠ · ترتيب النزول ١٥</p>
-<ul class="sgrid"><li><a href="/surah/108.html">السورة مكتوبة</a></li><li><a href="/surah/108.html#a1">التفسير</a></li><li><a href="/map/s/s-108.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/108.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/108.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-108.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٦ · الجزء ٣٠ · ترتيب النزول ١٨</p>
-<ul class="sgrid"><li><a href="/surah/109.html">السورة مكتوبة</a></li><li><a href="/surah/109.html#a1">التفسير</a></li><li><a href="/map/s/s-109.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/109.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/109.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-109.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مدنية</p>
 <p>· آياتها ٣ · الجزء ٣٠ · ترتيب النزول ١١٤</p>
-<ul class="sgrid"><li><a href="/surah/110.html">السورة مكتوبة</a></li><li><a href="/surah/110.html#a1">التفسير</a></li><li><a href="/map/s/s-110.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/110.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/110.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-110.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥ · الجزء ٣٠ · ترتيب النزول ٦</p>
-<ul class="sgrid"><li><a href="/surah/111.html">السورة مكتوبة</a></li><li><a href="/surah/111.html#a1">التفسير</a></li><li><a href="/map/s/s-111.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/111.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/111.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-111.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٤ · الجزء ٣٠ · ترتيب النزول ٢٢</p>
-<ul class="sgrid"><li><a href="/surah/112.html">السورة مكتوبة</a></li><li><a href="/surah/112.html#a1">التفسير</a></li><li><a href="/map/s/s-112.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/112.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/112.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-112.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٥ · الجزء ٣٠ · ترتيب النزول ٢٠</p>
-<ul class="sgrid"><li><a href="/surah/113.html">السورة مكتوبة</a></li><li><a href="/surah/113.html#a1">التفسير</a></li><li><a href="/map/s/s-113.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/113.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/113.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-113.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>مكية</p>
 <p>· آياتها ٦ · الجزء ٣٠ · ترتيب النزول ٢١</p>
-<ul class="sgrid"><li><a href="/surah/114.html">السورة مكتوبة</a></li><li><a href="/surah/114.html#a1">التفسير</a></li><li><a href="/map/s/s-114.html">خريطة السورة</a></li><li><a href="/asbab/">أسباب النزول</a></li></ul>
+<ul class="sgrid"><li><a href="https://samisaleh875-ai.github.io/surah/114.html">السورة مكتوبة</a></li><li><a href="https://samisaleh875-ai.github.io/surah/114.html#a1">التفسير</a></li><li><a href="https://samisaleh875-ai.github.io/map/s/s-114.html">خريطة السورة</a></li><li><a href="/system/asbab/">أسباب النزول</a></li></ul>
 <p>&gt;</p>
  </div>
 </main>
@@ -522,9 +585,9 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
  </div>
   <nav class="flinks" aria-label="روابط الموقع">
   <span class="foot-plain">حقوق الملكية</span>
-  <a href="/privacy.html">سياسة الخصوصية</a>
-  <a href="/terms.html">الشروط والأحكام</a>
-  <a href="/contact.html">التواصل</a>
+  <a href="/system/privacy.html">سياسة الخصوصية</a>
+  <a href="/system/terms.html">الشروط والأحكام</a>
+  <a href="/system/contact.html">التواصل</a>
   </nav>
   <div class="counters" id="counters">
    <span class="ctr"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><b id="ctr-visits">—</b> زائر</span>

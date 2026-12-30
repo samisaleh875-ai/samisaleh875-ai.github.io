@@ -48,23 +48,86 @@ try{
 <meta name="description" content="استعرض نص القرآن بالروايات القرآنية المتاحة، وتعرف إلى الفروق بين الروايات ومقارنة النصوص وفهرس الاختلافات.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/qiraat/">
 
-<style>/* ---- legacy content normalisation: content pages look like the system ---- */
-html[data-sys] body .page-body{position:relative;z-index:1}
+<style id="norm151">/* ---- v15.1: الصفحات الداخلية بنفس لغة كروت الرئيسية (كريمي + كحلي + ذهبي) ---- */
+html[data-sys] body .page-body{position:relative;z-index:1;padding:22px 0 46px}
 html[data-sys] body .page-body > *:first-child{margin-top:0!important}
 html[data-sys] body .page-body .wrap,html[data-sys] body .page-body .pbody,html[data-sys] body .page-body .container{max-width:none!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
-html[data-sys] body .page-body [class*="card"],html[data-sys] body .page-body .box,html[data-sys] body .page-body .panel,html[data-sys] body .page-body .tile,html[data-sys] body .page-body section{
-  background:rgba(255,255,255,.045)!important;border:1px solid var(--line)!important;border-radius:16px!important;
-  box-shadow:none!important;color:var(--txt)!important;padding:16px 18px}
-[data-theme="light"] html[data-sys] body .page-body [class*="card"],[data-theme="light"] html[data-sys] body .page-body .box,[data-theme="light"] html[data-sys] body .page-body .panel,[data-theme="light"] html[data-sys] body .page-body .tile,[data-theme="light"] html[data-sys] body .page-body section{
-  background:#fff!important;border-color:rgba(11,27,44,.10)!important;color:#12202e!important}
-html[data-sys] body .page-body h1,html[data-sys] body .page-body h2,html[data-sys] body .page-body h3,html[data-sys] body .page-body h4{color:var(--gold)!important}
-html[data-sys] body .page-body a{color:var(--gold2)!important}
-html[data-sys] body .page-body input,html[data-sys] body .page-body select,html[data-sys] body .page-body textarea{
-  background:rgba(255,255,255,.06)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 12px!important}
-[data-theme="light"] html[data-sys] body .page-body input,[data-theme="light"] html[data-sys] body .page-body select,[data-theme="light"] html[data-sys] body .page-body textarea{background:#fff!important;color:#12202e!important}
+/* عنوان الصفحة فوق الخلفية الكحلية */
+.pband .ptitle{color:#f2d693!important;font-family:"JD",serif!important}
+.pband .pdesc{color:#d9cfb4!important}
+.pband .pcrumb,.pband .pcrumb a{color:#c9bfa4!important}
+.pband .pcta a{background:linear-gradient(180deg,#f2d693,#c9a227)!important;color:#241a05!important;border:0!important;border-radius:12px!important;padding:9px 16px!important;font-weight:800!important;display:inline-block}
+/* الأسطح الكريمية */
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab){
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;
+  border:1px solid rgba(201,162,39,.55)!important;border-radius:16px!important;
+  box-shadow:0 14px 30px rgba(2,8,18,.4)!important;color:#0d2b4e!important;padding:16px 18px}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(p,li,td,th,small,span,b,strong,em,div,label,figcaption){color:#22364f!important}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(h1,h2,h3,h4){color:#8a6d1f!important}
+/* العناوين الفرعية ذهبية */
+html[data-sys] body .page-body :is(h1,h2,h3){color:#e8cd8c!important;font-family:"JD",serif!important}
+html[data-sys] body .page-body h2.sh2,html[data-sys] body .page-body .sh2{color:#e8cd8c!important;border:0!important;background:transparent!important;padding:0!important;margin:22px 0 12px!important;font-size:clamp(19px,2.1vw,25px)!important}
+/* القوائم ككروت كريمية */
+html[data-sys] body .page-body ul,html[data-sys] body .page-body ol{display:grid;gap:10px;padding:0;list-style:none}
+html[data-sys] body .page-body ul li,html[data-sys] body .page-body ol li{
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;padding:12px 15px!important;color:#22364f!important;font-size:15px;line-height:1.85;
+  box-shadow:0 8px 18px rgba(2,8,18,.26)!important}
+/* الشبكات: الكارت هو اللينك نفسه */
+html[data-sys] body .page-body :is(.sgrid,.grid){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;gap:12px!important;padding:0!important;margin:0!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a{
+  display:block!important;padding:14px 16px!important;
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;color:#0d2b4e!important;font-weight:800!important;
+  box-shadow:0 10px 22px rgba(2,8,18,.3)!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a:hover{transform:translateY(-2px);border-color:#c9a227!important;box-shadow:0 16px 30px rgba(2,8,18,.42)!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a :is(span,small,b,strong,i){color:inherit!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a small{display:block;color:#5c6b80!important;font-weight:600;margin-top:3px}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .sn,html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .n{color:#8a6d1f!important;font-family:"JD",serif;font-weight:800}
+/* الجداول */
+html[data-sys] body .page-body table{width:100%;border-collapse:separate!important;border-spacing:0;background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:14px;overflow:hidden}
+html[data-sys] body .page-body th{background:#f3e7cd!important;color:#0d2b4e!important;font-weight:800!important;border-bottom:1px solid rgba(201,162,39,.35)!important;padding:10px 12px!important}
+html[data-sys] body .page-body td{color:#22364f!important;border-bottom:1px solid rgba(201,162,39,.22)!important;padding:10px 12px!important}
+/* اللينكات والأزرار */
+html[data-sys] body .page-body a{color:#8a6d1f!important;font-weight:700;text-decoration:none}
+html[data-sys] body .page-body a:hover{color:#0d2b4e!important}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]){
+  background:#0d2b4e!important;color:#f7ecd2!important;border:0!important;border-radius:12px!important;
+  padding:10px 18px!important;font-weight:700!important;box-shadow:0 8px 18px rgba(13,43,78,.3)}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]):hover{filter:brightness(1.08)}
+/* الحقول */
+html[data-sys] body .page-body :is(input,select,textarea){
+  background:#fffdf7!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.55)!important;
+  border-radius:12px!important;padding:10px 12px!important;font:inherit}
+html[data-sys] body .page-body label{color:#d9cfb4!important}
 html[data-sys] body .page-body img{max-width:100%;border-radius:12px}
-html[data-sys] body .page-body table{width:100%;border-collapse:collapse}
-html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color:var(--line)!important;color:var(--txt)!important;padding:8px 10px}
+/* صفحات السور */
+.sura-meta{margin-bottom:14px}
+.sura-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sura-stats>div{background:#f7efdd;border:1px solid rgba(201,162,39,.45);border-radius:12px;padding:10px 8px;text-align:center}
+.sura-stats small{display:block;font-size:.75rem;color:#7a6a4a!important;margin-bottom:3px}
+.sura-stats b{font-family:"JD",serif;font-size:1.2rem;color:#0d2b4e!important}
+.sura-text .a{font-family:"JD",serif;font-size:1.45rem;line-height:2.5;color:#0d2b4e!important;border-bottom:1px dashed rgba(201,162,39,.35);padding:9px 0;margin:0}
+.sura-text .a:last-child{border-bottom:0}
+.sura-text .a b{color:#8a6d1f!important;font-size:.95rem;margin:0 6px}
+.sura-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sura-nav a{background:#0d2b4e!important;color:#f7ecd2!important;padding:11px 20px!important;border-radius:12px!important;font-weight:800!important}
+.sura-nav a:hover{background:#12395f!important;color:#fff!important}
+@media(max-width:700px){
+ .sura-stats{grid-template-columns:repeat(2,1fr)}
+ .sura-text .a{font-size:1.12rem;line-height:2.25}
+ html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+}
+/* صفوف السور: رقم في مربع ذهبي + الاسم والبيانات */
+html[data-sys] body .page-body .srow{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:right!important}
+html[data-sys] body .page-body .srow .sn{flex:0 0 auto;min-width:38px;text-align:center;font-family:"JD",serif;font-size:1.05rem;color:#8a6d1f!important;background:#f3e7cd!important;border:1px solid rgba(201,162,39,.45)!important;border-radius:10px;padding:4px 8px}
+html[data-sys] body .page-body .srow .sm{flex:1 1 auto;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;min-width:0}
+html[data-sys] body .page-body .srow .sm b{font-size:1rem;color:#0d2b4e!important;font-weight:800;line-height:1.4}
+html[data-sys] body .page-body .srow .sm small{font-size:.78rem;color:#5c6b80!important;font-weight:600}
+html[data-sys] body .page-body .srow .sm bdi{color:#5c6b80!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a.srow{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;text-align:right!important}
+html[data-sys] body .page-body .srow{direction:rtl!important}
 </style>
 </head>
 <body>
@@ -137,8 +200,8 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
   <nav class="nav" aria-label="الأقسام">
    <a href="/system/" aria-current="page">الرئيسية</a>
    <a href="#sections">الأقسام</a>
-   <a href="/adawat/">الأدوات</a>
-   <a href="/maktaba/">المكتبة</a>
+   <a href="/system/adawat/">الأدوات</a>
+   <a href="/system/maktaba/">المكتبة</a>
    <a href="/system/#top">التطبيق</a>
   </nav>
   <div class="tools">
@@ -168,12 +231,12 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">الروايات السبع</h2>
 <p>سبع روايات متواترة، ولكل رواية صفحتها بنصها وبياناتها وفرقها عن حفص.</p>
 <h2 class="sh2">أدوات</h2>
-<p><a href="/qiraat/muqarana.html">مقارنة روايتين جنبًا إلى جنب</a><a href="/qiraat/furuq.html">فهرس الاختلاف في عدد الآيات</a></p>
+<p><a href="https://samisaleh875-ai.github.io/qiraat/muqarana.html">مقارنة روايتين جنبًا إلى جنب</a><a href="https://samisaleh875-ai.github.io/qiraat/furuq.html">فهرس الاختلاف في عدد الآيات</a></p>
 <h2 class="sh2">اقرأ سورة بأي رواية</h2>
 <p>جارٍ التحميل…</p>
 <h2 class="sh2">فهرس السور</h2>
 <p>١١٤ سورة، ولكل سورة صفحتها في المصحف بالرسم العثماني.</p>
-<ul class="sgrid"><li><a href="/quran/1">١ · ٱلْفَاتِحَةِ</a></li><li><a href="/quran/2">٢ · البَقَرَةِ</a></li><li><a href="/quran/3">٣ · آلِ عِمۡرَانَ</a></li><li><a href="/quran/4">٤ · النِّسَاءِ</a></li><li><a href="/quran/5">٥ · المَائـِدَةِ</a></li><li><a href="/quran/6">٦ · الأَنۡعَامِ</a></li><li><a href="/quran/7">٧ · الأَعۡرَافِ</a></li><li><a href="/quran/8">٨ · الأَنفَالِ</a></li><li><a href="/quran/9">٩ · التَّوۡبَةِ</a></li><li><a href="/quran/10">١٠ · يُونُسَ</a></li><li><a href="/quran/11">١١ · هُودٍ</a></li><li><a href="/quran/12">١٢ · يُوسُفَ</a></li><li><a href="/quran/13">١٣ · الرَّعۡدِ</a></li><li><a href="/quran/14">١٤ · إِبۡرَاهِيمَ</a></li><li><a href="/quran/15">١٥ · الحِجۡرِ</a></li><li><a href="/quran/16">١٦ · النَّحۡلِ</a></li><li><a href="/quran/17">١٧ · الإِسۡرَاءِ</a></li><li><a href="/quran/18">١٨ · الكَهۡفِ</a></li><li><a href="/quran/19">١٩ · مَرۡيَمَ</a></li><li><a href="/quran/20">٢٠ · طه</a></li><li><a href="/quran/21">٢١ · الأَنبِيَاءِ</a></li><li><a href="/quran/22">٢٢ · الحَجِّ</a></li><li><a href="/quran/23">٢٣ · المُؤۡمِنُونَ</a></li><li><a href="/quran/24">٢٤ · النُّورِ</a></li><li><a href="/quran/25">٢٥ · الفُرۡقَانِ</a></li><li><a href="/quran/26">٢٦ · الشُّعَرَاءِ</a></li><li><a href="/quran/27">٢٧ · النَّمۡلِ</a></li><li><a href="/quran/28">٢٨ · القَصَصِ</a></li><li><a href="/quran/29">٢٩ · العَنكَبُوتِ</a></li><li><a href="/quran/30">٣٠ · الرُّومِ</a></li><li><a href="/quran/31">٣١ · لُقۡمَانَ</a></li><li><a href="/quran/32">٣٢ · السَّجۡدَةِ</a></li><li><a href="/quran/33">٣٣ · الأَحۡزَابِ</a></li><li><a href="/quran/34">٣٤ · سَبَإٍ</a></li><li><a href="/quran/35">٣٥ · فَاطِرٍ</a></li><li><a href="/quran/36">٣٦ · يسٓ</a></li><li><a href="/quran/37">٣٧ · الصَّافَّاتِ</a></li><li><a href="/quran/38">٣٨ · صٓ</a></li><li><a href="/quran/39">٣٩ · الزُّمَرِ</a></li><li><a href="/quran/40">٤٠ · غَافِرٍ</a></li><li><a href="/quran/41">٤١ · فُصِّلَتۡ</a></li><li><a href="/quran/42">٤٢ · الشُّورَىٰ</a></li><li><a href="/quran/43">٤٣ · الزُّخۡرُفِ</a></li><li><a href="/quran/44">٤٤ · الدُّخَانِ</a></li><li><a href="/quran/45">٤٥ · الجَاثِيَةِ</a></li><li><a href="/quran/46">٤٦ · الأَحۡقَافِ</a></li><li><a href="/quran/47">٤٧ · مُحَمَّدٍ</a></li><li><a href="/quran/48">٤٨ · الفَتۡحِ</a></li><li><a href="/quran/49">٤٩ · الحُجُرَاتِ</a></li><li><a href="/quran/50">٥٠ · قٓ</a></li><li><a href="/quran/51">٥١ · الذَّارِيَاتِ</a></li><li><a href="/quran/52">٥٢ · الطُّورِ</a></li><li><a href="/quran/53">٥٣ · النَّجۡمِ</a></li><li><a href="/quran/54">٥٤ · القَمَرِ</a></li><li><a href="/quran/55">٥٥ · الرَّحۡمَٰن</a></li><li><a href="/quran/56">٥٦ · الوَاقِعَةِ</a></li><li><a href="/quran/57">٥٧ · الحَدِيدِ</a></li><li><a href="/quran/58">٥٨ · المُجَادلَةِ</a></li><li><a href="/quran/59">٥٩ · الحَشۡرِ</a></li><li><a href="/quran/60">٦٠ · المُمۡتَحنَةِ</a></li><li><a href="/quran/61">٦١ · الصَّفِّ</a></li><li><a href="/quran/62">٦٢ · الجُمُعَةِ</a></li><li><a href="/quran/63">٦٣ · المُنَافِقُونَ</a></li><li><a href="/quran/64">٦٤ · التَّغَابُنِ</a></li><li><a href="/quran/65">٦٥ · الطَّلَاقِ</a></li><li><a href="/quran/66">٦٦ · التَّحۡرِيمِ</a></li><li><a href="/quran/67">٦٧ · المُلۡكِ</a></li><li><a href="/quran/68">٦٨ · القَلَمِ</a></li><li><a href="/quran/69">٦٩ · الحَاقَّةِ</a></li><li><a href="/quran/70">٧٠ · المَعَارِجِ</a></li><li><a href="/quran/71">٧١ · نُوحٍ</a></li><li><a href="/quran/72">٧٢ · الجِنِّ</a></li><li><a href="/quran/73">٧٣ · المُزَّمِّلِ</a></li><li><a href="/quran/74">٧٤ · المُدَّثِّرِ</a></li><li><a href="/quran/75">٧٥ · القِيَامَةِ</a></li><li><a href="/quran/76">٧٦ · الإِنسَانِ</a></li><li><a href="/quran/77">٧٧ · المُرۡسَلَاتِ</a></li><li><a href="/quran/78">٧٨ · النَّبَإِ</a></li><li><a href="/quran/79">٧٩ · النَّازِعَاتِ</a></li><li><a href="/quran/80">٨٠ · عَبَسَ</a></li><li><a href="/quran/81">٨١ · التَّكۡوِيرِ</a></li><li><a href="/quran/82">٨٢ · الانفِطَارِ</a></li><li><a href="/quran/83">٨٣ · المُطَفِّفِينَ</a></li><li><a href="/quran/84">٨٤ · الانشِقَاقِ</a></li><li><a href="/quran/85">٨٥ · البُرُوجِ</a></li><li><a href="/quran/86">٨٦ · الطَّارِقِ</a></li><li><a href="/quran/87">٨٧ · الأَعۡلَىٰ</a></li><li><a href="/quran/88">٨٨ · الغَاشِيَةِ</a></li><li><a href="/quran/89">٨٩ · الفَجۡرِ</a></li><li><a href="/quran/90">٩٠ · البَلَدِ</a></li><li><a href="/quran/91">٩١ · الشَّمۡسِ</a></li><li><a href="/quran/92">٩٢ · اللَّيۡلِ</a></li><li><a href="/quran/93">٩٣ · الضُّحَىٰ</a></li><li><a href="/quran/94">٩٤ · الشَّرۡحِ</a></li><li><a href="/quran/95">٩٥ · التِّينِ</a></li><li><a href="/quran/96">٩٦ · العَلَقِ</a></li><li><a href="/quran/97">٩٧ · القَدۡرِ</a></li><li><a href="/quran/98">٩٨ · البَيِّنَةِ</a></li><li><a href="/quran/99">٩٩ · الزَّلۡزَلَةِ</a></li><li><a href="/quran/100">١٠٠ · العَادِيَاتِ</a></li><li><a href="/quran/101">١٠١ · القَارِعَةِ</a></li><li><a href="/quran/102">١٠٢ · التَّكَاثُرِ</a></li><li><a href="/quran/103">١٠٣ · العَصۡرِ</a></li><li><a href="/quran/104">١٠٤ · الهُمَزَةِ</a></li><li><a href="/quran/105">١٠٥ · الفِيلِ</a></li><li><a href="/quran/106">١٠٦ · قُرَيۡشٍ</a></li><li><a href="/quran/107">١٠٧ · المَاعُونِ</a></li><li><a href="/quran/108">١٠٨ · الكَوۡثَرِ</a></li><li><a href="/quran/109">١٠٩ · الكَافِرُونَ</a></li><li><a href="/quran/110">١١٠ · النَّصۡرِ</a></li><li><a href="/quran/111">١١١ · المَسَدِ</a></li><li><a href="/quran/112">١١٢ · الإِخۡلَاصِ</a></li><li><a href="/quran/113">١١٣ · الفَلَقِ</a></li><li><a href="/quran/114">١١٤ · النَّاسِ</a></li></ul>
+<ul class="sgrid"><li><a href="/system/quran/1.html">١ · ٱلْفَاتِحَةِ</a></li><li><a href="/system/quran/2.html">٢ · البَقَرَةِ</a></li><li><a href="/system/quran/3.html">٣ · آلِ عِمۡرَانَ</a></li><li><a href="/system/quran/4.html">٤ · النِّسَاءِ</a></li><li><a href="/system/quran/5.html">٥ · المَائـِدَةِ</a></li><li><a href="/system/quran/6.html">٦ · الأَنۡعَامِ</a></li><li><a href="/system/quran/7.html">٧ · الأَعۡرَافِ</a></li><li><a href="/system/quran/8.html">٨ · الأَنفَالِ</a></li><li><a href="/system/quran/9.html">٩ · التَّوۡبَةِ</a></li><li><a href="/system/quran/10.html">١٠ · يُونُسَ</a></li><li><a href="/system/quran/11.html">١١ · هُودٍ</a></li><li><a href="/system/quran/12.html">١٢ · يُوسُفَ</a></li><li><a href="/system/quran/13.html">١٣ · الرَّعۡدِ</a></li><li><a href="/system/quran/14.html">١٤ · إِبۡرَاهِيمَ</a></li><li><a href="/system/quran/15.html">١٥ · الحِجۡرِ</a></li><li><a href="/system/quran/16.html">١٦ · النَّحۡلِ</a></li><li><a href="/system/quran/17.html">١٧ · الإِسۡرَاءِ</a></li><li><a href="/system/quran/18.html">١٨ · الكَهۡفِ</a></li><li><a href="/system/quran/19.html">١٩ · مَرۡيَمَ</a></li><li><a href="/system/quran/20.html">٢٠ · طه</a></li><li><a href="/system/quran/21.html">٢١ · الأَنبِيَاءِ</a></li><li><a href="/system/quran/22.html">٢٢ · الحَجِّ</a></li><li><a href="/system/quran/23.html">٢٣ · المُؤۡمِنُونَ</a></li><li><a href="/system/quran/24.html">٢٤ · النُّورِ</a></li><li><a href="/system/quran/25.html">٢٥ · الفُرۡقَانِ</a></li><li><a href="/system/quran/26.html">٢٦ · الشُّعَرَاءِ</a></li><li><a href="/system/quran/27.html">٢٧ · النَّمۡلِ</a></li><li><a href="/system/quran/28.html">٢٨ · القَصَصِ</a></li><li><a href="/system/quran/29.html">٢٩ · العَنكَبُوتِ</a></li><li><a href="/system/quran/30.html">٣٠ · الرُّومِ</a></li><li><a href="/system/quran/31.html">٣١ · لُقۡمَانَ</a></li><li><a href="/system/quran/32.html">٣٢ · السَّجۡدَةِ</a></li><li><a href="/system/quran/33.html">٣٣ · الأَحۡزَابِ</a></li><li><a href="/system/quran/34.html">٣٤ · سَبَإٍ</a></li><li><a href="/system/quran/35.html">٣٥ · فَاطِرٍ</a></li><li><a href="/system/quran/36.html">٣٦ · يسٓ</a></li><li><a href="/system/quran/37.html">٣٧ · الصَّافَّاتِ</a></li><li><a href="/system/quran/38.html">٣٨ · صٓ</a></li><li><a href="/system/quran/39.html">٣٩ · الزُّمَرِ</a></li><li><a href="/system/quran/40.html">٤٠ · غَافِرٍ</a></li><li><a href="/system/quran/41.html">٤١ · فُصِّلَتۡ</a></li><li><a href="/system/quran/42.html">٤٢ · الشُّورَىٰ</a></li><li><a href="/system/quran/43.html">٤٣ · الزُّخۡرُفِ</a></li><li><a href="/system/quran/44.html">٤٤ · الدُّخَانِ</a></li><li><a href="/system/quran/45.html">٤٥ · الجَاثِيَةِ</a></li><li><a href="/system/quran/46.html">٤٦ · الأَحۡقَافِ</a></li><li><a href="/system/quran/47.html">٤٧ · مُحَمَّدٍ</a></li><li><a href="/system/quran/48.html">٤٨ · الفَتۡحِ</a></li><li><a href="/system/quran/49.html">٤٩ · الحُجُرَاتِ</a></li><li><a href="/system/quran/50.html">٥٠ · قٓ</a></li><li><a href="/system/quran/51.html">٥١ · الذَّارِيَاتِ</a></li><li><a href="/system/quran/52.html">٥٢ · الطُّورِ</a></li><li><a href="/system/quran/53.html">٥٣ · النَّجۡمِ</a></li><li><a href="/system/quran/54.html">٥٤ · القَمَرِ</a></li><li><a href="/system/quran/55.html">٥٥ · الرَّحۡمَٰن</a></li><li><a href="/system/quran/56.html">٥٦ · الوَاقِعَةِ</a></li><li><a href="/system/quran/57.html">٥٧ · الحَدِيدِ</a></li><li><a href="/system/quran/58.html">٥٨ · المُجَادلَةِ</a></li><li><a href="/system/quran/59.html">٥٩ · الحَشۡرِ</a></li><li><a href="/system/quran/60.html">٦٠ · المُمۡتَحنَةِ</a></li><li><a href="/system/quran/61.html">٦١ · الصَّفِّ</a></li><li><a href="/system/quran/62.html">٦٢ · الجُمُعَةِ</a></li><li><a href="/system/quran/63.html">٦٣ · المُنَافِقُونَ</a></li><li><a href="/system/quran/64.html">٦٤ · التَّغَابُنِ</a></li><li><a href="/system/quran/65.html">٦٥ · الطَّلَاقِ</a></li><li><a href="/system/quran/66.html">٦٦ · التَّحۡرِيمِ</a></li><li><a href="/system/quran/67.html">٦٧ · المُلۡكِ</a></li><li><a href="/system/quran/68.html">٦٨ · القَلَمِ</a></li><li><a href="/system/quran/69.html">٦٩ · الحَاقَّةِ</a></li><li><a href="/system/quran/70.html">٧٠ · المَعَارِجِ</a></li><li><a href="/system/quran/71.html">٧١ · نُوحٍ</a></li><li><a href="/system/quran/72.html">٧٢ · الجِنِّ</a></li><li><a href="/system/quran/73.html">٧٣ · المُزَّمِّلِ</a></li><li><a href="/system/quran/74.html">٧٤ · المُدَّثِّرِ</a></li><li><a href="/system/quran/75.html">٧٥ · القِيَامَةِ</a></li><li><a href="/system/quran/76.html">٧٦ · الإِنسَانِ</a></li><li><a href="/system/quran/77.html">٧٧ · المُرۡسَلَاتِ</a></li><li><a href="/system/quran/78.html">٧٨ · النَّبَإِ</a></li><li><a href="/system/quran/79.html">٧٩ · النَّازِعَاتِ</a></li><li><a href="/system/quran/80.html">٨٠ · عَبَسَ</a></li><li><a href="/system/quran/81.html">٨١ · التَّكۡوِيرِ</a></li><li><a href="/system/quran/82.html">٨٢ · الانفِطَارِ</a></li><li><a href="/system/quran/83.html">٨٣ · المُطَفِّفِينَ</a></li><li><a href="/system/quran/84.html">٨٤ · الانشِقَاقِ</a></li><li><a href="/system/quran/85.html">٨٥ · البُرُوجِ</a></li><li><a href="/system/quran/86.html">٨٦ · الطَّارِقِ</a></li><li><a href="/system/quran/87.html">٨٧ · الأَعۡلَىٰ</a></li><li><a href="/system/quran/88.html">٨٨ · الغَاشِيَةِ</a></li><li><a href="/system/quran/89.html">٨٩ · الفَجۡرِ</a></li><li><a href="/system/quran/90.html">٩٠ · البَلَدِ</a></li><li><a href="/system/quran/91.html">٩١ · الشَّمۡسِ</a></li><li><a href="/system/quran/92.html">٩٢ · اللَّيۡلِ</a></li><li><a href="/system/quran/93.html">٩٣ · الضُّحَىٰ</a></li><li><a href="/system/quran/94.html">٩٤ · الشَّرۡحِ</a></li><li><a href="/system/quran/95.html">٩٥ · التِّينِ</a></li><li><a href="/system/quran/96.html">٩٦ · العَلَقِ</a></li><li><a href="/system/quran/97.html">٩٧ · القَدۡرِ</a></li><li><a href="/system/quran/98.html">٩٨ · البَيِّنَةِ</a></li><li><a href="/system/quran/99.html">٩٩ · الزَّلۡزَلَةِ</a></li><li><a href="/system/quran/100.html">١٠٠ · العَادِيَاتِ</a></li><li><a href="/system/quran/101.html">١٠١ · القَارِعَةِ</a></li><li><a href="/system/quran/102.html">١٠٢ · التَّكَاثُرِ</a></li><li><a href="/system/quran/103.html">١٠٣ · العَصۡرِ</a></li><li><a href="/system/quran/104.html">١٠٤ · الهُمَزَةِ</a></li><li><a href="/system/quran/105.html">١٠٥ · الفِيلِ</a></li><li><a href="/system/quran/106.html">١٠٦ · قُرَيۡشٍ</a></li><li><a href="/system/quran/107.html">١٠٧ · المَاعُونِ</a></li><li><a href="/system/quran/108.html">١٠٨ · الكَوۡثَرِ</a></li><li><a href="/system/quran/109.html">١٠٩ · الكَافِرُونَ</a></li><li><a href="/system/quran/110.html">١١٠ · النَّصۡرِ</a></li><li><a href="/system/quran/111.html">١١١ · المَسَدِ</a></li><li><a href="/system/quran/112.html">١١٢ · الإِخۡلَاصِ</a></li><li><a href="/system/quran/113.html">١١٣ · الفَلَقِ</a></li><li><a href="/system/quran/114.html">١١٤ · النَّاسِ</a></li></ul>
  </div>
 </main>
 <footer>
@@ -187,9 +250,9 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
  </div>
   <nav class="flinks" aria-label="روابط الموقع">
   <span class="foot-plain">حقوق الملكية</span>
-  <a href="/privacy.html">سياسة الخصوصية</a>
-  <a href="/terms.html">الشروط والأحكام</a>
-  <a href="/contact.html">التواصل</a>
+  <a href="/system/privacy.html">سياسة الخصوصية</a>
+  <a href="/system/terms.html">الشروط والأحكام</a>
+  <a href="/system/contact.html">التواصل</a>
   </nav>
   <div class="counters" id="counters">
    <span class="ctr"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><b id="ctr-visits">—</b> زائر</span>

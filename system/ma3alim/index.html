@@ -48,23 +48,86 @@ try{
 <meta name="description" content="استكشف المعالم الإسلامية والمساجد والقباب والأماكن التاريخية، وتعرف إلى معلوماتها ومواقعها ومصادرها.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/ma3alim/">
 
-<style>/* ---- legacy content normalisation: content pages look like the system ---- */
-html[data-sys] body .page-body{position:relative;z-index:1}
+<style id="norm151">/* ---- v15.1: الصفحات الداخلية بنفس لغة كروت الرئيسية (كريمي + كحلي + ذهبي) ---- */
+html[data-sys] body .page-body{position:relative;z-index:1;padding:22px 0 46px}
 html[data-sys] body .page-body > *:first-child{margin-top:0!important}
 html[data-sys] body .page-body .wrap,html[data-sys] body .page-body .pbody,html[data-sys] body .page-body .container{max-width:none!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
-html[data-sys] body .page-body [class*="card"],html[data-sys] body .page-body .box,html[data-sys] body .page-body .panel,html[data-sys] body .page-body .tile,html[data-sys] body .page-body section{
-  background:rgba(255,255,255,.045)!important;border:1px solid var(--line)!important;border-radius:16px!important;
-  box-shadow:none!important;color:var(--txt)!important;padding:16px 18px}
-[data-theme="light"] html[data-sys] body .page-body [class*="card"],[data-theme="light"] html[data-sys] body .page-body .box,[data-theme="light"] html[data-sys] body .page-body .panel,[data-theme="light"] html[data-sys] body .page-body .tile,[data-theme="light"] html[data-sys] body .page-body section{
-  background:#fff!important;border-color:rgba(11,27,44,.10)!important;color:#12202e!important}
-html[data-sys] body .page-body h1,html[data-sys] body .page-body h2,html[data-sys] body .page-body h3,html[data-sys] body .page-body h4{color:var(--gold)!important}
-html[data-sys] body .page-body a{color:var(--gold2)!important}
-html[data-sys] body .page-body input,html[data-sys] body .page-body select,html[data-sys] body .page-body textarea{
-  background:rgba(255,255,255,.06)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 12px!important}
-[data-theme="light"] html[data-sys] body .page-body input,[data-theme="light"] html[data-sys] body .page-body select,[data-theme="light"] html[data-sys] body .page-body textarea{background:#fff!important;color:#12202e!important}
+/* عنوان الصفحة فوق الخلفية الكحلية */
+.pband .ptitle{color:#f2d693!important;font-family:"JD",serif!important}
+.pband .pdesc{color:#d9cfb4!important}
+.pband .pcrumb,.pband .pcrumb a{color:#c9bfa4!important}
+.pband .pcta a{background:linear-gradient(180deg,#f2d693,#c9a227)!important;color:#241a05!important;border:0!important;border-radius:12px!important;padding:9px 16px!important;font-weight:800!important;display:inline-block}
+/* الأسطح الكريمية */
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab){
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;
+  border:1px solid rgba(201,162,39,.55)!important;border-radius:16px!important;
+  box-shadow:0 14px 30px rgba(2,8,18,.4)!important;color:#0d2b4e!important;padding:16px 18px}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(p,li,td,th,small,span,b,strong,em,div,label,figcaption){color:#22364f!important}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(h1,h2,h3,h4){color:#8a6d1f!important}
+/* العناوين الفرعية ذهبية */
+html[data-sys] body .page-body :is(h1,h2,h3){color:#e8cd8c!important;font-family:"JD",serif!important}
+html[data-sys] body .page-body h2.sh2,html[data-sys] body .page-body .sh2{color:#e8cd8c!important;border:0!important;background:transparent!important;padding:0!important;margin:22px 0 12px!important;font-size:clamp(19px,2.1vw,25px)!important}
+/* القوائم ككروت كريمية */
+html[data-sys] body .page-body ul,html[data-sys] body .page-body ol{display:grid;gap:10px;padding:0;list-style:none}
+html[data-sys] body .page-body ul li,html[data-sys] body .page-body ol li{
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;padding:12px 15px!important;color:#22364f!important;font-size:15px;line-height:1.85;
+  box-shadow:0 8px 18px rgba(2,8,18,.26)!important}
+/* الشبكات: الكارت هو اللينك نفسه */
+html[data-sys] body .page-body :is(.sgrid,.grid){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;gap:12px!important;padding:0!important;margin:0!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a{
+  display:block!important;padding:14px 16px!important;
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;color:#0d2b4e!important;font-weight:800!important;
+  box-shadow:0 10px 22px rgba(2,8,18,.3)!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a:hover{transform:translateY(-2px);border-color:#c9a227!important;box-shadow:0 16px 30px rgba(2,8,18,.42)!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a :is(span,small,b,strong,i){color:inherit!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a small{display:block;color:#5c6b80!important;font-weight:600;margin-top:3px}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .sn,html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .n{color:#8a6d1f!important;font-family:"JD",serif;font-weight:800}
+/* الجداول */
+html[data-sys] body .page-body table{width:100%;border-collapse:separate!important;border-spacing:0;background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:14px;overflow:hidden}
+html[data-sys] body .page-body th{background:#f3e7cd!important;color:#0d2b4e!important;font-weight:800!important;border-bottom:1px solid rgba(201,162,39,.35)!important;padding:10px 12px!important}
+html[data-sys] body .page-body td{color:#22364f!important;border-bottom:1px solid rgba(201,162,39,.22)!important;padding:10px 12px!important}
+/* اللينكات والأزرار */
+html[data-sys] body .page-body a{color:#8a6d1f!important;font-weight:700;text-decoration:none}
+html[data-sys] body .page-body a:hover{color:#0d2b4e!important}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]){
+  background:#0d2b4e!important;color:#f7ecd2!important;border:0!important;border-radius:12px!important;
+  padding:10px 18px!important;font-weight:700!important;box-shadow:0 8px 18px rgba(13,43,78,.3)}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]):hover{filter:brightness(1.08)}
+/* الحقول */
+html[data-sys] body .page-body :is(input,select,textarea){
+  background:#fffdf7!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.55)!important;
+  border-radius:12px!important;padding:10px 12px!important;font:inherit}
+html[data-sys] body .page-body label{color:#d9cfb4!important}
 html[data-sys] body .page-body img{max-width:100%;border-radius:12px}
-html[data-sys] body .page-body table{width:100%;border-collapse:collapse}
-html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color:var(--line)!important;color:var(--txt)!important;padding:8px 10px}
+/* صفحات السور */
+.sura-meta{margin-bottom:14px}
+.sura-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sura-stats>div{background:#f7efdd;border:1px solid rgba(201,162,39,.45);border-radius:12px;padding:10px 8px;text-align:center}
+.sura-stats small{display:block;font-size:.75rem;color:#7a6a4a!important;margin-bottom:3px}
+.sura-stats b{font-family:"JD",serif;font-size:1.2rem;color:#0d2b4e!important}
+.sura-text .a{font-family:"JD",serif;font-size:1.45rem;line-height:2.5;color:#0d2b4e!important;border-bottom:1px dashed rgba(201,162,39,.35);padding:9px 0;margin:0}
+.sura-text .a:last-child{border-bottom:0}
+.sura-text .a b{color:#8a6d1f!important;font-size:.95rem;margin:0 6px}
+.sura-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sura-nav a{background:#0d2b4e!important;color:#f7ecd2!important;padding:11px 20px!important;border-radius:12px!important;font-weight:800!important}
+.sura-nav a:hover{background:#12395f!important;color:#fff!important}
+@media(max-width:700px){
+ .sura-stats{grid-template-columns:repeat(2,1fr)}
+ .sura-text .a{font-size:1.12rem;line-height:2.25}
+ html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+}
+/* صفوف السور: رقم في مربع ذهبي + الاسم والبيانات */
+html[data-sys] body .page-body .srow{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:right!important}
+html[data-sys] body .page-body .srow .sn{flex:0 0 auto;min-width:38px;text-align:center;font-family:"JD",serif;font-size:1.05rem;color:#8a6d1f!important;background:#f3e7cd!important;border:1px solid rgba(201,162,39,.45)!important;border-radius:10px;padding:4px 8px}
+html[data-sys] body .page-body .srow .sm{flex:1 1 auto;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;min-width:0}
+html[data-sys] body .page-body .srow .sm b{font-size:1rem;color:#0d2b4e!important;font-weight:800;line-height:1.4}
+html[data-sys] body .page-body .srow .sm small{font-size:.78rem;color:#5c6b80!important;font-weight:600}
+html[data-sys] body .page-body .srow .sm bdi{color:#5c6b80!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a.srow{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;text-align:right!important}
+html[data-sys] body .page-body .srow{direction:rtl!important}
 </style>
 </head>
 <body>
@@ -137,8 +200,8 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
   <nav class="nav" aria-label="الأقسام">
    <a href="/system/" aria-current="page">الرئيسية</a>
    <a href="#sections">الأقسام</a>
-   <a href="/adawat/">الأدوات</a>
-   <a href="/maktaba/">المكتبة</a>
+   <a href="/system/adawat/">الأدوات</a>
+   <a href="/system/maktaba/">المكتبة</a>
    <a href="/system/#top">التطبيق</a>
   </nav>
   <div class="tools">
@@ -173,7 +236,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">المسجد الحرام</h2>
 <p>مكة المكرمة · السعودية</p>
 <p>أعظم مساجد الإسلام، تتوسطه الكعبة المشرفة، وإليه قبلة المسلمين وحجّهم. تحيط به ساحات التوسعات الكبرى، وفيه مقام إبراهيم وبئر زمزم والصفا والمروة.</p>
-<p><b>الدليل:</b> إليه أُمر النبي ﷺ بالتوجه في الصلاة، وهو أول بيت وُضع للناس. — <a href="/quran/3">آل عمران ٩٦–٩٧</a> · <a href="/quran/2">البقرة ١٤٤</a> — «صلاة في مسجدي هذا أفضل من ألف صلاة فيما سواه إلا المسجد الحرام» (متفق عليه)</p>
+<p><b>الدليل:</b> إليه أُمر النبي ﷺ بالتوجه في الصلاة، وهو أول بيت وُضع للناس. — <a href="/system/quran/3.html">آل عمران ٩٦–٩٧</a> · <a href="/system/quran/2.html">البقرة ١٤٤</a> — «صلاة في مسجدي هذا أفضل من ألف صلاة فيما سواه إلا المسجد الحرام» (متفق عليه)</p>
 <p><b>درجة اليقين:</b> الموضع مقطوع به، ولا خلاف في تعيينه.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85">ويكيبيديا العربية — المسجد الحرام</a> · لمزيد التفصيل: الأزرقي، أخبار مكة وما جاء فيها من الآثار</p>
 <p>حرم</p>
@@ -181,7 +244,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">الكعبة المشرفة</h2>
 <p>داخل المسجد الحرام · مكة المكرمة</p>
 <p>البيت الحرام، وأول بيت وُضع للناس، وإليه تتجه الصلاة ويطوف به الحجاج. كسوتها تُجدَّد كل عام، وفي أحد أركانها الحجر الأسود، وبقربها مقام إبراهيم.</p>
-<p><b>الدليل:</b> قال تعالى إنه أول بيت وُضع للناس، وجعله الله قيامًا للناس. — <a href="/quran/3">آل عمران ٩٦–٩٧</a> · <a href="/quran/5">المائدة ٩٧</a> · <a href="/quran/2">البقرة ١٢٧</a></p>
+<p><b>الدليل:</b> قال تعالى إنه أول بيت وُضع للناس، وجعله الله قيامًا للناس. — <a href="/system/quran/3.html">آل عمران ٩٦–٩٧</a> · <a href="/system/quran/5.html">المائدة ٩٧</a> · <a href="/system/quran/2.html">البقرة ١٢٧</a></p>
 <p><b>درجة اليقين:</b> مقطوع به.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%83%D8%B9%D8%A8%D8%A9">ويكيبيديا العربية — الكعبة</a> · لمزيد التفصيل: الأزرقي، أخبار مكة وما جاء فيها من الآثار</p>
 <p>حرم</p>
@@ -205,7 +268,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">المسجد الأقصى</h2>
 <p>البلدة القديمة · القدس</p>
 <p>المسجد الذي أُسري بالنبي ﷺ إليه، وأول القبلتين وثالث الحرمين. الحرم كله داخل السور: الجامع القبلي وقبة الصخرة والمصلى المرواني والأروقة والساحات.</p>
-<p><b>الدليل:</b> ذُكر في آية الإسراء، وهو أحد المساجد الثلاثة التي تُشد إليها الرحال. — <a href="/quran/17">الإسراء ١</a> — «لا تُشدُّ الرحال إلا إلى ثلاثة مساجد» (متفق عليه)</p>
+<p><b>الدليل:</b> ذُكر في آية الإسراء، وهو أحد المساجد الثلاثة التي تُشد إليها الرحال. — <a href="/system/quran/17.html">الإسراء ١</a> — «لا تُشدُّ الرحال إلا إلى ثلاثة مساجد» (متفق عليه)</p>
 <p><b>درجة اليقين:</b> الحرم معيَّن بالاسم والسور، لا خلاف في تعيينه.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89">ويكيبيديا العربية — المسجد الأقصى</a></p>
 <p>قبة</p>
@@ -213,7 +276,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">قبة الصخرة</h2>
 <p>الحرم القدسي · القدس</p>
 <p>أقدم بناء إسلامي بقي على شكله وزخرفته، أمر ببنائه عبد الملك بن مروان، وأشرف عليه رجاء بن حيوة الكندي ويزيد بن سلام. بناء مثمّن الأضلاع على الصخرة المشرفة، وقبته من أبرز معالم العمارة الإسلامية.</p>
-<p><b>الدليل:</b> جزء من المسجد الأقصى الذي ذُكر في آية الإسراء. — <a href="/quran/17">الإسراء ١</a></p>
+<p><b>الدليل:</b> جزء من المسجد الأقصى الذي ذُكر في آية الإسراء. — <a href="/system/quran/17.html">الإسراء ١</a></p>
 <p><b>درجة اليقين:</b> مقطوع به.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D9%82%D8%A8%D8%A9_%D8%A7%D9%84%D8%B5%D8%AE%D8%B1%D8%A9">ويكيبيديا العربية — قبة الصخرة</a></p>
 <p>قبة</p>
@@ -221,7 +284,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">قبة السلسلة</h2>
 <p>الحرم القدسي · القدس</p>
 <p>قبة سداسية صغيرة تقع شرق قبة الصخرة، شُيّدت في الخلافة الأموية، وتُعد نموذجًا مصغرًا لقبة الصخرة. جُدِّدت بعد استرداد صلاح الدين للقدس وتوالت عليها الترميمات.</p>
-<p><b>الدليل:</b> داخل المسجد الأقصى الذي ذُكر في آية الإسراء. — <a href="/quran/17">الإسراء ١</a></p>
+<p><b>الدليل:</b> داخل المسجد الأقصى الذي ذُكر في آية الإسراء. — <a href="/system/quran/17.html">الإسراء ١</a></p>
 <p><b>درجة اليقين:</b> مقطوع به.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D9%82%D8%A8%D8%A9_%D8%A7%D9%84%D8%B3%D9%84%D8%B3%D9%84%D8%A9">ويكيبيديا العربية — قبة السلسلة</a></p>
 <p>مسجد</p>
@@ -229,7 +292,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">مسجد قباء</h2>
 <p>جنوب المدينة المنورة</p>
 <p>أول مسجد بناه المسلمون، بناه النبي ﷺ حين قدم المدينة مهاجرًا. جدده عثمان بن عفان وعمر بن عبد العزيز، ثم توسّعه دولتان مملوكية وعثمانية، وهو أكبر مساجد المدينة بعد المسجد النبوي.</p>
-<p><b>الدليل:</b> نزل فيه قوله تعالى في المسجد الذي أُسس على التقوى، وكان النبي ﷺ يزوره ويصلي فيه. — <a href="/quran/9">التوبة ١٠٨</a> — «كان النبي ﷺ يأتي مسجد قباء راكبًا وماشيًا» (متفق عليه)</p>
+<p><b>الدليل:</b> نزل فيه قوله تعالى في المسجد الذي أُسس على التقوى، وكان النبي ﷺ يزوره ويصلي فيه. — <a href="/system/quran/9.html">التوبة ١٠٨</a> — «كان النبي ﷺ يأتي مسجد قباء راكبًا وماشيًا» (متفق عليه)</p>
 <p><b>درجة اليقين:</b> الموضع معروف، والمسجد القائم اليوم على الموضع التاريخي.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D9%82%D8%A8%D8%A7%D8%A1">ويكيبيديا العربية — مسجد قباء</a> · لمزيد التفصيل: السمهودي، وفاء الوفا بأخبار دار المصطفى</p>
 <p>مسجد</p>
@@ -237,7 +300,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">مسجد القبلتين</h2>
 <p>غرب المدينة المنورة · بني سلمة</p>
 <p>مسجد بني سلمة، سُمي بذلك لأن النبي ﷺ صلى فيه تجاه بيت المقدس ثم أُمر بالتحول إلى الكعبة وهو في الصلاة، فاستدار ومن معه.</p>
-<p><b>الدليل:</b> فيه نزل قوله تعالى في تحويل القبلة إلى المسجد الحرام. — <a href="/quran/2">البقرة ١٤٤</a></p>
+<p><b>الدليل:</b> فيه نزل قوله تعالى في تحويل القبلة إلى المسجد الحرام. — <a href="/system/quran/2.html">البقرة ١٤٤</a></p>
 <p><b>درجة اليقين:</b> الموضع الحالي هو الموضع المتعارف عليه، وقصة التحول فيه مشهورة في السيرة.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D9%82%D8%A8%D9%84%D8%AA%D9%8A%D9%86">ويكيبيديا العربية — مسجد القبلتين</a> · لمزيد التفصيل: السمهودي، وفاء الوفا بأخبار دار المصطفى</p>
 <p>مسجد</p>
@@ -285,7 +348,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">المسجد الإبراهيمي</h2>
 <p>الخليل · فلسطين</p>
 <p>يُبنى على مغارة المكفيلة التي تُنسب تقليديًا إلى قبور إبراهيم وإسحاق ويعقوب عليهم السلام. يحيط به سور من حجارة ضخمة ترجع أساساته إلى عهد هيرودس، ثم صار مسجدًا في صدر الإسلام.</p>
-<p><b>الدليل:</b> مقام الخليل إبراهيم عليه السلام الذي ذكره القرآن، ومن أقدم الأبنية المقدسة المستعملة إلى اليوم. — <a href="/quran/3">آل عمران ٩٧</a></p>
+<p><b>الدليل:</b> مقام الخليل إبراهيم عليه السلام الذي ذكره القرآن، ومن أقدم الأبنية المقدسة المستعملة إلى اليوم. — <a href="/system/quran/3.html">آل عمران ٩٧</a></p>
 <p><b>درجة اليقين:</b> الموقع معروف بالاسم؛ وأما تعيين القبور فاجتهاد تاريخي لا يُقطع به.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D9%8A">ويكيبيديا العربية — المسجد الإبراهيمي</a></p>
 <p>معلم تاريخي</p>
@@ -293,7 +356,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">غار حراء</h2>
 <p>جبل النور · شرق مكة المكرمة</p>
 <p>الغار الذي كان النبي ﷺ يتحنّث فيه قبل البعثة، وفيه نزل جبريل بأول القرآن. يقع في أعلى جبل النور على يسار الذاهب إلى عرفات، ويبعد نحو ٤ كم عن المسجد الحرام، ولا يتسع إلا لأربعة أو خمسة أشخاص.</p>
-<p><b>الدليل:</b> فيه بدأ الوحي، ونزلت فيه أول آيات القرآن. — <a href="/quran/96">العلق ١–٥</a> — حديث بدء الوحي: «اقرأ باسم ربك الذي خلق» (رواه البخاري)</p>
+<p><b>الدليل:</b> فيه بدأ الوحي، ونزلت فيه أول آيات القرآن. — <a href="/system/quran/96.html">العلق ١–٥</a> — حديث بدء الوحي: «اقرأ باسم ربك الذي خلق» (رواه البخاري)</p>
 <p><b>درجة اليقين:</b> الغار المتعارف عليه اليوم هو الذي تُروى عنه السيرة.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%BA%D8%A7%D8%B1_%D8%AD%D8%B1%D8%A7%D8%A1">ويكيبيديا العربية — غار حراء</a> · لمزيد التفصيل: الأزرقي، أخبار مكة وما جاء فيها من الآثار</p>
 <p>معلم تاريخي</p>
@@ -301,7 +364,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">غار ثور</h2>
 <p>جبل ثور · جنوب مكة المكرمة</p>
 <p>الغار الذي أوى إليه النبي ﷺ وأبو بكر الصديق في طريق الهجرة، فمكثا فيه حتى هدأ طلب قريش لهما. يقع جنوب مكة على نحو أربعة كيلومترات من المسجد الحرام.</p>
-<p><b>الدليل:</b> ذكره الله في كتابه في سياق نصرة النبي ﷺ وصاحبه. — <a href="/quran/9">التوبة ٤٠</a> — قول النبي ﷺ لأبي بكر: «ما ظنك باثنين الله ثالثهما» (متفق عليه)</p>
+<p><b>الدليل:</b> ذكره الله في كتابه في سياق نصرة النبي ﷺ وصاحبه. — <a href="/system/quran/9.html">التوبة ٤٠</a> — قول النبي ﷺ لأبي بكر: «ما ظنك باثنين الله ثالثهما» (متفق عليه)</p>
 <p><b>درجة اليقين:</b> الموقع معروف، والغار المتعارف عليه هو المقصود.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%BA%D8%A7%D8%B1_%D8%AB%D9%88%D8%B1">ويكيبيديا العربية — غار ثور</a> · لمزيد التفصيل: الأزرقي، أخبار مكة وما جاء فيها من الآثار</p>
 <p>معلم تاريخي</p>
@@ -309,7 +372,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">جبل أحد</h2>
 <p>شمال المدينة المنورة</p>
 <p>جبل يطل على المدينة من الشمال، وعلى نحو ٤ كم من المسجد النبوي. عنده كانت غزوة أحد، وعنده مقبرة الشهداء ومنهم حمزة بن عبد المطلب رضي الله عنه.</p>
-<p><b>الدليل:</b> قال فيه النبي ﷺ إنه جبل يحبه ويحبه، وفيه كانت إحدى الغزوات الكبرى. — <a href="/quran/3">آل عمران ١٢١–١٢٢</a> — «أُحُدٌ جبلٌ يحبُّنا ونحبُّه» (متفق عليه)</p>
+<p><b>الدليل:</b> قال فيه النبي ﷺ إنه جبل يحبه ويحبه، وفيه كانت إحدى الغزوات الكبرى. — <a href="/system/quran/3.html">آل عمران ١٢١–١٢٢</a> — «أُحُدٌ جبلٌ يحبُّنا ونحبُّه» (متفق عليه)</p>
 <p><b>درجة اليقين:</b> الجبل معروف، ومقبرة الشهداء محددة عنده.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D8%A3%D8%AD%D8%AF">ويكيبيديا العربية — جبل أحد</a> · لمزيد التفصيل: السمهودي، وفاء الوفا بأخبار دار المصطفى</p>
 <p>معلم تاريخي</p>
@@ -317,7 +380,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">موقع بدر</h2>
 <p>بدر · بين مكة والمدينة</p>
 <p>بئر ووادٍ بين مكة والمدينة، فيه كانت أول معركة فاصلة بين المسلمين وقريش. كان المسلمون ثلاثمئة وبضعة عشر رجلًا معهم فرسان وسبعون جملًا، وكان جيش قريش نحو ألف رجل.</p>
-<p><b>الدليل:</b> سمّاه الله يوم الفرقان، وأخبر بنصره للمؤمنين فيه. — <a href="/quran/3">آل عمران ١٢٣</a> · <a href="/quran/8">الأنفال ٤١</a></p>
+<p><b>الدليل:</b> سمّاه الله يوم الفرقان، وأخبر بنصره للمؤمنين فيه. — <a href="/system/quran/3.html">آل عمران ١٢٣</a> · <a href="/system/quran/8.html">الأنفال ٤١</a></p>
 <p><b>درجة اليقين:</b> الوادي معروف؛ وأما تعيين مواضع القتلى فاجتهادي.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D8%BA%D8%B2%D9%88%D8%A9_%D8%A8%D8%AF%D8%B1">ويكيبيديا العربية — غزوة بدر</a></p>
 <p>معلم تاريخي</p>
@@ -325,7 +388,7 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
 <h2 class="sh2">الحِجر (مدائن صالح)</h2>
 <p>العُلا · السعودية</p>
 <p>ديار ثمود التي ورد ذكرها في القرآن، وتُعرف اليوم بمدائن صالح في العلا شمال غرب السعودية. أبرز أدوارها الحضارية في القرنين الأول قبل الميلاد والأول الميلادي، وفيها أكبر مستوطنة نبطية جنوب البتراء.</p>
-<p><b>الدليل:</b> ذكر الله فيها إهلاك ثمود بعد تكذيبهم نبيّهم صالحًا وعقرهم الناقة. — <a href="/quran/15">الحجر ٨٠–٨٤</a> · <a href="/quran/7">الأعراف ٧٣–٧٩</a> — نهى النبي ﷺ عن دخول مساكن المعذّبين إلا باكيًا (متفق عليه)</p>
+<p><b>الدليل:</b> ذكر الله فيها إهلاك ثمود بعد تكذيبهم نبيّهم صالحًا وعقرهم الناقة. — <a href="/system/quran/15.html">الحجر ٨٠–٨٤</a> · <a href="/system/quran/7.html">الأعراف ٧٣–٧٩</a> — نهى النبي ﷺ عن دخول مساكن المعذّبين إلا باكيًا (متفق عليه)</p>
 <p><b>درجة اليقين:</b> تحديدها بمدائن صالح هو قول جمهور المفسرين والمؤرخين.</p>
 <p><b>المصادر:</b> <a href="https://ar.wikipedia.org/wiki/%D9%85%D8%AF%D8%A7%D8%A6%D9%86_%D8%B5%D8%A7%D9%84%D8%AD">ويكيبيديا العربية — مدائن صالح</a></p>
 <h2 class="sh2">كيف بُنيت هذه الصفحة</h2>
@@ -343,9 +406,9 @@ html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color
  </div>
   <nav class="flinks" aria-label="روابط الموقع">
   <span class="foot-plain">حقوق الملكية</span>
-  <a href="/privacy.html">سياسة الخصوصية</a>
-  <a href="/terms.html">الشروط والأحكام</a>
-  <a href="/contact.html">التواصل</a>
+  <a href="/system/privacy.html">سياسة الخصوصية</a>
+  <a href="/system/terms.html">الشروط والأحكام</a>
+  <a href="/system/contact.html">التواصل</a>
   </nav>
   <div class="counters" id="counters">
    <span class="ctr"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><b id="ctr-visits">—</b> زائر</span>

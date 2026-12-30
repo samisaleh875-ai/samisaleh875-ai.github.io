@@ -48,23 +48,86 @@ try{
 <meta name="description" content="التواصل — جَنَّةُ القُرءانِ">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/contact.html">
 
-<style>/* ---- legacy content normalisation: content pages look like the system ---- */
-html[data-sys] body .page-body{position:relative;z-index:1}
+<style id="norm151">/* ---- v15.1: الصفحات الداخلية بنفس لغة كروت الرئيسية (كريمي + كحلي + ذهبي) ---- */
+html[data-sys] body .page-body{position:relative;z-index:1;padding:22px 0 46px}
 html[data-sys] body .page-body > *:first-child{margin-top:0!important}
 html[data-sys] body .page-body .wrap,html[data-sys] body .page-body .pbody,html[data-sys] body .page-body .container{max-width:none!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important;padding:0!important}
-html[data-sys] body .page-body [class*="card"],html[data-sys] body .page-body .box,html[data-sys] body .page-body .panel,html[data-sys] body .page-body .tile,html[data-sys] body .page-body section{
-  background:rgba(255,255,255,.045)!important;border:1px solid var(--line)!important;border-radius:16px!important;
-  box-shadow:none!important;color:var(--txt)!important;padding:16px 18px}
-[data-theme="light"] html[data-sys] body .page-body [class*="card"],[data-theme="light"] html[data-sys] body .page-body .box,[data-theme="light"] html[data-sys] body .page-body .panel,[data-theme="light"] html[data-sys] body .page-body .tile,[data-theme="light"] html[data-sys] body .page-body section{
-  background:#fff!important;border-color:rgba(11,27,44,.10)!important;color:#12202e!important}
-html[data-sys] body .page-body h1,html[data-sys] body .page-body h2,html[data-sys] body .page-body h3,html[data-sys] body .page-body h4{color:var(--gold)!important}
-html[data-sys] body .page-body a{color:var(--gold2)!important}
-html[data-sys] body .page-body input,html[data-sys] body .page-body select,html[data-sys] body .page-body textarea{
-  background:rgba(255,255,255,.06)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:10px 12px!important}
-[data-theme="light"] html[data-sys] body .page-body input,[data-theme="light"] html[data-sys] body .page-body select,[data-theme="light"] html[data-sys] body .page-body textarea{background:#fff!important;color:#12202e!important}
+/* عنوان الصفحة فوق الخلفية الكحلية */
+.pband .ptitle{color:#f2d693!important;font-family:"JD",serif!important}
+.pband .pdesc{color:#d9cfb4!important}
+.pband .pcrumb,.pband .pcrumb a{color:#c9bfa4!important}
+.pband .pcta a{background:linear-gradient(180deg,#f2d693,#c9a227)!important;color:#241a05!important;border:0!important;border-radius:12px!important;padding:9px 16px!important;font-weight:800!important;display:inline-block}
+/* الأسطح الكريمية */
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab){
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;
+  border:1px solid rgba(201,162,39,.55)!important;border-radius:16px!important;
+  box-shadow:0 14px 30px rgba(2,8,18,.4)!important;color:#0d2b4e!important;padding:16px 18px}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(p,li,td,th,small,span,b,strong,em,div,label,figcaption){color:#22364f!important}
+html[data-sys] body .page-body :is(.card,[class*="card"],.box,.panel,.tile,.pcard,.app-surface,.zk,.bab) :is(h1,h2,h3,h4){color:#8a6d1f!important}
+/* العناوين الفرعية ذهبية */
+html[data-sys] body .page-body :is(h1,h2,h3){color:#e8cd8c!important;font-family:"JD",serif!important}
+html[data-sys] body .page-body h2.sh2,html[data-sys] body .page-body .sh2{color:#e8cd8c!important;border:0!important;background:transparent!important;padding:0!important;margin:22px 0 12px!important;font-size:clamp(19px,2.1vw,25px)!important}
+/* القوائم ككروت كريمية */
+html[data-sys] body .page-body ul,html[data-sys] body .page-body ol{display:grid;gap:10px;padding:0;list-style:none}
+html[data-sys] body .page-body ul li,html[data-sys] body .page-body ol li{
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;padding:12px 15px!important;color:#22364f!important;font-size:15px;line-height:1.85;
+  box-shadow:0 8px 18px rgba(2,8,18,.26)!important}
+/* الشبكات: الكارت هو اللينك نفسه */
+html[data-sys] body .page-body :is(.sgrid,.grid){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;gap:12px!important;padding:0!important;margin:0!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a{
+  display:block!important;padding:14px 16px!important;
+  background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;
+  border-radius:14px!important;color:#0d2b4e!important;font-weight:800!important;
+  box-shadow:0 10px 22px rgba(2,8,18,.3)!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a:hover{transform:translateY(-2px);border-color:#c9a227!important;box-shadow:0 16px 30px rgba(2,8,18,.42)!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a :is(span,small,b,strong,i){color:inherit!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a small{display:block;color:#5c6b80!important;font-weight:600;margin-top:3px}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .sn,html[data-sys] body .page-body :is(.sgrid,.grid) > li > a .n{color:#8a6d1f!important;font-family:"JD",serif;font-weight:800}
+/* الجداول */
+html[data-sys] body .page-body table{width:100%;border-collapse:separate!important;border-spacing:0;background:linear-gradient(180deg,#fdf9ee,#f1e6d0)!important;border:1px solid rgba(201,162,39,.5)!important;border-radius:14px;overflow:hidden}
+html[data-sys] body .page-body th{background:#f3e7cd!important;color:#0d2b4e!important;font-weight:800!important;border-bottom:1px solid rgba(201,162,39,.35)!important;padding:10px 12px!important}
+html[data-sys] body .page-body td{color:#22364f!important;border-bottom:1px solid rgba(201,162,39,.22)!important;padding:10px 12px!important}
+/* اللينكات والأزرار */
+html[data-sys] body .page-body a{color:#8a6d1f!important;font-weight:700;text-decoration:none}
+html[data-sys] body .page-body a:hover{color:#0d2b4e!important}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]){
+  background:#0d2b4e!important;color:#f7ecd2!important;border:0!important;border-radius:12px!important;
+  padding:10px 18px!important;font-weight:700!important;box-shadow:0 8px 18px rgba(13,43,78,.3)}
+html[data-sys] body .page-body :is(.btn,button,[class*="btn"]):hover{filter:brightness(1.08)}
+/* الحقول */
+html[data-sys] body .page-body :is(input,select,textarea){
+  background:#fffdf7!important;color:#0d2b4e!important;border:1px solid rgba(201,162,39,.55)!important;
+  border-radius:12px!important;padding:10px 12px!important;font:inherit}
+html[data-sys] body .page-body label{color:#d9cfb4!important}
 html[data-sys] body .page-body img{max-width:100%;border-radius:12px}
-html[data-sys] body .page-body table{width:100%;border-collapse:collapse}
-html[data-sys] body .page-body th,html[data-sys] body .page-body td{border-color:var(--line)!important;color:var(--txt)!important;padding:8px 10px}
+/* صفحات السور */
+.sura-meta{margin-bottom:14px}
+.sura-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sura-stats>div{background:#f7efdd;border:1px solid rgba(201,162,39,.45);border-radius:12px;padding:10px 8px;text-align:center}
+.sura-stats small{display:block;font-size:.75rem;color:#7a6a4a!important;margin-bottom:3px}
+.sura-stats b{font-family:"JD",serif;font-size:1.2rem;color:#0d2b4e!important}
+.sura-text .a{font-family:"JD",serif;font-size:1.45rem;line-height:2.5;color:#0d2b4e!important;border-bottom:1px dashed rgba(201,162,39,.35);padding:9px 0;margin:0}
+.sura-text .a:last-child{border-bottom:0}
+.sura-text .a b{color:#8a6d1f!important;font-size:.95rem;margin:0 6px}
+.sura-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sura-nav a{background:#0d2b4e!important;color:#f7ecd2!important;padding:11px 20px!important;border-radius:12px!important;font-weight:800!important}
+.sura-nav a:hover{background:#12395f!important;color:#fff!important}
+@media(max-width:700px){
+ .sura-stats{grid-template-columns:repeat(2,1fr)}
+ .sura-text .a{font-size:1.12rem;line-height:2.25}
+ html[data-sys] body .page-body :is(.sgrid,.grid){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
+}
+/* صفوف السور: رقم في مربع ذهبي + الاسم والبيانات */
+html[data-sys] body .page-body .srow{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:right!important}
+html[data-sys] body .page-body .srow .sn{flex:0 0 auto;min-width:38px;text-align:center;font-family:"JD",serif;font-size:1.05rem;color:#8a6d1f!important;background:#f3e7cd!important;border:1px solid rgba(201,162,39,.45)!important;border-radius:10px;padding:4px 8px}
+html[data-sys] body .page-body .srow .sm{flex:1 1 auto;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;min-width:0}
+html[data-sys] body .page-body .srow .sm b{font-size:1rem;color:#0d2b4e!important;font-weight:800;line-height:1.4}
+html[data-sys] body .page-body .srow .sm small{font-size:.78rem;color:#5c6b80!important;font-weight:600}
+html[data-sys] body .page-body .srow .sm bdi{color:#5c6b80!important}
+html[data-sys] body .page-body :is(.sgrid,.grid) > li > a.srow{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;text-align:right!important}
+html[data-sys] body .page-body .srow{direction:rtl!important}
 </style>
 </head>
 <body>
