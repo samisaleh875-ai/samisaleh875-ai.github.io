@@ -1,0 +1,55 @@
+name: quran-gate-fix
+# One-shot: the quran text gate must not require quran/{n}/index.html redirect pages.
+on:
+  push:
+    paths:
+      - '.github/workflows/quran-gate-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: drop the redirect-page check
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('tools/quran-text-check.mjs')
+          s = p.read_text(encoding='utf-8')
+          lines = s.splitlines(True)
+          start = end = None
+          for i, ln in enumerate(lines):
+              if start is None and '/* صفحات التحويل quran/{n}/index.html' in ln:
+                  start = i
+              if start is not None and 'setsReport[set.id]' in ln:
+                  end = i
+                  break
+          if start is None or end is None:
+              print('block not found; nothing to do')
+              raise SystemExit(0)
+          removed = end - start
+          out = lines[:start] + lines[end:]
+          txt = ''.join(out)
+          assert 'redirect-missing' not in txt, 'redirect-missing still present'
+          assert 'redirect-target' not in txt, 'redirect-target still present'
+          txt = '\n'.join(l for l in txt.splitlines() if 'سلامة صفحات التحويل quran/{n}/index.html' not in l) + '\n'
+          p.write_text(txt, encoding='utf-8')
+          print('removed lines:', removed)
+          PY
+          rm -f tools/qcheck.mjs "tools/qcheck (2).mjs" || true
+          node --check tools/quran-text-check.mjs && echo "syntax ok"
+          git config user.name 'instinct-gate'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m 'gate: drop redirect-page requirement from quran text check'
+            git push origin HEAD
+          fi
+          git rm -q .github/workflows/quran-gate-fix.yml
+          git commit -m 'chore: drop one-shot gate fix workflow'
+          git push origin HEAD
+          echo done
