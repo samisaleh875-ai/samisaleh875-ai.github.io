@@ -1113,3 +1113,6 @@ main#sections .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:
  .hdr #c-open{display:none!important}
  .hdr .tools>a[aria-label="الأدوات"]{display:none}
 }
+
+/* ٣١ ديسمبر ٢٠٢٦: حد أدنى ١٤px — سامي بيقرا بزوم ١٥٠٪ */
+.card .cbody small,.page-body .sm small,.brand .wm small,.hdr .brand .wm small{font-size:14px!important;line-height:1.6}

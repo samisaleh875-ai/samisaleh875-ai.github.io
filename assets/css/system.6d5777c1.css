@@ -1163,3 +1163,6 @@ html[data-font="cairo"] body,html[data-font="cairo"] .hdr,html[data-font="cairo"
 .jfp-b[aria-pressed="true"]{background:rgba(233,196,111,.30);border-color:rgba(233,196,111,.9)}
 @media(max-width:559px){.jn-fontpanel{top:58px;inset-inline-end:8px;width:calc(100vw - 16px)}}
 .hdr #jn-fontbtn{color:#ffeec0}
+
+/* ٣١ ديسمبر ٢٠٢٦: حد أدنى ١٤px — سامي بيقرا بزوم ١٥٠٪ */
+.card .cbody small,.page-body .sm small,.brand .wm small,.hdr .brand .wm small{font-size:14px!important;line-height:1.6}
