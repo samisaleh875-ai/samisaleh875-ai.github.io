@@ -2840,3 +2840,6 @@ header a.brand, header .brand, header h1, header .site-name, .sami-header a.bran
 /* أزرار البطاقة السفلية على خلفية كحلية: النص كان #2a1c05 = ١.٠١:١ */
 .jnd-btn, .jnd-hero .jnd-btn, a.jnd-btn, button.jnd-btn{ color:#FFFFFF !important; }
 .jnd-hero, .jnd-hero *{ --ink:#E8F0F8; }
+
+/* ٣١ ديسمبر ٢٠٢٦: هاشات طويلة جوه <code> (٧٥٩px) كانت بتوسّع الصفحة أفقيًا على الموبايل — /copyright/ كان ٨١٧px على شاشة ٣٩٠ */
+code,kbd,samp{overflow-wrap:anywhere}
