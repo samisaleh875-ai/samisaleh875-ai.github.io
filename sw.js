@@ -1,4 +1,4 @@
-/* جَنَّة — service worker v18 (30 ديسمبر 2026)
+/* جَنَّة — service worker v19 (31 ديسمبر 2026)
    HTML: شبكة أولًا دايمًا، والكاش للأوفلاين بس لما الشبكة تفشل.
    الأصول الثابتة (css/js/fonts/images): stale-while-revalidate.
    الصوت والفيديو: شبكة بس، من غير كاش.
@@ -7,7 +7,7 @@
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 const OTHER = ['/miraj/', '/rawabti/', '/rawafed/', '/sanad/', '/apps/', '/projects/', '/withaq/'];
-const BOOT = 'jn-boot';
+const BOOT = 'jn-boot-20261231c';
 let V = BOOT;
 
 const CORE = [
