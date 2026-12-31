@@ -289,7 +289,7 @@ def _fetch(url, rate, tries=4, timeout=25):
 
 def cmd_live(args):
     base = args.base.rstrip("/")
-    urls = site_urls(args.site_dir)
+    urls = getattr(args, "only", None) or site_urls(args.site_dir)
     if not urls:
         print("::error::مفيش صفحات في %s" % args.site_dir)
         return 2
@@ -549,6 +549,92 @@ def cmd_render(args):
     return 1 if faults else 0
 
 
+# ==================== اختيار روابط الطبقة الحيّة (عيّنة + دورة كاملة) ====================
+
+CURSOR_FILE = os.path.join(".github", "guard-live-cursor.json")
+FULL_EVERY_DAYS = 7
+
+
+def _load_cursor():
+    try:
+        with open(CURSOR_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_cursor(d):
+    os.makedirs(os.path.dirname(CURSOR_FILE), exist_ok=True)
+    with open(CURSOR_FILE, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def _head_sha():
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
+                              text=True, timeout=30).stdout.strip()[:40]
+    except Exception:
+        return ""
+
+
+def _changed_urls(prev_sha, urls):
+    """الصفحات اللي اتغيّرت من آخر تشغيل (git diff) مابّدة على مسارات الموقع."""
+    if not prev_sha:
+        return set()
+    try:
+        out = subprocess.run(["git", "diff", "--name-only", prev_sha, "HEAD"],
+                             capture_output=True, text=True, timeout=60)
+        files = [x.strip() for x in out.stdout.splitlines() if x.strip().endswith((".html", ".htm"))]
+    except Exception:
+        return set()
+    known = set(urls)
+    hit = set()
+    for f in files:
+        rel = "/" + f
+        if rel.endswith("/index.html"):
+            rel = rel[: -len("index.html")]
+        if rel in known:
+            hit.add(rel)
+    return hit
+
+
+def select_live_urls(site_dir, sample_n, force_full=False):
+    """جذور الأقسام + اللي اتغيّر + شريحة دوّارة. والكامل كل ٧ أيام، وكمان لو المؤشر
+    ضاع أو فات موعده — فالأسبوعي بيحصل حتى لو الـcron نفسه فاته."""
+    urls = site_urls(site_dir)
+    cur = _load_cursor()
+    today = datetime.now(timezone.utc).date()
+    try:
+        last_full = datetime.strptime(str(cur.get("last_full_at") or ""), "%Y-%m-%d").date()
+    except Exception:
+        last_full = None
+    overdue = last_full is None or (today - last_full).days >= FULL_EVERY_DAYS
+    if force_full or overdue:
+        cur["last_full_at"] = today.isoformat()
+        cur["last_full_links"] = len(urls)
+        cur["cursor"] = 0
+        cur["sha"] = _head_sha()
+        _save_cursor(cur)
+        return urls, {"وضع": "كامل", "روابط": len(urls),
+                      "سبب الكامل": "مطلوب" if force_full else "فات الأسبوع أو المؤشر ضاع"}
+    roots = [u for u in urls if u == "/" or u.count("/") <= 2]
+    changed = sorted(_changed_urls(cur.get("sha"), urls))
+    picked = list(dict.fromkeys(roots + changed))
+    rest = [u for u in urls if u not in set(picked)]
+    room = max(0, sample_n - len(picked))
+    start = int(cur.get("cursor") or 0) % len(rest) if rest else 0
+    if room and rest:
+        sl = [rest[(start + i) % len(rest)] for i in range(min(room, len(rest)))]
+        picked += sl
+        cur["cursor"] = (start + len(sl)) % len(rest)
+    cur["sha"] = _head_sha()
+    _save_cursor(cur)
+    return picked, {"وضع": "عيّنة", "روابط": len(picked), "جذور": len(roots),
+                    "متغيّرة": len(changed), "شريحة": len(picked) - len(roots) - len(changed),
+                    "مؤشر": cur.get("cursor"), "آخر كامل": cur.get("last_full_at")}
+
+
 # ============================ الطبقة ٣: اليومي ============================
 
 def cmd_daily(args):
@@ -629,8 +715,13 @@ def cmd_daily(args):
 
     # ٢) الحي — كل رابط
     if args.base:
+        only, sel_stats = select_live_urls(args.site_dir, getattr(args, "live_sample", 0),
+                                           getattr(args, "full", False))
+        for k, v in sel_stats.items():
+            stats["live/" + k] = v
         ns4 = argparse.Namespace(site_dir=args.site_dir, base=args.base,
-                                 out=os.path.join(args.out, "live"), concurrency=args.concurrency)
+                                 out=os.path.join(args.out, "live"), concurrency=args.concurrency,
+                                 only=only)
         layer("live", cmd_live, ns4)
 
     rep = write_report(args.out, "daily", faults, stats)
@@ -690,6 +781,9 @@ def main():
     d.add_argument("--concurrency", type=int, default=8)
     d.add_argument("--rotation", type=int, default=7)
     d.add_argument("--issue", default=None)
+    d.add_argument("--live-sample", type=int, default=0,
+                   help="عدد روابط الطبقة الحيّة في التشغيل العادي (٠ = كل الصفحات)")
+    d.add_argument("--full", action="store_true", help="يفرض الفحص الكامل لكل الروابط")
     d.set_defaults(fn=cmd_daily)
 
     args = ap.parse_args()
