@@ -535,3 +535,12 @@ assets/css/cards-v3.css
 # ٣١ ديسمبر ٢٠٢٦ — معاينة كروت v5 (صور بورتريه)
 assets/css/cards-v5.css
 assets/cards/v5/
+-assets/cards/v5/quran.webp
+-assets/cards/v5/hadith.webp
+-assets/cards/v5/tafsir.webp
+-assets/cards/v5/adhkar.webp
+-assets/cards/v5/prayer-times.webp
+-assets/cards/v5/maktaba.webp
+
+# ٣١ ديسمبر ٢٠٢٦ — كروت v5 مربعة: ٢٤ قسم × مقاسين
+assets/css/cards-v5sq.css
