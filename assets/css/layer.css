@@ -489,3 +489,11 @@ body .page-body .slist>li>a:hover,body .page-body .sgrid>li>a:hover{color:#4A3D1
  .hdr .brand .wm b{font-size:15px!important}
  .hdr .brand .mark{width:26px!important;height:26px!important}
 }
+
+/* ٣١ ديسمبر ٢٠٢٦: هدف لمس أطول لأزرار الهيدر من غير أي تغيير في الشكل.
+   الزر ٣٤px (ديسكتوب) و٢٦px (موبايل). الهدف بقى ٤٤px ارتفاعًا وبنفس العرض،
+   لأن ٤٤px عرضًا × ٨ أزرار = ٣٥٢px + اللوجو والقائمة = أكتر من ٣٩٠px،
+   يعني محتاج تغيير شكل (صف تاني أو أيقونات أقل) — وده مرفوض بقاعدة الهيدر. */
+.hdr .tools{overflow:visible!important}
+.hdr .tools .ibtn{position:relative;overflow:visible!important}
+.hdr .tools .ibtn::after{content:"";position:absolute;top:-9px;bottom:-9px;left:0;right:0;border-radius:12px;pointer-events:auto}
