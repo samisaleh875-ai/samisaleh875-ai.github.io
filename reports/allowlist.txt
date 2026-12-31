@@ -545,3 +545,6 @@ assets/cards/v5/
 # ٣١ ديسمبر ٢٠٢٦ — كروت v5 مربعة: ٢٤ قسم × مقاسين
 assets/css/cards-v5sq.css
 -assets/css/cards-v5sq.css
+
+# ٣١ ديسمبر ٢٠٢٦ — pages.yml: فحص الروابط الحية بقى عيّنة ٨٠ بمهلة ٨ دقايق
+.github/workflows/pages.yml
