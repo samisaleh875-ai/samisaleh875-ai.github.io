@@ -418,6 +418,13 @@ async def _render_all(site_dir, urls, concurrency, timeout_ms, offset=0):
                         transient = False
                         try:
                             await page.goto(base + quote(u), wait_until="domcontentloaded", timeout=timeout_ms)
+                            # استنى الشبكة تهدى: fresh-check.js بيعمل reload مرة واحدة لما بصمة
+                            # الصفحة تختلف عن build.json، والـreload ده بيدمّر سياق evaluate.
+                            try:
+                                await page.wait_for_load_state("networkidle",
+                                                               timeout=min(8000, timeout_ms))
+                            except Exception:
+                                pass
                             await page.wait_for_timeout(40)
                             d = await page.evaluate(RENDER_JS)
                             err = ""
@@ -496,9 +503,14 @@ def cmd_render_all(args):
     except Exception as e:
         print("::error::الرندر وقع: %s" % str(e).split("\n")[0][:200])
         return 2
+    # فصل «متعذّر القياس» عن «مقيسة ومكسورة» — الاتنين بيفضلوا أعطال، بس التقرير بيفرّقهم
+    unmeasured = [f for f in faults if isinstance(f, dict) and f.get("rule") == "CRASH"]
+    stats["متعذّر القياس"] = len(unmeasured)
+    stats["مقيسة ومكسورة"] = len(faults) - len(unmeasured)
     write_report(args.out, "render-all", faults, stats)
     if faults:
-        print("::error::فحص الرندر: %d صفحة مش بترندر من %d." % (len(faults), len(urls)))
+        print("::error::فحص الرندر: %d صفحة مش بترندر من %d (%d متعذّر القياس · %d مقيسة ومكسورة)."
+              % (len(faults), len(urls), len(unmeasured), len(faults) - len(unmeasured)))
         return 1
     return 0
 
