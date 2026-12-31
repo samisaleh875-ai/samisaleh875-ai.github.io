@@ -618,12 +618,21 @@ def select_live_urls(site_dir, sample_n, force_full=False):
         _save_cursor(cur)
         return urls, {"وضع": "كامل", "روابط": len(urls),
                       "سبب الكامل": "مطلوب" if force_full else "فات الأسبوع أو المؤشر ضاع"}
-    roots = [u for u in urls if u == "/" or u.count("/") <= 2]
+    roots_all = sorted(u for u in urls if u == "/" or u.count("/") <= 2)
     changed = sorted(_changed_urls(cur.get("sha"), urls))
-    picked = list(dict.fromkeys(roots + changed))
+    picked = list(dict.fromkeys(changed))
+    # الجذور كمان بتلف بمؤشر خاص بيها، ومحدودة بنصيب من العيّنة —
+    # عشان الشريحة الدوّارة تلاقي مكان وما تتوقفش أبدًا.
+    roots_cap = max(1, int(sample_n * 0.6))
+    rc = int(cur.get("roots_cursor") or 0) % len(roots_all) if roots_all else 0
+    roots = [roots_all[(rc + i) % len(roots_all)] for i in range(min(roots_cap, len(roots_all)))] if roots_all else []
+    if roots_all:
+        cur["roots_cursor"] = (rc + len(roots)) % len(roots_all)
+    picked = list(dict.fromkeys(picked + roots))
     rest = [u for u in urls if u not in set(picked)]
     room = max(0, sample_n - len(picked))
     start = int(cur.get("cursor") or 0) % len(rest) if rest else 0
+    sl = []
     if room and rest:
         sl = [rest[(start + i) % len(rest)] for i in range(min(room, len(rest)))]
         picked += sl
@@ -631,8 +640,9 @@ def select_live_urls(site_dir, sample_n, force_full=False):
     cur["sha"] = _head_sha()
     _save_cursor(cur)
     return picked, {"وضع": "عيّنة", "روابط": len(picked), "جذور": len(roots),
-                    "متغيّرة": len(changed), "شريحة": len(picked) - len(roots) - len(changed),
-                    "مؤشر": cur.get("cursor"), "آخر كامل": cur.get("last_full_at")}
+                    "من إجمالي الجذور": len(roots_all), "متغيّرة": len(changed),
+                    "شريحة": len(sl), "مؤشر": cur.get("cursor"),
+                    "آخر كامل": cur.get("last_full_at")}
 
 
 # ============================ الطبقة ٣: اليومي ============================
