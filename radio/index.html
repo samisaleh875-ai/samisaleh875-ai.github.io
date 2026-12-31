@@ -195,11 +195,11 @@ try{
   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a> <span>›</span> <span>الإذاعة</span></nav>
   <div class="rdl-wrap">
     <h1 class="rdl-h1">إذاعات القرآن الكريم</h1>
-    <p class="rdl-lead">دوس على أي قارئ يشتغل على طول. القايمة كلها بث متواصل.</p>
+    <p class="rdl-lead">اضغط على أي قارئ ليبدأ التشغيل. جميع المحطات بثٌّ متواصل.</p>
     <input id="rdlSearch" class="rdl-search" type="search" inputmode="search"
-           placeholder="دوّر على قارئ…" aria-label="بحث في القراء">
+           placeholder="ابحث عن قارئ…" aria-label="بحث في القراء">
     <ul class="rdl-list" id="rdlList">
-      <li class="rdl-empty" id="rdlEmpty" style="display:none">مفيش قارئ بالاسم ده.</li>
+      <li class="rdl-empty" id="rdlEmpty" style="display:none">لا يوجد قارئ بهذا الاسم.</li>
     </ul>
   </div>
  </div>
@@ -318,7 +318,7 @@ try{
   function failed(row, my){
     if (my!==token) return;
     row.classList.add('is-err');
-    row.querySelector('.rdl-sub').textContent='تعذّر التشغيل — جرّب محطة تانية';
+    row.querySelector('.rdl-sub').textContent='تعذّر التشغيل — جرّب محطة أخرى';
     row.querySelector('.rdl-play').textContent='▶';
     setBar('تعذّر التشغيل');
   }
