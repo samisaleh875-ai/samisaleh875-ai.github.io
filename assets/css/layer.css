@@ -512,3 +512,12 @@ html body .footcopy{font-size:14px!important;line-height:1.7}
 #jndTimes.no-city .jnd-t{display:block}
 #jndTimes.no-city::after{content:"المواقيت محسوبة لمدينة دسوق افتراضيًا — اختر مدينتك لتظهر مواقيتك";display:block;font-size:12px;color:var(--muted,#94a3b8);text-align:center;margin-top:6px}
 .ptimes-city.no-city #jndCity{display:inline}
+
+
+/* ===== v5.3 — مواقيت الصلاة: «الوقت القادم» على الكارت الكحلي =====
+   السبب: #jndTimes .jnd-t.is-next .h{color:var(--gold)} في هذا الملف، و--gold على الورق غامق (#7E6020)،
+   فبقى غامق على كحلي = ١٫٥٨:١. الأوقات كلها لازم تفضل فاتحة على الكارت الكحلي. */
+html body .console #jndTimes .jnd-t.is-next .h{color:#ffeec0!important}
+html body .console #jndTimes .jnd-t .h{color:#ffeec0!important}
+html body .console #jndTimes .jnd-t .n{color:#b7c9e4!important}
+html body .console #jndTimes .jnd-t .p{color:#b7c9e4!important}
