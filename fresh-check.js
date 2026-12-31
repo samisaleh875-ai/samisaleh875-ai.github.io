@@ -27,7 +27,7 @@
 (function () {
   try {
     var p = location.pathname;
-    if (/^\/(app|shuyukh)(\/|$)/.test(p)) return;
+    if (/^\/(app|shuyukh|prayer-times)(\/|$)/.test(p)) return;
     if (!('serviceWorker' in navigator)) return;
     var go = function () {
       try {
