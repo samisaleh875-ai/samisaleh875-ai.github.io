@@ -367,7 +367,9 @@
     srcSel.addEventListener("change", function () {
       state.src = srcSel.value; state.page = 1; syncHash(); render();
     });
-    resetBtn.addEventListener("click", function () {
+    /* ٣١ ديسمبر ٢٠٢٦: #reset مش موجود في الصفحة، فكان بيرمي
+       TypeError: Cannot read properties of null (reading 'addEventListener') */
+    if (resetBtn) resetBtn.addEventListener("click", function () {
       state.q = ""; state.cat = ""; state.sub = ""; state.src = ""; state.page = 1;
       qEl.value = ""; applyHashToUI(); syncHash(); render();
     });
