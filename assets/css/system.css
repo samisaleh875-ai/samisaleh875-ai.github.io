@@ -2859,3 +2859,11 @@ p.tag,#jndSrc,p.sh-sub,p.gsub,p.copy,#tagline,#foot2.footcopy,.psrc,.footcopy,sm
 /* تباين: .flink-big و.wrap كانوا #26332d على خلفية #050d1c/#121b2e = 1.15:1 */
 .fgrid .flink-big,#sections .wrap{color:#e9e4d4}
 html[data-theme="light"] .fgrid .flink-big,html[data-theme="light"] #sections .wrap{color:#1f3d2b}
+
+/* ===== تباين ١ يناير ٢٠٢٧: نص غامق على خلفية غامقة ممنوع — الهدف ≥ ٧:١ ===== */
+.fgrid .flink-big,#sections .wrap{color:#e9e4d4}                     /* 15.3:1 على #050d1c */
+#jndTimes .jnd-t.is-next .h{color:#fde68a}                            /* 15.0:1 */
+section.start-here .sh-item{background:rgba(255,255,255,.07);border:1px solid rgba(233,196,111,.8)}
+section.start-here .sh-item .h,section.start-here .sh-item h3,section.start-here .sh-item p{color:#f3ead6}
+html[data-theme="light"] .fgrid .flink-big,html[data-theme="light"] #sections .wrap{color:#1f3d2b}
+html[data-theme="light"] section.start-here .sh-item{background:rgba(0,0,0,.03);border-color:rgba(120,90,20,.7)}
