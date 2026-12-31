@@ -211,6 +211,8 @@ body.im-read .pgnum-bl,body.im-read .pgnum-br{display:none !important}
 
 /* ---------- وضع القراءة: الصفحة بعرض الشاشة والنزول لتحت ---------- */
 body.m-image .jn-leaf img{border:1px solid #ded1b0;mix-blend-mode:multiply}
+body.m-image .jn-leaf{aspect-ratio:auto}
+body.m-image:not(.im-read) .jn-leaf img{width:100%;height:auto;max-height:calc(100vh - 210px);object-fit:contain;margin:0 auto}
 body.m-image .jn-leaf{background:#f2ead7}
 body.im-read .bookwrap{width:100%;max-width:100%}
 body.im-read .jn-book{grid-template-columns:1fr;width:100%;max-width:none;border-radius:0;box-shadow:none;background:transparent}
@@ -557,16 +559,34 @@ function spreadOf(p){
 }
 var ED_KEY='jn_edition';
 var EDITIONS={
-  tajweed:{name:'التجويد الملوّنة', dir:'/mushaf/tajweed/'},
-  madani:{name:'المدينة — عادية', dir:'/mushaf/madani/'}
+  tajweed:{name:'التجويد الملوّنة', dir:'/mushaf/tajweed/', ext:'png'},
+  madani:{name:'المدينة — عادية', dir:'/mushaf/madani/', ext:'png'},
+  h1441:{name:'مصحف المدينة ١٤٤١', dir:'/mushaf/svg/hafs1441/', ext:'svg'},
+  h1405:{name:'مصحف المدينة ١٤٠٥', dir:'/mushaf/svg/hafs1405/', ext:'svg'},
+  warsh:{name:'ورش', dir:'/mushaf/svg/warsh/', ext:'svg'},
+  qalun:{name:'قالون', dir:'/mushaf/svg/qalun/', ext:'svg'},
+  shubah:{name:'شعبة', dir:'/mushaf/svg/shubah/', ext:'svg'},
+  duri:{name:'الدوري', dir:'/mushaf/svg/duri/', ext:'svg'},
+  decor:{name:'المزخرف', dir:'/mushaf/hafs/', ext:'webp'}
 };
+var edReady={};
 var edition = read(ED_KEY);
 if(!edition || !EDITIONS[edition]) edition='tajweed';
-function imSrc(p){ return p? EDITIONS[edition].dir+'p'+pad3(p)+'.png' : ''; }
+function edFile(e,p){
+  if(e.ext==='png') return e.dir+'p'+pad3(p)+'.png';
+  if(e.ext==='webp') return e.dir+pad3(p)+'.webp';
+  return e.dir+pad3(p)+'.svg';
+}
+function imSrc(p){ return p? edFile(EDITIONS[edition],p) : ''; }
+function edProbe(k,cb){
+  var e=EDITIONS[k];
+  fetch(edFile(e,1),{method:'HEAD'}).then(function(r){ cb(k,!!r.ok); }).catch(function(){ cb(k,false); });
+}
 /* النسخة الخفيفة (بلور) تظهر فورًا، والصفحة الكاملة تكمل فوقها */
 var lqipMap=null;
 function lqipLoad(){
   if(lqipMap) return Promise.resolve(lqipMap);
+  if(EDITIONS[edition].ext!=='png'){ lqipMap=[]; return Promise.resolve([]); }
   return fetchJSON(EDITIONS[edition].dir+'lqip.json').then(function(j){ lqipMap=j||[]; return lqipMap; })
     .catch(function(){ lqipMap=[]; return []; });
 }
@@ -818,6 +838,7 @@ $('imFit').addEventListener('click', function(){ imSetRead(!imRead()); });
   var sel=$('edSel'); if(!sel) return;
   Object.keys(EDITIONS).forEach(function(k){
     var o=document.createElement('option'); o.value=k; o.textContent=EDITIONS[k].name; sel.appendChild(o);
+    edProbe(k,function(key,ok){ edReady[key]=ok; if(!ok){ o.disabled=true; o.textContent=EDITIONS[key].name+' — غير متاحة الآن'; } });
   });
   sel.value=edition;
   sel.addEventListener('change', function(){
