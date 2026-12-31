@@ -2855,3 +2855,7 @@ p.tag,#jndSrc,p.sh-sub,p.gsub,p.copy,#tagline,#foot2.footcopy,.psrc,.footcopy,sm
 #jndTimes.no-city .jnd-t{display:block}
 #jndTimes.no-city::after{content:"المواقيت محسوبة لمدينة دسوق افتراضيًا — اختر مدينتك لتظهر مواقيتك";display:block;font-size:12px;color:var(--muted,#94a3b8);text-align:center;margin-top:6px}
 .ptimes-city.no-city #jndCity{display:inline}
+
+/* تباين: .flink-big و.wrap كانوا #26332d على خلفية #050d1c/#121b2e = 1.15:1 */
+.fgrid .flink-big,#sections .wrap{color:#e9e4d4}
+html[data-theme="light"] .fgrid .flink-big,html[data-theme="light"] #sections .wrap{color:#1f3d2b}
