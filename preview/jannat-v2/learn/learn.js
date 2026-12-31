@@ -1,10 +1,15 @@
 /* بوابة تعلّم — نصوص من data/learn.json كما هي */
 (function () {
   "use strict";
+  var ROOT = (function () {
+    var s = document.currentScript, u = s ? s.src : "";
+    return u.replace(/[^\/]*$/, "").replace(/(assets|quran|learn|kids)\/$/, "");
+  })();
+
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/\d/g, function (d) { return AR.charAt(+d); }); }
   var host = document.getElementById("ln-paths");
-  fetch("/preview/jannat-v2/data/learn.json").then(function (r) { return r.json(); }).then(function (d) {
+  fetch(ROOT + "data/learn.json").then(function (r) { return r.json(); }).then(function (d) {
     document.getElementById("ln-title").textContent = d.portal.title.ar;
     document.getElementById("ln-sub").textContent = d.portal.subtitle.ar;
     host.innerHTML = d.paths.map(function (p) {

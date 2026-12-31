@@ -1,0 +1,21 @@
+/* براعم الإيمان — هوية فرعية: أزرار كبيرة وخط أكبر */
+.kd h1{font-size:2.2rem}
+.kd .card{padding:22px}
+.kd .steps{margin:0 0 14px;padding:0 0 0 0;list-style:none;display:grid;gap:6px}
+.kd .steps li{font-size:.95rem;color:var(--muted)}
+.kd .steps b{color:var(--gold);margin-inline-end:6px}
+.kd .opts{display:grid;gap:10px;margin:12px 0}
+.kd .opt2{font:inherit;font-size:1.3rem;font-weight:700;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:background .2s,border-color .2s}
+.kd .opt2:hover{border-color:var(--gold)}
+.kd .opt2.ok{border-color:#3f9b63;background:#e8f5e9;color:#14532d}
+.kd .opt2.no{border-color:#d98f8f;background:#fdecea;color:#7f1d1d}
+.kd .prompt{font-size:1.2rem;line-height:1.9;margin:0 0 10px;font-weight:600}
+.kd .msg{margin:10px 0 0;font-weight:800;min-height:1.5em;font-size:1.05rem}
+.kd .msg.y{color:#1b6b2a}.kd .msg.n{color:#a3231b}
+.kd .prog{font-size:.9rem;color:var(--muted)}
+.kd .line{min-height:52px;border:2px dashed var(--line);border-radius:16px;padding:12px;font-size:1.25rem;font-weight:700;background:var(--ivory);color:var(--txt);margin:10px 0}
+.kd .words{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.kd .words button{font:inherit;font-size:1.2rem;font-weight:700;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+.kd .words button:disabled{opacity:.45}
+.kd .spk{font:inherit;font-size:1.05rem;padding:10px 16px;border-radius:14px;border:2px solid var(--green);background:var(--card);color:var(--green);cursor:pointer;font-weight:700}
+html[data-theme="dark"] .kd .spk{color:var(--gold2);border-color:var(--gold)}

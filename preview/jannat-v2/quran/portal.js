@@ -1,15 +1,20 @@
 /* بوابة اقرأ — نصوص من data/qiraa-portal.json كما هي، بلا إعادة صياغة */
 (function () {
   "use strict";
+  var ROOT = (function () {
+    var s = document.currentScript, u = s ? s.src : "";
+    return u.replace(/[^\/]*$/, "").replace(/(assets|quran|learn|kids)\/$/, "");
+  })();
+
   var LINK = {
-    mushaf: "/preview/jannat-v2/quran/read.html",
-    tafsir: "/preview/jannat-v2/quran/read.html?s=1",
-    tilawa: "/preview/jannat-v2/quran/radio.html",
+    mushaf: ROOT + "quran/read.html",
+    tafsir: ROOT + "quran/read.html?s=1",
+    tilawa: ROOT + "quran/radio.html",
     hifz: "/hifz/",
     tasmee: "",
     qiyam: "",
     tadabbur: "",
-    fihris: "/preview/jannat-v2/quran/surahs.html"
+    fihris: ROOT + "quran/surahs.html"
   };
   var IC = { mushaf: "book", tafsir: "search", tilawa: "play", hifz: "cap", tasmee: "pray", qiyam: "star", tadabbur: "eye", fihris: "library" };
   var lang = localStorage.getItem("jn.v2.lang") || "ar", D = null;
@@ -40,13 +45,13 @@
       var nm = (window.HF_NAMES || [])[last.s - 1] || last.s;
       rc.innerHTML = "<b>" + D.ui.resume[lang] + "</b><p class=\"ayah-ref\" style=\"text-align:right;margin:6px 0 12px\">" +
         (lang === "ar" ? "سورة " + nm + " — الآية " + String(last.a || 1).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); }) : "Surah " + nm + " · ayah " + (last.a || 1)) +
-        '</p><a class="btn p" href="/preview/jannat-v2/quran/read.html?s=' + last.s + "&a=" + (last.a || 1) + '">' + D.ui.resume[lang] + "</a>";
+        '</p><a class="btn p" href="' + ROOT + 'quran/read.html?s=' + last.s + "&a=" + (last.a || 1) + '">' + D.ui.resume[lang] + "</a>";
     } else {
       rc.hidden = false;
       rc.innerHTML = '<p class="ayah-ref" style="text-align:right;margin:0">' + D.ui.empty_state[lang] + "</p>";
     }
   }
-  fetch("/preview/jannat-v2/data/qiraa-portal.json").then(function (r) { return r.json(); }).then(function (d) {
+  fetch(ROOT + "data/qiraa-portal.json").then(function (r) { return r.json(); }).then(function (d) {
     D = d; paint();
     q("#pt-lang").onclick = function () { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("jn.v2.lang", lang); paint(); };
   }).catch(function () { q("#pt-cards").innerHTML = "<p>تعذّر تحميل نصوص البوابة.</p>"; });

@@ -1,0 +1,351 @@
+{
+ "page": {
+  "title": {
+   "ar": "المصادر والتراخيص",
+   "en": "Sources and Licensing"
+  },
+  "intro": {
+   "ar": "نعرض هنا مصادر المحتوى وتراخيص استخدامه وملاحظات إتاحته، تعزيزًا للشفافية واحترامًا لحقوق النشر والملكية الفكرية.",
+   "en": "This page documents our content sources, usage licenses, and access terms to support transparency and respect intellectual property rights."
+  }
+ },
+ "sections": [
+  {
+   "id": "quran",
+   "name": {
+    "ar": "نص القرآن الكريم",
+    "en": "Quran Text"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "النص القرآني بالرسم العثماني المعتمد للعرض الرقمي.",
+      "en": "The Quranic text in Uthmani script for digital display."
+     },
+     "source": "Tanzil",
+     "license": {
+      "ar": "CC BY 3.0",
+      "en": "CC BY 3.0"
+     },
+     "note": {
+      "ar": "يُنسب النص إلى Tanzil في هذه الصفحة وفي تذييل الموقع، وفق شروط الترخيص.",
+      "en": "Tanzil is credited on this page and in the website footer, in accordance with the license."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tafsir",
+   "name": {
+    "ar": "التفاسير الميسّرة",
+    "en": "Accessible Tafsir"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "التفسير الميسّر وتفسير السعدي.",
+      "en": "The Easy Tafsir and Al-Saadi Tafsir."
+     },
+     "source": "QuranEnc",
+     "license": {
+      "ar": "وفق شروط QuranEnc المعلنة — بلا تعديل مع ذكر المصدر ورقم الإصدار",
+      "en": "Under QuranEnc stated terms: unmodified, with source and version credited"
+     },
+     "note": {
+      "ar": "يُذكر المصدر أسفل كل تفسير. لا يُضاف تفسير قبل توثيق شروط استخدامه.",
+      "en": "The source is credited beneath each commentary. No commentary is added before its usage terms are documented."
+     }
+    }
+   ]
+  },
+  {
+   "id": "tafsir-classic",
+   "name": {
+    "ar": "التفاسير التراثية",
+    "en": "Classical Commentaries"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "تفاسير تراثية من المصنفات التي دخلت الملك العام.",
+      "en": "Classical Quran commentaries whose original works are in the public domain."
+     },
+     "source": "الطبري؛ ابن كثير؛ القرطبي؛ البغوي؛ الجلالين",
+     "license": {
+      "ar": "ملك عام لوفاة المؤلفين، مع مراعاة حقوق الطبعات الحديثة",
+      "en": "Public domain due to the authors' dates of death; modern edition rights remain applicable"
+     },
+     "note": {
+      "ar": "تُستخدم النسخ المتاحة للملك العام، ولا يُضاف تفسير معاصر دون ترخيص صريح.",
+      "en": "Only public-domain editions are used; no contemporary commentary is included without explicit permission."
+     }
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "name": {
+    "ar": "التلاوات والإذاعات",
+    "en": "Recitations and Radio"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "روابط الاستماع إلى التلاوات القرآنية والإذاعات.",
+      "en": "Links to Quran recitations and radio broadcasts."
+     },
+     "source": "mp3quran.net · Qurango · zeno.fm",
+     "license": {
+      "ar": "روابط استماع فقط، وفق شروط المنصات ومحتوى كل جهة",
+      "en": "Listening links only, subject to each platform's terms and content rights"
+     },
+     "note": {
+      "ar": "لا يستضيف الموقع تسجيلات التلاوة ولا بث الإذاعات؛ الاستماع من مصادر أصحابها. ويستضيف الموقع أصوات حروف الهجاء لتعليم النطق فقط.",
+      "en": "The site does not host recitation recordings or radio broadcasts; listening is served from their owners' sources. It hosts only the Arabic letter sounds used for pronunciation practice."
+     }
+    }
+   ]
+  },
+  {
+   "id": "adhkar",
+   "name": {
+    "ar": "الأذكار",
+    "en": "Daily Remembrance"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "محتوى الأذكار من كتاب حصن المسلم.",
+      "en": "Remembrance content from the book Fortress of the Muslim."
+     },
+     "source": "حصن المسلم",
+     "license": {
+      "ar": "يُنسب المحتوى إلى الكتاب ومؤلفه، وفق حقوق النسخة المستخدمة",
+      "en": "The book and its author are credited, subject to the rights of the edition used"
+     },
+     "note": {
+      "ar": "يُذكر اسم المؤلف والكتاب، وتتاح المادة دون اتصال بعد فتحها أول مرة.",
+      "en": "The author and book are credited; the content is available offline after its first opening."
+     }
+    }
+   ]
+  },
+  {
+   "id": "hadith",
+   "name": {
+    "ar": "الأحاديث النبوية",
+    "en": "Hadith"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "بيانات الأحاديث ومعلومات مصادرها ودرجاتها.",
+      "en": "Hadith records, source references, and grading information."
+     },
+     "source": "hadith-api",
+     "license": {
+      "ar": "قاعدة مفتوحة، مع مراعاة شروط إتاحتها ونسبها",
+      "en": "Open dataset, used under its stated terms and attribution"
+     },
+     "note": {
+      "ar": "بيانات الحديث ودرجاته معروضة كما وردت في hadith-api دون تحقق إضافي من مصدر آخر. وقد تختلف درجة الحديث بين أهل العلم.",
+      "en": "Hadith data and gradings are shown as provided by hadith-api, without additional verification against another source. Scholars may differ on a hadith's grading."
+     }
+    }
+   ]
+  },
+  {
+   "id": "surahs",
+   "name": {
+    "ar": "فهرس السور",
+    "en": "Surah Index"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "بيانات السور وترتيبها وعدد آياتها وتصنيفها.",
+      "en": "Surah names, order, verse counts, and classification."
+     },
+     "source": "alquran.cloud · Tanzil",
+     "license": {
+      "ar": "وفق شروط مصادر البيانات وتراخيصها المعلنة",
+      "en": "Subject to the published terms and licenses of the data sources"
+     },
+     "note": {
+      "ar": "يعتمد العد المصحف المدني، وقد يختلف تصنيف المكي والمدني بين أهل العلم.",
+      "en": "Verse counts follow the Madani Mushaf; Makki and Madani classifications may differ among scholars."
+     }
+    }
+   ]
+  },
+  {
+   "id": "names",
+   "name": {
+    "ar": "أسماء الله الحسنى",
+    "en": "The Beautiful Names"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "بيانات الروايات المتعلقة بأسماء الله الحسنى.",
+      "en": "Source records for narrations concerning the Beautiful Names."
+     },
+     "source": "الترمذي ٣٥٠٧",
+     "license": {
+      "ar": "توثيق مرجعي للمصادر الحديثية، دون نقل نصوصها الكاملة",
+      "en": "Reference attribution to hadith sources without reproducing their full texts"
+     },
+     "note": {
+      "ar": "سرد الأسماء في حديث الترمذي ٣٥٠٧ ضعّفه أهل العلم.",
+      "en": "The listing of the names in Tirmidhi 3507 has been graded weak by scholars."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seerah",
+   "name": {
+    "ar": "السيرة النبوية",
+    "en": "Prophetic Biography"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "محطات السيرة المستندة إلى الأدلة القرآنية وكتب السيرة المسندة.",
+      "en": "Stages of the prophetic biography supported by Quranic evidence and sourced biography works."
+     },
+     "source": "القرآن الكريم · كتب سيرة مسندة",
+     "license": {
+      "ar": "النص القرآني وفق ترخيصه، والكتب وفق حقوق نسخها وطبعاتها",
+      "en": "Quran text under its stated license; books subject to their edition and reproduction rights"
+     },
+     "note": {
+      "ar": "لا يُنشر سرد قصصي لا يستند إلى دليل موثق.",
+      "en": "Narrative material is not published without documented supporting evidence."
+     }
+    }
+   ]
+  },
+  {
+   "id": "books",
+   "name": {
+    "ar": "الكتب والمكتبة",
+    "en": "Books and Library"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "كتب من طبعات أصلية أو مصنفات في الملك العام أو مواد وقفية.",
+      "en": "Books from original editions, public-domain works, or endowment materials."
+     },
+     "source": "الطبعات الأصلية · مصادر الملك العام · الجهات الوقفية",
+     "license": {
+      "ar": "بحسب حقوق الطبعة أو الملك العام أو شروط الوقف",
+      "en": "According to edition rights, public-domain status, or endowment terms"
+     },
+     "note": {
+      "ar": "تتضمن صفحة كل كتاب بيانات الطبعة والمصدر وسبب إتاحته.",
+      "en": "Each book has a page stating its edition, source, and reason for availability."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fatwa",
+   "name": {
+    "ar": "الإحالات الشرعية",
+    "en": "Religious Guidance Referrals"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "إحالات إلى جهات رسمية مختصة بالفتوى دون نقل محتواها.",
+      "en": "References to official religious authorities without reproducing their rulings."
+     },
+     "source": "دار الإفتاء المصرية وغيرها من الجهات الرسمية",
+     "license": {
+      "ar": "نقل بنصه مع ذكر الجهة ورقم الفتوى وتاريخها والرابط الأصلي",
+      "en": "Reproduced verbatim with the issuing body, fatwa number, date, and original link credited"
+     },
+     "note": {
+      "ar": "الموقع لا يُصدر الفتاوى، وينقلها بنصها من جهاتها الرسمية مع ذكر المصدر.",
+      "en": "The site does not issue fatwas; it reproduces them verbatim from official bodies with the source credited."
+     }
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "name": {
+    "ar": "الصور والأيقونات",
+    "en": "Images and Icons"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "الصور والرسوم التوضيحية والأيقونات المستخدمة في الواجهة.",
+      "en": "Images, illustrative graphics, and icons used throughout the interface."
+     },
+     "source": "مصدر موثق لكل صورة · مجموعة أيقونات موحدة",
+     "license": {
+      "ar": "وفق ترخيص كل صورة ومجموعة أيقونات",
+      "en": "According to the license of each image and icon set"
+     },
+     "note": {
+      "ar": "تُذكر مصادر الصور وتراخيصها، وتوصف الصور المولّدة بالذكاء الاصطناعي بأنها توضيحية.",
+      "en": "Image sources and licenses are documented; AI-generated images are identified as illustrative."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fonts",
+   "name": {
+    "ar": "الخطوط",
+    "en": "Fonts"
+   },
+   "items": [
+    {
+     "what": {
+      "ar": "الخطوط المستخدمة في واجهة الموقع ونص القراءة.",
+      "en": "The typefaces used across the interface and the reading text."
+     },
+     "source": "Amiri · Cairo · Tajawal · Almarai · Lateef · Noto Kufi Arabic · Reem Kufi · Scheherazade New · Aref Ruqaa",
+     "license": {
+      "ar": "SIL Open Font License (OFL) — استخدام وتوزيع مسموح مع ذكر الترخيص",
+      "en": "SIL Open Font License (OFL) — free use and redistribution with the license credited"
+     },
+     "note": {
+      "ar": "كل خط مستخدم بترخيصه المكتوب، ولا يُستخدم خط بلا ترخيص واضح.",
+      "en": "Every typeface is used under its stated license; no font is used without a clear license."
+     }
+    }
+   ]
+  }
+ ],
+ "notices": [
+  {
+   "ar": "الموقع لا يُصدر الفتاوى، وينقلها بنصها من جهاتها الرسمية مع ذكر المصدر.",
+   "en": "The site does not issue fatwas; it reproduces them verbatim from official bodies with the source credited."
+  },
+  {
+   "ar": "التواريخ الهجرية تقديرية وفق تقويم أم القرى، وقد تختلف بحسب رؤية الهلال.",
+   "en": "Hijri dates are estimates based on the Umm al-Qura calendar and may differ with local moon sightings."
+  },
+  {
+   "ar": "النصوص الشرعية لا تُترجم آليًا، وتُعرض الترجمات بوصفها معاني تقريبية.",
+   "en": "Religious texts are not machine-translated; translations are presented as approximate renderings of their meanings."
+  },
+  {
+   "ar": "لا يُنشر أي محتوى قبل تحديد مصدره والتحقق من حق استخدامه.",
+   "en": "No content is published until its source and usage rights have been identified and checked."
+  }
+ ],
+ "footer": {
+  "copyright": "©",
+  "sadaqa": {
+   "ar": "صدقة جارية",
+   "en": "Ongoing Charity"
+  }
+ }
+}

@@ -30,6 +30,10 @@
       return '<p class="ay" data-a="' + x.a + '" tabindex="0">' + x.t + '<span class="num">﴿' + ar(x.a) + "﴾</span></p>";
     }).join("");
     applySize();
+    var cr = document.createElement("p");
+    cr.style.cssText = "text-align:center;color:#6B7A72;font-size:.85rem;margin:28px 0 0";
+    cr.innerHTML = 'نص القرآن: <a href="https://tanzil.net" rel="noopener" target="_blank" style="color:#0B3D2E">Tanzil</a> — CC BY 3.0';
+    body.appendChild(cr);
     rows.forEach(function (x) { saveLast(x.a); });
     var target = document.querySelector('.ay[data-a="' + A + '"]');
     if (target) { target.scrollIntoView({ block: "center" }); }

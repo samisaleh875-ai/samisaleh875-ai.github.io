@@ -30,7 +30,12 @@
   function icon(n, s) { s = s || 24; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || "") + "</svg>"; }
   window.V2 = { ar: ar, icon: icon, el: el, q: q };
 
-  var GATES = [], HOME = "/preview/jannat-v2/";
+  var GATES = [];
+  var HOME = (function () {
+    var p = location.pathname, k = "/preview/jannat-v2/", i = p.indexOf(k);
+    return i > -1 ? p.slice(0, i + k.length) : "/";
+  })();
+  function href(u) { return !u ? u : (u.charAt(0) === "/" ? u : HOME + u); }
 
   /* ---------- التفضيلات ---------- */
   function pref(k, v) { try { if (v === undefined) { return localStorage.getItem(k); } localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -43,7 +48,7 @@
     var page = document.documentElement.getAttribute("data-page") || "";
     var h = el("header", "hd");
     var nav = GATES.map(function (g) {
-      return '<a href="' + g.h + '"' + (g.id === page ? ' class="on" aria-current="page"' : "") + ">" + g.t + "</a>";
+      return '<a href="' + href(g.h) + '"' + (g.id === page ? ' class="on" aria-current="page"' : "") + ">" + g.t + "</a>";
     }).join("");
     h.innerHTML = '<div class="wrap hd-in">' +
       '<a class="brand" href="' + HOME + '">جَنَّة<span class="dot"></span> <small>JANNAT AL-QURAN</small></a>' +
@@ -71,11 +76,12 @@
     var f = el("footer", "ft");
     f.innerHTML = '<div class="wrap"><div class="cols">' +
       '<div><h3>جَنَّةُ القُرْآن</h3><p style="margin:0;line-height:1.9;font-size:.95rem">بوابتك المتكاملة إلى القرآن وعلومه والعبادة.</p></div>' +
-      '<div><h3>المحتوى</h3><ul>' + GATES.map(function (g) { return '<li><a href="' + g.h + '">' + g.t + "</a></li>"; }).join("") + "</ul></div>" +
-      '<div><h3>الموقع</h3><ul><li><a href="/about/">عن الموقع</a></li><li><a href="/preview/jannat-v2/sources.html">مصادرنا وتراخيصنا</a></li><li><a href="/privacy/">سياسة الخصوصية</a></li><li><a href="/contact/">تواصل</a></li></ul></div>' +
+      '<div><h3>المحتوى</h3><ul>' + GATES.map(function (g) { return '<li><a href="' + href(g.h) + '">' + g.t + "</a></li>"; }).join("") + "</ul></div>" +
+      '<div><h3>الموقع</h3><ul><li><a href="/about/">عن الموقع</a></li><li><a href="' + HOME + 'sources.html">مصادرنا وتراخيصنا</a></li><li><a href="/privacy/">سياسة الخصوصية</a></li><li><a href="/contact/">تواصل</a></li></ul></div>' +
       '<div><h3>الفتوى</h3><ul><li>الموقع لا يُصدر فتوى ولا ينقلها.</li><li>للأسئلة: جهات الفتوى الرسمية في بلدك.</li></ul></div>' +
       "</div>" +
-      '<div class="copy"><span>© sami saleh — جميع الحقوق محفوظة</span><span class="sadaqa">صدقة جارية · بلا إعلانات · بلا تبرعات</span></div></div>';
+      '<div class="copy"><span>© sami saleh — جميع الحقوق محفوظة</span><span class="sadaqa">صدقة جارية · بلا إعلانات · بلا تبرعات</span>' +
+      '<span>نص القرآن: <a href="https://tanzil.net" rel="noopener" target="_blank">Tanzil</a> — CC BY 3.0</span></div></div>';
     document.body.appendChild(f);
   }
 
@@ -145,16 +151,16 @@
       var st = q(".strip"); if (st) { window.addEventListener("scroll", function () { st.classList.toggle("hide", window.scrollY > 120); }, { passive: true }); }
       var g = q("#gates");
       if (g) {
-        var HREF = { quran: HOME + "quran/", ibadah: HOME + "ibadah/", learn: HOME + "learn/", kids: HOME + "kids/",
-          library: HOME + "library/", ramadan: HOME + "seasons/", hajj: HOME + "seasons/", newmuslims: HOME + "new-muslims/" };
+        var HREF = { quran: "quran/", ibadah: "ibadah/", learn: "learn/", kids: "kids/",
+          library: "library/", ramadan: "seasons/", hajj: "seasons/", newmuslims: "new-muslims/" };
         fetch(HOME + "data/home-cards.json").then(function (r) { return r.json(); }).then(function (d) {
           g.innerHTML = d.cards.map(function (c) {
-            return '<a class="gate" href="' + (HREF[c.id] || HOME) + '">' + '<span class="ic">' + icon(c.icon, 26) + "</span>" +
+            return '<a class="gate" href="' + href(HREF[c.id] || "") + '">' + '<span class="ic">' + icon(c.icon, 26) + "</span>" +
               "<b>" + c.name.ar + '</b><span class="sd">' + c.desc.ar + "</span></a>";
           }).join("");
         }).catch(function () {
           g.innerHTML = GATES.map(function (x) {
-            return '<a class="gate" href="' + x.h + '">' + '<span class="ic">' + icon(x.ic, 26) + "</span>" +
+            return '<a class="gate" href="' + href(x.h) + '">' + '<span class="ic">' + icon(x.ic, 26) + "</span>" +
               "<b>" + x.t + '</b><span class="sd">' + x.d + "</span></a>";
           }).join("");
         });
@@ -165,9 +171,9 @@
         if (gate) {
           subs.innerHTML = gate.subs.map(function (x) {
             var ready = x[1] && x[2] === "جاهز";
-            var body = ready ? '<a href="' + x[1] + '">' + x[0] + "</a>" : "<b>" + x[0] + "</b>";
+            var body = ready ? '<a href="' + href(x[1]) + '">' + x[0] + "</a>" : "<b>" + x[0] + "</b>";
             var tag = x[2] === "جاهز" ? '<span class="pill">جاهز</span>' : (x[2] === "قديم" ? '<span class="pill soon">صفحة قديمة · ستُنقل</span>' : '<span class="pill soon">قريبًا</span>');
-            var href = x[1] ? '<a class="btn s" href="' + x[1] + '">افتح</a>' : "";
+            var href = x[1] ? '<a class="btn s" href="' + href(x[1]) + '">افتح</a>' : "";
             return "<li>" + body + '<span class="sp">' + tag + "</span>" + href + "</li>";
           }).join("");
         }
