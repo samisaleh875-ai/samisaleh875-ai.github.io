@@ -1,0 +1,62 @@
+name: textdiff
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: fetch old tag
+        run: git fetch --depth 1 origin refs/tags/live-before-v3-merge:refs/tags/old 2>/dev/null || git fetch --depth 1 origin ba6d4591b6b8f2382681be6b2cb1ee7f05153f3a
+      - name: compare visible text
+        run: |
+          python3 - <<'PY'
+          import subprocess,re,os,difflib
+          OLD='ba6d4591b6b8f2382681be6b2cb1ee7f05153f3a'
+          def text(html):
+              h=re.sub(r'<(script|style|svg)[^>]*>.*?</\1>','',html,flags=re.S|re.I)
+              h=re.sub(r'<!--.*?-->','',h,flags=re.S)
+              h=re.sub(r'<[^>]+>',' ',h)
+              h=h.replace('&nbsp;',' ').replace('&amp;','&').replace('&quot;','"').replace('&#39;',"'").replace('&lt;','<').replace('&gt;','>')
+              return re.sub(r'\s+',' ',h).strip()
+          files=[]
+          for dp,dn,fn in os.walk('.'):
+              if '.git' in dp.split(os.sep) or '.github' in dp.split(os.sep): continue
+              for f in fn:
+                  if f.endswith('.html'): files.append(os.path.join(dp,f))
+          files.sort()
+          same=0; changed=[]; only_new=0; oldonly=0
+          words_total=0
+          for p in files:
+              try: new=open(p,encoding='utf-8',errors='ignore').read()
+              except: continue
+              try:
+                  old=subprocess.run(['git','show',f'{OLD}:{p.lstrip("./")}'],capture_output=True,text=True,timeout=20).stdout
+              except Exception: old=''
+              if not old:
+                  only_new+=1; continue
+              tn=text(new); to=text(old)
+              words_total+=len(tn.split())
+              if tn==to: same+=1; continue
+              a=to.split(); b=tn.split()
+              sm=difflib.SequenceMatcher(None,a,b)
+              diff=[(tag,i1,i2,j1,j2) for tag,i1,i2,j1,j2 in sm.get_opcodes() if tag!='equal']
+              changed_words=sum(max(i2-i1,j2-j1) for tag,i1,i2,j1,j2 in diff)
+              samples=[]
+              for tag,i1,i2,j1,j2 in diff[:3]:
+                  samples.append((tag,' '.join(a[i1:i2])[:70],' '.join(b[j1:j2])[:70]))
+              changed.append((p,len(a),len(b),changed_words,samples))
+          print('HTML files compared:', len(files))
+          print('identical text:', same)
+          print('changed:', len(changed))
+          print('only in new (no old counterpart):', only_new)
+          print('total words in new pages:', words_total)
+          changed.sort(key=lambda x:-x[3])
+          for p,wa,wb,cw,s in changed[:60]:
+              print('DIFF', p, f'words {wa}->{wb} changed {cw}')
+              for tag,o,n in s: print('    ',tag,'|OLD:',o,'|NEW:',n)
+          PY
