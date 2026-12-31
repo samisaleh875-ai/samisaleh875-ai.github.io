@@ -17,6 +17,7 @@ POLICY = (
     "img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; "
     "font-src 'self' https://fonts.gstatic.com; "
     "media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com "
+    "https://stream.radiojar.com https://l3.itworkscdn.net "
     "https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net "
     "https://verses.quran.com https://everyayah.com; "
     "connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com "

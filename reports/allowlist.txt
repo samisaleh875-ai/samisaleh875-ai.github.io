@@ -549,3 +549,4 @@ assets/css/cards-v5sq.css
 # ٣١ ديسمبر ٢٠٢٦ — pages.yml: فحص الروابط الحية بقى عيّنة ٨٠ بمهلة ٨ دقايق
 .github/workflows/pages.yml
 -assets/cards/v5/qaall-800.webp
+.github/scripts/inject_csp.py
