@@ -13,13 +13,24 @@ function paintLive(data) {
     } else { liveEls[k].update(v); }
   });
   var t = document.getElementById('jnLiveTime');
+  /* آخر تحديث = وقت نشر الصفحة نفسه (GitHub Pages بيحطّه في Last-Modified)،
+     ولو مش متاح نرجع لوقت بناء الموقع في build.json، وبعدها لوقت العدّادات. */
+  if (t) {
+    var stamp = null;
+    if (document.lastModified) { var d1 = new Date(document.lastModified); if (!isNaN(d1)) stamp = d1; }
+    if (!stamp && data.updated) { var d2 = new Date(data.updated); if (!isNaN(d2)) stamp = d2; }
+    if (stamp) {
+      try { t.textContent = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(stamp); return; }
+      catch (e) {}
+    }
+  }
   if (t && data.updated) {
     try { t.textContent = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(data.updated)); }
     catch (e) { t.textContent = data.updated; }
   }
 }
 function loadLive() {
-  var url = document.documentElement.getAttribute('data-counts-url') || '/counts.json';
+  var url = document.documentElement.getAttribute('data-counts-url') || '/jannat-v3/counts.json';
   fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(paintLive).catch(function () { });
 }
 document.querySelectorAll('.stat b[data-nf]').forEach(function (b) {
@@ -36,6 +47,7 @@ setInterval(loadLive, 15000);
 (function () {
   var bar = document.getElementById('jnLive');
   if (!bar) return;
+  if (getComputedStyle(bar).position === 'static') return;
   var t = 0;
   window.addEventListener('scroll', function () {
     bar.classList.add('is-hidden');
