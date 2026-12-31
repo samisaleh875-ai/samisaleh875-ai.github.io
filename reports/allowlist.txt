@@ -531,3 +531,7 @@ assets/css/cards-v2.css
 assets/css/cards-v3.css
 
 # ٣١ ديسمبر ٢٠٢٦ — معاينة المصحف /preview/mushaf/
+
+# ٣١ ديسمبر ٢٠٢٦ — معاينة كروت v5 (صور بورتريه)
+assets/css/cards-v5.css
+assets/cards/v5/

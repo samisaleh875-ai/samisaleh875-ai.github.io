@@ -631,7 +631,13 @@ function imPaint(side,page){
 }
 function imPreload(p){
   if(!p) return;
-  var nx=p+1; if(nx<=604){ setTimeout(function(){ var o=new Image(); o.src=imSrc(nx); },600); }
+  var nx=p+1;
+  if(nx<=604){
+    var pre=function(){ var o=new Image(); o.src=imSrc(nx); };
+    var cur=$('imImgR');
+    if(cur){ if(cur.complete) setTimeout(pre,120); else cur.addEventListener('load',pre,{once:true}); }
+    else setTimeout(pre,120);
+  }
 }
 /* عدّاد التقدّم: الصفحات اللي اتعرضت فعلًا وفضلت مفتوحة */
 var READ_KEY='jn_reader_read', readBits=new Uint8Array(76), readCount=0, readTimer=null;
