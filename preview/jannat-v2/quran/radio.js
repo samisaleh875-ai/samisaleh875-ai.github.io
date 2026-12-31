@@ -14,7 +14,7 @@
     var out = reciters.filter(function (r) { return !f || r.n.indexOf(f) > -1 || (r.e || "").toLowerCase().indexOf(f.toLowerCase()) > -1; });
     list.innerHTML = out.slice(0, 300).map(function (r) {
       return '<li><b>' + r.n + '</b><span class="sp pill">' + (r.m || "تلاوة") + '</span><button class="btn s" type="button" data-i="' + r.id + '">استمع</button></li>';
-    }).join("") || "<li>مفيش قارئ بالاسم ده.</li>";
+    }).join("") || "<li>لا يوجد قارئ بهذا الاسم.</li>";
     list.querySelectorAll("button[data-i]").forEach(function (b) {
       b.onclick = function () {
         var r = reciters.filter(function (x) { return String(x.id) === b.dataset.i; })[0];

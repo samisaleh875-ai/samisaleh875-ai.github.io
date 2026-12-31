@@ -18,7 +18,14 @@
     eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     play: '<path d="M8 5l11 7-11 7z"/>',
-    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/>'
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/>',
+    'book-open': '<path d="M12 6.5C10.5 5 8 4 4 4v15c4 0 6.5 1 8 2.5"/><path d="M12 6.5C13.5 5 16 4 20 4v15c-4 0-6.5 1-8 2.5"/><path d="M12 6.5v15"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    'graduation-cap': '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V17c0 1.7 2.2 3 5 3s5-1.3 5-3v-5.5"/><path d="M21 9v5"/>',
+    baby: '<circle cx="12" cy="8" r="4"/><path d="M10 7.5h.01M14 7.5h.01M10.5 10c.8.7 2.2.7 3 0"/><path d="M5 21c0-3.3 3.1-6 7-6s7 2.7 7 6"/>',
+    'moon-star': '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/><path d="M18 3l.7 1.9 1.9.7-1.9.7L18 8l-.7-1.7-1.9-.7 1.9-.7z"/>',
+    route: '<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h5a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6"/>',
+    sparkles: '<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
   };
   function icon(n, s) { s = s || 24; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || "") + "</svg>"; }
   window.V2 = { ar: ar, icon: icon, el: el, q: q };
@@ -110,7 +117,7 @@
     box.id = "v2-sbox";
     box.setAttribute("style", "position:fixed;inset:0;z-index:80;background:rgba(7,26,19,.55);display:grid;place-items:start center;padding:60px 16px");
     box.innerHTML = '<div style="background:var(--card);color:var(--txt);border-radius:16px;max-width:620px;width:100%;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.3)">' +
-      '<input id="v2-sq" type="search" placeholder="ابحث: مصحف، أذكار، مواقيت، حفظ…" aria-label="بحث" style="width:100%;font:inherit;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt)">' +
+      '<input id="v2-sq" type="search" placeholder="ابحث في المصحف والأذكار والمواقيت والحفظ" aria-label="بحث" style="width:100%;font:inherit;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt)">' +
       '<ul id="v2-sres" class="subs" style="margin-top:12px;max-height:50vh;overflow:auto"></ul>' +
       '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn s" id="v2-sclose" type="button">إغلاق</button></div></div>';
     document.body.appendChild(box);
@@ -118,7 +125,7 @@
     GATES.forEach(function (g) { idx.push([g.t, g.h, g.s]); (g.subs || []).forEach(function (x) { if (x[1]) { idx.push([x[0], x[1], g.t]); } }); });
     function paint(v) {
       var out = idx.filter(function (x) { return !v || x[0].indexOf(v) > -1 || x[2].indexOf(v) > -1; }).slice(0, 12);
-      q("#v2-sres", box).innerHTML = out.map(function (x) { return '<li><a href="' + x[1] + '"><b>' + x[0] + '</b></a><span class="sp pill">' + x[2] + "</span></li>"; }).join("") || '<li>مفيش نتيجة</li>';
+      q("#v2-sres", box).innerHTML = out.map(function (x) { return '<li><a href="' + x[1] + '"><b>' + x[0] + '</b></a><span class="sp pill">' + x[2] + "</span></li>"; }).join("") || '<li>لا توجد نتيجة</li>';
     }
     paint("");
     q("#v2-sq", box).oninput = function () { paint(this.value.trim()); };
@@ -138,10 +145,19 @@
       var st = q(".strip"); if (st) { window.addEventListener("scroll", function () { st.classList.toggle("hide", window.scrollY > 120); }, { passive: true }); }
       var g = q("#gates");
       if (g) {
-        g.innerHTML = GATES.map(function (x) {
-          return '<a class="gate" href="' + x.h + '">' + '<span class="ic">' + icon(x.ic, 26) + "</span>" +
-            "<b>" + x.t + '</b><span class="n">' + ar(x.n) + ' أدوات</span><span class="sd">' + x.d + "</span></a>";
-        }).join("");
+        var HREF = { quran: HOME + "quran/", ibadah: HOME + "ibadah/", learn: HOME + "learn/", kids: HOME + "kids/",
+          library: HOME + "library/", ramadan: HOME + "seasons/", hajj: HOME + "seasons/", newmuslims: HOME + "new-muslims/" };
+        fetch(HOME + "data/home-cards.json").then(function (r) { return r.json(); }).then(function (d) {
+          g.innerHTML = d.cards.map(function (c) {
+            return '<a class="gate" href="' + (HREF[c.id] || HOME) + '">' + '<span class="ic">' + icon(c.icon, 26) + "</span>" +
+              "<b>" + c.name.ar + '</b><span class="sd">' + c.desc.ar + "</span></a>";
+          }).join("");
+        }).catch(function () {
+          g.innerHTML = GATES.map(function (x) {
+            return '<a class="gate" href="' + x.h + '">' + '<span class="ic">' + icon(x.ic, 26) + "</span>" +
+              "<b>" + x.t + '</b><span class="sd">' + x.d + "</span></a>";
+          }).join("");
+        });
       }
       var subs = q("#subs");
       if (subs) {
@@ -166,7 +182,7 @@
             var tf = q("#hero-tafsir");
             if (tf) { loadTafsir(s, a, function (x) { if (x) { tf.textContent = x.length > 240 ? x.slice(0, 240) + "…" : x; tf.hidden = false; } }); }
             var bt = q("#hero-copy");
-            if (bt) { bt.onclick = function () { try { navigator.clipboard.writeText(txt + " — " + surahName(s) + " " + ar(a)); bt.textContent = "اتنسخت"; } catch (e) {} }; }
+            if (bt) { bt.onclick = function () { try { navigator.clipboard.writeText(txt + " — " + surahName(s) + " " + ar(a)); bt.textContent = "تم النسخ"; } catch (e) {} }; }
             var lp = q("#hero-listen");
             if (lp) { lp.href = HOME + "quran/read.html?s=" + s + "&a=" + a; }
           });

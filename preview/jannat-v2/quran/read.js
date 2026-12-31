@@ -67,6 +67,6 @@
   });
   document.getElementById("rd-close").onclick = function () { sheet.classList.remove("on"); };
   document.getElementById("rd-copy").onclick = function () {
-    try { navigator.clipboard.writeText(cur.t + " — " + nameOf(S) + " " + ar(cur.a)); this.textContent = "اتنسخت"; } catch (e) {}
+    try { navigator.clipboard.writeText(cur.t + " — " + nameOf(S) + " " + ar(cur.a)); this.textContent = "تم النسخ"; } catch (e) {}
   };
 })();

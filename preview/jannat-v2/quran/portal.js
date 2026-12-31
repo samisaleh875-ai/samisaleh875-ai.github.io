@@ -22,7 +22,6 @@
     q("#pt-lang").textContent = lang === "ar" ? "EN" : "ع";
     document.documentElement.setAttribute("lang", lang === "ar" ? "ar" : "en");
     document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    q("#pt-audio").textContent = D.ui.audio_note[lang];
     q("#pt-cards").innerHTML = D.cards.map(function (c) {
       var href = LINK[c.id], ready = !!href;
       var inner = '<span class="ic">' + V2.icon(IC[c.id] || "book", 26) + "</span>" +
