@@ -125,3 +125,9 @@ html:not([data-jn-dark="1"]) .chip[aria-pressed="true"]{background:#C9A24E!impor
 [hidden]{display:none!important}
 html.bm .bk h3,html.bm .dcard h3{font-size:22px}
 html.bm .bk .au,html.bm .dcard p{font-size:19px}
+
+/* فلتران المكتبة: الموضوع والمصدر — كانوا في الـJS ومش موجودين في الصفحة */
+.mk-filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.mk-filters select{flex:1 1 220px;min-height:44px;padding:10px 12px;border-radius:10px;
+  border:1px solid rgba(0,0,0,.18);background:#fffdf7;color:#1b1408;font:inherit;font-size:15px}
+.mk-filters select:focus-visible{outline:3px solid #0759c4;outline-offset:2px}
