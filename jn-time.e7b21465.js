@@ -410,7 +410,7 @@
       var s = el('pCitySel');
       if (s && s.options.length > 1) {
         if (!s.value) {
-          for (var i = 0; i < s.options.length; i++) { if (s.options[i].textContent === place.label) { s.value = String(i); break; } }
+          for (var i = 0; i < s.options.length; i++) { if ((s.options[i].textContent || '').trim() === String(place.label).trim()) { s.value = s.options[i].value; break; } }
         }
         clearInterval(iv);
       } else if (++tries > 80) { clearInterval(iv); }
