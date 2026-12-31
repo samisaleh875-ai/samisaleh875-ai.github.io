@@ -493,7 +493,11 @@
         var a = document.createElement('a');
         a.href = url; a.download = name;
         document.body.appendChild(a); a.click();
-        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+        setTimeout(function () {
+          /* الصفحة الحاضنة قد تكون حذفت الرابط قبل انتهاء المهلة، فنفحص وجود الأب أولًا */
+          try { if (a && a.parentNode) a.parentNode.removeChild(a); } catch (e) {}
+          try { URL.revokeObjectURL(url); } catch (e) {}
+        }, 1200);
         msg.className = 'jn-bk-note jn-bk-ok';
         msg.textContent = 'نُزّل الملف: ' + name + ' — احفظه في مكان آمن.';
       } catch (e) {
