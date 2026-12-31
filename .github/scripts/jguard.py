@@ -296,17 +296,17 @@ def cmd_live(args):
     if getattr(args, "limit", None):
         urls = urls[: args.limit]
 
-    rate = Rate(getattr(args, "rate", 2))
+    rate = Rate(getattr(args, "rate", 10.0))
     fatal, soft = [], []
     checked = 0
     t0 = time.time()
-    print("فحص %d رابط بمعدل %s طلب/ثانية (تزامن %d)" % (len(urls), getattr(args, "rate", 2), getattr(args, "concurrency", 4)))
+    print("فحص %d رابط بمعدل %s طلب/ثانية (تزامن %d)" % (len(urls), getattr(args, "rate", 10.0), getattr(args, "concurrency", 3)))
 
     def one(u):
         status, body, err = _fetch(base + quote(u), rate)
         return u, status, body, err
 
-    with ThreadPoolExecutor(max_workers=getattr(args, "concurrency", 4)) as ex:
+    with ThreadPoolExecutor(max_workers=getattr(args, "concurrency", 3)) as ex:
         for u, status, body, err in ex.map(one, urls):
             checked += 1
             if checked % 1000 == 0:
