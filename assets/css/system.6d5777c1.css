@@ -1166,3 +1166,7 @@ html[data-font="cairo"] body,html[data-font="cairo"] .hdr,html[data-font="cairo"
 
 /* ٣١ ديسمبر ٢٠٢٦: حد أدنى ١٤px — سامي بيقرا بزوم ١٥٠٪ */
 .card .cbody small,.page-body .sm small,.brand .wm small,.hdr .brand .wm small{font-size:14px!important;line-height:1.6}
+
+/* تباين: روابط الكروت الكبيرة كانت #26332d على خلفية #050d1c = 1.15:1 (تحت 4.5) */
+.fgrid .flink-big{color:#e9e4d4}
+html[data-theme="light"] .fgrid .flink-big{color:#1f3d2b}
