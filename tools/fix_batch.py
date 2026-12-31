@@ -14,13 +14,13 @@ for root, dirs, names in os.walk('.'):
         except Exception:
             continue
         o = s
-        s2, n = ANCHOR.subn('', s)
+        s, n = ANCHOR.subn('', s)
         links += n
-        t = s2.count('روابطي')
+        t = s.count('رروابطي')
         if t:
-            s2 = s2.replace('روابطي', 'رروابطي')
+            s = s.replace('رروابطي', 'روابطي')
             typo += t
-        if s2 != o:
-            open(p, 'w', encoding='utf-8').write(s2)
+        if s != o:
+            open(p, 'w', encoding='utf-8').write(s)
             files += 1
-print('files_changed=%d links_removed=%d typos=%d' % (files, links, typo))
+print('files_changed=%d links_removed=%d double_ra=%d' % (files, links, typo))
