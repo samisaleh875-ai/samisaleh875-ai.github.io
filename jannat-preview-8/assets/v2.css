@@ -158,3 +158,6 @@ html[data-theme="dark"] .pill.soon{background:#2A2412;color:var(--gold2)}
 .hide{display:none!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* تباين: روابط الفوتر على الخلفية الغامقة — كانت بتاخد --ink الغامق لأن --accent مش معرّف */
+.jn-foot .flink-big{color:var(--text)}
