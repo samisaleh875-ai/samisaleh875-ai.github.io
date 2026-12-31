@@ -10,13 +10,13 @@
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   /* لغة الصفحة: العربي زي ما هو بالظبط، وأي لغة تانية تاخد الاسم الإنجليزي (٢٩ ديسمبر ٢٠٢٦) */
   function isArPage() { try { return /^ar/i.test(document.documentElement.getAttribute('lang') || 'ar'); } catch (e) { return true; } }
-  var DEF_LABEL = isArPage() ? 'دسوق' : 'Dessouq';
+  var DEF_LABEL = isArPage() ? 'القاهرة' : 'Cairo';
   var H = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
   var G = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var NM = { Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
   var ORD = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-  var DEFAULT = { label: DEF_LABEL, lat: 31.13259, lng: 30.64784, tz: 'Africa/Cairo', method: 5, fajr: 19.5, isha: 17.5 };
+  var DEFAULT = { label: DEF_LABEL, lat: 30.0444, lng: 31.2357, tz: 'Africa/Cairo', method: 5, fajr: 19.5, isha: 17.5 };
   var place = { label: DEFAULT.label, lat: DEFAULT.lat, lng: DEFAULT.lng, tz: DEFAULT.tz, method: 5, src: 'default' };
   var PLACE_KEY = 'jn_place_v1';
   var CACHE = 'jn_prayer_cache_v1';
@@ -219,6 +219,7 @@
         if (pEl) pEl.textContent = tv.p;
         nodes[i].className = (kk === n.k) ? 'jnd-t now' : 'jnd-t';
       }
+      try { fillStatic(); } catch (e) { }
       var cells = document.querySelectorAll('#pRow .pt-cell');
       for (i = 0; i < cells.length && i < ORD.length; i++) {
         v = t[ORD[i]]; if (!v) continue;
@@ -383,6 +384,39 @@
     setTimeout(function () { if (!done) ipLookup(function (o) { finish(o, 'ip'); }); }, 9000);
   }
 
+  /* ٣١ ديسمبر ٢٠٢٦: الصفحة كانت بتفضل على «جارٍ حساب المواقيت…» و«—» للأبد،
+     والقايمة من غير قيمة، والافتراضي دسوق والوصف بيقول القاهرة. */
+  function fmtHM(v) { if (!v) return '—'; var t = hh12(v); return t.h + ':' + t.m + ' ' + t.p; }
+  function qiblaDeg(lat, lng) {
+    var K = { lat: 21.4225, lng: 39.8262 };
+    var p1 = lat * Math.PI / 180, p2 = K.lat * Math.PI / 180;
+    var dl = (K.lng - lng) * Math.PI / 180;
+    var y = Math.sin(dl), x = Math.cos(p1) * Math.tan(p2) - Math.sin(p1) * Math.cos(dl);
+    var b = Math.atan2(y, x) * 180 / Math.PI;
+    return (b + 360) % 360;
+  }
+  function fillStatic() {
+    try {
+      var c = cairo(), t = times(c), n = next(c, t);
+      var pn = el('pNext'), ps = el('pTimesSummary'), pq = el('pQiblaDeg');
+      if (pn) { var v = 'الصلاة القادمة: ' + NM[n.k] + (t[n.k] ? ' — ' + fmtHM(t[n.k]) : ''); if (pn.textContent !== v) pn.textContent = v; }
+      if (ps) { var w = 'مواقيت اليوم بتوقيت ' + place.label + ': الفجر ' + fmtHM(t.Fajr) + ' · الشروق ' + fmtHM(t.Sunrise) + ' · الظهر ' + fmtHM(t.Dhuhr) + ' · العصر ' + fmtHM(t.Asr) + ' · المغرب ' + fmtHM(t.Maghrib) + ' · العشاء ' + fmtHM(t.Isha); if (ps.textContent !== w) ps.textContent = w; }
+      if (pq) { var q = 'اتجاه القبلة من ' + place.label + ': ' + ar(String(Math.round(qiblaDeg(place.lat, place.lng)))) + '° من الشمال الحقيقي.'; if (pq.textContent !== q) pq.textContent = q; }
+    } catch (e) { }
+  }
+  function pinCitySelect() {
+    var tries = 0;
+    var iv = setInterval(function () {
+      var s = el('pCitySel');
+      if (s && s.options.length > 1) {
+        if (!s.value) {
+          for (var i = 0; i < s.options.length; i++) { if (s.options[i].textContent === place.label) { s.value = String(i); break; } }
+        }
+        clearInterval(iv);
+      } else if (++tries > 80) { clearInterval(iv); }
+    }, 250);
+  }
+
   function boot() {
     try { ownStrip(); } catch (e) { }
     clockUnit(); datesUnit(); countUnit(); rowUnit();
@@ -393,6 +427,7 @@
       var gb = el('pGeo');
       if (gb) gb.addEventListener('click', function () { setTimeout(function () { var p = readPick(); if (p) setPlace(p, 'pick'); }, 4500); });
     } catch (e) { }
+    try { fillStatic(); pinCitySelect(); } catch (e) { }
     setInterval(clockUnit, 1000);
     setInterval(countUnit, 1000);
     setInterval(datesUnit, 30000);
