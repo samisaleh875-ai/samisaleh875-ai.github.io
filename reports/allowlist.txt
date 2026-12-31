@@ -515,3 +515,7 @@ app/sw.js
 
 # ٣١ ديسمبر ٢٠٢٦ — معاينة /preview/features/ (noindex، مفيش لينك من الموقع)
 preview/features/assets/js/jn-extras.js
+
+# ٣١ ديسمبر ٢٠٢٦ — معاينة وضع الصور: طبعتين (تجويد + عادية)
+mushaf/tajweed/
+mushaf/madani/
