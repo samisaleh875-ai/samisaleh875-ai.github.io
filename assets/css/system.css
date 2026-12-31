@@ -2847,4 +2847,4 @@ code,kbd,samp{overflow-wrap:anywhere}
 /* ٣١ ديسمبر ٢٠٢٦: سامي بيقرا بزوم ١٥٠٪ — مفيش نص أصغر من ١٤px.
    القياس على الحيّ (٣٩٠px): .tag ١٢٫٤٨ · #jndSrc ١١٫٥٢ · .sh-sub ١٣٫١٢
    · .gsub ١٣٫٥ · small ١١٫٥٢ · .copy ١٢٫٨ · #tagline ١٢٫٨ · .footcopy ١٢٫٨ */
-p.tag,#jndSrc,p.sh-sub,p.gsub,p.copy,#tagline,#foot2.footcopy,.psrc,.footcopy{font-size:14px!important;line-height:1.7}
+p.tag,#jndSrc,p.sh-sub,p.gsub,p.copy,#tagline,#foot2.footcopy,.psrc,.footcopy,small{font-size:14px!important;line-height:1.7}
