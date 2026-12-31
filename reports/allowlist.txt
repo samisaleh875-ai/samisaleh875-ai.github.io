@@ -553,3 +553,4 @@ assets/css/cards-v5sq.css
 preview/ulama/
 ulama/
 preview/jannat-v2/
+fonts/
