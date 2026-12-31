@@ -1,0 +1,23 @@
+name: fix-batch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: تطبيق التعديلات
+        run: python3 tools/fix_batch.py
+      - name: فرع + دفع
+        run: |
+          set -euo pipefail
+          git config user.name "batch-fix"
+          git config user.email "batch-fix@users.noreply.github.com"
+          git checkout -b fix/jn-net-and-typo
+          git add -u
+          git commit -m "فوتر شبكة المعرفة: شيل لينك «تطبيق القرءان والقبلة» + تصحيح «وابطي» لـ«روابطي»"
+          git push origin fix/jn-net-and-typo
