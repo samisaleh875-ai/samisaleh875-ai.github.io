@@ -1,0 +1,116 @@
+/* ============================================================
+   جَنَّة — كروت الأقسام: المكوّن v3 (مطابق لهوية الـmockup)
+   أيقونة دائرية راكبة على حرف الصورة · الاسم · الوصف · بلا زرار.
+   شبكة ٥ أعمدة على الديسكتوب. كل القواعد محصورة في #sections.
+   ============================================================ */
+
+/* ---------- الشبكة ---------- */
+#sections .group .grid{
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+  align-items:stretch!important;gap:16px!important;
+  margin:18px auto 6px!important;padding:0!important;max-width:1300px!important;
+}
+#sections .group .grid>.card{
+  flex:0 0 calc((100% - 64px)/5)!important;
+  max-width:calc((100% - 64px)/5)!important;
+  min-width:0!important;box-sizing:border-box!important;
+}
+@media (max-width:1199px){
+  #sections .group .grid>.card{flex:0 0 calc((100% - 48px)/4)!important;max-width:calc((100% - 48px)/4)!important}
+}
+@media (max-width:859px){
+  #sections .group .grid{gap:14px!important}
+  #sections .group .grid>.card{flex:0 0 calc((100% - 28px)/3)!important;max-width:calc((100% - 28px)/3)!important}
+}
+@media (max-width:639px){
+  #sections .group .grid>.card{flex:0 0 calc((100% - 14px)/2)!important;max-width:calc((100% - 14px)/2)!important}
+}
+@media (max-width:419px){
+  #sections .group .grid>.card{flex:0 0 100%!important;max-width:100%!important}
+}
+
+/* ---------- الكارت ---------- */
+#sections .group .grid>.card{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;text-align:center!important;
+  overflow:hidden!important;border-radius:16px!important;
+  padding:0!important;
+  background:radial-gradient(130% 90% at 50% 0%,#12325c 0%,#0b2040 48%,#081730 100%)!important;
+  border:1px solid rgba(214,178,94,.45)!important;
+  box-shadow:0 16px 32px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)!important;
+  text-decoration:none!important;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important;
+}
+#sections .group .grid>.card::after{
+  content:"";position:absolute;inset:6px;border:1px solid rgba(226,192,112,.28);
+  border-radius:11px;pointer-events:none;z-index:5;
+}
+
+/* ---------- الصورة (تظهر بس لو مصدرها كبير كفاية) ---------- */
+#sections .card .cimg{
+  display:none!important;position:relative!important;overflow:hidden!important;
+  width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  border-radius:0!important;border:0!important;background:#0a1b33!important;
+}
+#sections .card[data-hd="1"] .cimg{display:block!important}
+#sections .card .cimg img{
+  width:100%!important;height:100%!important;display:block!important;
+  object-fit:cover!important;object-position:center!important;
+  transition:transform .45s ease!important;
+}
+#sections .card .cimg::after{
+  content:""!important;position:absolute!important;inset:0!important;height:auto!important;
+  background:linear-gradient(180deg,rgba(7,21,38,0) 55%,rgba(9,24,45,.55) 82%,#0b2040 100%)!important;
+  z-index:2!important;pointer-events:none!important;
+}
+
+/* ---------- الجسم ---------- */
+#sections .card .cbody{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;text-align:center!important;gap:7px!important;
+  padding:18px 14px 16px!important;flex:1 1 auto!important;background:transparent!important;
+}
+#sections .card[data-hd="1"] .cbody{padding-top:0!important}
+
+/* الأيقونة الدائرية — من طقم الموقع، مش مخترعة */
+#sections .card .cic-badge{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 50% 32%,#1b4373 0%,#0a1b33 78%)!important;
+  border:1px solid rgba(226,192,112,.6)!important;
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  margin:0 auto 10px!important;position:relative!important;z-index:6!important;
+}
+#sections .card[data-hd="1"] .cic-badge{margin-top:-29px!important}
+#sections .card .cic{
+  width:30px!important;height:30px!important;
+  fill:none!important;stroke:#e8c67e!important;stroke-width:1.6!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+
+/* الاسم */
+#sections .group .grid>.card .cbody b{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:1.06rem!important;line-height:1.4!important;font-weight:700!important;
+  min-height:2.8em!important;color:#f7ecd2!important;
+  font-family:var(--font)!important;letter-spacing:0!important;text-wrap:balance;
+}
+/* الوصف */
+#sections .group .grid>.card .cbody small{
+  display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;
+  overflow:hidden!important;min-height:4.8em!important;
+  font-size:.84rem!important;line-height:1.62!important;color:#d6e2f0!important;font-weight:500!important;text-wrap:balance;
+  font-family:var(--font)!important;
+}
+/* مفيش زرار في المكوّن */
+#sections .group .grid>.card .cbtn{display:none!important}
+
+/* ---------- التفاعل ---------- */
+#sections .card:hover,#sections .card:focus-visible{
+  transform:translateY(-3px)!important;
+  border-color:rgba(232,200,116,.85)!important;
+  box-shadow:0 24px 44px -22px rgba(0,0,0,.95),0 0 0 1px rgba(232,200,116,.18)!important;
+}
+#sections .card:hover .cimg img{transform:scale(1.03)!important}
+#sections .card:hover .cic-badge{border-color:rgba(232,200,116,.95)!important}
