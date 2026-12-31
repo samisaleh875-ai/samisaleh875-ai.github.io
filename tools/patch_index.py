@@ -18,7 +18,7 @@ nav = re.search(r'<nav class="flinks" aria-label="روابط الموقع">\n', 
 if not nav:
     print('::error::مش لاقي nav.flinks'); sys.exit(1)
 ins = ('   <a href="/apps/">تطبيقاتي</a>\n'
-       '   <a href="/rawabti/">كل روابطي</a>\n'
+       '   <a href="/rawabti/">كل رروابطي</a>\n'
        '   <span class="foot-plain">حقوق الملكية</span>\n')
 if 'foot-plain' not in s:
     s = s[:nav.end()] + ins + s[nav.end():]
