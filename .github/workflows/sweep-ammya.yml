@@ -1,0 +1,42 @@
+name: sweep-ammya
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: scan visible text for colloquial markers
+        run: |
+          python3 - <<'PY'
+          import os,re
+          MARK=['مش','دول','إيه','بتاع','عايز','خالص','كده','حاجة','عشان','اللي']
+          hits=[]
+          n=0
+          for dp,dn,fn in os.walk('.'):
+              if '.git' in dp.split(os.sep) or '.github' in dp.split(os.sep): continue
+              for f in fn:
+                  if not f.endswith('.html'): continue
+                  p=os.path.join(dp,f); n+=1
+                  try: s=open(p,encoding='utf-8',errors='ignore').read()
+                  except: continue
+                  body=re.sub(r'<(script|style)[^>]*>.*?</\1>','',s,flags=re.S|re.I)
+                  text=re.sub(r'<[^>]+>',' ',body)
+                  text=re.sub(r'\s+',' ',text)
+                  for m in MARK:
+                      for mm in re.finditer(re.escape(m), text):
+                          a=max(0,mm.start()-60); b=min(len(text),mm.end()+60)
+                          hits.append((p,m,text[a:b]))
+          print('HTML files scanned:', n)
+          print('total marker hits:', len(hits))
+          byfile={}
+          for p,m,ctx in hits: byfile.setdefault(p,[]).append((m,ctx))
+          print('files with hits:', len(byfile))
+          for p,items in sorted(byfile.items())[:80]:
+              print('FILE', p)
+              for m,ctx in items[:4]:
+                  print('   [',m,']', ctx)
+          PY
