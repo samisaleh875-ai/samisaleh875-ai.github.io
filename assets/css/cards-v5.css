@@ -32,8 +32,8 @@
   border-radius:11px;pointer-events:none;z-index:5;
 }
 #sections .card .cimg{display:none!important;position:relative!important;overflow:hidden!important;width:100%!important;border:0!important;background:#0a1b33!important}
-#sections .card[data-hd="1"] .cimg{display:block!important;height:auto!important;aspect-ratio:1025/1122!important}
-#sections .card .cimg img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center!important}
+#sections .card[data-hd="1"] .cimg{display:block!important;height:auto!important;aspect-ratio:1/1!important}
+#sections .card .cimg img{width:100%!important;height:100%!important;display:block!important;object-fit:contain!important;object-position:center!important}
 #sections .card .cimg::after{content:none!important}
 #sections .card .cimg::before{content:none!important;display:none!important;background:none!important}
 #sections .card[data-hd="1"] .cimg img{position:relative!important;z-index:1!important;opacity:1!important}
