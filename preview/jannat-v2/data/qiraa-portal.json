@@ -1,0 +1,152 @@
+{
+  "portal": {
+    "title": {
+      "ar": "اقرأ",
+      "en": "Read"
+    },
+    "subtitle": {
+      "ar": "المصحف بين يديك، لتقرأ وتتابع وردك وتعود إلى موضعك متى شئت.",
+      "en": "Open the Quran, follow your daily reading, and pick up right where you left off."
+    },
+    "intro": {
+      "ar": "ابدأ القراءة مباشرة، أو اختر ما يعينك على الفهم والتلاوة والحفظ والمراجعة.",
+      "en": "Start reading right away, or explore tools for understanding, recitation, memorization, and review."
+    }
+  },
+  "cards": [
+    {
+      "id": "mushaf",
+      "name": {
+        "ar": "مصحف القراءة",
+        "en": "Quran Reader"
+      },
+      "desc": {
+        "ar": "اقرأ النص العثماني، وعد تلقائيًا إلى آخر موضع توقفت عنده في قراءتك.",
+        "en": "Read the Uthmani text and return directly to the last place you read."
+      },
+      "cta": {
+        "ar": "ابدأ القراءة",
+        "en": "Start Reading"
+      }
+    },
+    {
+      "id": "tafsir",
+      "name": {
+        "ar": "التفسير",
+        "en": "Tafsir"
+      },
+      "desc": {
+        "ar": "تعرّف إلى معاني الآيات من خلال تفسيرين ميسّرين، مع توثيق المصدر أسفل كل تفسير.",
+        "en": "Explore verse meanings through two accessible commentaries, with each source clearly credited."
+      },
+      "cta": {
+        "ar": "اقرأ التفسير",
+        "en": "Read Tafsir"
+      }
+    },
+    {
+      "id": "tilawa",
+      "name": {
+        "ar": "التلاوة",
+        "en": "Recitation"
+      },
+      "desc": {
+        "ar": "استمع إلى تلاوات مختارة، وكرّر الاستماع بحسب الآية أو الصفحة أو السورة.",
+        "en": "Listen to Quran recitations and repeat any verse, page, or surah as needed."
+      },
+      "cta": {
+        "ar": "استمع الآن",
+        "en": "Listen Now"
+      }
+    },
+    {
+      "id": "hifz",
+      "name": {
+        "ar": "الحفظ",
+        "en": "Memorization"
+      },
+      "desc": {
+        "ar": "أنشئ خطة حفظ باختيار السورة وعدد الآيات يوميًا، وتابع تقدمك بانتظام.",
+        "en": "Build a memorization plan by choosing a surah and daily verse target, then track your progress."
+      },
+      "cta": {
+        "ar": "ابدأ الحفظ",
+        "en": "Start Memorizing"
+      }
+    },
+    {
+      "id": "tasmee",
+      "name": {
+        "ar": "التسميع",
+        "en": "Recitation Practice"
+      },
+      "desc": {
+        "ar": "اقرأ بصوتك وتعرّف إلى مواضع الصواب والخطأ، مع تحليل صوتي محلي دون تسجيل أو حفظ.",
+        "en": "Recite aloud and receive accuracy feedback, with audio analyzed in your browser and never recorded or stored."
+      },
+      "cta": {
+        "ar": "ابدأ التسميع",
+        "en": "Start Practice"
+      }
+    },
+    {
+      "id": "qiyam",
+      "name": {
+        "ar": "قيم قرآنية",
+        "en": "Quranic Values"
+      },
+      "desc": {
+        "ar": "اكتشف قيمًا مستفادة من الآيات، مع تحديد موضع كل قيمة لتيسير الرجوع إليها.",
+        "en": "Explore values drawn from Quranic passages, with references that make each one easy to revisit."
+      },
+      "cta": {
+        "ar": "اكتشف القيم",
+        "en": "Explore Values"
+      }
+    },
+    {
+      "id": "tadabbur",
+      "name": {
+        "ar": "تدبر آية",
+        "en": "Daily Reflection"
+      },
+      "desc": {
+        "ar": "تأمل آية يومية من خلال معنى موجز يساعدك على التوقف والتفكر.",
+        "en": "Reflect on one verse each day through a concise explanation that invites thoughtful reading."
+      },
+      "cta": {
+        "ar": "ابدأ التدبر",
+        "en": "Reflect Today"
+      }
+    },
+    {
+      "id": "fihris",
+      "name": {
+        "ar": "فهرس السور",
+        "en": "Surah Index"
+      },
+      "desc": {
+        "ar": "تصفّح السور الأربع عشرة بعد المئة، وابحث بالاسم أو الرقم، وميّز المكي والمدني واستأنف القراءة.",
+        "en": "Browse all 114 surahs, search by name or number, identify Makki and Madani surahs, and resume reading."
+      },
+      "cta": {
+        "ar": "تصفّح السور",
+        "en": "Browse Surahs"
+      }
+    }
+  ],
+  "ui": {
+    "resume": {
+      "ar": "أكمل من حيث توقفت",
+      "en": "Continue Where You Left Off"
+    },
+    "empty_state": {
+      "ar": "لا يوجد موضع قراءة محفوظ بعد. ابدأ القراءة، وسيكون موضعك الأخير متاحًا عند عودتك.",
+      "en": "No reading position has been saved yet. Start reading, and your last position will be ready when you return."
+    },
+    "audio_note": {
+      "ar": "يتطلب تشغيل الصوت إذن الوصول إلى الميكروفون عند التسميع. لا يُسجّل الصوت ولا يُحفظ، ويجري تحليله داخل المتصفح.",
+      "en": "Recitation practice requires microphone access. Your audio is never recorded or stored; all analysis happens locally in your browser."
+    }
+  }
+}
