@@ -1205,3 +1205,4 @@ jannat-preview-8/
 -jannat-preview-8/sw.js
 -jannat-preview-8/tadabburlog.js
 -jannat-preview-8/theme.js
+jannat-preview-full/

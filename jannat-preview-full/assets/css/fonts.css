@@ -1,0 +1,109 @@
+/* نظام الخطوط العربية في جَنَّةُ القُرءَانِ — عشرة خطوط OFL مستضافة محليًا في /fonts/
+   الزائر يختار الخط من زر «الخطوط»؛ الاختيار بيتحفظ على جهازه ويفضل بعد إعادة التحميل.
+   ملفات الخطوط نفسها ما بتتحمّلش غير لما الخط يتستخدم فعلًا (وقت فتح البانل أو بعد الاختيار).
+   نص المصحف العثماني خارج النظام تمامًا: قواعد الحماية في آخر الملف. */
+
+@font-face{font-family:'Amiri';src:url('/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/fonts/amiri-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/fonts/scheherazade-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Lateef';src:url('/fonts/lateef-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lateef';src:url('/fonts/lateef-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/fonts/tajawal-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Almarai';src:url('/fonts/almarai-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Almarai';src:url('/fonts/almarai-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/noto-kufi-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/noto-kufi-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Reem Kufi';src:url('/fonts/reem-kufi-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Reem Kufi';src:url('/fonts/reem-kufi-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Aref Ruqaa';src:url('/fonts/aref-ruqaa-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------- ١) حزمة الخط المختار ---------- */
+html[data-site-font="amiri"]{--site-font-stack:'Amiri',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="scheherazade"]{--site-font-stack:'Scheherazade New',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="lateef"]{--site-font-stack:'Lateef',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="cairo"]{--site-font-stack:'Cairo',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="tajawal"]{--site-font-stack:'Tajawal',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="almarai"]{--site-font-stack:'Almarai',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="noto-kufi"]{--site-font-stack:'Noto Kufi Arabic',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="reem-kufi"]{--site-font-stack:'Reem Kufi',"Segoe UI",Tahoma,system-ui,sans-serif}
+html[data-site-font="aref-ruqaa"]{--site-font-stack:'Aref Ruqaa',"Segoe UI",Tahoma,system-ui,sans-serif}
+
+/* ---------- ٢) التطبيق على الموقع كله ---------- */
+html[data-site-font] body,
+html[data-site-font] body :is(p,li,dd,dt,blockquote,figcaption,summary,td,th,h1,h2,h3,h4,h5,h6,
+  a,button,input,select,textarea,label,span,div,strong,b,em,i,small,time,cite,q,section,article,
+  header,footer,nav,aside,main,ul,ol,dl,figure,table,details,legend,caption,option,optgroup,
+  abbr,address,pre,kbd,samp,var,mark,del,ins,sub,sup){
+  font-family:var(--site-font-stack)!important
+}
+
+/* ---------- ٣) حماية نص المصحف العثماني ----------
+   أي اختيار للزائر ما بيمسّش النص القرآني ولا حرف: نفس قايمة حاويات المصحف
+   اللي في jn-typography.css، وبأهمية أعلى من قاعدة التطبيق اللي فوق. */
+html[data-site-font] :is(.jqt,.qf,.quran-text,.uthmani-text,.qtext,[data-script="uthmani"],.mushaf,
+  .aybox,.qt,.bsm,.mtq p,.mtitem .mtt,.tsmwords,.kay,.hzay,.qzt,.hayahline,.aAyahTxt,.asnm,
+  .dtxt,.wqsym,.kname,.du_i,.ex,.zt,.zr,#jqHeroT,.tayt),
+html[data-site-font] :is(.jqt,.qf,.quran-text,.uthmani-text,.qtext,[data-script="uthmani"],.mushaf,
+  .aybox,.qt,.bsm,.mtq p,.mtitem .mtt,.tsmwords,.kay,.hzay,.qzt,.hayahline,.aAyahTxt,.asnm,
+  .dtxt,.wqsym,.kname,.du_i,.ex,.zt,.zr,#jqHeroT,.tayt) *{
+  font-family:var(--jn-mushaf-font,"KFGQPC Hafs","Amiri","Noto Naskh Arabic","Traditional Arabic",serif)!important;
+  letter-spacing:0
+}
+
+/* ---------- ٤) بانل اختيار الخطوط ---------- */
+html.jn-font-open{overflow:hidden!important}
+.jn-fontsheet{position:fixed;inset:0;z-index:2147483002;display:none;align-items:center;justify-content:center;
+  background:rgba(3,10,22,.74);padding:14px;direction:rtl;text-align:right;
+  -webkit-tap-highlight-color:transparent}
+.jn-fontsheet.on{display:flex}
+.jn-fontbox{width:100%;max-width:520px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;
+  box-sizing:border-box;padding:14px 14px 16px;border-radius:20px;color:#f5f9ff;
+  background:linear-gradient(160deg,#13294a 0%,#0a1c34 55%,#07142a 100%);
+  border:1px solid rgba(233,196,111,.50);box-shadow:0 26px 60px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-overflow-scrolling:touch}
+.jn-fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.jn-ftitle{margin:0;font-size:19px;font-weight:800;line-height:1.4;color:#ffeec0;letter-spacing:0}
+.jn-fx{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;flex:0 0 auto;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(233,196,111,.45);background:rgba(255,255,255,.06);color:#f7e3b0}
+.jn-fx:hover,.jn-fx:focus-visible{border-color:rgba(233,196,111,.85);background:rgba(233,196,111,.14)}
+.jn-fx svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.jn-fhint{margin:10px 2px 14px;font-size:14.5px;line-height:1.85;color:#d6e4f5!important}
+.jn-flist{display:block}
+.jn-fontrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;
+  margin:7px 0;padding:10px 13px;border-radius:14px;cursor:pointer;text-align:right;
+  border:1px solid rgba(233,196,111,.22);background:rgba(255,255,255,.045);color:#f5f9ff;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.jn-fontrow:hover,.jn-fontrow:focus-visible{border-color:rgba(233,196,111,.55);background:rgba(233,196,111,.09);outline:none}
+.jn-fontrow[aria-pressed="true"]{border-color:#e9c46f;background:rgba(233,196,111,.14);
+  box-shadow:inset 0 0 0 1px rgba(233,196,111,.45)}
+.jn-fontrow[aria-pressed="true"]::after{content:"✓";color:#e9c46f;font-size:17px;font-weight:800;line-height:1;flex:0 0 auto}
+.jn-fname{display:block;font-size:22px;line-height:1.7;font-weight:400;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jn-flabel{display:block;font-size:13px;line-height:1.5;color:#b7c9e4;white-space:nowrap;flex:0 0 auto}
+.jn-fontrow[aria-pressed="true"] .jn-flabel{color:#ffeec0}
+.jn-fontbox::-webkit-scrollbar{width:10px}
+.jn-fontbox::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:10px}
+.jn-fontbox::-webkit-scrollbar-thumb{background:rgba(233,196,111,.55);border-radius:10px}
+
+@media(max-width:640px){
+  .jn-fontsheet{align-items:flex-end;padding:0}
+  .jn-fontbox{max-width:100%;max-height:84vh;max-height:84dvh;border-radius:20px 20px 0 0;
+    padding:14px 12px calc(16px + env(safe-area-inset-bottom,0px))}
+  .jn-fname{font-size:21px}
+  .jn-fontrow{padding:10px 11px}
+}
+@media(max-width:400px){
+  .jn-fname{font-size:20px}
+  .jn-flabel{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .jn-fontrow{transition:none}
+}
+
+html body .jn-fontsheet p.jn-fhint{margin:10px 2px 14px;font-size:14.5px;line-height:1.85;color:#d6e4f5!important}
+
+html body .jn-fontsheet .jn-ftitle{color:#f5f9ff!important}
