@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-page="quran">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إذاعة القرآن — جَنَّةُ القُرْآن</title>
+<meta name="description" content="تلاوات مرتلة لأكثر من ٢٤٠ قارئًا من mp3quran.net.">
+<link rel="stylesheet" href="/preview/jannat-v2/assets/v2.css">
+<script src="/hifz/names.js"></script>
+<script src="/preview/jannat-v2/assets/v2.js" defer></script>
+</head>
+<body>
+
+<section class="sec"><div class="wrap">
+  <h1>إذاعة القرآن</h1>
+  <p class="lead" style="color:var(--muted);font-size:1.05rem;margin-top:-.3em">تلاوات مرتّلة من mp3quran.net — استماع مباشر بلا استضافة عندنا.</p>
+  <div class="row" style="margin-bottom:14px">
+    <input id="ra-search" type="search" placeholder="ابحث باسم القارئ" aria-label="بحث في القرّاء"
+      style="flex:1;min-width:220px;font:inherit;padding:13px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt)">
+    <select id="ra-surah" aria-label="السورة" style="font:inherit;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt)"></select>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="row"><b id="ra-now">اختر قارئًا</b><span class="pill" id="ra-sub"></span></div>
+    <audio id="ra-audio" controls preload="none" style="width:100%;margin-top:10px"></audio>
+    <p class="ayah-ref" style="text-align:right;margin:8px 0 0">المصدر: mp3quran.net — روابط استماع فقط.</p>
+  </div>
+  <ul class="subs" id="ra-list"></ul>
+</div></section>
+<script src="/preview/jannat-v2/quran/radio.js" defer></script>
+
+</body>
+</html>
