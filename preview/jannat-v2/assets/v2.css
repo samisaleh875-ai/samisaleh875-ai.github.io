@@ -1,28 +1,35 @@
 /* جَنَّةُ القُرْآن — نظام التصميم v2 (الباب ٢ + الباب ٦) */
-@font-face{font-family:'CairoV2';src:url('/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'CairoV2';src:url('/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'TajawalV2';src:url('/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'AmiriV2';src:url('/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
 
 :root{
-  --green:#0B3D2E; --green2:#1A5C3F; --calm:#EAF3EE;
-  --gold:#C59A3C; --gold2:#E8D9A8;
-  --ivory:#FDFBF7; --white:#FFFFFF;
-  --ink:#1F2A24; --ink2:#5B6B62; --line:#E6E1D8;
+  --paper:#F5F1E7; --surface:#FFFCF5;
+  --green:#174638; --green2:#1F5A47; --calm:#E8EFEA;
+  --gold:#B89455; --gold2:#E3D2A8;
+  --ink:#26332D; --muted:#66736B; --muted-text:#586A60; --line:#E6E1D8;
   --danger:#B42318;
-  --bg:var(--ivory); --card:#FFFFFF; --txt:var(--ink); --muted:var(--ink2);
+  --bg:var(--paper); --card:var(--surface); --txt:var(--ink); --ivory:var(--paper); --white:var(--surface);
   --r-card:16px; --r-btn:12px; --r-field:10px;
-  --shadow:0 2px 10px rgba(11,61,46,.07);
-  --f-body:'CairoV2','Segoe UI',Tahoma,system-ui,sans-serif;
-  --f-head:'TajawalV2','CairoV2','Segoe UI',Tahoma,system-ui,sans-serif;
-  --f-quran:'AmiriV2','Traditional Arabic',serif;
+  --shadow:0 2px 10px rgba(23,70,56,.08);
+  --font-ui:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;
+  --font-read:'Amiri','Scheherazade New','Traditional Arabic',serif;
+  --f-body:var(--font-ui);
+  --f-head:'Tajawal',var(--font-ui);
+  --f-quran:var(--font-read);
   --fs:18px;
 }
 html[data-theme="dark"]{
-  --bg:#071A13; --card:#0F2A20; --txt:#E9F2EC; --muted:#A6BDB0; --line:#1E3B2D;
-  --calm:#12291F; --ivory:#071A13; --white:#0F2A20; --shadow:0 2px 10px rgba(0,0,0,.35);
+  --bg:#101B17; --card:#17251F; --surface:#17251F; --txt:#EAF1EC; --muted:#A7B8AE; --muted-text:#B9C8BE; --line:#26402F;
+  --calm:#16241E; --ivory:#101B17; --white:#17251F; --shadow:0 2px 10px rgba(0,0,0,.4);
 }
 html[data-elder]{--fs:21px}
+html[data-fs="s"]{--fs:16px}
+html[data-fs="m"]{--fs:18px}
+html[data-fs="l"]{--fs:21px}
 html[data-elder]{--r-card:20px;--r-btn:16px}
 *{box-sizing:border-box}
 html{font-size:var(--fs)}
@@ -44,7 +51,7 @@ h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.15rem}
 .brand{display:flex;align-items:baseline;gap:8px;font-family:var(--f-head);font-size:1.35rem;font-weight:700;color:var(--green)}
 html[data-theme="dark"] .brand{color:var(--gold2)}
 .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;margin-inline-start:2px}
-.brand small{font-size:.62rem;letter-spacing:.14em;color:var(--muted);font-weight:400}
+.brand small{font-size:.62rem;letter-spacing:.14em;color:var(--muted-text);font-weight:400}
 .nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
 .nav a{padding:9px 12px;border-radius:var(--r-btn);color:var(--txt);font-size:.95rem;font-weight:600}
 .nav a:hover{background:var(--calm);text-decoration:none}
@@ -54,6 +61,17 @@ html[data-theme="dark"] .nav a.on{background:var(--gold);color:#071A13}
 .ic-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:var(--r-btn);cursor:pointer;transition:background .2s}
 .ic-btn:hover{background:var(--calm)}
 .ic-btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+/* شريط واحد دائمًا على الديسكتوب */
+@media(min-width:861px){
+  .hd-in{flex-wrap:nowrap;gap:12px}
+  .nav{flex-wrap:nowrap;overflow:visible;scrollbar-width:none;margin-inline-start:auto}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:7px 9px;font-size:.92rem;white-space:nowrap}
+  .ic-btn{width:38px;height:38px}
+  .brand{font-size:1.15rem;white-space:nowrap}
+  .brand small{font-size:.55rem}
+  .hd-tools{gap:4px;flex-shrink:0}
+}
 @media(max-width:860px){.hd-in{flex-wrap:wrap;gap:8px;padding:8px 0}.nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.nav a{white-space:nowrap;font-size:.9rem}}
 
 /* ---------- الشريط العلوي ---------- */
@@ -81,7 +99,7 @@ html[data-theme="dark"] .hero{background:var(--bg)}
 .hero h1{font-size:2.6rem;color:var(--green);margin-bottom:.15em}
 html[data-theme="dark"] .hero h1{color:var(--gold2)}
 .hero .slogan{color:var(--gold);font-weight:700;letter-spacing:.02em;margin:0 0 10px}
-.hero .lead{font-size:1.15rem;color:var(--muted);margin:0 0 24px}
+.hero .lead{font-size:1.15rem;color:var(--muted-text);margin:0 0 24px}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:520px){.hero-in{padding:34px 0 30px}.hero h1{font-size:2rem}.hero .acts .btn{width:100%}}
 
@@ -97,15 +115,15 @@ html[data-theme="dark"] .hero h1{color:var(--gold2)}
 .gate .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--calm);color:var(--green);margin-bottom:6px}
 html[data-theme="dark"] .gate .ic{background:#14352A;color:var(--gold2)}
 .gate b{font-family:var(--f-head);font-size:1.2rem;color:var(--txt)}
-.gate .sd{color:var(--muted);font-size:.95rem;line-height:1.7}
+.gate .sd{color:var(--muted-text);font-size:.95rem;line-height:1.7}
 .gate .n{color:var(--gold);font-size:.85rem;font-weight:700}
 
 /* ---------- آية ---------- */
 .ayah{font-family:var(--f-quran);font-size:2rem;line-height:2;color:var(--green);text-align:center;margin:0 0 14px}
 html[data-theme="dark"] .ayah{color:#F1E7C8}
 @media(max-width:520px){.ayah{font-size:1.6rem}}
-.ayah-ref{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 12px}
-.tafsir{color:var(--ink2);font-size:1rem;line-height:1.9;margin:0 0 14px}
+.ayah-ref{text-align:center;color:var(--muted-text);font-size:.9rem;margin:0 0 12px}
+.tafsir{color:var(--muted-text);font-size:1rem;line-height:1.9;margin:0 0 14px}
 html[data-theme="dark"] .tafsir{color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .trust{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
