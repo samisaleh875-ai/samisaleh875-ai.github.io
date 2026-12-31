@@ -17,7 +17,7 @@ jobs:
           set -euo pipefail
           git config user.name "batch-fix"
           git config user.email "batch-fix@users.noreply.github.com"
-          git checkout -b fix/jn-net-and-typo
+          git checkout -b fix/double-ra
           git add -u
           git commit -m "فوتر شبكة المعرفة: شيل لينك «تطبيق القرءان والقبلة» + تصحيح «وابطي» لـ«روابطي»"
-          git push origin fix/jn-net-and-typo
+          git push origin fix/double-ra
