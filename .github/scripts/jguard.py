@@ -610,14 +610,15 @@ def select_live_urls(site_dir, sample_n, force_full=False):
     except Exception:
         last_full = None
     overdue = last_full is None or (today - last_full).days >= FULL_EVERY_DAYS
-    if force_full or overdue:
+    if force_full or overdue or sample_n <= 0:
         cur["last_full_at"] = today.isoformat()
         cur["last_full_links"] = len(urls)
         cur["cursor"] = 0
         cur["sha"] = _head_sha()
         _save_cursor(cur)
-        return urls, {"وضع": "كامل", "روابط": len(urls),
-                      "سبب الكامل": "مطلوب" if force_full else "فات الأسبوع أو المؤشر ضاع"}
+        why = "مطلوب" if force_full else ("العيّنة = ٠ (كامل)" if sample_n <= 0
+                                          else "فات الأسبوع أو المؤشر ضاع")
+        return urls, {"وضع": "كامل", "روابط": len(urls), "سبب الكامل": why}
     roots_all = sorted(u for u in urls if u == "/" or u.count("/") <= 2)
     changed = sorted(_changed_urls(cur.get("sha"), urls))
     picked = list(dict.fromkeys(changed))
