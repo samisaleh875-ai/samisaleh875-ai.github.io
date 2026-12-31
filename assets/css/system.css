@@ -2843,3 +2843,8 @@ header a.brand, header .brand, header h1, header .site-name, .sami-header a.bran
 
 /* ٣١ ديسمبر ٢٠٢٦: هاشات طويلة جوه <code> (٧٥٩px) كانت بتوسّع الصفحة أفقيًا على الموبايل — /copyright/ كان ٨١٧px على شاشة ٣٩٠ */
 code,kbd,samp{overflow-wrap:anywhere}
+
+/* ٣١ ديسمبر ٢٠٢٦: سامي بيقرا بزوم ١٥٠٪ — مفيش نص أصغر من ١٤px.
+   القياس على الحيّ (٣٩٠px): .tag ١٢٫٤٨ · #jndSrc ١١٫٥٢ · .sh-sub ١٣٫١٢
+   · .gsub ١٣٫٥ · small ١١٫٥٢ · .copy ١٢٫٨ · #tagline ١٢٫٨ · .footcopy ١٢٫٨ */
+p.tag,#jndSrc,p.sh-sub,p.gsub,p.copy,#tagline,#foot2.footcopy,.psrc,.footcopy{font-size:14px!important;line-height:1.7}
