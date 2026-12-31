@@ -7,7 +7,7 @@
 <meta name="description" content="تسع طرق لقراءة المصحف في جنة القرءان: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع، والمصحف بالصورة.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/quran/reader/">
 <meta name="robots" content="index,follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https://everyayah.com; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.jsdelivr.net; font-src 'self'; media-src 'self' https://everyayah.com; connect-src 'self'; object-src 'none'; base-uri 'self'">
 <style>
 @font-face{font-family:'JNaskh';src:url('/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'JNQuran';src:url('/fonts/KFGQPC-Hafs-V30.woff2') format('woff2');font-display:swap}
@@ -565,12 +565,12 @@ var ED_KEY='jn_edition';
 var EDITIONS={
   tajweed:{name:'التجويد الملوّنة', dir:'/mushaf/tajweed/', ext:'png'},
   madani:{name:'المدينة — عادية', dir:'/mushaf/madani/', ext:'png'},
-  h1441:{name:'مصحف المدينة ١٤٤١', dir:'/mushaf/svg/hafs1441/', ext:'svg'},
-  h1405:{name:'مصحف المدينة ١٤٠٥', dir:'/mushaf/svg/hafs1405/', ext:'svg'},
-  warsh:{name:'ورش', dir:'/mushaf/svg/warsh/', ext:'svg'},
-  qalun:{name:'قالون', dir:'/mushaf/svg/qalun/', ext:'svg'},
-  shubah:{name:'شعبة', dir:'/mushaf/svg/shubah/', ext:'svg'},
-  duri:{name:'الدوري', dir:'/mushaf/svg/duri/', ext:'svg'}
+  h1441:{name:'مصحف المدينة ١٤٤١', dir:'https://cdn.jsdelivr.net/gh/quran-ws/quran-svg@22118c3c66e7e3cc1d2a82835fa3fed9e48ab184/mushafs/hafs/kfgqpc-1441/svg/', ext:'svg'},
+  h1405:{name:'مصحف المدينة ١٤٠٥', dir:'https://cdn.jsdelivr.net/gh/quran-ws/quran-svg@22118c3c66e7e3cc1d2a82835fa3fed9e48ab184/mushafs/hafs/kfgqpc-1405/svg/', ext:'svg'},
+  warsh:{name:'ورش', dir:'https://cdn.jsdelivr.net/gh/quran-ws/quran-svg@22118c3c66e7e3cc1d2a82835fa3fed9e48ab184/mushafs/warsh/kfgqpc-1442/svg/', ext:'svg'},
+  qalun:{name:'قالون', dir:'https://cdn.jsdelivr.net/gh/quran-ws/quran-svg@22118c3c66e7e3cc1d2a82835fa3fed9e48ab184/mushafs/qalun/kfgqpc-1443/svg/', ext:'svg'},
+  shubah:{name:'شعبة', dir:'https://cdn.jsdelivr.net/gh/quran-ws/quran-svg@22118c3c66e7e3cc1d2a82835fa3fed9e48ab184/mushafs/shubah/kfgqpc-1443/svg/', ext:'svg'},
+  duri:{name:'الدوري', dir:'https://cdn.jsdelivr.net/gh/quran-ws/quran-svg@22118c3c66e7e3cc1d2a82835fa3fed9e48ab184/mushafs/duri/kfgqpc-1443/svg/', ext:'svg'}
 };
 var edReady={};
 var edition = read(ED_KEY);
@@ -931,7 +931,7 @@ window.addEventListener('resize', function(){
   if(qp){ state.imgPage=Math.min(604,Math.max(1,parseInt(qp[1],10)||1)); }
   var qa=location.search.match(/[?&]a=(\d+)/);
   var pos=read(POS_KEY); if(!q && pos){ start=Math.min(114,Math.max(1,parseInt(pos,10)||1)); }
-  var qe=location.search.match(/[?&]ed=([a-z]+)/); if(qe && EDITIONS[qe[1]]) edition=qe[1];
+  var qe=location.search.match(/[?&]ed=([a-z0-9]+)/); if(qe && EDITIONS[qe[1]]) edition=qe[1];
   var es=$('edSel'); if(es) es.value=edition;
   readBitsInit();
   imSetRead(read(READ_KEY)!=='0');
