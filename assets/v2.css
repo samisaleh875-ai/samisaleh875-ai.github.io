@@ -498,3 +498,9 @@ html body .hero-stats .stat,html body .hero-stats .sbar .stat{
  border:1px solid rgba(233,196,111,.55)!important;
  box-shadow:0 12px 24px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)!important;
  border-radius:16px!important}
+
+/* v5.2 — بوابة التباين على الرئيسية الحية: النص الفاتح لازم يكسب */
+html body main#sections>div.wrap,html body #sections .wrap{color:#e9e4d4!important}
+html body footer .fgrid a.flink-big,html body footer .fgrid2 a.flink-big,html body .flink-big{color:#e9e4d4!important}
+html body #jndTimes .jnd-t .h,html body #jndTimes .h,html body .jnd-t .h{color:#e9c46f!important}
+html body #jndTimes .jnd-t .n,html body #jndTimes .n{color:#e9e4d4!important}
