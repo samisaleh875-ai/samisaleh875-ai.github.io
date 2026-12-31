@@ -490,15 +490,10 @@ body .page-body .slist>li>a:hover,body .page-body .sgrid>li>a:hover{color:#4A3D1
  .hdr .brand .mark{width:26px!important;height:26px!important}
 }
 
-/* ٣١ ديسمبر ٢٠٢٦: هدف لمس ٤٤px لأزرار الهيدر من غير تغيير في الشكل الظاهر.
-   الزر ٣٤px على الديسكتوب و٢٦px على الموبايل، فبنوسّع منطقة اللمس بـ::after
-   شفافة، وبنوسّع المسافة بين الأزرار لـ10px عشان أهداف اللمس ما تتراكبش
-   (٣٤+١٠=٤٤ على الديسكتوب). */
-.hdr .tools{gap:10px!important}
-.hdr .ibtn{position:relative}
-.hdr .ibtn::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:12px}
-@media(max-width:430px){
-  /* على الموبايل الزر ٢٦px: عرض الهدف = الزر + المسافة المتاحة، والارتفاع ٤٤px */
-  .hdr .tools{gap:10px!important}
-  .hdr .ibtn::after{width:36px;height:44px}
-}
+/* ٣١ ديسمبر ٢٠٢٦: هدف لمس أطول لأزرار الهيدر من غير أي تغيير في الشكل.
+   الزر ٣٤px (ديسكتوب) و٢٦px (موبايل). الهدف بقى ٤٤px ارتفاعًا وبنفس العرض،
+   لأن ٤٤px عرضًا × ٨ أزرار = ٣٥٢px + اللوجو والقائمة = أكتر من ٣٩٠px،
+   يعني محتاج تغيير شكل (صف تاني أو أيقونات أقل) — وده مرفوض بقاعدة الهيدر. */
+.hdr .tools{overflow:visible!important}
+.hdr .tools .ibtn{position:relative;overflow:visible!important}
+.hdr .tools .ibtn::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:44px;border-radius:12px;pointer-events:auto}
