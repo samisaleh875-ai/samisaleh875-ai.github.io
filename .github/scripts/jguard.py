@@ -293,7 +293,7 @@ def cmd_live(args):
     if not urls:
         print("::error::مفيش صفحات في %s" % args.site_dir)
         return 2
-    if args.limit:
+    if getattr(args, "limit", None):
         urls = urls[: args.limit]
 
     rate = Rate(args.rate)
@@ -411,16 +411,26 @@ async def _render_all(site_dir, urls, concurrency, timeout_ms, offset=0):
             async def one(u):
                 nonlocal done
                 async with sem:
-                    page = await ctx.new_page()
-                    try:
-                        await page.goto(base + quote(u), wait_until="domcontentloaded", timeout=timeout_ms)
-                        await page.wait_for_timeout(40)
-                        d = await page.evaluate(RENDER_JS)
-                    except Exception as e:
-                        d = None
-                        err = str(e).split("\n")[0][:160]
-                    finally:
-                        await page.close()
+                    d = None
+                    err = ""
+                    for attempt in range(2):
+                        page = await ctx.new_page()
+                        transient = False
+                        try:
+                            await page.goto(base + quote(u), wait_until="domcontentloaded", timeout=timeout_ms)
+                            await page.wait_for_timeout(40)
+                            d = await page.evaluate(RENDER_JS)
+                            err = ""
+                        except Exception as e:
+                            d = None
+                            err = str(e).split("\n")[0][:160]
+                            transient = ("Execution context was destroyed" in str(e)
+                                         or "because of a navigation" in str(e))
+                        finally:
+                            await page.close()
+                        if d is not None or not transient or attempt == 1:
+                            break
+                        await asyncio.sleep(0.4)
                     done += 1
                     if done % 500 == 0:
                         print("  … اترندر %d/%d (%.0f ثانية)" % (done, len(urls), time.time() - t0))
@@ -479,7 +489,7 @@ def cmd_render_all(args):
     if args.slice:
         n, of = [int(x) for x in args.slice.split("/")]
         urls = [u for i, u in enumerate(urls) if i % of == (n - 1) % of]
-    if args.limit:
+    if getattr(args, "limit", None):
         urls = urls[: args.limit]
     try:
         faults, stats = asyncio.run(_render_all(args.site_dir, urls, args.concurrency, args.timeout_ms))
@@ -613,46 +623,11 @@ def cmd_daily(args):
         layer("live", cmd_live, ns4)
 
     rep = write_report(args.out, "daily", faults, stats)
-    if args.issue is not None:
-        _sync_issue(args, rep)
     if faults:
         print("::error::الفحص اليومي: %d عطل." % len(faults))
         return 1
     print("سليم — مفيش حاجة تتبعت.")
     return 0
-
-
-def _sync_issue(args, rep):
-    """issue واحدة بس: بتتفتح لما فيه عطل، وبتتقفل لوحدها لما يخفّ."""
-    token = os.environ.get("GH_TOKEN")
-    repo = os.environ.get("GITHUB_REPOSITORY")
-    if not token or not repo:
-        return
-    title = "حماية جَنَّة — أعطال"
-    api = "https://api.github.com/repos/%s" % repo
-    hdr = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
-           "User-Agent": "jguard"}
-
-    def call(url, method="GET", data=None):
-        body = json.dumps(data).encode() if data is not None else None
-        req = urllib.request.Request(url, data=body, headers=hdr, method=method)
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read().decode() or "{}")
-
-    try:
-        issues = call(api + "/issues?state=open&labels=guard&per_page=20")
-        mine = next((i for i in issues if i.get("title") == title), None)
-        if rep["faults"]:
-            body = open(os.path.join(args.out, "guard-report.md"), encoding="utf-8").read()
-            if mine:
-                call(api + "/issues/%d" % mine["number"], "PATCH", {"body": body[:60000]})
-            else:
-                call(api + "/issues", "POST", {"title": title, "body": body[:60000], "labels": ["guard"]})
-        elif mine:
-            call(api + "/issues/%d" % mine["number"], "PATCH",
-                 {"state": "closed", "body": "اتقفلت لوحدها: الفحص بقى نضيف."})
-    except Exception as e:
-        print("::warning::مش قادر أزامن الـissue (%s)" % str(e)[:120])
 
 
 # ============================ المدخل ============================
