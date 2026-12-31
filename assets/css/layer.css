@@ -521,3 +521,49 @@ html body .console #jndTimes .jnd-t.is-next .h{color:#ffeec0!important}
 html body .console #jndTimes .jnd-t .h{color:#ffeec0!important}
 html body .console #jndTimes .jnd-t .n{color:#b7c9e4!important}
 html body .console #jndTimes .jnd-t .p{color:#b7c9e4!important}
+
+
+/* ===== v5.4 — توحيد الشريط في كل الصفحات: مقاس واحد، ذهبي واحد، صفّين زي الموسوعة ===== */
+:root{--jn-gold-ui:#e9c46f;--jn-ctl:36px;--jn-ctl-gap:6px}
+@media(max-width:559px){:root{--jn-ctl:30px;--jn-ctl-gap:5px}}
+@media(max-width:430px){:root{--jn-ctl:28px;--jn-ctl-gap:4px}}
+
+/* ١) ارتفاع واحد — مفيش نطّ بين الرئيسية والداخلية */
+html body .hdr{min-height:64px;height:auto!important;max-height:none!important}
+@media(min-width:560px){html body .hdr{min-height:76px}}
+
+/* صف أول: اللوجو+العنوان يمين والأزرار شمال · صف تاني: التنقّل بعرض الشريط */
+html body .hdr .hdr-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px var(--jn-ctl-gap)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  border-radius:18px!important;padding:9px 12px 7px!important}
+html body .hdr .hdr-in .brand{order:1;margin:0!important;flex:0 1 auto;min-width:0;align-items:center!important}
+html body .hdr .hdr-in .brand .wm{display:flex!important;flex-direction:column;line-height:1.15}
+html body .hdr .hdr-in .tools{order:2;margin:0!important;display:flex!important;align-items:center!important;
+  gap:var(--jn-ctl-gap)!important;flex-wrap:nowrap!important;min-width:0}
+html body .hdr .hdr-in nav.nav{order:3;flex:1 0 100%!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:6px 0 0!important;border-top:1px solid rgba(233,196,111,.22);
+  display:flex!important;align-items:center!important;gap:6px!important;
+  justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important}
+html body .hdr .hdr-in nav.nav::-webkit-scrollbar{display:none}
+
+/* ٢) كل أزرار التحكم على مقياس واحد */
+html body .hdr .ibtn{width:var(--jn-ctl)!important;height:var(--jn-ctl)!important;min-width:var(--jn-ctl)!important;
+  flex:0 0 var(--jn-ctl)!important;border-radius:50%!important;padding:0!important}
+html body .hdr .ibtn svg{width:calc(var(--jn-ctl) * .55)!important;height:calc(var(--jn-ctl) * .55)!important}
+/* ٥) اللغة أيقونة دائرية في المقاسين */
+html body .hdr .lang-btn{width:var(--jn-ctl)!important;padding:0!important;gap:0!important}
+html body .hdr .lang-btn .lang-t{display:none!important}
+/* ٦) القائمة والأدوات: مخفيين في الكل — مش يتبادلوا */
+html body .hdr #m-open,html body .hdr .tools>a[aria-label="الأدوات"],html body .hdr .only-m{display:none!important}
+
+/* ٣) ذهبي واحد للوجو والشارة الفعّالة */
+html body .hdr .brand,html body .hdr .brand .wm b,html body .hdr .brand b{color:var(--jn-gold-ui)!important}
+html body .hdr .brand .wm small{color:rgba(233,196,111,.74)!important;font-size:11px!important}
+html body .hdr nav.nav a{color:#e8eefc!important;border:1px solid rgba(233,196,111,.30)!important;
+  background:rgba(255,255,255,.04)!important;border-radius:999px!important;
+  padding:6px 14px!important;font-size:.86rem!important;line-height:1.5!important;white-space:nowrap!important}
+html body .hdr nav.nav a[aria-current="page"]{background:rgba(233,196,111,.16)!important;
+  border-color:var(--jn-gold-ui)!important;color:var(--jn-gold-ui)!important;font-weight:800!important}
+@media(max-width:430px){html body .hdr .brand .wm b{font-size:.92rem!important}
+  html body .hdr a[href="/radio/"]{display:none!important}}
