@@ -519,3 +519,6 @@ preview/features/assets/js/jn-extras.js
 # ٣١ ديسمبر ٢٠٢٦ — معاينة وضع الصور: طبعتين (تجويد + عادية)
 mushaf/tajweed/
 mushaf/madani/
+
+# ٣١ ديسمبر ٢٠٢٦ — معاينة كروت الأقسام v2
+assets/css/cards-v2.css

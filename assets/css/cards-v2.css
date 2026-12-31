@@ -1,0 +1,127 @@
+/* ============================================================
+   جَنَّة — كروت الأقسام: المكوّن الجديد (v2)
+   ملف مستقل. لا يغيّر أي قاعدة خارج #sections.
+   يُحمَّل بعد أوراق الموقع (آخر <link> في <head>).
+   الفكرة: الصورة نسبة ثابتة + object-fit:cover (مفيش تمدد)،
+   والنص العربي نص حقيقي تحت الصورة: عنوان + وصف قصير + زر.
+   ============================================================ */
+
+/* ---------- الشبكة: عرض ثابت للكارت وصفوف متوسّطة ---------- */
+#sections .group .grid{
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+  align-items:stretch!important;gap:18px!important;
+  margin:18px auto 6px!important;padding:0!important;max-width:1260px!important;
+}
+#sections .group .grid>.card{
+  flex:0 0 calc((100% - 56px)/4)!important;
+  max-width:calc((100% - 56px)/4)!important;
+  min-width:0!important;box-sizing:border-box!important;
+}
+@media (max-width:1199px){
+  #sections .group .grid{gap:16px!important}
+  #sections .group .grid>.card{flex:0 0 calc((100% - 36px)/3)!important;max-width:calc((100% - 36px)/3)!important}
+}
+@media (max-width:859px){
+  #sections .group .grid{gap:14px!important}
+  #sections .group .grid>.card{flex:0 0 calc((100% - 14px)/2)!important;max-width:calc((100% - 14px)/2)!important}
+}
+@media (max-width:479px){
+  #sections .group .grid{gap:14px!important}
+  #sections .group .grid>.card{flex:0 0 100%!important;max-width:100%!important}
+  #sections .group .grid>.card .cbody{padding:16px 16px 18px!important}
+  #sections .group .grid>.card .cbody b{font-size:1.16rem!important}
+  #sections .group .grid>.card .cbody small{font-size:.9rem!important;-webkit-line-clamp:2!important;min-height:3.4em!important}
+  #sections .group .grid>.card .cbtn{font-size:.84rem!important;padding:8px 20px!important}
+}
+
+/* ---------- الكارت ---------- */
+#sections .group .grid>.card{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;border-radius:16px!important;
+  background:radial-gradient(130% 90% at 50% 0%,#12305a 0%,#0b1f3c 46%,#091730 100%)!important;
+  border:1px solid rgba(214,178,94,.42)!important;
+  box-shadow:0 16px 32px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)!important;
+  text-decoration:none!important;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important;
+}
+/* إطار ذهبي داخلي رفيع */
+#sections .group .grid>.card::after{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(226,192,112,.5);
+  border-radius:10px;pointer-events:none;z-index:5;
+}
+
+/* ---------- الصورة: نسبة ثابتة 16:9، قصّ مركزي، بلا تمدد ---------- */
+#sections .card .cimg{
+  display:block!important;position:relative!important;overflow:hidden!important;
+  width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  border-radius:0!important;border:0!important;
+  border-bottom:1px solid rgba(226,192,112,.42)!important;
+  background:#0a1b33!important;
+}
+#sections .card .cimg img{
+  width:100%!important;height:100%!important;display:block!important;
+  object-fit:cover!important;object-position:center!important;
+  transition:transform .45s ease!important;
+}
+/* تلاشي الصورة في جسم الكارت بدل الحدّ الحاد */
+#sections .card .cimg::after{
+  content:""!important;position:absolute!important;inset:0!important;height:auto!important;
+  background:linear-gradient(180deg,rgba(7,21,38,0) 46%,rgba(10,29,55,.72) 82%,#0b1f3c 100%)!important;
+  z-index:2!important;pointer-events:none!important;
+}
+/* الكروت بلا صورة: أيقونة ذهبية على كحلي */
+#sections .card .cimg.nopic{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:radial-gradient(circle at 50% 40%,#14355f 0%,#0a1b33 70%)!important;
+}
+#sections .card .cimg.nopic::before{content:none!important}
+#sections .card .cimg.nopic .ico{
+  width:46px!important;height:46px!important;color:#d8b25c!important;
+  stroke:currentColor!important;fill:none!important;
+}
+
+/* ---------- النص ---------- */
+#sections .group .grid>.card .cbody{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  text-align:center!important;gap:6px!important;
+  padding:15px 15px 16px!important;flex:1 1 auto!important;background:transparent!important;
+}
+#sections .group .grid>.card .cbody b{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:1.14rem!important;line-height:1.4!important;font-weight:700!important;
+  min-height:2.76em!important;color:#f7ecd2!important;
+  font-family:var(--font)!important;letter-spacing:0!important;
+}
+#sections .group .grid>.card .cbody small{
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+  overflow:hidden!important;min-height:3.2em!important;
+  font-size:.84rem!important;line-height:1.62!important;color:#c3d2e4!important;
+  font-family:var(--font)!important;
+}
+#sections .group .grid>.card .cbtn{
+  margin-top:auto!important;display:inline-flex!important;align-items:center!important;gap:6px!important;
+  padding:7px 17px!important;border-radius:999px!important;
+  border:1px solid rgba(214,178,94,.55)!important;
+  background:linear-gradient(180deg,rgba(214,178,94,.16),rgba(214,178,94,.05))!important;
+  color:#f0d79a!important;font-size:.76rem!important;font-weight:700!important;
+  font-family:var(--font)!important;
+  transition:background .25s ease,color .25s ease,border-color .25s ease!important;
+}
+#sections .group .grid>.card .cbtn .ar{width:12px!important;height:12px!important;stroke:currentColor!important}
+
+/* ---------- التفاعل ---------- */
+#sections .card:hover,#sections .card:focus-visible{
+  transform:translateY(-3px)!important;
+  border-color:rgba(232,200,116,.85)!important;
+  box-shadow:0 24px 44px -22px rgba(0,0,0,.95),0 0 0 1px rgba(232,200,116,.18)!important;
+}
+#sections .card:hover .cimg img{transform:scale(1.03)!important}
+#sections .group .grid>.card:hover .cbtn{
+  background:linear-gradient(180deg,#eccd7d,#c9a24a)!important;
+  color:#0a1b33!important;border-color:#eccd7d!important;
+}
+
+/* ---------- تباين عالٍ لوضع النهار ---------- */
+html[data-theme="light"] #sections .group .grid>.card{
+  background:linear-gradient(180deg,#0f2b4f 0%,#0a1b33 100%)!important;
+}
