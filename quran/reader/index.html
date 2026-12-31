@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أنماط القراءة — جَنَّة القُرءَانِ</title>
-<meta name="description" content="ثماني طرق لقراءة المصحف في جنة القرءان: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع.">
+<meta name="description" content="تسع طرق لقراءة المصحف في جنة القرءان: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع، والمصحف بالصورة.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/quran/reader/">
 <meta name="robots" content="index,follow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https://everyayah.com; connect-src 'self'; object-src 'none'; base-uri 'self'">
@@ -106,13 +106,69 @@ background:#f3ead7;border:1px solid #ddc58e;color:#765a28;font:14px Tahoma,sans-
 .jn-face img{display:block;width:100%;height:auto}
 .jn-face.b{transform:rotateY(180deg)}
 .jn-turner.turning{transition:transform .62s cubic-bezier(.32,.06,.28,1)}
-@media(max-width:559px){
+@media(max-width:859px){
  .jn-book{grid-template-columns:1fr;max-width:min(520px,100%)}
  .jn-leaf.l{display:none}
  .jn-turner{width:100%;left:0;right:auto;transform-origin:left center}
  .jn-book::after{display:none}
 }
 html.bm{--fs:31px}
+
+/* ---------- الترتيب: المصحف أولًا، والأدوات في زر واحد، والشرح تحت ---------- */
+.topact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tbtn{font:inherit;font-size:16px;font-weight:700;color:#f3e3b6;background:rgba(255,255,255,.10);
+ border:1px solid rgba(243,227,182,.45);border-radius:10px;padding:7px 12px;cursor:pointer}
+.tbtn[aria-expanded="true"]{background:#f3e3b6;color:#172c40;border-color:#f3e3b6}
+.tools{background:#fff;border-bottom:1px solid var(--line);padding:10px 14px 14px}
+.tools[hidden]{display:none}
+.thead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.thead b{font-size:18px;color:var(--navy)}
+.thead small{font-size:15px;color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:920px}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+.trow>label{font-size:16px;color:#40556d;min-width:64px}
+.ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.ctrl>select{flex:1 1 110px;min-width:0;max-width:100%}
+.ctrl>input{flex:0 0 84px;min-width:0;max-width:100%;text-align:center}
+.trow.full{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.trow .btn{font-size:15px;padding:8px 11px}
+input[type=text],input[type=number]{border:1px solid #d6dde4;background:#fff;border-radius:9px;padding:8px 10px;
+ font:inherit;font-size:16px;color:#334354}
+body.m-image .only-text,body:not(.m-image) .only-image{display:none}
+@media(min-width:620px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trow>select{min-width:0;max-width:100%}
+
+/* ---------- وضع المصحف بالصورة ---------- */
+body.m-image{background:#efe9db}
+body.m-image .shell{max-width:none;margin:0;padding:0 0 18px}
+body.m-image .panel{border:0;border-radius:0;background:transparent;margin:0}
+body.m-image .stage{padding:0;background:transparent}
+.mushaf{width:100%;display:flex;justify-content:center;padding:0 5px}
+.bookwrap{position:relative;max-width:100%}
+.bookwrap .jn-book{max-width:min(100%,calc((100vh - 104px) * 1.255));border-radius:12px;
+ box-shadow:0 10px 24px rgba(21,34,56,.16),0 1px 0 rgba(21,34,56,.06)}
+@media(max-width:859px){.bookwrap .jn-book{max-width:min(100%,calc((100vh - 104px) * .627))}}
+.navb{font:inherit;font-size:16px;font-weight:700;color:#2c4763;background:#fffdf7;
+ border:1px solid #d9cfb4;border-radius:10px;padding:9px 14px;cursor:pointer;min-height:44px}
+.navb:active{background:#f3ecda}
+.pgbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 10px 0;flex-wrap:wrap}
+.pgbar .pgnum{font-size:16px;color:#6b5a37;min-width:112px;text-align:center}
+.explain{max-width:920px;margin:0 auto;padding:0 14px}
+.explain h1{font-size:22px;margin:16px 0 6px}
+.explain .lead{font-size:16px;margin:0 0 10px}
+.explain .status{display:block;margin:2px 0}
+@media(min-width:620px){.explain h1{font-size:26px}}
+
+/* ---------- العرض الكامل: مفيش عمود محصور، وسقف واحد على الشاشات العريضة ---------- */
+.top .bar{max-width:none;margin:0}
+.shell{max-width:none;margin:0;padding:0 0 28px}
+.panel{border:0;border-radius:0;background:transparent;margin:0}
+.stage{padding:0;background:transparent}
+.page,.cont,.trans{width:100%;max-width:1000px;margin:6px auto 0}
+.cards,.tafsir,.spread{width:100%;max-width:1000px;margin:0 auto;padding:0 6px}
+.explain{max-width:1000px;padding:0 14px}
+.mushaf{padding:0}
+body.m-image .shell{padding:0 0 18px}
 </style>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -123,46 +179,49 @@ html.bm{--fs:31px}
 
 <header class="top"><div class="bar">
   <span class="brand">جَنَّةُ القُرءَانِ</span>
-  <a class="home" href="/quran/">→ المصحف</a>
-</div></header>
-<div class="shell">
-  <h1>أنماط القراءة</h1>
-  <p class="lead">ثماني طرق لقراءة المصحف: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع.
-  النص من مصحف الموقع نفسه، والتفسير من «الميسر»، والترجمة لـبيكثال، والاختيار يُحفظ على جهازك.</p>
-
-  <div class="modes" id="modes">
-    <button class="mode" type="button" data-v="mushaf" aria-pressed="true"><i>١</i>المصحف بصفحة</button>
-    <button class="mode" type="button" data-v="continuous" aria-pressed="false"><i>٢</i>النص المتصل</button>
-    <button class="mode" type="button" data-v="ayah" aria-pressed="false"><i>٣</i>آية بآية</button>
-    <button class="mode" type="button" data-v="spread" aria-pressed="false"><i>٤</i>صفحتان متقابلتان</button>
-    <button class="mode" type="button" data-v="memorize" aria-pressed="false"><i>٥</i>وضع الحفظ</button>
-    <button class="mode" type="button" data-v="tafsir" aria-pressed="false"><i>٦</i>القراءة والتفسير</button>
-    <button class="mode" type="button" data-v="translation" aria-pressed="false"><i>٧</i>القراءة والترجمة</button>
-    <button class="mode" type="button" data-v="audio" aria-pressed="false"><i>٨</i>القراءة والاستماع</button>
-    <button class="mode" type="button" data-v="image" aria-pressed="false"><i>٩</i>المصحف بالصورة</button>
+  <div class="topact">
+    <button class="tbtn" type="button" id="toolsBtn" aria-expanded="false" aria-controls="tools">☰ الأدوات</button>
+    <a class="home" href="/quran/">→ المصحف</a>
   </div>
+</div></header>
 
-  <div class="panel">
-    <div class="pbar">
-      <div><b id="suraTitle">سورة الفاتحة</b><small id="suraMeta">—</small></div>
-      <div class="row">
+<div class="tools" id="tools" hidden>
+  <div class="thead"><b id="suraTitle">سورة الفاتحة</b><small id="suraMeta">—</small></div>
+  <div class="tgrid">
+    <div class="trow"><label for="modeSel">النمط</label>
+      <select id="modeSel" aria-label="نمط القراءة">
+        <option value="mushaf">المصحف بصفحة</option>
+        <option value="continuous">النص المتصل</option>
+        <option value="ayah">آية بآية</option>
+        <option value="spread">صفحتان متقابلتان</option>
+        <option value="memorize">وضع الحفظ</option>
+        <option value="tafsir">القراءة والتفسير</option>
+        <option value="translation">القراءة والترجمة</option>
+        <option value="audio">القراءة والاستماع</option>
+        <option value="image">المصحف بالصورة</option>
+      </select></div>
+    <div class="trow"><label for="suraSel">السورة</label>
+      <div class="ctrl">
         <select id="suraSel" aria-label="اختيار السورة"></select>
         <button class="btn" type="button" id="prevS">السابقة</button>
         <button class="btn" type="button" id="nextS">التالية</button>
-      </div>
-    </div>
-    <div class="pbar">
-      <div class="row">
-        <label for="fs">حجم الخط</label>
-        <select id="fs"><option value="22">صغير</option><option value="26" selected>متوسط</option><option value="30">كبير</option><option value="34">كبير جدًا</option></select>
-        <label for="lh">تباعد السطور</label>
-        <select id="lh"><option value="1.8">متقارب</option><option value="2.15" selected>مريح</option><option value="2.5">واسع</option></select>
-      </div>
-      <div class="row">
-        <button class="btn gold" type="button" id="mark">☆ حفظ موضع القراءة</button>
-        <button class="btn" type="button" id="printBtn">طباعة</button>
-      </div>
-    </div>
+      </div></div>
+    <div class="trow only-image"><label for="pageIn">الصفحة</label>
+      <div class="ctrl">
+        <input id="pageIn" type="text" inputmode="numeric" autocomplete="off" value="١" aria-label="رقم الصفحة">
+        <button class="btn" type="button" id="goPage">انتقال</button>
+      </div></div>
+    <div class="trow only-text"><label for="fs">حجم الخط</label>
+      <select id="fs"><option value="22">صغير</option><option value="26" selected>متوسط</option><option value="30">كبير</option><option value="34">كبير جدًا</option></select></div>
+    <div class="trow only-text"><label for="lh">تباعد السطور</label>
+      <select id="lh"><option value="1.8">متقارب</option><option value="2.15" selected>مريح</option><option value="2.5">واسع</option></select></div>
+    <div class="trow full"><button class="btn gold" type="button" id="mark">☆ حفظ موضع القراءة</button>
+      <button class="btn" type="button" id="printBtn">طباعة</button></div>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="panel">
     <div class="stage">
       <div class="view on" id="v-mushaf"><div class="page"><h2 id="mTitle">سورة الفاتحة</h2><div class="qtext center" id="mText"></div></div></div>
       <div class="view" id="v-continuous"><div class="cont"><div class="qtext" id="cText"></div></div></div>
@@ -206,22 +265,24 @@ html.bm{--fs:31px}
         </div>
       </div>
       <div class="view" id="v-image">
-        <div class="page" style="max-width:960px">
-          <div class="row" style="justify-content:space-between;margin-bottom:10px">
-            <button class="btn" type="button" id="imPrev">الصفحة السابقة</button>
-            <span class="status" id="imNum">—</span>
-            <button class="btn" type="button" id="imNext">الصفحة التالية</button>
-          </div>
-          <div class="jn-book" id="imBook">
-            <div class="jn-leaf l" id="imLeafL"><img id="imImgL" alt="صفحة من مصحف المدينة النبوية"></div>
-            <div class="jn-leaf r" id="imLeafR"><img id="imImgR" alt="صفحة من مصحف المدينة النبوية"></div>
-            <div class="jn-turner" id="imTurner" aria-hidden="true">
-              <div class="jn-face f"><img id="imFaceF" alt=""></div>
-              <div class="jn-face b"><img id="imFaceB" alt=""></div>
+        <div class="mushaf">
+          <div class="bookwrap">
+            <div class="jn-book" id="imBook">
+              <div class="jn-leaf l" id="imLeafL"><img id="imImgL" alt="صفحة من مصحف المدينة النبوية"></div>
+              <div class="jn-leaf r" id="imLeafR"><img id="imImgR" alt="صفحة من مصحف المدينة النبوية"></div>
+              <div class="jn-turner" id="imTurner" aria-hidden="true">
+                <div class="jn-face f"><img id="imFaceF" alt=""></div>
+                <div class="jn-face b"><img id="imFaceB" alt=""></div>
+              </div>
             </div>
           </div>
-          <p class="src" style="margin-top:10px">صفحات مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص عن عاصم. الصورة للعرض، والنص للقراءة والبحث والتظليل.</p>
         </div>
+        <div class="pgbar">
+          <button class="navb" type="button" id="imPrev" aria-label="الصفحة السابقة">› السابقة</button>
+          <span class="pgnum" id="imNum">—</span>
+          <button class="navb" type="button" id="imNext" aria-label="الصفحة التالية">التالية ‹</button>
+        </div>
+        <p class="src" style="max-width:920px;margin:8px auto 0;padding:0 14px">صفحات مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص عن عاصم. الصورة للعرض، والنص للقراءة والبحث والتظليل.</p>
       </div>
       <div class="view" id="v-audio">
         <div class="trans">
@@ -244,13 +305,18 @@ html.bm{--fs:31px}
         </div>
       </div>
     </div>
-    <div class="pbar"><span class="status" id="status">النمط: المصحف بصفحة</span>
-      <span class="status" id="srcNote">النص: مصحف الموقع (الرسم العثماني)</span></div>
   </div>
 
-  <div class="foot">
-    <a href="/quran/">المصحف</a> · <a href="/tafsir/">التفسير</a> · <a href="/ulum/">علوم القرآن</a> · <a href="/">الرئيسية</a>
-  </div>
+  <section class="explain">
+    <h1>أنماط القراءة</h1>
+    <p class="lead">تسع طرق لقراءة المصحف: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع، والمصحف بالصورة.
+    النص من مصحف الموقع نفسه، والتفسير من «الميسر»، والترجمة لبيكثال، والاختيار يُحفظ على جهازك.</p>
+    <span class="status" id="status">النمط: المصحف بصفحة</span>
+    <span class="status" id="srcNote">النص: مصحف الموقع (الرسم العثماني)</span>
+    <div class="foot">
+      <a href="/quran/">المصحف</a> · <a href="/tafsir/">التفسير</a> · <a href="/ulum/">علوم القرآن</a> · <a href="/">الرئيسية</a>
+    </div>
+  </section>
 </div>
 
 
@@ -403,7 +469,7 @@ function pageOfAyah(s,a){
   return best;
 }
 var imBusy=false, imPending=1, IM_TURN_MS=620;
-function imWide(){ return (document.documentElement.clientWidth||window.innerWidth)>=560; }
+function imWide(){ return (document.documentElement.clientWidth||window.innerWidth)>=860; }
 function spreadOf(p){
   p=Math.min(604,Math.max(1,p||1));
   var r = (p===604)? 0 : ((p===1)? 1 : ((p%2)? p : p+1));
@@ -423,6 +489,7 @@ function imPreload(p){
 }
 function renderImage(p){
   state.imgPage = Math.min(604, Math.max(1, p || state.imgPage || 1));
+  var pi=$('pageIn'); if(pi) pi.value=ar(state.imgPage);
   if(!imWide()){
     imPaint('r',state.imgPage); imPaint('l',0);
     $('imNum').textContent='الصفحة '+ar(state.imgPage)+' من '+ar(604);
@@ -512,8 +579,8 @@ function syncURL(){
 /* ---------- الأنماط ---------- */
 function setMode(m, quiet){
   state.mode=m;
-  var btns=document.querySelectorAll('.mode');
-  for(var i=0;i<btns.length;i++){ btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-v')===m?'true':'false'); }
+  document.body.className='m-'+m;
+  if($('modeSel')) $('modeSel').value=m;
   var views=document.querySelectorAll('.view');
   for(var j=0;j<views.length;j++){ views[j].className = views[j].id==='v-'+m ? 'view on':'view'; }
   $('status').textContent='النمط: '+(MODE_NAMES[m]||m);
@@ -547,10 +614,20 @@ function playAyah(a){
 }
 
 /* ---------- أحداث ---------- */
-var btns=document.querySelectorAll('.mode');
-for(var i=0;i<btns.length;i++){
-  btns[i].addEventListener('click', function(){ setMode(this.getAttribute('data-v')); });
-}
+$('modeSel').addEventListener('change', function(){ setMode(this.value); });
+var toolsOpen=false;
+$('toolsBtn').addEventListener('click', function(){
+  toolsOpen=!toolsOpen;
+  if(toolsOpen){ $('tools').removeAttribute('hidden'); } else { $('tools').setAttribute('hidden',''); }
+  this.setAttribute('aria-expanded', toolsOpen?'true':'false');
+});
+$('goPage').addEventListener('click', function(){
+  var raw=String($('pageIn').value||'').replace(/[٠-٩]/g,function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }).replace(/[^0-9]/g,'');
+  var n=parseInt(raw,10);
+  if(!n || n<1 || n>604){ $('pageIn').value=ar(state.imgPage); return; }
+  state.imgPage=n;
+  if(state.mode!=='image'){ setMode('image'); } else { renderImage(n); syncURL(); }
+});
 var sel=$('suraSel');
 for(var n=1;n<=114;n++){ var o=document.createElement('option'); o.value=String(n); o.textContent=ar(n)+' · '+NAMES[n-1]; sel.appendChild(o); }
 sel.addEventListener('change', function(){ loadSurah(+this.value); store(POS_KEY, this.value+':1'); });
