@@ -165,8 +165,8 @@
   "a": "عيسى عليه السلام",
   "qe": "Which Prophet spoke in the cradle and is still alive today?",
   "ae": "Isa (Jesus), peace be upon him.",
-  "s": "سورة آل عمران، الآية 46",
-  "se": "Surah Aal-Imran, verse 46",
+  "s": "سورة آل عمران، الآية 46؛ وسورة آل عمران، الآية 55؛ وسورة النساء، الآيتان 157-158",
+  "se": "Surah Aal-Imran, verses 46 and 55; Surah An-Nisa, verses 157-158",
   "u": "https://quran.com/3/46"
  },
  {
@@ -181,9 +181,9 @@
  },
  {
   "t": "الأنبياء",
-  "q": "نجا الله أهل نوح عليه السلام إلا اثنين مَن هما؟",
+  "q": "من لم ينجُ من أهل نوح عليه السلام؟",
   "a": "ابنه وامرأته",
-  "qe": "Allah saved the household of Nuh except two. Who are they?",
+  "qe": "Who among the household of Nuh did not survive?",
   "ae": "His son and his wife.",
   "s": "سورة هود 42-46 وسورة التحريم 10",
   "se": "Surah Hud, verses 42-46, and Surah At-Tahrim, verse 10",
@@ -331,9 +331,9 @@
  },
  {
   "t": "الأنبياء",
-  "q": "من هو النبي الذي قبضت روحه في السماء؟",
+  "q": "من هو النبي الذي رفعه الله إلى مكان عليّ؟",
   "a": "إدريس عليه السلام",
-  "qe": "Which Prophet's soul was taken up in heaven?",
+  "qe": "Which Prophet did Allah raise to a high place?",
   "ae": "Idris, peace be upon him.",
   "s": "سورة مريم، الآية 57",
   "se": "Surah Maryam, verse 57",

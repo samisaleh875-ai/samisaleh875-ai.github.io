@@ -2848,3 +2848,10 @@ code,kbd,samp{overflow-wrap:anywhere}
    القياس على الحيّ (٣٩٠px): .tag ١٢٫٤٨ · #jndSrc ١١٫٥٢ · .sh-sub ١٣٫١٢
    · .gsub ١٣٫٥ · small ١١٫٥٢ · .copy ١٢٫٨ · #tagline ١٢٫٨ · .footcopy ١٢٫٨ */
 p.tag,#jndSrc,p.sh-sub,p.gsub,p.copy,#tagline,#foot2.footcopy,.psrc,.footcopy,small{font-size:14px!important;line-height:1.7}
+
+/* إظهار المواقيت دائمًا: الزائر يشوف الأوقات أو يُطلب منه اختيار مدينته بوضوح */
+#jndTimes .jnd-t{display:block}
+#jndTimes.no-city{opacity:1}
+#jndTimes.no-city .jnd-t{display:block}
+#jndTimes.no-city::after{content:"المواقيت محسوبة لمدينة دسوق افتراضيًا — اختر مدينتك لتظهر مواقيتك";display:block;font-size:12px;color:var(--muted,#94a3b8);text-align:center;margin-top:6px}
+.ptimes-city.no-city #jndCity{display:inline}

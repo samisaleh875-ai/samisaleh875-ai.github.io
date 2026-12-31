@@ -1,4 +1,4 @@
-/* جَنَّة — service worker v19 (31 ديسمبر 2026)
+/* جَنَّة — service worker v19 (31 ديسمبر 2026) — أيقونات jannat-v2
    HTML: شبكة أولًا دايمًا، والكاش للأوفلاين بس لما الشبكة تفشل.
    الأصول الثابتة (css/js/fonts/images): stale-while-revalidate.
    الصوت والفيديو: شبكة بس، من غير كاش.
@@ -7,7 +7,7 @@
 const SCOPE = self.registration.scope;
 const SCOPE_PATH = new URL(SCOPE).pathname;
 const OTHER = ['/miraj/', '/rawabti/', '/rawafed/', '/sanad/', '/apps/', '/projects/', '/withaq/'];
-const BOOT = 'jn-boot-20261231c';
+const BOOT = 'jn-boot-20270101a';
 let V = BOOT;
 
 const CORE = [

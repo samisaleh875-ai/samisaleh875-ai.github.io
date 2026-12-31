@@ -317,7 +317,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 (function(){
  if(window.__jqMsq2)return; window.__jqMsq2=1;
  var NAME_AR='أسئلة وأجوبة', NAME_EN='Questions & Answers';
- var SRC='/qa.json?v=20261208a', PAGE=20, TESTN=10;
+ var SRC='/qa.json?v=20261208a', PAGE=100000, TESTN=10;
  var DATA=[], state={cat:'all', q:'', shown:PAGE, mode:'bank'}, loadState='loading';
  var CAT_ORDER=['العقيدة','الطهارة','الصلاة','الزكاة','الصوم','الحج','الأيمان والنذور','الأسرة','المعاملات','الأخلاق','القرآن والتفسير','الحديث','السيرة','الدعاء والذكر','الأنبياء','الصحابة','الملائكة','يوم القيامة','العبادات','الكعبة والحرم'];
  var CAT_EN={'العقيدة':'Creed','الطهارة':'Purification','الصلاة':'Prayer','الزكاة':'Zakat','الصوم':'Fasting','الحج':'Hajj','الأيمان والنذور':'Oaths and vows','الأسرة':'Family','المعاملات':'Dealings','الأخلاق':'Manners','القرآن والتفسير':'Quran and tafsir','الحديث':'Hadith','السيرة':'Seerah','الدعاء والذكر':'Supplication and dhikr','الأنبياء':'Prophets','الصحابة':'The Companions','الملائكة':'The Angels','يوم القيامة':'The Day of Resurrection','العبادات':'Worship','الكعبة والحرم':'The Kaaba and the Sanctuary'};

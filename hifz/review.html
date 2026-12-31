@@ -1,31 +1,59 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-jn-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>جهاز المراجعة — جَنَّةُ القُرءان</title>
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/layer.css">
-<link rel="stylesheet" href="/assets/css/system.6d5777c1.css">
-<link rel="stylesheet" href="/hifz/hifz.css?v=20261231b">
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المراجعة — جَنَّةُ القُرءان</title>
+<link rel="stylesheet" href="/hifz/hifz.css">
+<style>
+.rv-wrap{max-width:720px;margin:0 auto;padding:16px}
+.rv-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.rv-h b{font-size:18px;color:#174638}
+.rv-item{background:#FFFCF5;border:1px solid #E2DCCB;border-radius:14px;padding:14px;margin:0 0 10px}
+.rv-ref{font-size:14px;color:#586A60;margin:0 0 8px}
+.rv-ayah{font-family:"Amiri","Segoe UI",serif;font-size:19px;line-height:2;color:#1F2E27;margin:0 0 10px}
+.rv-btns{display:flex;gap:8px}
+.rv-b{flex:1;min-height:44px;border-radius:12px;border:1px solid #E2DCCB;background:#174638;color:#FFFCF5;font:inherit;cursor:pointer}
+.rv-b.ghost{background:#FFFCF5;color:#174638}
+.rv-empty{color:#586A60;font-size:16px}
+</style><link rel="stylesheet" href="/assets/css/v3-design.css">
 </head>
 <body>
-<main class="hz">
-  <h1>جهاز المراجعة</h1>
-  <p class="sub">كل آية غلطت فيها في الاختبار بترجع لك بعد يوم، وكل مرة تصيب فيها بتبعد: ١ ← ٣ ← ٧ ← ١٤ ← ٣٠ ← ٦٠ يوم.</p>
-  <nav class="nav">
-    <a href="/hifz/">الحفظ</a>
-    <a href="/hifz/quiz.html">الاختبار</a>
-    <a href="/hifz/mem.html">خريطة المحفوظ</a>
-    <a href="/hifz/review.html" class="on">المراجعة</a>
-    <a href="/hifz/badges.html">الشارات</a>
-  </nav>
-  <p class="sub" id="rv-count"></p>
-  <div class="card" id="rv-body" hidden></div>
-  <p class="msg" id="rv-msg"></p>
-</main>
-<script src="/hifz/names.js?v=20261231b"></script>
-<script src="/hifz/store.js?v=20261231b"></script>
-<script src="/hifz/review.js?v=20261231b"></script>
-</body>
-</html>
+<div class="rv-wrap">
+  <div class="rv-h"><b>المراجعة</b><span id="rv-count">—</span></div>
+  <div id="rv-list"></div>
+  <p class="rv-empty" id="rv-empty" hidden>لا توجد آيات مستحقة للمراجعة الآن. تعود الأخطاء على فترات متباعدة: يوم، يومان، ٤، ٨، ١٦.</p>
+</div>
+<script>
+(function(){
+  var DAY=86400000, STEPS=[1,2,4,8,16];
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function load(){try{return JSON.parse(localStorage.getItem('jn_hifz_wrong')||'[]');}catch(e){return [];}}
+  function save(a){try{localStorage.setItem('jn_hifz_wrong',JSON.stringify(a));}catch(e){}}
+  function due(it){var d=(STEPS[Math.min(it.level||0,STEPS.length-1)]||1)*DAY; return (Date.now()-(it.ts||0))>=d;}
+  function ayah(it){
+    return fetch('/qtext/s'+it.s+'.txt',{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();})
+      .then(function(t){var line=t.split('\n').filter(Boolean).map(function(l){return l.split('|');}).filter(function(p){return +p[1]===it.a;})[0];
+        return line?line[2]:'';}).catch(function(){return '';});
+  }
+  function render(){
+    var all=load(), list=document.getElementById('rv-list'); list.innerHTML='';
+    var items=all.filter(due);
+    document.getElementById('rv-count').textContent=items.length?('مستحق الآن: '+ar(items.length)+' من '+ar(all.length)):('المحفوظ: '+ar(all.length));
+    document.getElementById('rv-empty').hidden=!!items.length;
+    items.slice(0,30).forEach(function(it){
+      var d=document.createElement('div'); d.className='rv-item';
+      d.innerHTML='<p class="rv-ref">سورة '+ar(it.s)+' — الآية '+ar(it.a)+'</p><p class="rv-ayah">…</p>';
+      list.appendChild(d);
+      ayah(it).then(function(txt){ if(txt)d.querySelector('.rv-ayah').textContent=txt; else d.querySelector('.rv-ayah').textContent='تعذّر جلب نص الآية من /qtext/.'; });
+      var btns=document.createElement('div'); btns.className='rv-btns';
+      var ok=document.createElement('button'); ok.type='button'; ok.className='rv-b'; ok.textContent='راجعتها صح';
+      var hard=document.createElement('button'); hard.type='button'; hard.className='rv-b ghost'; hard.textContent='لا تزال صعبة';
+      ok.onclick=function(){var a=load();a.forEach(function(x){if(x.s===it.s&&x.a===it.a){x.level=Math.min((x.level||0)+1,STEPS.length-1);x.ts=Date.now();}});save(a);render();};
+      hard.onclick=function(){var a=load();a.forEach(function(x){if(x.s===it.s&&x.a===it.a){x.level=0;x.ts=Date.now();}});save(a);render();};
+      btns.appendChild(ok); btns.appendChild(hard); d.appendChild(btns);
+    });
+  }
+  render();
+})();
+</script>
+<script src="/assets/js/v3-motion.js" defer></script>
+</body></html>

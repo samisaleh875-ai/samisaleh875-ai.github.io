@@ -1550,7 +1550,7 @@ function hideSplash() {
   var sp = $("splash");
   if (sp && sp.classList) sp.classList.add("hide");
 }
-setTimeout(hideSplash, 3200);
+hideSplash(); setTimeout(hideSplash, 120);
 var inited = {};
 var NAV = ["home"];
 function show(a, t) {

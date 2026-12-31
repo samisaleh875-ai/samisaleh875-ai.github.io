@@ -1,0 +1,64 @@
+/* جَنَّة — طبقة التصميم: خط مطبوع نضيف + صقل الواجهة (بدون تغيير الهوية) */
+@font-face{font-family:"Jannat Sans";src:url("/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0020-007E,U+00A0-00FF}
+@font-face{font-family:"Jannat Sans";src:url("/fonts/ibm-plex-sans-arabic-600.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0020-007E,U+00A0-00FF}
+
+:root{
+  --font:"Jannat Sans","IBM Plex Sans Arabic",Cairo,"Segoe UI",Tahoma,sans-serif;
+  --jn-navy:#0d2745; --jn-navy-2:#122f52; --jn-gold:#B89455; --jn-cream:#FFFCF5; --jn-paper:#F5F1E7;
+  --jn-ink:#26332D; --jn-muted:#66736B; --jn-line:#E2DCCB;
+  --jn-r-sm:12px; --jn-r:16px; --jn-r-lg:22px;
+  --jn-sh-1:0 1px 2px rgba(13,39,69,.06),0 2px 8px rgba(13,39,69,.05);
+  --jn-sh-2:0 2px 6px rgba(13,39,69,.08),0 10px 24px rgba(13,39,69,.08);
+  --jn-sh-3:0 6px 18px rgba(13,39,69,.10),0 22px 48px rgba(13,39,69,.12);
+  --jn-ease:cubic-bezier(.22,.61,.36,1);
+}
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body,button,input,select,textarea,.card,.nav a,.btn,.chip,.jnd-t,.qa-chip,.hdr-in a{
+  font-family:var(--font)!important;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1;
+  letter-spacing:0;
+}
+/* النص القرآني لا يُمسّ: يبقى بخط المصحف/النسخ */
+.quran,.mushaf,.ayah,.qtext,.jn-ayah,[class*="mushaf"] p,[class*="quran"] p,.rq-a,.rv-ayah,.qz-txt{
+  font-family:var(--font-mushaf,"Amiri",serif)!important;
+}
+h1,h2,h3,h4,h5,h6,.h1,.h2,.blk-h,.sh2{font-family:var(--font)!important;font-weight:600!important;letter-spacing:-.01em;line-height:1.28}
+h1{font-size:clamp(1.55rem,4.4vw,2.15rem)}
+h2{font-size:clamp(1.25rem,3.2vw,1.6rem)}
+h3{font-size:clamp(1.05rem,2.4vw,1.25rem)}
+p,li{line-height:1.85}
+body{color:var(--jn-ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* إيقاع الصفحة والمسافات */
+.page-body>p,.page-body>ul,.page-body>ol{max-width:68ch}
+section.block,section.sec{margin-block:clamp(18px,3vw,34px)}
+h2.blk-h,h2.sh2{position:relative;padding-bottom:8px;margin-bottom:12px}
+h2.blk-h::after,h2.sh2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:44px;height:2px;background:linear-gradient(90deg,var(--jn-gold),rgba(184,148,85,0));border-radius:2px}
+
+/* الكروت: نفس هوية سامي، ظل وصقل أخف */
+.card,.tile,.qa-item,.rq-item{
+  border-radius:var(--jn-r)!important;
+  box-shadow:var(--jn-sh-1);
+  transition:transform .28s var(--jn-ease),box-shadow .28s var(--jn-ease),border-color .28s var(--jn-ease),background-color .28s var(--jn-ease);
+  will-change:transform;
+}
+@media (hover:hover){
+  a.card:hover,.card[role="button"]:hover,.card a:hover{transform:translateY(-2px);box-shadow:var(--jn-sh-2);border-color:rgba(184,148,85,.55)!important}
+}
+.card:active{transform:translateY(0) scale(.995)}
+:where(a,button,.card,.chip,input,select,textarea):focus-visible{outline:2px solid var(--jn-gold);outline-offset:2px;border-radius:10px}
+
+/* الهيدر الزجاجي */
+.hdr,.hdr-in,.wrap.hdr-in{transition:background-color .3s var(--jn-ease),box-shadow .3s var(--jn-ease),backdrop-filter .3s var(--jn-ease)}
+body.jn-scrolled .hdr,body.jn-scrolled .wrap.hdr-in{background:rgba(13,39,69,.86)!important;backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+/* الحركة: دخول العناصر عند السكرول */
+@media (prefers-reduced-motion:no-preference){
+  .jn-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--jn-ease),transform .5s var(--jn-ease)}
+  .jn-reveal.jn-in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.jn-reveal{opacity:1!important;transform:none!important}}
+html.jn-anim body{animation:jn-fade .32s var(--jn-ease) both}
+@keyframes jn-fade{from{opacity:0}to{opacity:1}}
+/* مؤقت أمان: لو الجافاسكريبت وقع، كل شيء ظاهر */
+html.jn-safe .jn-reveal{opacity:1!important;transform:none!important}

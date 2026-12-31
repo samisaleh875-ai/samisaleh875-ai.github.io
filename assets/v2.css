@@ -1,0 +1,455 @@
+/* جَنَّةُ القُرْآن — نظام التصميم v2 (الباب ٢ + الباب ٦) */
+@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/assets/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/assets/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/assets/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
+
+:root{
+  --paper:#F5F1E7; --surface:#FFFCF5;
+  --green:#174638; --green2:#1F5A47; --calm:#E8EFEA;
+  --gold:#B89455; --gold2:#E3D2A8;
+  --ink:#26332D; --muted:#66736B; --muted-text:#586A60; --line:#E6E1D8;
+  --danger:#B42318;
+  --bg:var(--paper); --card:var(--surface); --txt:var(--ink); --ivory:var(--paper); --white:var(--surface);
+  --r-card:16px; --r-btn:12px; --r-field:10px;
+  --shadow:0 2px 10px rgba(23,70,56,.08);
+  --font-ui:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;
+  --font-read:'Amiri','Scheherazade New','Traditional Arabic',serif;
+  --f-body:var(--font-ui);
+  --f-head:'Tajawal',var(--font-ui);
+  --f-quran:var(--font-read);
+  --fs:18px;
+}
+html[data-theme="dark"]{
+  --bg:#050a18; --card:#0c152c; --surface:#0c152c; --txt:#EAF1EC; --muted:#A7B8AE; --muted-text:#B9C8BE; --line:rgba(251,191,36,.18);
+  --calm:#0a1428; --ivory:#050a18; --white:#0c152c; --shadow:0 2px 10px rgba(0,0,0,.4);
+}
+html[data-elder]{--fs:21px}
+html[data-fs="s"]{--fs:16px}
+html[data-fs="m"]{--fs:18px}
+html[data-fs="l"]{--fs:21px}
+html[data-elder]{--r-card:20px;--r-btn:16px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--f-body);font-size:1rem;line-height:1.8;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:var(--green2);text-decoration:none}
+html[data-theme="dark"] a{color:var(--gold2)}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--f-head);line-height:1.35;margin:0 0 .5em}
+h1{font-size:2rem}h2{font-size:1.55rem}h3{font-size:1.15rem}
+@media(max-width:520px){h1{font-size:1.55rem}h2{font-size:1.25rem}h3{font-size:1.05rem}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+@media(max-width:520px){.wrap{padding:0 16px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- الهيدر ---------- */
+.hd{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:18px;min-height:72px}
+.brand{display:flex;align-items:baseline;gap:8px;font-family:var(--f-head);font-size:1.35rem;font-weight:700;color:var(--green)}
+html[data-theme="dark"] .brand{color:var(--gold2)}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;margin-inline-start:2px}
+.brand small{font-size:.62rem;letter-spacing:.14em;color:var(--muted-text);font-weight:400}
+.nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav a{padding:9px 12px;border-radius:var(--r-btn);color:var(--txt);font-size:.95rem;font-weight:600}
+.nav a:hover{background:var(--calm);text-decoration:none}
+.nav a.on{background:var(--green);color:#fff}
+html[data-theme="dark"] .nav a.on{background:var(--gold);color:#071A13}
+.hd-tools{display:flex;gap:6px}
+.ic-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:var(--r-btn);cursor:pointer;transition:background .2s}
+.ic-btn:hover{background:var(--calm)}
+.ic-btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+/* شريط واحد دائمًا على الديسكتوب */
+@media(min-width:861px){
+  .hd-in{flex-wrap:nowrap;gap:12px}
+  .nav{flex-wrap:nowrap;overflow:visible;scrollbar-width:none;margin-inline-start:auto}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:7px 9px;font-size:.92rem;white-space:nowrap}
+  .ic-btn{width:38px;height:38px}
+  .brand{font-size:1.15rem;white-space:nowrap}
+  .brand small{font-size:.55rem}
+  .hd-tools{gap:4px;flex-shrink:0}
+}
+@media(max-width:860px){.hd-in{flex-wrap:wrap;gap:8px;padding:8px 0}.nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.nav a{white-space:nowrap;font-size:.9rem}}
+
+/* ---------- الشريط العلوي ---------- */
+.strip{background:var(--green);color:#EAF3EE;font-size:.9rem;transition:margin-top .2s}
+.strip .wrap{display:flex;align-items:center;gap:16px;min-height:40px;flex-wrap:wrap}
+.strip b{color:#fff;font-weight:600}
+.strip .go{margin-inline-start:auto;background:var(--gold);color:#0B3D2E;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.strip.hide{margin-top:-40px}
+
+/* ---------- الأزرار ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;font:inherit;font-weight:700;
+  padding:14px 22px;border-radius:var(--r-btn);border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.p{background:var(--green);color:#fff}
+.btn.p:hover{background:var(--green2)}
+.btn.s{background:var(--card);color:var(--green);border-color:var(--green)}
+html[data-theme="dark"] .btn.s{color:var(--gold2);border-color:var(--gold)}
+.btn.g{background:var(--gold);color:#0B3D2E}
+.btn:hover{text-decoration:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--ivory);border-bottom:1px solid var(--line);overflow:hidden}
+html[data-theme="dark"] .hero{background:var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C59A3C' stroke-width='1'%3E%3Cpath d='M60 6 84 30 60 54 36 30zM60 66 84 90 60 114 36 90zM6 60 30 36 54 60 30 84zM66 60 90 36 114 60 90 84z'/%3E%3C/g%3E%3C/svg%3E");opacity:.07;pointer-events:none}
+.hero-in{position:relative;padding:56px 0 48px;max-width:760px}
+.hero h1{font-size:2.6rem;color:var(--green);margin-bottom:.15em}
+html[data-theme="dark"] .hero h1{color:var(--gold2)}
+.hero .slogan{color:var(--gold);font-weight:700;letter-spacing:.02em;margin:0 0 10px}
+.hero .lead{font-size:1.15rem;color:var(--muted-text);margin:0 0 24px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:520px){.hero-in{padding:34px 0 30px}.hero h1{font-size:2rem}.hero .acts .btn{width:100%}}
+
+/* ---------- أقسام ---------- */
+.sec{padding:44px 0}
+.sec>h2{display:flex;align-items:center;gap:10px}
+.sec>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:22px}
+.grid{display:grid;gap:16px}
+.gates{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.gate{display:flex;flex-direction:column;gap:6px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.gate:hover{transform:translateY(-2px);border-color:var(--gold);text-decoration:none}
+.gate .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--calm);color:var(--green);margin-bottom:6px}
+html[data-theme="dark"] .gate .ic{background:#14352A;color:var(--gold2)}
+.gate b{font-family:var(--f-head);font-size:1.2rem;color:var(--txt)}
+.gate .sd{color:var(--muted-text);font-size:.95rem;line-height:1.7}
+.gate .n{color:var(--gold);font-size:.85rem;font-weight:700}
+
+/* ---------- آية ---------- */
+.ayah{font-family:var(--f-quran);font-size:2rem;line-height:2;color:var(--green);text-align:center;margin:0 0 14px}
+html[data-theme="dark"] .ayah{color:#F1E7C8}
+@media(max-width:520px){.ayah{font-size:1.6rem}}
+.ayah-ref{text-align:center;color:var(--muted-text);font-size:.9rem;margin:0 0 12px}
+.tafsir{color:var(--muted-text);font-size:1rem;line-height:1.9;margin:0 0 14px}
+html[data-theme="dark"] .tafsir{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.trust{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.trust div{padding:18px;border-radius:var(--r-card);background:var(--calm);color:var(--txt)}
+html[data-theme="dark"] .trust div{background:var(--card);border:1px solid var(--line)}
+.trust b{display:block;font-family:var(--f-head);margin-bottom:4px}
+
+/* ---------- الفوتر ---------- */
+.ft{background:var(--green);color:#DCEAE2;margin-top:40px;padding:36px 0 26px}
+.ft a{color:#EAF3EE}
+.ft .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px}
+.ft h3{color:#fff;font-size:1rem;margin-bottom:8px}
+.ft ul{list-style:none;margin:0;padding:0;font-size:.95rem;line-height:2}
+.ft .copy{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:#BFD6C9}
+.ft .sadaqa{color:var(--gold2)}
+
+/* ---------- أدوات ---------- */
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--calm);color:var(--green2)}
+html[data-theme="dark"] .pill{background:#14352A;color:var(--gold2)}
+.pill.soon{background:#FBF3E2;color:#8A6A1E}
+html[data-theme="dark"] .pill.soon{background:#2A2412;color:var(--gold2)}
+.subs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.subs li{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card)}
+.subs li b{font-weight:600}
+.subs li .sp{margin-inline-start:auto}
+.subs li a{font-weight:700}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== v4 — هوية جنة: هيدر عائم، أزرار هيرو، إلغاء شرائط الحرف ===== */
+body::before,body::after{display:none!important}
+.hdr,.hd{margin:10px 10px 0;border-radius:18px;border:1px solid rgba(233,196,111,.20);
+ background:rgba(6,12,26,.84)!important;background-image:none!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ box-shadow:0 10px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.hdr .hd-in,.hdr .hdr-in,.hd .hd-in{padding:8px 12px!important}
+.hdr .ic-btn,.hdr button,.hd .ic-btn{min-width:40px;height:40px;border-radius:12px}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px auto 0;position:relative;z-index:3}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;
+ font-family:inherit;font-weight:800;font-size:1.04rem;line-height:1;text-decoration:none;border:1px solid transparent;
+ transition:transform .15s ease,box-shadow .2s ease}
+.hbtn-p{background:linear-gradient(160deg,#f7dc90,#c9a24a);color:#0d1730;
+ box-shadow:0 14px 28px -14px rgba(233,196,111,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.hbtn-s{background:rgba(6,12,26,.94);color:#ffeec0;border-color:rgba(233,196,111,.60)}
+.hbtn:hover{transform:translateY(-1px)}
+@media(max-width:559px){.hero-copy{padding-bottom:132px!important}.hero-cta{gap:8px;margin-top:12px}.hbtn{min-height:46px;padding:0 18px;font-size:.98rem}}
+@media(min-width:760px){.hero-copy{padding-bottom:110px!important}}
+
+/* v4.1 — تباين الأزرار والنصوص على الصورة، وتوحيد شريط البحث */
+.hbtn-p{color:#0d1730!important;text-shadow:none!important;font-weight:800}
+.hbtn-s{background:rgba(6,12,26,.94)!important;color:#ffeec0!important;border-color:rgba(233,196,111,.60)!important;text-shadow:none!important}
+.hero-copy{position:relative;z-index:2}
+.hero-copy::before{content:"";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+ width:min(760px,94%);height:calc(100% - 120px);border-radius:22px;z-index:0;pointer-events:none;
+ background:radial-gradient(70% 80% at 50% 45%, rgba(3,7,16,.78) 0%, rgba(3,7,16,.62) 55%, rgba(3,7,16,0) 100%)}
+.hero-copy>*{position:relative;z-index:1}
+.hero-cta{position:relative;z-index:2}
+@media(min-width:560px){
+ .hero-search{position:absolute!important;bottom:16px!important;left:16px!important;right:16px!important;top:auto!important;max-width:900px;margin:0 auto}
+ .hero-copy{padding-bottom:104px!important}
+}
+
+/* ===== v4.2 — المرحلة ٢: صف تنقّل حبّات + الإحصاءات ٢×٢ ===== */
+@media(max-width:860px){
+ .hdr .nav{display:flex!important;order:3;width:100%;gap:6px;overflow-x:auto;padding:8px 2px 2px;flex-wrap:nowrap;margin:0}
+ .hdr .nav a{padding:8px 14px;border-radius:999px;border:1px solid rgba(233,196,111,.26);white-space:nowrap;font-size:.88rem;color:#e8eefc!important;background:rgba(255,255,255,.04);text-decoration:none}
+ .hdr .nav a[aria-current="page"]{background:linear-gradient(160deg,#f7dc90,#c9a24a)!important;color:#0d1730!important;border-color:transparent!important;font-weight:800}
+ .hdr .hd-in{flex-wrap:wrap!important}
+}
+@media(max-width:760px){
+ .hero-stats{display:block!important;margin:14px 12px 0!important;padding:0!important}
+ .hero-stats .sbar{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+ .hero-stats .sdiv{display:none!important}
+ .hero-stats .stat{background:linear-gradient(150deg,rgba(16,28,52,.94),rgba(8,14,28,.96))!important;border:1px solid rgba(233,196,111,.22)!important;border-radius:16px!important;padding:14px 12px!important;display:flex!important;flex-direction:column;align-items:center;gap:4px;box-shadow:0 14px 28px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)!important;width:100%!important}
+ .hero-stats .stat b{font-size:1.62rem!important;color:#ffeec0!important;font-weight:800;line-height:1.1}
+ .hero-stats .stat span{font-size:.8rem!important;color:#b7c9e4!important}
+ .hero-stats .stat .ico{width:18px;height:18px;opacity:.85}
+}
+
+/* ===== v4.3 — تلاشي ناعم بلا حدود + هيرو ٣٩٠ أخف ===== */
+.hero-copy::before{width:min(900px,112%)!important;height:calc(100% + 48px)!important;border-radius:44px!important;
+ background:radial-gradient(58% 58% at 50% 50%, rgba(3,7,16,.82) 0%, rgba(3,7,16,.56) 44%, rgba(3,7,16,0) 76%)!important;
+ filter:blur(28px)!important;top:48%!important}
+@media(max-width:559px){
+ .hero-copy .tag{display:none!important}
+ .hero-search{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;
+   margin:12px 14px 0!important;width:auto!important;max-width:none!important}
+ .hero-stage{aspect-ratio:780/640!important}
+ .hero-copy{padding-bottom:16px!important}
+}
+
+/* ===== v4.4 — شريط بحث مستقل تحت الهيرو على الموبايل ===== */
+@media(max-width:559px){
+ .hero-search form{display:flex;align-items:center;gap:6px;background:#fff!important;border-radius:999px!important;
+   padding:6px 6px 6px 16px!important;box-shadow:0 14px 28px -18px rgba(0,0,0,.85)!important;border:1px solid rgba(233,196,111,.45)!important}
+ .hero-search input{flex:1 1 auto;min-width:0;border:0!important;outline:0!important;background:transparent!important;
+   color:#16233c!important;font-size:.95rem!important;padding:10px 4px!important}
+ .hero-search input::placeholder{color:#6b7a92!important}
+ .hero-search .go{flex:0 0 auto;width:42px;height:42px;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;
+   background:linear-gradient(160deg,#f7dc90,#c9a24a)!important;color:#0d1730!important;border:0!important}
+ .hero-search .go .ico{width:18px;height:18px;stroke:#0d1730}
+}
+
+/* ===== v4.5 — إزالة المساحة الميتة + إحصاءات مضغوطة + حبّات الهيدر + هيرو عمودين ===== */
+.hero-stage{overflow:hidden}
+.hero-stage::after{background:linear-gradient(to bottom,rgba(7,27,49,.30) 0%,rgba(7,27,49,.16) 45%,rgba(7,27,49,.02) 80%,rgba(7,27,49,0) 100%)!important}
+.hero-card{display:contents}
+/* الصور: نمدّها لتحت عشان الشريط الكحلي الميت (٢٢٪ من أسفل الصورة) يطلع بره الإطار */
+@media(max-width:899px){
+ .hero-art{height:calc(100% + 100px)!important;top:auto!important;bottom:-100px!important}
+}
+@media(max-width:559px){
+ .hero-art{height:calc(100% + 80px)!important;bottom:-80px!important}
+ .hero-art-l{object-position:22% 50%!important}
+ .hero-art-r{object-position:78% 50%!important}
+ .hero-copy{padding-bottom:14px!important}
+ .hero-search{margin:10px 14px 0!important}
+}
+/* الإحصاءات: كارت ٩٦px، رقم ٣٠px، عنوان ١٢px، أيقونة جنب العنوان */
+@media(max-width:760px){
+ .hero-stats{margin:10px 12px 0!important}
+ .hero-stats .sbar{gap:8px!important}
+ .hero-stats .stat{height:96px!important;padding:10px 14px!important;display:grid!important;flex-direction:row!important;
+   grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;justify-items:start;
+   column-gap:7px;row-gap:4px;box-sizing:border-box!important}
+ .hero-stats .stat b{grid-column:1/-1;grid-row:1;font-size:1.875rem!important;line-height:1!important}
+ .hero-stats .stat .ico{grid-column:1;grid-row:2;width:14px!important;height:14px!important;align-self:center;margin:0}
+ .hero-stats .stat span{grid-column:2;grid-row:2;font-size:.75rem!important;line-height:1!important}
+}
+/* صف الحبّات في الهيدر: تغليب القاعدة اللي بتخفيه (‎.hdr nav.nav‎ عند ٦٩٩px) */
+@media(max-width:860px){
+ .hdr .hdr-in{flex-wrap:wrap!important;row-gap:0}
+ .hdr .hdr-in nav.nav{display:flex!important;order:3;width:100%;gap:6px;overflow-x:auto;padding:6px 2px 2px;flex-wrap:nowrap;margin:0;scrollbar-width:none}
+ .hdr .hdr-in nav.nav::-webkit-scrollbar{display:none}
+ .hdr .hdr-in nav.nav a{padding:7px 14px;border-radius:999px;border:1px solid rgba(233,196,111,.26);white-space:nowrap;font-size:.85rem;color:#e8eefc!important;background:rgba(255,255,255,.04);text-decoration:none;line-height:1.4}
+ .hdr .hdr-in nav.nav a[aria-current="page"]{background:linear-gradient(160deg,#f7dc90,#c9a24a)!important;color:#0d1730!important;border-color:transparent!important;font-weight:800}
+}
+/* الديسكتوب: عمودين — نص يمين + كارت صورة شمال */
+@media(min-width:900px){
+ .hero-stage{height:540px!important;min-height:540px!important;background:#050a18!important;background-image:none!important;display:block!important}
+ .hero-photo{display:none!important}
+ .hero-card{display:block!important;position:absolute!important;top:24px!important;bottom:24px!important;left:24px!important;right:auto!important;
+   width:42%!important;border-radius:20px!important;overflow:hidden!important;z-index:1;
+   border:1px solid rgba(233,196,111,.28)!important;box-shadow:0 28px 56px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)!important}
+ .hero-card .hero-art{position:absolute!important;top:0!important;left:0!important;bottom:auto!important;width:100%!important;height:126%!important;
+   max-width:none!important;max-width:100%!important;object-fit:cover!important;object-position:center 30%!important;
+   -webkit-mask-image:none!important;mask-image:none!important;z-index:1}
+ .hero-card .hero-art-r{display:none!important}
+ .hero-copy{position:absolute!important;top:24px!important;bottom:24px!important;right:24px!important;left:calc(42% + 56px)!important;
+   width:auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center!important;padding:0!important;z-index:2}
+ .hero-copy::before{display:none!important}
+ .hero-copy .title{font-size:clamp(34px,3.6vw,52px)!important}
+ .hero-cta{margin-top:22px!important}
+}
+/* كروت الأقسام: حشو داخلي وظل خارجي زي المرجع */
+.card.sqcard{border-radius:18px!important;box-shadow:0 20px 38px -26px rgba(0,0,0,.9)!important;overflow:hidden!important}
+.card.sqcard .cbody{padding:14px 16px 18px!important}
+
+/* v4.5b — الموبايل: الأقسام تطلع قبل الكونسول والمسبحة (أول صف أقسام يبان من غير سكرول) */
+@media(max-width:760px){
+ body{display:flex!important;flex-direction:column!important}
+ #hdr{order:1}
+ .hero{order:2}
+ .hero-search{order:3}
+ #sections{order:4}
+ .jn-strip-wrap{order:5}
+ #jnTasbih{order:6}
+ .jn-foot{order:7}
+}
+
+/* v4.5c — ضبط الارتفاعات: هيرو ~٣٥٦ على ٣٩٠ + رأس «ابدأ من هنا» مضغوط */
+@media(max-width:559px){
+ .hero-stage{aspect-ratio:auto!important;height:356px!important;min-height:356px!important}
+ .hero-stats{margin:8px 12px 0!important}
+ .hero-search{margin:8px 14px 0!important}
+ .sh-strip .start-here{padding-top:10px!important}
+ .sh-strip .sh-head{margin:0 0 8px!important}
+ .sh-strip .sh-head h2{font-size:1.12rem!important;margin:0 0 2px!important}
+ .sh-strip .sh-sub{font-size:.78rem!important;line-height:1.35!important;margin:0!important}
+ .sh-strip .sh-grid{gap:8px!important}
+ .sh-strip .sh-item{padding:8px 6px!important;min-height:0!important}
+ .sh-strip .sh-item small{display:none!important}
+ .sh-strip .sh-item svg{width:20px!important;height:20px!important}
+ .sh-strip .sh-most{display:none!important}
+}
+
+/* v4.5d — كروت إحصاءات ٨٨px ورأس أقسام أضيق عشان أول صف يبان على ٣٩٠ */
+@media(max-width:760px){
+ .hero-stats .stat{height:88px!important;padding:8px 14px!important;row-gap:2px!important}
+ .hero-stats .stat b{font-size:1.875rem!important}
+}
+@media(max-width:559px){
+ .sh-strip .start-here{padding-top:8px!important}
+ .sh-strip .sh-head{margin:0 0 6px!important;display:block!important}
+ .sh-strip .sh-head h2{font-size:1.05rem!important;margin:0!important;line-height:1.3!important}
+ .sh-strip .sh-sub{font-size:.72rem!important;line-height:1.3!important;margin:2px 0 0!important}
+ .sh-strip .sh-item{padding:7px 4px!important}
+}
+
+/* v4.5e — الهيدر يتمدّد لصف الحبّات، وكروت ٨٤px، وإخفاء سطر الوصف تحت «ابدأ من هنا» */
+@media(max-width:860px){
+ .hdr{height:auto!important;min-height:0!important;max-height:none!important}
+ .hdr .hdr-in{height:auto!important;min-height:0!important}
+}
+@media(max-width:760px){
+ .hero-stats .stat{height:84px!important;padding:7px 14px!important}
+}
+@media(max-width:559px){
+ .sh-strip .sh-sub{display:none!important}
+ .sh-strip .start-here{padding-top:6px!important}
+ .hero-stats{margin:6px 12px 0!important}
+ .hero-search{margin:6px 14px 0!important}
+ .sh-strip .sh-grid{gap:7px!important}
+}
+
+/* v4.5f — ارتفاع الهيرو على ٣٩٠ عند ٣٢٦ عشان أول صف أقسام يعدّي شريط الوقت العائم (٨٠٠–٨٣١) */
+@media(max-width:559px){
+ .hero-stage{height:326px!important;min-height:326px!important}
+ .hdr .hdr-in nav.nav{padding:5px 2px 1px!important}
+}
+
+/* v4.5g — إظهار كل حبّات التنقّل (قاعدة ‎.hdr .nav a:not([aria-current]){display:none}‎ كانت بتخفي الباقي) */
+@media(max-width:860px){
+ .hdr .hdr-in nav.nav{overflow-x:auto!important;overflow-y:hidden!important}
+ .hdr .hdr-in nav.nav a{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important}
+}
+
+/* v4.5h — حبّات الهيدر: حشو وظلّ واضح */
+@media(max-width:860px){
+ .hdr .hdr-in nav.nav{gap:8px!important}
+ .hdr .hdr-in nav.nav a{padding:6px 15px!important;border-radius:999px!important;min-height:30px!important;box-shadow:0 2px 8px -4px rgba(0,0,0,.7)!important}
+ .hdr .hdr-in nav.nav a[aria-current="page"]{box-shadow:0 6px 14px -8px rgba(233,196,111,.85)!important}
+}
+
+/* v4.5i — ٣١٦px على ٣٩٠: الصف بيمرّ كامل فوق شريط الوقت العائم (٨٠٠) */
+@media(max-width:559px){
+ .hero-stage{height:316px!important;min-height:316px!important}
+ .hdr .hdr-in nav.nav{padding:4px 2px 0!important}
+ .sh-strip .start-here{padding-top:4px!important}
+ .hero-search{margin:5px 14px 0!important}
+}
+
+/* v4.5j — الطبقة ما تعدّيش فوق الهيرو، وكارت الصورة على الديسكتوب لازق في حدود الإطار (مفيش صف مصمت) */
+@media(max-width:559px){
+ .hero-copy::before{height:calc(100% - 18px)!important;top:53%!important}
+}
+@media(min-width:900px){
+ .hero-card{top:0!important;bottom:0!important;left:0!important;border-radius:0 22px 22px 0!important}
+ .hero-copy{top:0!important;bottom:0!important}
+}
+
+/* ===== v4.6 — صور الهيرو مقصوصة (اتشال الـ٢٢٪ الكحلي من الملف) + ديسكتوب ٤٤٠ + مساحة لشريط الوقت ===== */
+@media(max-width:899px){
+ .hero-art{height:100%!important;top:0!important;bottom:auto!important}
+}
+@media(max-width:760px){
+ body{padding-bottom:48px!important}
+}
+@media(min-width:900px){
+ .hero-stage{height:440px!important;min-height:440px!important}
+ .hero-card{top:10px!important;bottom:10px!important;left:10px!important;border-radius:18px!important}
+ .hero-copy{top:0!important;bottom:0!important}
+ .hero-copy .hero-emblem{display:block!important;height:46px!important;max-height:46px!important;width:auto!important;margin:0 auto 10px!important;opacity:.95}
+ .hero-copy .title{font-size:clamp(40px,4.4vw,58px)!important;line-height:1.12!important}
+ .hero-copy .sub{font-size:1.02rem!important;margin-top:6px!important}
+ .hero-copy .orn{margin:10px auto!important}
+ .hero-copy .tag{font-size:.92rem!important;margin-top:2px!important}
+ .hero-cta{margin-top:26px!important}
+ .hero-cta .hbtn{min-height:54px!important;padding:0 28px!important;font-size:1.06rem!important}
+}
+
+/* v4.6b — تكبير بلوك نص الديسكتوب عشان المساحة الفاضية فوقه وتحته تبقى ≤ ٦٠px */
+@media(min-width:900px){
+ .hero-copy .hero-emblem{height:64px!important;max-height:64px!important;margin:0 auto 14px!important}
+ .hero-copy .title{font-size:clamp(44px,4.8vw,62px)!important}
+ .hero-copy .sub{font-size:1.08rem!important;margin-top:10px!important}
+ .hero-copy .orn{margin:14px auto!important}
+ .hero-copy .tag{font-size:.98rem!important;margin-top:6px!important}
+ .hero-cta{margin-top:32px!important}
+ .hero-cta .hbtn{min-height:58px!important;padding:0 32px!important;font-size:1.1rem!important}
+}
+
+/* v4.6c — على ٣٩٠: صورة واحدة بعرض الكارت بدل شريحتين (التكوين يبان أكتر) */
+@media(max-width:559px){
+ .hero-art-l{width:100%!important;max-width:100%!important;object-position:center 42%!important}
+ .hero-art-r{display:none!important}
+}
+
+/* v4.6d — أيقونات «ابدأ من هنا» أكبر وأوضح */
+.sh-item svg{width:28px!important;height:28px!important;color:#e9c46f!important;opacity:1!important;stroke-width:1.7}
+.sh-item b{color:#ffeec0!important;font-size:.92rem!important}
+.sh-item{background:linear-gradient(150deg,rgba(23,43,76,.92),rgba(9,16,32,.95))!important;border:1px solid rgba(233,196,111,.28)!important}
+.sh-item:hover{border-color:rgba(233,196,111,.6)!important}
+@media(max-width:559px){
+ .sh-strip .sh-item svg{width:26px!important;height:26px!important}
+}
+
+/* v4.7 — «ابدأ من هنا» أول الصفحة على كل المقاسات + ترتيب الموبايل بعد نقله بره #sections */
+@media(max-width:760px){
+ .sh-strip{order:4}
+ #sections{order:5}
+ .jn-strip-wrap{order:6}
+ #jnTasbih{order:7}
+ .jn-foot{order:8}
+}
+.sh-strip{margin-top:2px}
+
+/* v4.7b — شريط البحث في التدفّق على كل المقاسات (كان absolute فبيتراكب مع «ابدأ من هنا») */
+@media(min-width:560px){
+ .hero-search{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;
+   max-width:900px!important;margin:12px auto 0!important;width:auto!important;padding:0 14px!important;box-sizing:border-box}
+ .hero-search form{background:#fff!important;border-radius:999px!important;padding:6px 6px 6px 16px!important;
+   box-shadow:0 14px 28px -18px rgba(0,0,0,.85)!important;border:1px solid rgba(233,196,111,.45)!important;display:flex;align-items:center;gap:6px}
+ .hero-search input{flex:1 1 auto;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#16233c!important;font-size:1rem!important;padding:10px 4px!important}
+ .hero-search input::placeholder{color:#6b7a92!important}
+ .hero-search .go{flex:0 0 auto;width:44px;height:44px;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#f7dc90,#c9a24a)!important;color:#0d1730!important;border:0!important}
+}
+
+/* v4.8 — نفس ترتيب العناصر في كل المقاسات: أقسام بعد «ابدأ من هنا»، وبعدهم الشريط والمواقيت والمسبحة */
+body{display:flex!important;flex-direction:column!important}
+#hdr{order:1}
+.hero{order:2}
+.hero-search{order:3}
+.sh-strip{order:4}
+#sections{order:5}
+.jn-strip-wrap{order:6}
+#jnTasbih{order:7}
+.jn-foot{order:8}

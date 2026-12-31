@@ -6,7 +6,7 @@
 <title>Memorisation and review sheet — a tool for the teacher and the parent | Jannat Al-Qur'an</title>
 <meta property="og:title" content="Memorisation and review sheet — a tool for the teacher and the parent | Jannat Al-Qur&#x27;an">
 <meta name="description" content="Choose the surah and the range of verses, print the sheet, and the student writes from memory beneath each verse. The text is from the mushaf in the Uthmani script.">
-<link rel="canonical" href="https://samisaleh875-ai.github.io/en/moallem/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/moallem/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/moallem/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/moallem/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css?v=20261229d"><script src="/en/assets/lang.js?v=20261229d" defer></script>
+<link rel="canonical" href="/en/moallem/"><link rel="alternate" hreflang="en" href="/en/moallem/"><link rel="alternate" hreflang="ar" href="/moallem/"><link rel="alternate" hreflang="x-default" href="/moallem/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="ar_AR"><link rel="stylesheet" href="/en/assets/en.css?v=20261229d"><script src="/en/assets/lang.js?v=20261229d" defer></script>
 <style>
 @font-face{font-family:JNaskh;src:url("/fonts/noto-naskh.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{--ink:#1a1a1a;--teal:#0c7f8a}
@@ -47,9 +47,23 @@ main{max-width:none;padding:0}
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
-<link rel="manifest" href="/manifest.webmanifest"></head>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/v3.css">
+<script src="/v3fix.js" defer></script>
+<link rel="stylesheet" href="/assets/css/v3-design.css">
+</head>
 <body>
-<header><a href="https://samisaleh875-ai.github.io/en/">Jannat Al-Qur'an</a></header>
+<header class="hdr" id="hdr">
+ <div class="wrap hdr-in">
+  <a class="brand" href="/" aria-label="جَنَّةُ القُرءانِ">
+   <span class="mark mark-sm"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.2" opacity=".55"/><path d="M15.5 34.5V23.4a8.5 8.5 0 0 1 17 0v11.1"/><path d="M11.6 34.5h24.8"/><path d="M24 12.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="24" cy="24.4" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M15.5 38.2h17" opacity=".5"/></svg></span>
+   <span class="wm"><b>جَنَّةُ القُرءانِ</b><small>موسوعةٌ إسلاميةٌ شاملة</small></span>
+  </a>
+  <nav class="nav" aria-label="الأقسام">   <a href="/" aria-current="page">الرئيسية</a>
+   <a href="/#sections">الأقسام</a>
+   <a href="/maktaba/">المكتبة</a></nav>
+  <div class="tools"><button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button><button class="ibtn" id="c-open" type="button" aria-label="اختيار الألوان" title="اختيار الألوان"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-colors"/></svg></button><button class="ibtn lang-btn" id="l-open" type="button" aria-label="اللغة" title="اللغة"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-langs"/></svg><span class="lang-t">العربية</span></button><a class="ibtn" href="/app/jannat-alquran.apk" download target="_blank" rel="noopener" aria-label="ثبّت تطبيق جَنَّةُ القُرءان" title="ثبّت تطبيق جَنَّةُ القُرءان"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg></a><button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64" id="t-ico"><use href="#ni-sun" id="t-use"/></svg></button><button class="ibtn" id="jn-fontbtn" type="button" aria-label="الخطوط وحجمها" title="الخطوط وحجمها" aria-expanded="false"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-fonts"/></svg></button><a class="ibtn" href="/radio/" target="_blank" rel="noopener" aria-label="الإذاعة" title="الإذاعة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg></a><a class="ibtn" href="/adawat/" aria-label="الأدوات" title="الأدوات"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-tools"/></svg></a><button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-menu"/></svg></button></div>
+ </div>
+</header>
 <main>
 <h1>Memorisation and review sheet</h1>
 <p class="intro">For the teacher and the parent: choose the surah and the range of verses, print the sheet, and the student writes from memory beneath each verse.</p>
@@ -69,9 +83,15 @@ main{max-width:none;padding:0}
 </div>
 <div class="note">The text is from the mushaf in the Uthmani script. The sheet prints on one page, with large type to make marking easy.</div>
 </main>
-<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer>
-Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an
-
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer class="jn-net">
+ <div class="wrap">
+  <span class="jn-net-t">شبكة المعرفة</span>
+  <nav aria-label="مواقع شبكة المعرفة">
+   <a href="/apps/" target="_blank" rel="noopener">تطبيق القرءان والقبلة</a>
+   <span aria-hidden="true">·</span>
+   <a href="https://samisaleh875-ai.github.io/miraj/" target="_blank" rel="noopener">مِعراج</a>
+  </nav>
+ </div>
 </footer>
 <script>
 (function(){
@@ -105,12 +125,13 @@ document.getElementById("pr").onclick=function(){window.print()};
     
     <p class="copy">© 2026 Sami Saleh — all rights reserved</p>
     <div class="links">
-      <a href="https://samisaleh875-ai.github.io/en/about/">About the site</a><a  href="/en/contact/">Contact us</a><a  href="/en/copyright/">Copyright</a><a  href="/en/privacy/">Privacy</a><a  href="/en/terms/">Terms</a>
+      <a href="/en/about/">About the site</a><a  href="/en/contact/">Contact us</a><a  href="/en/copyright/">Copyright</a><a  href="/en/privacy/">Privacy</a><a  href="/en/terms/">Terms</a>
     </div>
     
     <div id="sami-counter" class="sami-counts" role="status" aria-label="إحصاءات الموقع">Site visitors <b>—</b><span class="sep">·</span> Today <b>—</b><span class="sep">·</span> App downloads <b>—</b><a class="sami-dl"  href="/en/apps/" aria-label="صفحة التطبيق" title="صفحة التطبيق" style="display:inline-flex;align-items:center;vertical-align:-4px;margin-inline-start:6px;color:inherit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg></a></div>
     <!-- خلفية المشهد (brand/jannat-live/scene-wide.webp): مقصوصة من صورة تصميم سامي نفسه (1000070028-c0b3c085-2f008149.jpg) بعرض كامل، مع إزالة عناصر الواجهة المطبوعة فوقها (الكارت والعنوان والزر) وتمديد الأرضية لأسفل — محلية، لا تحتاج ترخيصًا خارجيًا. -->
   </div>
 </footer><script src="/js/build-check.js?v=2" defer></script>
+<script src="/assets/js/v3-motion.js" defer></script>
 </body>
 </html>
