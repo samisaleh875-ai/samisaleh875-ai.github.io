@@ -421,8 +421,7 @@ async def _render_all(site_dir, urls, concurrency, timeout_ms, offset=0):
                             # استنى الشبكة تهدى: fresh-check.js بيعمل reload مرة واحدة لما بصمة
                             # الصفحة تختلف عن build.json، والـreload ده بيدمّر سياق evaluate.
                             try:
-                                await page.wait_for_load_state("networkidle",
-                                                               timeout=min(8000, timeout_ms))
+                                await page.wait_for_load_state("networkidle", timeout=1500)
                             except Exception:
                                 pass
                             await page.wait_for_timeout(40)
