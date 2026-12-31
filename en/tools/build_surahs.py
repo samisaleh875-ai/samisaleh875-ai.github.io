@@ -101,7 +101,7 @@ def build(n):
     nxt = ('<a href="/en/surah/%d.html">Surah %s &rarr;</a>' % (n+1, NAMES[n])) if n < 114 else '<a href="/en/quran/">The Noble Qur\'an</a>'
     s = re.sub(r'<div class="nav2">[\s\S]*?</div>',
                '<div class="nav2"><a href="%s/en/">Home</a>%s%s</div>' % (BASE, prev, nxt), s, count=1)
-    s = s.replace('كل رروابطي', 'All my links')
+    s = s.replace('كل روابطي', 'All my links')
     s = s.replace('<p class="bsm">', '<p class="bsm" dir="rtl">')
     s = re.sub(r'<footer>[\s\S]*?</footer>',
                '<footer>Uthmani script, as in the printed mushaf · Jannat Al-Qur\'an</footer>', s, count=1)

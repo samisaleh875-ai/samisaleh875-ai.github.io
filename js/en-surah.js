@@ -27,7 +27,7 @@
 
   document.querySelectorAll('a,button,summary').forEach(function (el) {
     var t = (el.textContent || '').trim();
-    var map = {'كل رروابطي':'All my links','كل روابطى':'All my links','رروابطي':'My links','شارك':'Share','استمع':'Listen','إغلاق':'Close','التالي':'Next','السابق':'Previous','نسخ':'Copy','المزيد':'More'};
+    var map = {'كل روابطي':'All my links','كل روابطى':'All my links','روابطي':'My links','شارك':'Share','استمع':'Listen','إغلاق':'Close','التالي':'Next','السابق':'Previous','نسخ':'Copy','المزيد':'More'};
     if (map[t]) el.textContent = map[t];
   });
   var jqr = document.getElementById('jqr');

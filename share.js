@@ -250,7 +250,7 @@ var n=0;(function t(){n++;if(!document.getElementById('si_fs')&&!document.getEle
 }catch(e){}
 })();
 
-/* رروابطي: الرابط الوحيد في الفوتر هو «كل رروابطي» — شيلنا أيقونة «رروابطي» المكررة */
+/* روابطي: الرابط الوحيد في الفوتر هو «كل روابطي» — شيلنا أيقونة «روابطي» المكررة */
 /* Jannat: load shared UI scripts on every page (i18n + fixed nav buttons) */
 (function(){try{if(window.__jqLoader)return;window.__jqLoader=1;var a=['/i18n.js','/nav.js'];for(var i=0;i<a.length;i++){if(document.querySelector(a[i]==='/nav.js'?'script[src*="nav.js"]':'script[src="'+a[i]+'"]'))continue;var s=document.createElement('script');s.src=a[i];s.defer=1;document.head.appendChild(s)}}catch(e){}})();
 

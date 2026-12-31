@@ -691,7 +691,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     d.innerHTML = T('<span style="white-space:nowrap">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</span>',
       '<span style="white-space:nowrap">© 2026 Sami Saleh</span> — All rights reserved');
     d.setAttribute('style', 'text-align:center;font-size:16px;font-weight:700;color:#0d4f5c;line-height:1.8;padding:10px 12px 16px;direction:rtl');
-    /* سطر الحقوق آخر الفوتر، والصدقة قبله، وزرار «رروابطي» من غير خلفية بيضا */
+    /* سطر الحقوق آخر الفوتر، والصدقة قبله، وزرار «روابطي» من غير خلفية بيضا */
     function fixFoot(){
       try {
         var fc = f.querySelector('.fcopy'), lk = f.querySelector('.flinks');
@@ -1227,7 +1227,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   }, 1500);
 })();
 
-/* ===== v288: كل رروابطي — كبسولة بيضاء دائرية بأيقونة سلسلة رمادية (شكل موحّد لكل المواقع) ===== */
+/* ===== v288: كل روابطي — كبسولة بيضاء دائرية بأيقونة سلسلة رمادية (شكل موحّد لكل المواقع) ===== */
 (function () {
   var ID = 'jq_linkcap_css';
   var CSS = [
@@ -1289,7 +1289,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   setInterval(order, 2500);
 })();
-/* ===== v290: كبسولة عريضة «كل رروابطي» — أيقونة سلسلة رمادية + الكلمة، خلفية بيضا وحواف دائرية كاملة ===== */
+/* ===== v290: كبسولة عريضة «كل روابطي» — أيقونة سلسلة رمادية + الكلمة، خلفية بيضا وحواف دائرية كاملة ===== */
 (function () {
   if (window.__linkCap2) return; window.__linkCap2 = 1;
   var CSS_ID = 'jq_linkcap_css2';
