@@ -771,7 +771,6 @@ ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,
   </div>
 <div class="jn-live" id="jnLive" role="status" aria-live="polite">
  <span class="dot" aria-hidden="true"></span>
- <span class="g"><span class="k">آخر تحديث</span><b id="jnLiveTime">…</b></span>
  <span class="g" data-g="sections"><span class="sep"></span><span class="k">الأقسام</span><b data-live="sections">61</b></span>
  <span class="g" data-g="pages"><span class="sep"></span><span class="k">الصفحات</span><b data-live="pages">74</b></span>
  <span class="g" data-g="hadith"><span class="sep"></span><span class="k">الأحاديث</span><b data-live="hadith">15,846</b></span>
@@ -1140,5 +1139,14 @@ ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,
 <script src="vendor/jn-motion.js" defer></script>
 <script type="module" src="vendor/jn-live.js?v=20270101a"></script>
 
+
+<script id="nores-reset">(function(){var f=document.getElementById('q')||document.querySelector('.hero-search input');var nr=document.getElementById('nores');if(!nr)return;
+function sync(){var v=(f&&f.value||'').trim();if(!v){nr.hidden=true;return;}
+ var any=document.querySelector('#sections .card');if(!any){nr.hidden=true;return;}
+ var shown=[].some.call(document.querySelectorAll('#sections .card'),function(c){return c.offsetParent!==null;});
+ nr.hidden=shown;}
+document.addEventListener('input',function(e){if(f&&e.target===f)setTimeout(sync,120);},true);
+document.addEventListener('click',function(){setTimeout(sync,200);},true);
+window.addEventListener('pageshow',sync);setTimeout(sync,600);})();</script>
 </body>
 </html>
