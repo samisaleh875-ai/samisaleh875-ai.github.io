@@ -1,0 +1,75 @@
+name: renderediff
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: fetch old
+        run: |
+          git fetch --depth 1 origin ba6d4591b6b8f2382681be6b2cb1ee7f05153f3a
+          git worktree add /tmp/old ba6d4591b6b8f2382681be6b2cb1ee7f05153f3a
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: install playwright
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: render both and diff
+        run: |
+          (cd /tmp/old && python3 -m http.server 8001 >/dev/null 2>&1 &)
+          (python3 -m http.server 8000 >/dev/null 2>&1 &)
+          sleep 4
+          python3 - <<'PY'
+          import difflib, json, re
+          from playwright.sync_api import sync_playwright
+          pages = []
+          try:
+              for line in open('seo-63-pages.tsv', encoding='utf-8'):
+                  p = line.split('\t')[0].strip()
+                  if p.startswith('/'): pages.append(p)
+          except Exception: pass
+          if not pages:
+              pages = ['/', '/quran/', '/tafsir/', '/adhkar/', '/hadith/', '/maktaba/', '/shuyukh/', '/qaall/', '/sira/', '/prayer-times/']
+          pages = list(dict.fromkeys(pages))[:63]
+          def norm(t):
+              t = re.sub(r'\s+', ' ', t)
+              return t.strip()
+          out = []
+          with sync_playwright() as p:
+              b = p.chromium.launch(args=['--no-sandbox'])
+              for path in pages:
+                  res = {}
+                  for tag, port in (('old', 8001), ('new', 8000)):
+                      pg = b.new_page(viewport={'width': 911, 'height': 900})
+                      try:
+                          pg.goto(f'http://127.0.0.1:{port}{path}', wait_until='networkidle', timeout=45000)
+                          pg.wait_for_timeout(1200)
+                          res[tag] = norm(pg.inner_text('body'))
+                      except Exception as e:
+                          res[tag] = 'ERROR ' + str(e)[:60]
+                      pg.close()
+                  a, c = res['old'].split(), res['new'].split()
+                  sm = difflib.SequenceMatcher(None, a, c)
+                  ops = [(t,i1,i2,j1,j2) for t,i1,i2,j1,j2 in sm.get_opcodes() if t!='equal']
+                  changed = sum(max(i2-i1, j2-j1) for t,i1,i2,j1,j2 in ops)
+                  samples = []
+                  for t,i1,i2,j1,j2 in ops[:3]:
+                      samples.append((t, ' '.join(a[i1:i2])[:80], ' '.join(c[j1:j2])[:80]))
+                  out.append({'path': path, 'old_words': len(a), 'new_words': len(c), 'changed': changed, 'samples': samples})
+              b.close()
+          tot_old = sum(o['old_words'] for o in out)
+          tot_new = sum(o['new_words'] for o in out)
+          clean = [o for o in out if o['changed'] == 0]
+          print('PAGES COMPARED:', len(out))
+          print('TOTAL WORDS old/new:', tot_old, tot_new)
+          print('PAGES WITH ZERO TEXT DIFF:', len(clean))
+          print('PAGES WITH DIFF:', len(out) - len(clean))
+          for o in sorted(out, key=lambda x: -x['changed']):
+              print(f"DIFF {o['path']} old={o['old_words']} new={o['new_words']} changed={o['changed']}")
+              for t, x, y in o['samples']:
+                  print('    ', t, '| OLD:', x, '| NEW:', y)
+          PY
