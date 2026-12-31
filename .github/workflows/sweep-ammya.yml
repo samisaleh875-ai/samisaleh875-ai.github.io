@@ -27,7 +27,8 @@ jobs:
                   text=re.sub(r'<[^>]+>',' ',body)
                   text=re.sub(r'\s+',' ',text)
                   for m in MARK:
-                      for mm in re.finditer(re.escape(m), text):
+                      pat=re.compile('(?<![\u0621-\u064A])'+re.escape(m)+'(?![\u0621-\u064A])')
+                      for mm in pat.finditer(text):
                           a=max(0,mm.start()-60); b=min(len(text),mm.end()+60)
                           hits.append((p,m,text[a:b]))
           print('HTML files scanned:', n)
