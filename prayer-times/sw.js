@@ -17,8 +17,9 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     try {
+      /* نمسح كاشات الهيكل بتاعتنا بس — مش كاشات مواقع تانية على نفس الأصل */
       const ks = await caches.keys();
-      await Promise.all(ks.map((k) => (k === V ? null : caches.delete(k))));
+      await Promise.all(ks.map((k) => (k.indexOf('pt-shell-') === 0 && k !== V ? caches.delete(k) : null)));
     } catch (err) {}
     try { await self.clients.claim(); } catch (err) {}
   })());
