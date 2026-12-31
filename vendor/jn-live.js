@@ -33,14 +33,8 @@ function loadLive() {
   var url = document.documentElement.getAttribute('data-counts-url') || '/jannat-v3/counts.json';
   fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(paintLive).catch(function () { });
 }
-document.querySelectorAll('.stat b[data-nf]').forEach(function (b) {
-  var v = b.getAttribute('data-nf');
-  customElements.whenDefined('number-flow').then(function () {
-    var el = document.createElement('number-flow'); el.setAttribute('aria-label', v);
-    b.textContent = ''; b.appendChild(el); el.update(Number(v));
-  });
 });
-customElements.whenDefined('number-flow').then(loadLive);
+loadLive();
 setInterval(loadLive, 15000);
 
 /* الشريط يختفي وقت السكرول ويرجع لما يقف */
