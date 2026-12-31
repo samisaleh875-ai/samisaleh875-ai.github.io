@@ -227,7 +227,7 @@ __CARDS__
 </nav>
 </main>
 <footer class="jfoot">
-<nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="/rawabti/">روابطي</a><a href="/app/jannat-alquran.apk">تطبيق الأندرويد</a></nav>
+<nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/sections/">الأقسام</a><a href="/favorites/">المفضلة</a><a href="/masader/">المصادر</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/copyright.html">حقوق الملكية</a><a href="/contact.html">اتصل بنا</a><a href="/rawabti/">رروابطي</a><a href="/app/jannat-alquran.apk">تطبيق الأندرويد</a></nav>
 </footer>
 </div>
 <script src="/sami-header.js" data-site="jannat" data-name="جَنَّةُ القُرءَانِ" data-apk="/apps.html" data-globe="1" defer></script>
