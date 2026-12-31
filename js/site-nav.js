@@ -97,7 +97,7 @@
     ['/terms/', 'الشروط'],
     ['/contact/', 'اتصل بنا'],
     ['/rights/', 'المصادر والحقوق'],
-    ['/rawabti/', 'رروابطي']
+    ['/rawabti/', 'روابطي']
   ];
   var NET = [
     ['https://samisaleh875-ai.github.io/miraj/', 'مِعراج'],

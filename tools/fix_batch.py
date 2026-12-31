@@ -16,9 +16,9 @@ for root, dirs, names in os.walk('.'):
         o = s
         s, n = ANCHOR.subn('', s)
         links += n
-        t = s.count('رروابطي')
+        t = s.count('روابطي')
         if t:
-            s = s.replace('رروابطي', 'روابطي')
+            s = s.replace('روابطي', 'روابطي')
             typo += t
         if s != o:
             open(p, 'w', encoding='utf-8').write(s)

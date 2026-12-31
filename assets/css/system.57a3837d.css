@@ -855,7 +855,7 @@ footer .wrap{display:flex;flex-direction:column}
 .alam-t span{color:#c3bda9;font-size:.78rem}
 @media(max-width:600px){.alam-grid{grid-template-columns:1fr 1fr;gap:8px}.alam-t{padding:8px 10px}.alam-t b{font-size:.92rem}}
 
-/* ===== v14.9: فوتر جَنَّة — «تطبيقاتي» · «كل رروابطي» لينكين بس، مفيش لستة تطبيقات أو مواقع ===== */
+/* ===== v14.9: فوتر جَنَّة — «تطبيقاتي» · «كل روابطي» لينكين بس، مفيش لستة تطبيقات أو مواقع ===== */
 footer .fgrid2{display:flex!important;align-items:center;justify-content:center;gap:16px;grid-template-columns:none!important;max-width:720px;margin:0 auto 16px;padding:0}
 footer .fgrid2 .flink-big{font-size:1.02rem;color:var(--accent);text-decoration:none;letter-spacing:.2px;opacity:.95}
 footer .fgrid2 .flink-big:hover{opacity:1;text-decoration:underline}
