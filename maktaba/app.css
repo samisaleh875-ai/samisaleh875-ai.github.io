@@ -131,3 +131,7 @@ html.bm .bk .au,html.bm .dcard p{font-size:19px}
 .mk-filters select{flex:1 1 220px;min-height:44px;padding:10px 12px;border-radius:10px;
   border:1px solid rgba(0,0,0,.18);background:#fffdf7;color:#1b1408;font:inherit;font-size:15px}
 .mk-filters select:focus-visible{outline:3px solid #0759c4;outline-offset:2px}
+
+/* ٣١ ديسمبر ٢٠٢٦: #q مكنش ليه عرض محدّد، فكان بياخد العرض الافتراضي من المتصفح
+   (٤٥٨px) ويمدّ الصفحة أفقيًا على الموبايل — بوابة العرض وقفت النشر بسببه. */
+#q{width:100%;max-width:100%;box-sizing:border-box}
