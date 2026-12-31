@@ -1,9 +1,9 @@
 /* جَنَّةُ القُرْآن — نظام التصميم v2 (الباب ٢ + الباب ٦) */
-@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Tajawal';src:url('/assets/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Amiri';src:url('/assets/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Scheherazade New';src:url('/assets/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/jannat-v3/assets/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/jannat-v3/assets/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/jannat-v3/assets/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/jannat-v3/assets/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/jannat-v3/assets/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-display:swap}
 
 
 :root{
@@ -453,3 +453,12 @@ body{display:flex!important;flex-direction:column!important}
 .jn-strip-wrap{order:6}
 #jnTasbih{order:7}
 .jn-foot{order:8}
+
+/* ===== v4.9 — إصلاح بوابة العرض الحية: أدوات الهيدر ما تفيضش على الديسكتوب + كارت الصورة متفرّز ===== */
+@media(min-width:861px){
+ .hdr .only-m,.hdr #m-open{display:none!important}
+ .hdr .hdr-in{flex-wrap:nowrap!important;gap:8px}
+ .hdr .hdr-in .tools{flex-wrap:nowrap!important;gap:4px;min-width:0;margin-inline-start:0}
+ .hdr .hdr-in nav.nav{min-width:0}
+}
+.hero-card{background:#0b1a33!important;border-color:rgba(233,196,111,.55)!important}
