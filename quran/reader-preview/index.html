@@ -454,6 +454,7 @@ function tafsirLoad(){
 }
 function transLoad(){
   if(state.trans) return Promise.resolve(state.trans);
+  if(state.mode!=='translation') return Promise.resolve({verses:[]});
   return fetchJSON('/quran-english-pickthall-1930.json').then(function(o){ state.trans=o; return o; })
     .catch(function(){ state.trans={verses:[]}; return state.trans; });
 }
@@ -586,12 +587,15 @@ function edProbe(k,cb){
   fetch(edFile(e,1),{method:'HEAD'}).then(function(r){ cb(k,!!r.ok); }).catch(function(){ cb(k,false); });
 }
 /* النسخة الخفيفة (بلور) تظهر فورًا، والصفحة الكاملة تكمل فوقها */
-var lqipMap=null;
+var lqipMap=null, lqipP=null, lqipEd=null;
 function lqipLoad(){
-  if(lqipMap) return Promise.resolve(lqipMap);
-  if(EDITIONS[edition].ext!=='png'){ lqipMap=[]; return Promise.resolve([]); }
-  return fetchJSON(EDITIONS[edition].dir+'lqip.json').then(function(j){ lqipMap=j||[]; return lqipMap; })
-    .catch(function(){ lqipMap=[]; return []; });
+  if(lqipMap && lqipEd===edition) return Promise.resolve(lqipMap);
+  if(lqipP && lqipEd===edition) return lqipP;
+  if(EDITIONS[edition].ext!=='png'){ lqipMap=[]; lqipEd=edition; return Promise.resolve([]); }
+  lqipEd=edition;
+  lqipP = fetchJSON(EDITIONS[edition].dir+'lqip.json').then(function(j){ lqipMap=j||[]; lqipP=null; return lqipMap; })
+    .catch(function(){ lqipMap=[]; lqipP=null; return []; });
+  return lqipP;
 }
 function lqipOf(p){ if(!lqipMap || !lqipMap[p-1]) return ''; return 'data:image/webp;base64,'+lqipMap[p-1]; }
 function imPh(el,p){
@@ -632,7 +636,7 @@ function imPaint(side,page){
 }
 function imPreload(p){
   if(!p) return;
-  for(var i=-1;i<=1;i++){ var n=p+i; if(n>=1&&n<=604){ var o=new Image(); o.src=imSrc(n); } }
+  var nx=p+1; if(nx<=604){ setTimeout(function(){ var o=new Image(); o.src=imSrc(nx); },600); }
 }
 /* عدّاد التقدّم: الصفحات اللي اتعرضت فعلًا وفضلت مفتوحة */
 var READ_KEY='jn_reader_read', readBits=new Uint8Array(76), readCount=0, readTimer=null;
@@ -841,7 +845,8 @@ $('imFit').addEventListener('click', function(){ imSetRead(!imRead()); });
   var sel=$('edSel'); if(!sel) return;
   Object.keys(EDITIONS).forEach(function(k){
     var o=document.createElement('option'); o.value=k; o.textContent=EDITIONS[k].name; sel.appendChild(o);
-    edProbe(k,function(key,ok){ edReady[key]=ok; if(!ok){ o.disabled=true; o.textContent=EDITIONS[key].name+' — غير متاحة الآن'; } });
+    if(k!==edition) o.style.display='none';
+    edProbe(k,function(key,ok){ edReady[key]=ok; if(ok){ o.style.display=''; } else { o.disabled=true; o.style.display='none'; } });
   });
   sel.value=edition;
   sel.addEventListener('change', function(){
