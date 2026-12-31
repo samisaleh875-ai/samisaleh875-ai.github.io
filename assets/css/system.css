@@ -2867,3 +2867,7 @@ section.start-here .sh-item{background:rgba(255,255,255,.07);border:1px solid rg
 section.start-here .sh-item .h,section.start-here .sh-item h3,section.start-here .sh-item p{color:#f3ead6}
 html[data-theme="light"] .fgrid .flink-big,html[data-theme="light"] #sections .wrap{color:#1f3d2b}
 html[data-theme="light"] section.start-here .sh-item{background:rgba(0,0,0,.03);border-color:rgba(120,90,20,.7)}
+
+/* آخر مخالفة: كروت الإحصاءات في الهيرو كانت بدون خلفية (حدود 1.57:1) */
+div.hero-stats .sbar .stat{background:rgba(255,255,255,.07);border:1px solid rgba(233,196,111,.5)}
+html[data-theme="light"] div.hero-stats .sbar .stat{background:rgba(0,0,0,.03);border-color:rgba(120,90,20,.5)}
