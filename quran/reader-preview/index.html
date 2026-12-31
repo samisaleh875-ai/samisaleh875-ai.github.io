@@ -212,7 +212,8 @@ body.im-read .pgnum-bl,body.im-read .pgnum-br{display:none !important}
 /* ---------- وضع القراءة: الصفحة بعرض الشاشة والنزول لتحت ---------- */
 body.m-image .jn-leaf img{border:1px solid #ded1b0;mix-blend-mode:multiply}
 body.m-image .jn-leaf{aspect-ratio:auto}
-body.m-image:not(.im-read) .jn-leaf img{width:100%;height:auto;max-height:calc(100vh - 210px);object-fit:contain;margin:0 auto}
+body.m-image:not(.im-read) .jn-leaf{height:auto !important;overflow:visible !important}
+body.m-image:not(.im-read) .jn-leaf img{width:auto !important;height:auto !important;max-width:100%;max-height:calc(100vh - 208px);object-fit:contain;margin:0 auto;display:block}
 body.m-image .jn-leaf{background:#f2ead7}
 body.im-read .bookwrap{width:100%;max-width:100%}
 body.im-read .jn-book{grid-template-columns:1fr;width:100%;max-width:none;border-radius:0;box-shadow:none;background:transparent}
@@ -235,7 +236,9 @@ body.im-read .pgnum-bl{position:sticky;bottom:6px;margin-left:6px}
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>addEventListener("pageshow",function(e){if(e.persisted)location.reload();});</script>
-<link rel="manifest" href="/manifest.webmanifest"><style>#pvbar{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#8a6d1f;color:#fff;font:14px/1.6 Tahoma;text-align:center;padding:4px}</style></head>
+<link rel="manifest" href="/manifest.webmanifest"><style>#pvbar{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#8a6d1f;color:#fff;font:14px/1.6 Tahoma;text-align:center;padding:4px}@media(max-width:520px){
+  body.m-image:not(.im-read) .jn-leaf img{max-height:calc(100vh - 268px) !important}
+}</style></head>
 <body><div id="pvbar">معاينة — وضع الصور بالطبعات (مش المنشور)</div>
 
 <header class="top"><div class="bar">
