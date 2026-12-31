@@ -401,6 +401,15 @@
       var pn = el('pNext'), ps = el('pTimesSummary'), pq = el('pQiblaDeg');
       if (pn) { var v = 'الصلاة القادمة: ' + NM[n.k] + (t[n.k] ? ' — ' + fmtHM(t[n.k]) : ''); if (pn.textContent !== v) pn.textContent = v; }
       if (ps) { var w = 'مواقيت اليوم بتوقيت ' + place.label + ': الفجر ' + fmtHM(t.Fajr) + ' · الشروق ' + fmtHM(t.Sunrise) + ' · الظهر ' + fmtHM(t.Dhuhr) + ' · العصر ' + fmtHM(t.Asr) + ' · المغرب ' + fmtHM(t.Maghrib) + ' · العشاء ' + fmtHM(t.Isha); if (ps.textContent !== w) ps.textContent = w; }
+      var pk = el('pClock');
+      if (pk) { var cc = cairo(); var ap = cc.h >= 12 ? 'م' : 'ص'; var hh12v = (cc.h % 12) || 12; var cs = ar(pad(hh12v) + ':' + pad(cc.mi) + ':' + pad(cc.s)) + ' ' + ap; if (pk.textContent !== cs) pk.textContent = cs; }
+      var pl = el('pTimesList');
+      if (pl) {
+        var rows = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']];
+        var htmlRows = '';
+        for (var ri = 0; ri < rows.length; ri++) { var kk = rows[ri][0]; htmlRows += '<li>' + rows[ri][1] + ': <bdi dir="ltr">' + fmtHM(t[kk]) + '</bdi></li>'; }
+        if (pl.innerHTML !== htmlRows) pl.innerHTML = htmlRows;
+      }
       if (pq) { var q = 'اتجاه القبلة من ' + place.label + ': ' + ar(String(Math.round(qiblaDeg(place.lat, place.lng)))) + '° من الشمال الحقيقي.'; if (pq.textContent !== q) pq.textContent = q; }
     } catch (e) { }
   }
