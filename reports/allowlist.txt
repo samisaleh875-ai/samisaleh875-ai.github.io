@@ -554,3 +554,4 @@ preview/ulama/
 ulama/
 preview/jannat-v2/
 fonts/
+jannat-preview-8/

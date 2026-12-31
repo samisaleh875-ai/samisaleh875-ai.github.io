@@ -1,0 +1,226 @@
+{
+ "games": [
+  {
+   "id": "isma-ikhtar",
+   "name": {
+    "ar": "اقرأ واختر",
+    "en": "Read and Choose"
+   },
+   "desc": {
+    "ar": "اقرأ الكلمات الثلاث بهدوء، ثم اختر الكلمة الصحيحة من بينها.",
+    "en": "Read the three words calmly, then choose the correct one."
+   },
+   "steps": [
+    {
+     "ar": "اقرأ الكلمات الثلاث بهدوء.",
+     "en": "Read the three words calmly."
+    },
+    {
+     "ar": "قارن بين الخيارات الثلاثة.",
+     "en": "Compare the three choices."
+    },
+    {
+     "ar": "اختر الكلمة الصحيحة.",
+     "en": "Choose the correct word."
+    }
+   ],
+   "strings": {
+    "correct": {
+     "ar": "أحسنت! اختيار صحيح.",
+     "en": "Well done! That's correct."
+    },
+    "wrong": {
+     "ar": "محاولة جميلة، اقرأ مرة أخرى.",
+     "en": "Nice try! Read once more."
+    },
+    "try_again": {
+     "ar": "يمكنك المحاولة مرة أخرى.",
+     "en": "You can try again."
+    }
+   },
+   "items": [
+    {
+     "prompt": {
+      "ar": "اقرأ واختر الكلمة: أَحَدٌ، الصَّمَدُ، الْفَلَقِ.",
+      "en": "Read and choose the word: Ahad, As-Samad, or Al-Falaq."
+     },
+     "answer": {
+      "ar": "أَحَدٌ",
+      "en": "Ahad"
+     },
+     "ref": "الإخلاص: ١"
+    },
+    {
+     "prompt": {
+      "ar": "اقرأ واختر الكلمة: أَعُوذُ، أَعْطَيْنَاكَ، أَحَدٌ.",
+      "en": "Read and choose the word: A'udhu, A'taynaka, or Ahad."
+     },
+     "answer": {
+      "ar": "أَعُوذُ",
+      "en": "A'udhu"
+     },
+     "ref": "الفلق: ١"
+    },
+    {
+     "prompt": {
+      "ar": "اقرأ واختر الكلمة: الْكَوْثَرَ، النَّاسِ، الْفَلَقِ.",
+      "en": "Read and choose the word: Al-Kawthar, An-Nas, or Al-Falaq."
+     },
+     "answer": {
+      "ar": "الْكَوْثَرَ",
+      "en": "Al-Kawthar"
+     },
+     "ref": "الكوثر: ١"
+    }
+   ]
+  },
+  {
+   "id": "rattib-ayah",
+   "name": {
+    "ar": "رتّب كلمات الآية",
+    "en": "Arrange the Verse"
+   },
+   "desc": {
+    "ar": "رتّب الكلمات المبعثرة بالضغط عليها حتى تظهر الآية بالترتيب الصحيح.",
+    "en": "Put the shuffled words in order by tapping each one to complete the verse."
+   },
+   "steps": [
+    {
+     "ar": "اقرأ الكلمات المبعثرة أمامك.",
+     "en": "Look at the shuffled words."
+    },
+    {
+     "ar": "اضغط على الكلمات بالترتيب الصحيح.",
+     "en": "Tap the words in the correct order."
+    },
+    {
+     "ar": "راجع ترتيب الكلمات بعد إكمالها.",
+     "en": "Check the word order once you finish."
+    }
+   ],
+   "strings": {
+    "correct": {
+     "ar": "رائع! رتّبت الكلمات بشكل صحيح.",
+     "en": "Excellent! You put the words in the right order."
+    },
+    "wrong": {
+     "ar": "أحسنت المحاولة، راجع ترتيب الكلمات.",
+     "en": "Good effort! Take another look at the word order."
+    },
+    "try_again": {
+     "ar": "حاول ترتيب الكلمات من جديد.",
+     "en": "Try arranging the words again."
+    }
+   },
+   "items": [
+    {
+     "prompt": {
+      "ar": "رتّب الكلمات: أَحَدٌ، اللَّهُ، قُلْ، هُوَ.",
+      "en": "Arrange the words: Ahad, Allah, Qul, Huwa."
+     },
+     "answer": {
+      "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+      "en": "Qul Huwa Allahu Ahad"
+     },
+     "ref": "الإخلاص: ١"
+    },
+    {
+     "prompt": {
+      "ar": "رتّب الكلمات: الْفَلَقِ، بِرَبِّ، أَعُوذُ، قُلْ.",
+      "en": "Arrange the words: Al-Falaq, Bi-Rabbi, A'udhu, Qul."
+     },
+     "answer": {
+      "ar": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+      "en": "Qul A'udhu Bi-Rabbi Al-Falaq"
+     },
+     "ref": "الفلق: ١"
+    },
+    {
+     "prompt": {
+      "ar": "رتّب الكلمات: الْكَوْثَرَ، أَعْطَيْنَاكَ، إِنَّا.",
+      "en": "Arrange the words: Al-Kawthar, A'taynaka, Inna."
+     },
+     "answer": {
+      "ar": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+      "en": "Inna A'taynaka Al-Kawthar"
+     },
+     "ref": "الكوثر: ١"
+    }
+   ]
+  },
+  {
+   "id": "harf-bidaya",
+   "name": {
+    "ar": "الكلمة والحرف",
+    "en": "Find the Starting Letter"
+   },
+   "desc": {
+    "ar": "تعرّف إلى الحرف المعروض، واختر الكلمة التي تبدأ به من بين ثلاثة خيارات.",
+    "en": "Look at the displayed letter and choose the word that begins with it."
+   },
+   "steps": [
+    {
+     "ar": "شاهد الحرف الظاهر أمامك.",
+     "en": "Look at the letter on the screen."
+    },
+    {
+     "ar": "اقرأ الكلمات الثلاث المعروضة.",
+     "en": "Read the three words shown."
+    },
+    {
+     "ar": "اختر الكلمة التي تبدأ بالحرف.",
+     "en": "Choose the word that starts with the letter."
+    }
+   ],
+   "strings": {
+    "correct": {
+     "ar": "ممتاز! وجدت الكلمة الصحيحة.",
+     "en": "Great! You found the correct word."
+    },
+    "wrong": {
+     "ar": "محاولة طيبة، انظر إلى بداية الكلمة.",
+     "en": "Good try! Look at the beginning of each word."
+    },
+    "try_again": {
+     "ar": "جرّب مرة أخرى، أنت تتعلّم.",
+     "en": "Try again. You're learning."
+    }
+   },
+   "items": [
+    {
+     "prompt": {
+      "ar": "الحرف: أ. اختر: أَسَد، بَيْت، قَلَم.",
+      "en": "Letter: Alif. Choose: lion, house, or pen."
+     },
+     "answer": {
+      "ar": "أَسَد",
+      "en": "Lion"
+     },
+     "ref": ""
+    },
+    {
+     "prompt": {
+      "ar": "الحرف: ب. اختر: قَمَر، بَاب، وَرْد.",
+      "en": "Letter: Ba. Choose: moon, door, or flower."
+     },
+     "answer": {
+      "ar": "بَاب",
+      "en": "Door"
+     },
+     "ref": ""
+    },
+    {
+     "prompt": {
+      "ar": "الحرف: ق. اختر: نَجْم، كِتَاب، قَمَر.",
+      "en": "Letter: Qaf. Choose: star, book, or moon."
+     },
+     "answer": {
+      "ar": "قَمَر",
+      "en": "Moon"
+     },
+     "ref": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+/* ============================================================
+   جَنَّة — tokens.css : المصدر الوحيد لكل قيمة تصميمية
+   (لا يُكتب لون أو مقاس أو حافة بالنص في أي صفحة أو مكوّن)
+   ============================================================ */
+:root{
+  /* الألوان */
+  --bg:#050a18;
+  --surface:#0c152c;
+  --surface-2:#122042;
+  --border:rgba(56,189,248,0.22);
+  --gold:#fbbf24;
+  --cyan:#22d3ee;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+
+  /* الحواف */
+  --radius-card:20px;
+  --radius-icon:22px;
+  --radius-btn:12px;
+  --radius-section:16px;
+
+  /* الخط */
+  --font:"JSalawat","JExtras","JF-Cairo","Cairo","Segoe UI",Tahoma,sans-serif;
+  --fw-body:500; --fw-bold:700; --fw-black:800;
+
+  /* المسافات */
+  --sp-1:6px; --sp-2:10px; --sp-3:16px; --sp-4:24px; --sp-5:36px;
+
+  /* الظلال والخلفيات */
+  --shadow-card:0 10px 30px rgba(2,6,18,.55);
+  --bg-gradient:radial-gradient(circle at top,#12244d 0%,#050a18 62%);
+  --card-gradient:linear-gradient(155deg,rgba(18,32,66,.92),rgba(8,14,30,.96));
+  --hdr-gradient:linear-gradient(180deg,#122042 0%,#0d1730 100%);
+
+  /* صندوق الأيقونة */
+  --icon-box:84px;
+  --icon-svg:52px;
+  --icon-box-bg:rgba(6,11,25,.85);
+  --icon-box-border:1px solid rgba(251,191,36,.25);
+
+  /* أسماء قديمة مربوطة بالتوكنز (توافق) */
+  --gold2:var(--gold);
+  --ink:var(--text);
+  --card:var(--surface);
+  --line:rgba(251,191,36,.18);
+  --line2:rgba(251,191,36,.32);
+  --sh:var(--shadow-card);
+  --glow:0 0 0 1px rgba(56,189,248,.10);
+}
+body{
+  background:var(--bg-gradient)!important;
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:var(--font);
+  font-weight:var(--fw-body);
+}
+
+/* ===== خطوط القراءة (OFL) ===== */
+@font-face{font-family:"Noto Naskh Arabic";src:url("/assets/fonts/noto-naskh.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url("/assets/fonts/amiri-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url("/assets/fonts/amiri-700.woff2") format("woff2");font-weight:700;font-display:swap}
+/* ===== علامة ﷺ والحروف الناقصة: ملف واحد ٢٣١٦ بايت لكل العائلات ===== */
+@font-face{font-family:"JSalawat";src:url("/assets/fonts/jn-arabic-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+FDFA}
+@font-face{font-family:"JExtras";src:url("/assets/fonts/jn-arabic-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0671,U+06A9,U+06CC,U+063B-063F}
+@font-face{font-family:"Noto Naskh Arabic";src:url("/assets/fonts/noto-naskh-bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+
+/* ===== ورق القراءة — القيم مرة واحدة هنا ===== */
+:root{
+  --read-bg:#FBF8F3;
+  --read-ink:#1E1C19;
+  --read-card:#FFFDF8;
+  --read-line:#E5DFD5;
+  --read-shadow:0 1px 2px rgba(60,40,15,.05),0 4px 16px rgba(60,40,15,.06);
+  --read-pad-y:28px;
+  --read-pad-x:34px;
+  --read-radius:14px;
+  --read-col:810px;
+  --read-size:19px;
+  --read-lh:2;
+  --mushaf-col:976px;
+  --mushaf-size:25px;
+  --mushaf-lh:1.74;
+  --font-read:"JSalawat","JExtras","Noto Naskh Arabic",serif;
+  --font-mushaf:"Amiri",serif;
+  --card-radius:16px;
+  --card-line:#DBE0E6;
+  --card-shadow:0 1px 2px rgba(16,32,64,.06),0 8px 24px -12px rgba(16,32,64,.18);
+  --card-pad:16px;
+  --card-gap:24px;
+  --ico-size:19px;
+}
+html[data-read][data-theme="dark"]{
+  --read-bg:#141311;
+  --read-ink:#D2CBC0;
+  --read-card:#1C1A17;
+  --read-line:#33302C;
+  --read-shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+}
