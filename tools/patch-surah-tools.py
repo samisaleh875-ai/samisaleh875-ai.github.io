@@ -143,6 +143,15 @@ QCSS = """<style id="jn-qfont-css">
 QJS = """<script id="jn-qfont-js">
 (function(){
   var box=document.querySelector('[data-jn-qfont]'); if(!box) return;
+  /* لو الموقع نفسه عنده تحكّم خط على الصفحة، نطفي تحكّمنا — زرار واحد بس */
+  function offIfSiteHas() {
+    if (document.getElementById('jn-fontbtn') || document.getElementById('jn-fontpanel')) {
+      box.style.display = 'none';
+      return true;
+    }
+    return false;
+  }
+  if (offIfSiteHas()) return;
   var FS=1, MIN=0.7, MAX=1.6, KEY='jn.quranfs', note=box.querySelector('span');
   try{ var v=parseFloat(localStorage.getItem(KEY)); if(v>=MIN&&v<=MAX) FS=v; }catch(e){}
   function base(){ var b=parseFloat(getComputedStyle(document.body).fontSize)||20; return b; }
@@ -155,7 +164,7 @@ QJS = """<script id="jn-qfont-js">
   [].forEach.call(box.querySelectorAll('[data-qfs]'),function(b){
     b.addEventListener('click',function(){ set(parseInt(b.getAttribute('data-qfs'),10)); });
   });
-  apply(); window.addEventListener('load',apply); setTimeout(apply,350);
+  if (!offIfSiteHas()) { apply(); window.addEventListener('load',apply); setTimeout(apply,350); setTimeout(offIfSiteHas,900); }
 })();
 </script>"""
 

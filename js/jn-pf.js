@@ -17,6 +17,8 @@
   var pf = null, busy = false, timer = null, more = null, shown = 0;
 
   function el(id) { return document.getElementById(id); }
+  var LATRE = /[A-Za-z]/;
+  function dirAttr(txt) { return LATRE.test(String(txt || '')) ? ' dir="ltr"' : ''; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -58,28 +60,50 @@
   }
 
   /* ── فهرس الترجمة الإنجليزية (بند ١٨) — بيتحمّل أول ما الزائر يكتب كلمة لاتينية ── */
-  var TR = { man: null, parts: {}, loading: false, ready: false };
+  var TR = { man: null, parts: {}, loading: false, ready: false, missing: false };
+  var SEQ = 0;
   var LAT = /[A-Za-z]/;
 
   function trLoad() {
     if (TR.ready) return Promise.resolve();
     if (TR.loading) return TR.p;
     TR.loading = true;
+    TR.missing = false;
     TR.p = fetch('/search/trans/index.json').then(function (r) { return r.json(); }).then(function (man) {
       TR.man = man;
+      /* لازم الأربع أجزاء كلهم قبل ما نعدّ — أي جزء ناقص = عدّ ناقص */
       return Promise.all(man.parts.map(function (x) {
-        return fetch(x.file).then(function (r) { return r.json(); }).then(function (d) { TR.parts[x.file] = d.items; });
+        return fetch(x.file).then(function (r) { return r.json(); })
+          .then(function (d) { TR.parts[x.file] = d.items; })
+          .catch(function () { TR.missing = true; });
       }));
-    }).then(function () { TR.ready = true; TR.loading = false; })
-      .catch(function () { TR.loading = false; });
+    }).then(function () {
+      TR.ready = !TR.missing;
+      TR.loading = false;
+      return TR.ready;
+    }).catch(function () { TR.loading = false; TR.ready = false; return false; });
     return TR.p;
   }
 
   function trSearch(q) {
-    var t0 = Date.now(), lq = q.toLowerCase(), hits = [];
+    var t0 = Date.now(), lq = q.toLowerCase(), hits = [], my = ++SEQ;
     el('pfMsg').textContent = T('بنحمّل فهرس الترجمة…', 'Loading translation index…');
-    trLoad().then(function () {
+    trLoad().then(function (ok) {
+      if (ok === false) {
+        /* جزء أو أكتر ما وصلش — نعيد المحاولة مرة واحدة قبل ما نعرض رقم ناقص */
+        el('pfMsg').textContent = T('بنعيد تحميل الفهرس…', 'Reloading index…');
+        TR.ready = false; TR.loading = false;
+        return trLoad().then(function (ok2) {
+          if (ok2 === false) {
+            if (my === SEQ) el('pfMsg').textContent = T('الفهرس مش مكتمل — جرّب تاني بعد لحظة.', 'Index incomplete — try again.');
+            return;
+          }
+          return trSearch(q);
+        });
+      }
+      if (my !== SEQ) return;
       var man = TR.man || { parts: [] };
+      if (man.parts.length && Object.keys(TR.parts).length < man.parts.length) return;
       man.parts.forEach(function (x) {
         (TR.parts[x.file] || []).forEach(function (it) {
           var txt = it[2];
@@ -101,8 +125,8 @@
       el('pfMore').hidden = hits.length <= TR.shown;
       el('pfMore').onclick = function () { renderTr(); el('pfMore').hidden = TR.shown >= TR.hits.length; };
       if (false) el('pfRes').innerHTML = hits.slice(0, 20).map(function (h) {
-        return '<article class="pf-item"><a class="pf-t" href="/quran/' + h.s + '.html#a' + h.a + '">Quran ' + h.s + ':' + h.a + '</a>' +
-          '<p class="pf-x">' + esc(h.t) + '</p></article>';
+        return '<article class="pf-item"><a class="pf-t" dir="ltr" style="text-align:left" href="/quran/' + h.s + '.html#a' + h.a + '">Quran <b>' + h.s + ':' + h.a + '</b></a>' +
+          '<p class="pf-x" dir="ltr" style="text-align:left">' + esc(h.t) + '</p></article>';
       }).join('');
 
     });
@@ -111,12 +135,12 @@
   function renderTr() {
     var hits = TR.hits || [], from = TR.shown || 0, slice = hits.slice(from, from + 20);
     el('pfRes').insertAdjacentHTML('beforeend', slice.map(function (h) {
-      return '<article class="pf-item"><a class="pf-t" href="/quran/' + h.s + '.html#a' + h.a + '">Quran ' + h.s + ':' + h.a + '</a>' +
-        '<p class="pf-x">' + esc(h.t) + '</p></article>';
+      return '<article class="pf-item"><a class="pf-t" dir="ltr" style="text-align:left" href="/quran/' + h.s + '.html#a' + h.a + '">Quran <b>' + h.s + ':' + h.a + '</b></a>' +
+        '<p class="pf-x" dir="ltr" style="text-align:left">' + esc(h.t) + '</p></article>';
     }).join(''));
     TR.shown = from + slice.length;
     if (el('pfMsg') && TR.hits) {
-      el('pfMsg').textContent = T('إجمالي ' + num(TR.hits.length) + ' نتيجة في الترجمة · معروض ' + num(TR.shown),
+      el('pfMsg').textContent = T('إجمالي ' + num(TR.hits.length) + ' نتيجة (' + TR.hits.length + ') في الترجمة · معروض ' + num(TR.shown),
         'Total ' + TR.hits.length + ' · showing ' + TR.shown);
     }
   }
@@ -154,8 +178,9 @@
     var slice = r.results.slice(shown, shown + n);
     Promise.all(slice.map(function (x) { return x.data(); })).then(function (items) {
       var html = items.map(function (d) {
-        return '<article class="pf-item"><a class="pf-t" href="' + d.url + '">' + esc(d.meta && d.meta.title ? d.meta.title : d.url) + '</a>' +
-          '<p class="pf-x">' + (d.excerpt || '') + '</p></article>';
+        var ttl = esc(d.meta && d.meta.title ? d.meta.title : d.url), ex = d.excerpt || '';
+        return '<article class="pf-item"><a class="pf-t"' + dirAttr(ttl) + ' href="' + d.url + '">' + ttl + '</a>' +
+          '<p class="pf-x"' + dirAttr(ex.replace(/<[^>]+>/g, '')) + '>' + ex + '</p></article>';
       }).join('');
       el('pfRes').insertAdjacentHTML('beforeend', html);
       shown += items.length;
