@@ -567,3 +567,9 @@ html body .hdr nav.nav a[aria-current="page"]{background:rgba(233,196,111,.16)!i
   border-color:var(--jn-gold-ui)!important;color:var(--jn-gold-ui)!important;font-weight:800!important}
 @media(max-width:430px){html body .hdr .brand .wm b{font-size:.92rem!important}
   html body .hdr a[href="/radio/"]{display:none!important}}
+
+
+/* ===== v5.7 — التنقّل يبان في كل الصفحات على كل المقاسات =====
+   قاعدة قديمة في system.css: .hdr .nav a:not([aria-current]){display:none}
+   كانت بتخفي كل روابط التنقّل في الصفحات الداخلية على الموبايل (الهيدر ينزل من ١٠٦ لـ٦٨px). */
+html body .hdr nav.nav a{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important}
