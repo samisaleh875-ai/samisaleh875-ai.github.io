@@ -1,4 +1,4 @@
-/* جهاز المراجعة — جَنَّة القُرءان */
+/* جهاز المراجعة — جَنَّة القُرآن */
 (function () {
   "use strict";
   var body = document.getElementById("rv-body"),

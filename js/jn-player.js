@@ -1,4 +1,4 @@
-/* مشغّل التلاوة الثابت — جَنَّة القُرءان
+/* مشغّل التلاوة الثابت — جَنَّة القُرآن
    شريط سفلي بيكمّل مع التنقّل بين الصفحات، وتحكّم من شاشة القفل (MediaSession).
    المصدر: cdn.mp3quran.net (مسموح في CSP الموقع). */
 (function () {
@@ -56,7 +56,7 @@
     if ("mediaSession" in navigator) {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: title(), artist: "جَنَّةُ القُرءان", album: "المصحف المرتل"
+          title: title(), artist: "جَنَّةُ القُرآن", album: "المصحف المرتل"
         });
         navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
       } catch (e) {}

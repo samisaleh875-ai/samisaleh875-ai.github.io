@@ -1,4 +1,4 @@
-/* خريطة المحفوظ — جَنَّة القُرءان */
+/* خريطة المحفوظ — جَنَّة القُرآن */
 (function () {
   "use strict";
   var grid = document.getElementById("mem-grid"),

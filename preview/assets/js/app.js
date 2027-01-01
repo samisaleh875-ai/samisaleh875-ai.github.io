@@ -1,5 +1,5 @@
 /* ============================================================
-   جَنَّةُ القُرءانِ — تفاعل الصفحة الرئيسية
+   جَنَّةُ القُرآنِ — تفاعل الصفحة الرئيسية
    السمة · حجم الخط · الوقت والتاريخ · الصلاة القادمة والعدّ التنازلي
    البحث · مشغل التلاوة · «المزيد من الأقسام»
    لا يولّد أي نص قرآني: يقرأ من assets/data فقط.
@@ -116,7 +116,32 @@
 
   function loadTimes() {
     if (statusEl) statusEl.textContent = 'جارٍ جلب المواقيت…';
-    var url = 'https://api.aladhan.com/v1/timingsByCity?city=Zagazig&country=Egypt&method=' + METHOD;
+    /* المدينة: من موقع الزائر إن سمح، وإلا مدينة سامي (دسوق) — والنص يعكس أي الطريقتين استُخدمت */
+    var done = false;
+    var byCity = function (city, country, note) {
+      if (done) return; done = true;
+      var url = 'https://api.aladhan.com/v1/timingsByCity?city=' + encodeURIComponent(city) +
+        '&country=' + encodeURIComponent(country) + '&method=' + METHOD;
+      fetchTimes(url, note);
+    };
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        if (done) return;
+        done = true;
+        var u = 'https://api.aladhan.com/v1/timings/' + Math.round(Date.now() / 1000) +
+          '?latitude=' + pos.coords.latitude.toFixed(4) + '&longitude=' + pos.coords.longitude.toFixed(4) +
+          '&method=' + METHOD;
+        fetchTimes(u, 'المواقيت تُحسب على موقعك الحالي.');
+      }, function () { byCity('Desouk', 'Egypt', 'المواقيت على مدينة دسوق — اسمح بالموقع لعرض مواقيت مكانك.'); },
+      { timeout: 6000, maximumAge: 600000 });
+      setTimeout(function () { byCity('Desouk', 'Egypt', 'المواقيت على مدينة دسوق — اسمح بالموقع لعرض مواقيت مكانك.'); }, 6500);
+      return;
+    }
+    byCity('Desouk', 'Egypt', 'المواقيت على مدينة دسوق — اسمح بالموقع لعرض مواقيت مكانك.');
+  }
+
+  function fetchTimes(url, note) {
+    if (statusEl && note) statusEl.textContent = note;
     fetch(url).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -131,7 +156,7 @@
       var np = nextPrayer();
       if (nextNameEl && np) nextNameEl.textContent = np.name + ' · ' + (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], np.at) || '');
       if (statusEl) {
-        statusEl.textContent = 'الزقازيق · محدَّثة ' +
+        statusEl.textContent = 'محدَّثة ' +
           (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], new Date()) || '');
       }
       paintCountdown();

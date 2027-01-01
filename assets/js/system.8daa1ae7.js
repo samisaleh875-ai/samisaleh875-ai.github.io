@@ -1,4 +1,4 @@
-/* جَنَّةُ القُرءانِ — system.js · سلوك الواجهة (بلا مكتبات) */
+/* جَنَّةُ القُرآنِ — system.js · سلوك الواجهة (بلا مكتبات) */
 (function () {
   'use strict';
   var d = document.documentElement;

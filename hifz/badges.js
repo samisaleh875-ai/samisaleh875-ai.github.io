@@ -1,4 +1,4 @@
-/* الشارات — جَنَّة القُرءان */
+/* الشارات — جَنَّة القُرآن */
 (function () {
   "use strict";
   var grid = document.getElementById("bd-grid"), stEl = document.getElementById("bd-stats");
