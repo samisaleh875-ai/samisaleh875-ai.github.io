@@ -145,7 +145,10 @@
     var cs2 = getComputedStyle(frameEl2);
     var availW = frameEl2.clientWidth - parseFloat(cs2.paddingLeft || 0) - parseFloat(cs2.paddingRight || 0);
     var availH = Math.max(320, window.innerHeight - 170);
-    var H = Math.min(Math.round(availW * 1.42), availH);
+    /* نسبة صفحة مصحف حقيقية: العرض ≈ ٠٫٧ × الطول، والطول مقيّد بالشاشة */
+    var H = Math.min(availH, Math.round(availW / 0.7));
+    var W2 = Math.round(H * 0.7);
+    if (frameEl2) frameEl2.style.maxWidth = W2 + 'px';
     var f = Math.round(FIXED_FS * Math.sqrt(H / 1722) * 100) / 100;
     f = Math.max(18, Math.min(FIXED_FS, f));
     pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px');
