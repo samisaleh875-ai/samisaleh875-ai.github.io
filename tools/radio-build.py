@@ -87,10 +87,12 @@ CONTROLS = """<div class="rd-bigrow" role="group" aria-label="تحكم المش�
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnPause">⏸ إيقاف مؤقت</button>
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnVolUp" aria-label="صوت أعلى">🔊 صوت +</button>
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnVolDown" aria-label="صوت أقل">🔉 صوت −</button>
+        <label class="rd-volrow"><span>مستوى الصوت</span>
+          <input id="rdVol" type="range" min="0" max="100" value="100" step="5" aria-label="مستوى الصوت">
+        </label>
       </div>
-      <!-- نفس أدوات المشغّل الأصلية (radio.js بيعتمد عليها) + شريط الصوت ظاهر -->
-      <div class="rd-ctl">
-        <label class="rd-vol"><span>مستوى الصوت</span><input id="rdVol" type="range" min="0" max="100" value="100" step="5" aria-label="مستوى الصوت"></label>
+      <!-- أدوات المشغّل القديمة: مخفية بصريًا بس موجودة في الـDOM (radio.js بيقبض عليها) -->
+      <div class="rd-ctl rd-ctl-old" aria-hidden="true">
         <button id="rdMute" type="button" class="rd-btn" aria-pressed="false">كتم الصوت</button>
         <button id="rdStop" type="button" class="rd-btn">إيقاف</button>
         <a id="rdSrc" class="rd-btn" href="#" target="_blank" rel="noopener" hidden>المصدر الرسمي</a>
@@ -121,7 +123,10 @@ BIGBTN_CSS = """/* أزرار المشغّل الكبيرة — ١ يناير ٢
   border:2px solid #0b2035;background:#0b2035;color:#fff;cursor:pointer;padding:12px 16px}
 .rd-bigbtn2{background:#fff;color:#0b2035}
 .rd-bigbtn:active{transform:translateY(1px)}
-.rd-volrow{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:17px;font-weight:700;color:#0b2035}
+.rd-volrow{display:flex;align-items:center;gap:12px;flex:1 1 100%;margin-top:6px;font-size:17px;font-weight:700;color:#0b2035}
+.rd-ctl-old{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:0}
+/* زر التشغيل الصغير في صف «الآن» — الأزرار الكبيرة بتغطيه، والاسم والحالة بيفضلوا ظاهرين */
+.rd-now .rd-play{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .rd-volrow input[type=range]{flex:1 1 auto;height:28px}
 /* صفحة الإذاعة عندها مشغّل واحد كبير — نشيل الشريط العايم ونجمة «حفظ هذا القسم» */
 .jn-secfav,.rd-bar,#jnBar,.jn-bar,.jn-live-bar{display:none!important}
