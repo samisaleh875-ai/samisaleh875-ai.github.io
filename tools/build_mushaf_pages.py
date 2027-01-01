@@ -18,7 +18,11 @@
 import argparse, json, os, subprocess, sys, tempfile, urllib.request
 
 RAW = 'https://raw.githubusercontent.com/quran-ws/quran-svg/main/mushafs/hafs/kfqc-1441/svg/%03d.svg'
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mushaf', 'hafs')
+# مجلد الصفحات بقى على فرع assets (بيتخدّم من الـCDN).
+# JN_ASSETS_DIR = مسار الـworktree بتاع الفرع على الجهاز.
+OUT = os.path.join(os.environ.get('JN_ASSETS_DIR') or
+                   os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '..', 'jannat-assets'),
+                   'mushaf', 'hafs')
 
 
 def one(n):

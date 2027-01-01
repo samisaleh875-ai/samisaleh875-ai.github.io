@@ -10,6 +10,15 @@ const OTHER = ['/miraj/', '/rawabti/', '/rawafed/', '/sanad/', '/apps/', '/proje
 const BOOT = 'jn-boot-20270101a';
 let V = BOOT;
 
+/* ── صور المصحف بقت من الـCDN (فرع assets في نفس المستودع) ──
+   الكاش هنا هو اللي بيخلي القراءة بالصور شغالة بدون نت.
+   كاشين بلا بادئة jn- عشان ما يتمسحوش مع كل بناء جديد (jn-* بتتمسح في activate). */
+const MUSHAF_HOSTS = ['cdn.jsdelivr.net', 'raw.githubusercontent.com'];
+const MUSHAF_RE = /\/mushaf\/(madani|tajweed|hafs)\//;
+const MUSHAF_AUTO = 'mushaf-auto-v1';   // اللي الزائر فتحه — سقف ٦٠ ميجا بـLRU
+const MUSHAF_FULL = 'mushaf-full-v1';   // اللي نزّله بنفسه من زرار «حمّل المصحف»
+const MUSHAF_AUTO_MAX = 320;            // ≈ ٦٠ ميجا (الصفحة ~١٩٠ ك.ب)
+
 const CORE = [
   '', 'quran/', 'quran/1.html', 'quran/2.html', 'quran/3.html', 'quran/18.html', 'quran/36.html',
   'quran/55.html', 'quran/67.html', 'quran/112.html', 'quran/113.html', 'quran/114.html',
@@ -57,7 +66,7 @@ self.addEventListener('install', (e) => {
       if (k && k.ok) {
         try { await self.registration.unregister(); } catch (err) {}
         const ks = await caches.keys();
-        await Promise.all(ks.map((n) => (n.indexOf('jn-') === 0 ? caches.delete(n) : null)));
+        await Promise.all(ks.map((n) => ((n.indexOf('jn-') === 0 || n === MUSHAF_AUTO || n === MUSHAF_FULL) ? caches.delete(n) : null)));
         return;
       }
     } catch (err) {}
@@ -101,12 +110,51 @@ async function offlinePage() {
 
 const FALLBACK = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>لا يوجد اتصال</title><body style="background:#050a18;color:#f1f5f9;font-family:sans-serif;text-align:center;padding:48px 20px"><h1 style="font-size:24px">لا يوجد اتصال بالإنترنت</h1><p style="color:#94a3b8">جرّب تعيد المحاولة بعد ما النت يرجع.</p><button onclick="location.reload()" style="padding:12px 22px;border-radius:12px;border:0;background:#fbbf24;color:#0b1220;font-size:16px">إعادة المحاولة</button></body></html>';
 
+function isMushafAsset(url) {
+  return MUSHAF_HOSTS.indexOf(url.hostname) !== -1 && MUSHAF_RE.test(url.pathname);
+}
+
+let trimming = false;
+async function trimAuto(c) {
+  if (trimming) return;
+  trimming = true;
+  try {
+    const keys = await c.keys();
+    const extra = keys.length - MUSHAF_AUTO_MAX;
+    for (let i = 0; i < extra; i++) await c.delete(keys[i]);
+  } catch (err) {} finally { trimming = false; }
+}
+
+/* صفحة مصحف من الـCDN: المنزَّل الأول، وبعده اللي اتفتح قبل كده، وبعدين الشبكة.
+   ردود الصور بتيجي no-cors (opaque, status 0) — بتتخزن وتتقدم عادي. */
+async function mushafAsset(req) {
+  const full = await caches.open(MUSHAF_FULL);
+  const hitFull = await full.match(req, { ignoreVary: true });
+  if (hitFull) return hitFull;
+  const auto = await caches.open(MUSHAF_AUTO);
+  const hit = await auto.match(req, { ignoreVary: true });
+  const net = fetch(req).then((res) => {
+    if (res && (res.ok || res.type === 'opaque')) {
+      auto.put(req, res.clone()).then(() => trimAuto(auto)).catch(() => {});
+    }
+    return res;
+  }).catch(() => null);
+  if (hit) { net.then(() => {}); return hit; }
+  const res = await net;
+  if (res) return res;
+  return new Response('', { status: 504, statusText: 'offline' });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) {
+    /* صور المصحف من الـCDN: كاش للأوفلاين بدل ما تتساب للشبكة */
+    if (isMushafAsset(url)) e.respondWith(mushafAsset(req));
+    return;
+  }
   if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
   if (isOther(url.pathname)) return;
   if (/\.(mp3|ogg|wav|m4a|mp4|webm|m3u8|zip|apk)$/.test(url.pathname)) return;

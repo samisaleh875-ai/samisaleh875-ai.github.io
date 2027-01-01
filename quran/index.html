@@ -28,18 +28,21 @@
 .mf-err{color:#8a2b2b;font-size:15px;text-align:center;padding:24px}
 @media(max-width:520px){.mf-bar{gap:6px}.mf-btn{padding:0 12px}}
 </style>
+<script src="/js/jn-assets.js"></script>
 <script>
 (function(){
-  var ED={madani:{d:'/mushaf/madani/p',x:'png',n:'المصحف المدني'},
-          tajweed:{d:'/mushaf/tajweed/p',x:'png',n:'مصحف التجويد'},
-          hafs:{d:'/mushaf/hafs/',x:'webp',n:'حفص عن عاصم'}};
+  /* المسارات نسبية للقاعدة الواحدة في js/jn-assets.js — مش مسارات موقع */
+  var ED={madani:{d:'mushaf/madani/p',x:'png',n:'المصحف المدني'},
+          tajweed:{d:'mushaf/tajweed/p',x:'png',n:'مصحف التجويد'},
+          hafs:{d:'mushaf/hafs/',x:'webp',n:'حفص عن عاصم'}};
   var N=604;
+  function boot(){
   var box=document.getElementById('mf'); if(!box) return;
   var img=document.getElementById('mf-img'), sel=document.getElementById('mf-ed'),
       inp=document.getElementById('mf-pg'), lab=document.getElementById('mf-num'),
       prev=document.getElementById('mf-prev'), next=document.getElementById('mf-next');
   function pad(n){return ('00'+n).slice(-3);}
-  function src(e,p){return ED[e].d+pad(p)+'.'+ED[e].x;}
+  function src(e,p){return ED[e].d+pad(p)+'.'+ED[e].x;}   /* نسبي — JN.setImg بيحلّه */
   function read(){var q=new URLSearchParams(location.search);
     var e=q.get('e')||'madani'; if(!ED[e])e='madani';
     var p=parseInt(q.get('p')||'1',10); if(!(p>=1&&p<=N))p=1; return {e:e,p:p};}
@@ -48,7 +51,7 @@
     img.style.opacity='.35';
     img.onload=function(){img.style.opacity='1';};
     img.onerror=function(){img.style.opacity='1';};
-    img.src=s; img.alt='صفحة '+p+' — '+ED[e].n;
+    JN.setImg(img,s); img.alt='صفحة '+p+' — '+ED[e].n;
     sel.value=e; inp.value=p; lab.textContent='صفحة '+p+' من ٦٠٤ — '+ED[e].n;
     prev.disabled=(p<=1); next.disabled=(p>=N);
     if(push) history.replaceState(null,'',location.pathname+'?e='+e+'&p='+p);
@@ -67,6 +70,9 @@
   box.addEventListener('touchend',function(e){ if(x0===null)return;
     var dx=e.changedTouches[0].clientX-x0; x0=null;
     if(Math.abs(dx)>50){ if(dx>0) prev.click(); else next.click(); } },{passive:true});
+  }
+  /* السكربت في <head> — لازم يستنى الصفحة تتبني، وإلا #mf مش موجود وكل حاجة تقف */
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);}else{boot();}
 })();
 </script>
 <script src="/assets/i18n.js"></script>
@@ -249,7 +255,7 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
   </div>
   <div class="g"><select id="mf-ed" aria-label="الطبعة"><option value="madani">المصحف المدني</option><option value="tajweed">مصحف التجويد</option><option value="hafs">حفص عن عاصم</option></select></div>
 </div>
-<div class="mf-stage"><img id="mf-img" src="/mushaf/madani/p001.png" alt="صفحة ١ — المصحف المدني" loading="eager"></div>
+<div class="mf-stage"><img id="mf-img" src="https://cdn.jsdelivr.net/gh/samisaleh875-ai/samisaleh875-ai.github.io@assets-20270102/mushaf/madani/p001.png" data-jn-asset="mushaf/madani/p001.png" alt="صفحة ١ — المصحف المدني" loading="eager"></div>
 <p class="mf-num" id="mf-num">صفحة ١ من ٦٠٤ — المصحف المدني</p>
 </div><p class="lead" style="margin:12px 0 18px"><a class="btn btn-main" href="/mushaf/">افتح المصحف في صفحة كاملة ›</a></p><section class="block"><h2 class="blk-h">أدوات القراءة</h2><div class="cards"><a class="card" href="/quran/read.html">
 <div class="card-h"><h2>المصحف</h2></div>

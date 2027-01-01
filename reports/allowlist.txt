@@ -1205,3 +1205,26 @@ jannat-preview-8/
 -jannat-preview-8/sw.js
 -jannat-preview-8/tadabburlog.js
 -jannat-preview-8/theme.js
+
+# ٢ يناير ٢٠٢٧ — الأصول التقيلة على مستودع منفصل + قاعدة أصول واحدة (CDN)
+# الباتش ده بيحوّل المسارات للـCDN من غير ما يحذف أي ملف؛ الحذف بيجي في كوميت منفصل
+# بعد ما migrate_assets_to_cdn.py verify يعدّي (وبيكتب سطور "-path" بنفسه).
+tools/apply_asset_base.py
+tools/migrate_assets_to_cdn.py
+js/jn-mushaf-offline.js
+sw.js
+js/jn-assets.js
+data/mkb.js
+tools/build_mushaf_pages.py
+.github/scripts/inject_csp.py
+.github/workflows/asset-base-guard.yml
+CDN.md
+mushaf/index.html
+quran/index.html
+quran/reader/index.html
+en/books/index.html
+en/maktaba/index.html
+
+# سجلات النقل نفسها (بيغيّرها tools/migrate_assets_to_cdn.py)
+reports/cdn-moved.txt
+reports/cdn-verified.json

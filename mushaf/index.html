@@ -28,12 +28,18 @@
 .mf-num{font-size:14px;color:#586A60;text-align:center;margin:10px 0 0}
 .mf-err{color:#8a2b2b;font-size:15px;text-align:center;padding:24px}
 @media(max-width:520px){.mf-bar{gap:6px}.mf-btn{padding:0 12px}}
+.mf-off{margin:14px 0 0;padding:14px 16px;border:1px solid #E2DCCB;border-radius:14px;background:#FFFCF5;text-align:center}
+.mf-off-note{margin:8px 0 0;font-size:14px;color:#4B5B52;line-height:1.7}
+.mf-off-track{height:8px;border-radius:6px;background:#EFE8D8;overflow:hidden;margin:10px 0 0}
+.mf-off-track span{display:block;height:100%;width:0;background:#174638;transition:width .2s}
 </style>
+<script src="/js/jn-assets.js"></script>
 <script>
 (function(){
-  var ED={madani:{d:'/mushaf/madani/p',x:'png',n:'المصحف المدني'},
-          tajweed:{d:'/mushaf/tajweed/p',x:'png',n:'مصحف التجويد'},
-          hafs:{d:'/mushaf/hafs/',x:'webp',n:'حفص عن عاصم'}};
+  /* المسارات نسبية للقاعدة الواحدة في js/jn-assets.js — مش مسارات موقع */
+  var ED={madani:{d:'mushaf/madani/p',x:'png',n:'المصحف المدني'},
+          tajweed:{d:'mushaf/tajweed/p',x:'png',n:'مصحف التجويد'},
+          hafs:{d:'mushaf/hafs/',x:'webp',n:'حفص عن عاصم'}};
   var N=604;
   function boot(){
   var box=document.getElementById('mf'); if(!box) return;
@@ -41,7 +47,7 @@
       inp=document.getElementById('mf-pg'), lab=document.getElementById('mf-num'),
       prev=document.getElementById('mf-prev'), next=document.getElementById('mf-next');
   function pad(n){return ('00'+n).slice(-3);}
-  function src(e,p){return ED[e].d+pad(p)+'.'+ED[e].x;}
+  function src(e,p){return ED[e].d+pad(p)+'.'+ED[e].x;}   /* نسبي — JN.setImg بيحلّه */
   function read(){var q=new URLSearchParams(location.search);
     var e=q.get('e')||'madani'; if(!ED[e])e='madani';
     var p=parseInt(q.get('p')||'1',10); if(!(p>=1&&p<=N))p=1; return {e:e,p:p};}
@@ -50,7 +56,7 @@
     img.style.opacity='.35';
     img.onload=function(){img.style.opacity='1';};
     img.onerror=function(){img.style.opacity='1';};
-    img.src=s; img.alt='صفحة '+p+' — '+ED[e].n;
+    JN.setImg(img,s); img.alt='صفحة '+p+' — '+ED[e].n;
     sel.value=e; inp.value=p; lab.textContent='صفحة '+p+' من ٦٠٤ — '+ED[e].n;
     prev.disabled=(p<=1); next.disabled=(p>=N);
     if(push) history.replaceState(null,'',location.pathname+'?e='+e+'&p='+p);
@@ -248,9 +254,14 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
   </div>
   <div class="g"><select id="mf-ed" aria-label="الطبعة"><option value="madani">المصحف المدني</option><option value="tajweed">مصحف التجويد</option><option value="hafs">حفص عن عاصم</option></select></div>
 </div>
-<div class="mf-stage"><img id="mf-img" src="/mushaf/madani/p001.png" alt="صفحة ١ — المصحف المدني" loading="eager"></div>
+<div class="mf-stage"><img id="mf-img" src="https://cdn.jsdelivr.net/gh/samisaleh875-ai/samisaleh875-ai.github.io@assets-20270102/mushaf/madani/p001.png" data-jn-asset="mushaf/madani/p001.png" alt="صفحة ١ — المصحف المدني" loading="eager"></div>
 <p class="mf-num" id="mf-num">صفحة ١ من ٦٠٤ — المصحف المدني</p>
-</div><p class="lead" style="margin-top:16px">ثلاث طبعات: المصحف المدني (مجمع الملك فهد، إصدار ١٤٤١هـ) · مصحف التجويد · حفص عن عاصم. الصور تُقرأ من مجلد <code>/mushaf/</code> على الموقع، بلا تعديل في الرسم ولا في ترتيب الكلمات ولا في علامات الوقف. <a href="/mushaf/NOTICE.md">المصدر والترخيص</a> · <a href="/quran/">فهرس السور والتفسير ›</a></p>
+<div class="mf-off" id="mf-off" hidden>
+  <button class="mf-btn" id="mf-off-btn" type="button">حمّل المصحف للقراءة بدون نت</button>
+  <p class="mf-off-note" id="mf-off-note"></p>
+  <div class="mf-off-track" id="mf-off-track" hidden><span id="mf-off-fill"></span></div>
+</div>
+</div><p class="lead" style="margin-top:16px">ثلاث طبعات: المصحف المدني (مجمع الملك فهد، إصدار ١٤٤١هـ) · مصحف التجويد · حفص عن عاصم. الصور تُقرأ من فرع الأصول <code>assets</code> عبر شبكة توصيل (CDN)، بلا تعديل في الرسم ولا في ترتيب الكلمات ولا في علامات الوقف. <a href="/mushaf/NOTICE.md">المصدر والترخيص</a> · <a href="/quran/">فهرس السور والتفسير ›</a></p>
 </div>
 <footer class="jn-net">
  <div class="wrap">
@@ -261,5 +272,36 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
  </div>
 <!-- jn-foot:start --><p class="jn-sadaqa">صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم</p><!-- jn-foot:end --></footer>
 <script src="/assets/js/v3-motion.js?v=20270101a" defer></script>
+<script src="/js/jn-mushaf-offline.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('mf-off');
+  if(!box || !window.JN_OFFLINE) return;
+  var btn=document.getElementById('mf-off-btn'), note=document.getElementById('mf-off-note'),
+      track=document.getElementById('mf-off-track'), fill=document.getElementById('mf-off-fill');
+  if(!JN_OFFLINE.supported()) return;
+  box.hidden=false;
+  function say(n){
+    if(n>=JN_OFFLINE.TOTAL){ note.textContent='المصحف كامل على جهازك — بيفتح بدون إنترنت ('+n+' صفحة).'; btn.hidden=true; track.hidden=true; return; }
+    note.textContent = n>0
+      ? ('متاح بدون نت: '+n+' من '+JN_OFFLINE.TOTAL+' صفحة — والباقي بيتحفظ وقت ما تفتحه.')
+      : '٦٠ ميجا مرة واحدة · بعدها المصحف بيفتح بدون إنترنت.';
+  }
+  JN_OFFLINE.count().then(say);
+  btn.addEventListener('click',function(){
+    btn.disabled=true; track.hidden=false;
+    JN_OFFLINE.download(1,JN_OFFLINE.TOTAL,function(done,total){
+      var pct=Math.round(done*100/total);
+      fill.style.width=pct+'%';
+      note.textContent='بننزّل… '+pct+'٪ ('+done+' من '+total+' صفحة)';
+    }).then(function(r){
+      btn.disabled=false; fill.style.width='100%'; track.hidden=true; say(r.ok);
+    }).catch(function(e){
+      btn.disabled=false; track.hidden=true;
+      note.textContent = (e && e.message==='busy') ? 'فيه تنزيل شغال بالفعل.' : 'التنزيل ما كملش — جرّب تاني لما النت يرجع.';
+    });
+  });
+})();
+</script>
 </body>
 </html>

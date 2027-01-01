@@ -7,7 +7,8 @@
 <meta name="description" content="تسع طرق لقراءة المصحف في جنة القرآن: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع، والمصحف بالصورة.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/quran/reader/">
 <meta name="robots" content="index,follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https://everyayah.com; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.jsdelivr.net https://raw.githubusercontent.com; font-src 'self'; media-src 'self' https://everyayah.com; connect-src 'self' https://cdn.jsdelivr.net https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+<script src="/js/jn-assets.js"></script>
 <style>
 @font-face{font-family:'JNaskh';src:url('/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'JNQuran';src:url('/fonts/KFGQPC-Hafs-V30.woff2') format('woff2');font-display:swap}
@@ -334,9 +335,10 @@ function renderAudio(){
 /* ---------- المصحف بالصورة ---------- */
 function imgMapLoad(){
   if(state.imgMap) return Promise.resolve(state.imgMap);
-  return fetchJSON('/mushaf/hafs/index.json').then(function(j){
-    state.imgMap=j.start||[]; return state.imgMap;
-  }).catch(function(){ state.imgMap=[]; return []; });
+  function grab(){ return fetchJSON(JNA('mushaf/hafs/index.json')); }
+  return grab().catch(function(){ return JN.failover() ? grab() : Promise.reject(new Error('cdn')); })
+  .then(function(j){ state.imgMap=(j&&j.start)||[]; return state.imgMap; })
+  .catch(function(){ state.imgMap=[]; return []; });
 }
 function pageOfAyah(s,a){
   var M=state.imgMap||[], best=1;
@@ -353,13 +355,13 @@ function spreadOf(p){
   var r = (p===604)? 0 : ((p===1)? 1 : ((p%2)? p : p+1));
   return {r:r, l:(r>1? r-1 : (r? 0 : 604))};
 }
-function imSrc(p){ return p? '/mushaf/hafs/'+pad3(p)+'.webp' : ''; }
+function imSrc(p){ return p? JNA('mushaf/hafs/'+pad3(p)+'.webp') : ''; }
+function imPath(p){ return 'mushaf/hafs/'+pad3(p)+'.webp'; }
 function imPaint(side,page){
   var leaf=$(side==='r'?'imLeafR':'imLeafL'), img=$(side==='r'?'imImgR':'imImgL');
-  if(!page){ leaf.className='jn-leaf '+side+' blank'; img.removeAttribute('src'); img.style.display='none'; return; }
+  if(!page){ leaf.className='jn-leaf '+side+' blank'; img.removeAttribute('src'); img.removeAttribute('data-jn-asset'); img.style.display='none'; return; }
   leaf.className='jn-leaf '+side; img.style.display='';
-  var s=imSrc(page);
-  if(img.getAttribute('src')!==s) img.src=s;
+  if(img.getAttribute('data-jn-asset')!==imPath(page)) JN.setImg(img, imPath(page));
 }
 function imPreload(p){
   if(!p) return;

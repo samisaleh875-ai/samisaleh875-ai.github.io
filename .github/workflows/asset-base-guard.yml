@@ -1,0 +1,60 @@
+name: asset-base-guard
+
+# بوابة قاعدة الأصول: كل مسار أصل تقيل (صور المصحف · PDF) لازم يتحل من قاعدة واحدة
+# في tools/apply_asset_base.py. الفحص بيفشل لو أي صفحة/سكربت فيه بادئة CDN تانية،
+# أو js/jn-assets.js مش متزامن، أو لسه فيه مسار محلي لأصل اتنقل.
+# بيشتغل على الدفع وبس — ثواني، بلا اعتماديات.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mushaf/**'
+      - 'books/**'
+      - 'quran/**'
+      - 'en/books/**'
+      - 'en/maktaba/**'
+      - 'data/mkb.js'
+      - 'js/jn-assets.js'
+      - 'tools/apply_asset_base.py'
+      - 'tools/migrate_assets_to_cdn.py'
+      - '.github/scripts/inject_csp.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: قاعدة الأصول متسقة؟
+        id: base
+        continue-on-error: true
+        run: python3 tools/apply_asset_base.py --check
+      - name: بلّغ لو فيه انحراف
+        if: steps.base.outcome != 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'قاعدة أصول الـCDN — انحراف';
+            const body = 'فحص `tools/apply_asset_base.py --check` فشل في ' + context.sha.slice(0,7) +
+              '.\n\nشغّل محليًا:\n```\npython3 tools/apply_asset_base.py\n```\n' +
+              'وشوف الفرق. السبب الغالب: مسار أصل جديد اتكتب بالكامل بدل ما يتحل من القاعدة.';
+            const open = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'asset-base'
+            });
+            const hit = open.data.find(i => i.title === title);
+            if (hit) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: hit.number, body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['asset-base']
+              });
+            }
+            core.setFailed('قاعدة الأصول مش متسقة');
