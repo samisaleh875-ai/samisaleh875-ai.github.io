@@ -37,7 +37,7 @@ def paras(text):
 def page_title(d, slug, value):
     if isinstance(value, dict) and value.get('title'):
         return value['title']
-    for k in ('footer.%s' % slug, 'nav.%s' % slug, 'pages.%s.title' % slug):
+    for k in ('footer.%s' % slug, 'nav.%s' % slug, 'pages.%s.title' % slug, 'nav.index'):
         if d.get(k):
             return d[k]
     first = str(value if not isinstance(value, dict) else value.get('body', '')).strip().split('\n')[0]
@@ -109,7 +109,9 @@ def build_hub(code, d):
             return '/%s/%s/' % (code, slug)
         return href
     alt = ''.join('<link rel="alternate" hreflang="%s" href="/%s/">' % (c, c) for c in LANGS)
-    switcher = ' · '.join('<a href="/%s/"%s>%s</a>' % (c, ' aria-current="page"' if c == code else '', esc(d.get('nav.langs-lang-%s' % c, 'العربية' if c == 'ar' else c))) for c in ['ar'] + LANGS)
+    def lhref(c):
+        return '/' if c == 'ar' else '/%s/' % c
+    switcher = ' · '.join('<a href="%s"%s>%s</a>' % (lhref(c), ' aria-current="page"' if c == code else '', esc(d.get('nav.langs-lang-%s' % c, 'العربية' if c == 'ar' else ('English' if c == 'en' else c)))) for c in ['ar', 'en'] + LANGS)
     cards = ''.join(
         '<li><a class="sc" href="/%s/"><b>%s</b>%s%s</a></li>' % (
             sid, esc(name),
