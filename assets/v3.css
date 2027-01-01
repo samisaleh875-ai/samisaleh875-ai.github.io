@@ -186,3 +186,9 @@ body>main.page-main,html body main.page-main{padding-bottom:0!important}
 html body .page-body,body>main .page-body{padding-bottom:8px!important}
 html body footer.jn-net,body>footer.jn-net,html body .jn-net{margin-top:0!important}
 body>main{min-height:0!important}
+
+/* كل الفوترات (jn-net وjnf) والمساحة الأخيرة: ≤ ٢٤ بكسل */
+html body>footer,html body footer,html body footer.jnf{margin-top:0!important}
+html body>main,html body main.page-main{min-height:0!important}
+html body main>.wrap:last-child,html body main>*:last-child{margin-bottom:0!important}
+html body main>*:last-child{padding-bottom:8px!important}
