@@ -1,0 +1,489 @@
+/* ==========================================================================
+   جَنَّة — soft-glass.css
+   اللمسة الناعمة + الخلفية الزجاجية + الأرضية السماوية الفاتحة
+   ملف واحد مشترك، آخر ملف CSS في <head> في كل صفحة.
+
+   المصادر (مقروءة بالقياس، مش مخترعة):
+   • التوكنز: Open Props v1.7.23 — MIT (argyleink/open-props)
+     المجموعة المستخدمة فقط: blue-hsl · gray-hsl · shadows · borders · easings.
+     نسخة HSL مقصودة: نسخة oklch في المكتبة مش مدعومة في كروم ١٠٩.
+   • الزجاج: موقع الشطرنج بتاع سامي — shatranj/style.css · futuristic.css ·
+     digital-hub.css (مقروءة من الريبو مباشرة، ٢٠٩ ك.ب):
+     blur(3/6/14/16/18px) · blur(14px) saturate(145%) · حدود rgba(255,255,255,.03–.16)
+     · حواف 8/10/12/14/18px و999px · ظلال 0 8px 18px rgba(16,32,51,.08) …
+       0 12px 36px rgba(0,0,0,.34) · 0 18px 48px rgba(0,0,0,.28).
+
+   محرك سامي: كروم ١٠٩. ممنوع هنا: oklch() · color-mix() · :has() · nesting ·
+   @container · dvh. كل الألوان hex/rgba.
+
+   التباين (مقيس، WCAG على #E6F2FB):
+   #0A1F33 = 14.69:1 · #123A5A = 10.38:1 · #1B4A6B = 8.25:1 · #5C420F = 6.9:1
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   ١) Open Props — المجموعة المستخدمة (MIT v1.7.23)
+   -------------------------------------------------------------------------- */
+:where(html){
+  --blue-0-hsl:205 100% 95%;
+  --blue-1-hsl:206 100% 91%;
+  --blue-2-hsl:206 100% 82%;
+  --blue-6-hsl:208 80% 52%;
+  --blue-9-hsl:209 75% 38%;
+  --blue-11-hsl:209 75% 27%;
+  --blue-12-hsl:209 76% 21%;
+  --gray-0-hsl:210 17% 98%;
+  --gray-12-hsl:210 27% 11%;
+
+  --shadow-color:220 3% 15%;
+  --shadow-strength:1%;
+  --shadow-strength-3:calc(var(--shadow-strength) + 2%);
+  --shadow-strength-4:calc(var(--shadow-strength) + 3%);
+  --shadow-strength-6:calc(var(--shadow-strength) + 5%);
+  --shadow-strength-8:calc(var(--shadow-strength) + 7%);
+  --shadow-strength-10:calc(var(--shadow-strength) + 9%);
+  --inner-shadow-highlight:inset 0 -.5px 0 0 #fff, inset 0 .5px 0 0 rgba(0,0,0,.067);
+  --shadow-1:0 1px 2px -1px hsl(var(--shadow-color)/var(--shadow-strength-10));
+  --shadow-2:0 3px 5px -2px hsl(var(--shadow-color)/var(--shadow-strength-4)), 0 7px 14px -5px hsl(var(--shadow-color)/var(--shadow-strength-6));
+  --shadow-3:0 -1px 3px 0 hsl(var(--shadow-color)/var(--shadow-strength-3)), 0 2px 5px -5px hsl(var(--shadow-color)/var(--shadow-strength-4)), 0 4px 12px -5px hsl(var(--shadow-color)/var(--shadow-strength-6)), 0 12px 15px -5px hsl(var(--shadow-color)/var(--shadow-strength-8));
+
+  --border-size-1:1px;
+  --border-size-2:2px;
+  --radius-1:2px;
+  --radius-2:5px;
+  --radius-3:1rem;
+  --radius-4:2rem;
+  --radius-round:1e5px;
+
+  --ease-1:cubic-bezier(.25,0,.5,1);
+  --ease-2:cubic-bezier(.25,0,.4,1);
+  --ease-3:cubic-bezier(.25,0,.3,1);
+}
+
+/* --------------------------------------------------------------------------
+   ٢) توكنز جَنَّة
+   -------------------------------------------------------------------------- */
+:root{
+  --glass-blur-xs:3px;
+  --glass-blur-sm:6px;
+  --glass-blur-md:14px;
+  --glass-blur-lg:16px;
+  --glass-blur-xl:18px;
+  --glass-sat:145%;
+  --glass-bg:rgba(255,255,255,.10);
+  --glass-bg-2:rgba(255,255,255,.16);
+  --glass-border:rgba(255,255,255,.12);
+  --glass-border-soft:rgba(255,255,255,.06);
+  --glass-border-hi:rgba(255,255,255,.16);
+  --glass-navy:rgba(11,21,36,.82);
+
+  --jr-xs:8px; --jr-sm:10px; --jr-md:12px; --jr-lg:14px; --jr-xl:18px; --jr-pill:999px;
+
+  --soft-1:0 8px 18px rgba(16,32,51,.08);
+  --soft-2:0 8px 30px rgba(0,0,0,.16);
+  --soft-3:0 12px 36px rgba(0,0,0,.34);
+  --soft-4:0 18px 48px rgba(0,0,0,.28);
+  --soft-light:0 6px 20px rgba(23,58,82,.10);
+  --soft-inset:inset 0 1px 0 rgba(255,255,255,.9);
+
+  --sky-0:#F4FAFE;
+  --sky-1:#E6F2FB;
+  --sky-2:#DCEBF7;
+  --ink-1:#0A1F33;
+  --ink-2:#123A5A;
+  --ink-3:#1B4A6B;
+  --gold-ink:#5C420F;
+  --line-light:rgba(18,58,90,.14);
+  --surface-light:#FFFFFF;
+}
+
+/* ==========================================================================
+   ٣) الأرضية السماوية — الوضع النهاري
+   النطاق: أي صفحة مش عليها data-theme="dark" ولا data-jn-dark="1".
+   الوضع الليلي ما بيتلمسش خالص.
+   ========================================================================== */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]){
+  background-color:var(--sky-1) !important;
+  background-image:linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 42%,var(--sky-2) 100%) !important;
+  background-attachment:fixed !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) body{
+  background-color:var(--sky-1) !important;
+  background-image:linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 42%,var(--sky-2) 100%) !important;
+  background-attachment:fixed !important;
+  color:var(--ink-1);
+}
+
+/* ==========================================================================
+   ٤) الأسطح الفاتحة — كروت، ألواح، أوراق، أشرطة، فوتر
+   كل سطح غامق تحت الطية بقى أبيض/سماوي فاتح، وحبره غامق.
+   (التخصيص: id داخل :is عشان مفيش قاعدة في الموقع تغلبها)
+   ========================================================================== */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  #jn-scope,
+  .card, .tile, .panel, .box, .hx-card, .ac, .qa-item, .rq-item, .qa-chip,
+  .jn-tile, .jn-panel, .jn-rows, .jn-news, .jn-cat, .jn-ayah, .jn-ayah-more,
+  .sheet, .jn-sheet, .paper, .blk, .stat, .chip, .shelf, .shelf-h,
+  .sbar, #jnTasbih, .jn-tasbih,
+  footer, .jn-foot, .jn-net, .fgrid, .foot
+){
+  background-color:var(--surface-light) !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(240,248,254,.95) 100%) !important;
+  border:1px solid var(--line-light) !important;
+  color:var(--ink-2) !important;
+  box-shadow:var(--soft-light), var(--soft-inset) !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  #jn-scope,
+  .card, .tile, .panel, .box, .hx-card, .ac, .qa-item, .rq-item,
+  .jn-tile, .jn-panel, .jn-rows, .jn-news, .jn-ayah,
+  .sheet, .jn-sheet, .paper,
+  .sbar, #jnTasbih, .jn-tasbih,
+  footer, .jn-foot, .jn-net, .fgrid, .foot
+) :where(h1,h2,h3,h4,h5,h6,p,span,b,small,div,li,ul,ol,a,button,strong,em,td,th,label,dt,dd,figcaption){
+  color:var(--ink-2) !important;
+  -webkit-text-fill-color:currentColor;
+  text-shadow:none;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  #jn-scope,
+  .card, .tile, .panel, .hx-card, .ac, .jn-tile, .jn-panel,
+  .sheet, .jn-sheet, .sbar, #jnTasbih,
+  footer, .jn-foot, .jn-net, .fgrid, .foot
+) :where(h1,h2,h3,h4,b,strong,dt){
+  color:var(--ink-1) !important;
+}
+/* الذهبي على الأبيض يبقى #5C420F (٦.٩:١) */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  #jn-scope, .card, .tile, .panel, .jn-tile, .sheet, .sbar, #jnTasbih,
+  footer, .jn-foot, .jn-net, .fgrid
+) :where(.t-gold, .gold, .g, .jn-ic, .ico, .kicker, .sh2, .blk-h){
+  color:var(--gold-ink) !important;
+}
+
+/* ==========================================================================
+   ٥) الأسطح الكحلية — الهيدر والهيرو فقط (هوية سامي)
+   ========================================================================== */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  #jn-scope, header.hdr, header.top, header.jn-bar, .sami-header, header.site
+){
+  background-color:rgba(11,21,36,.96) !important;
+  background-image:linear-gradient(180deg,rgba(18,32,66,.97) 0%,rgba(11,21,36,.98) 100%) !important;
+  border-bottom:1px solid rgba(255,255,255,.08) !important;
+  color:#E8F0F8 !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  header.hdr, header.top, header.jn-bar, .sami-header, header.site
+) :where(.hdr-in, .wrap){ background:transparent !important; }
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  header.hdr, header.top, header.jn-bar, .sami-header, header.site
+) :where(a,b,span,small,button,.brand,.wm b,.lang-t,.nav a){
+  color:#E8F0F8 !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  header.hdr, header.top, header.jn-bar
+) nav.nav a{
+  background:rgba(255,255,255,.06) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  header.hdr, header.top, header.jn-bar
+) nav.nav :is(a[aria-current="page"], a.is-on, a.on){
+  background:rgba(233,196,111,.92) !important;
+  background-image:none !important;
+  border-color:rgba(233,196,111,.95) !important;
+  color:#241B08 !important;
+}
+
+/* الهيرو: لوح زجاجي كحلي فوق الصورة — يضمن تباين النص الفاتح */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .hero-stage, .hero-copy, #jqHero){
+  color:#E8F0F8 !important;
+}
+/* لوح لكل سطر نص بدل لوح واحد بيغطي الصورة — صورة الجامع تفضل باينة */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(.hero-copy, .hero-stage) :where(p.hero-trust){
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  width:-moz-fit-content;
+  width:fit-content;
+  max-width:94%;
+  margin:10px auto 0;
+  padding:5px 12px;
+  gap:14px;
+  background-color:rgba(6,12,24,.72) !important;
+  background-image:linear-gradient(180deg,rgba(6,12,24,.70) 0%,rgba(6,12,24,.80) 100%) !important;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;
+  box-sizing:border-box;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(.hero-copy, .hero-stage) :where(p.hero-trust span){
+  display:inline-flex !important;
+  width:auto !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(.hero-copy, .hero-stage) :where(h1.title, .title, p.sub, p.tag){
+  display:block;
+  width:-moz-fit-content;
+  width:fit-content;
+  max-width:92%;
+  margin-inline:auto;
+  padding:6px 14px;
+  background-color:rgba(6,12,24,.72) !important;
+  background-image:linear-gradient(180deg,rgba(6,12,24,.70) 0%,rgba(6,12,24,.80) 100%) !important;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(3,10,22,.26);
+  box-sizing:border-box;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(.hero-stage, .hero-copy, #jqHero) :where(h1,h2,h3,p,span,small,b,strong,em,div,li){
+  color:#E8F0F8 !important;
+  -webkit-text-fill-color:currentColor;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(.hero-stage, .hero-copy) :where(h1, .title){
+  color:#F0D79A !important;
+}
+
+/* انتقال ناعم بين الهيرو الكحلي والأرضية السماوية (٤٤px) */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#top, .hero, .hero-stage){ position:relative; }
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#top, .hero, .hero-stage)::after{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  bottom:0;
+  height:44px;
+  background:linear-gradient(180deg,rgba(230,242,251,0) 0%,rgba(230,242,251,.55) 55%,rgba(230,242,251,.96) 100%);
+  pointer-events:none;
+  z-index:2;
+}
+
+/* ==========================================================================
+   ٦) الروابط والنصوص على الأرضية (خارج الأسطح)
+   ========================================================================== */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :where(main, .wrap, .page-body) :where(p, li, ul, ol, small, figcaption, .sub, .lead, .meta, .muted, .src, .source, .hx-hint){
+  color:var(--ink-2);
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :where(main, .wrap, .page-body) :where(h1,h2,h3){ color:var(--ink-1); }
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :where(main, .wrap, .page-body) :where(a:not(.card):not(.btn):not(.b):not(.ibtn)){
+  color:var(--ink-3);
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :where(.pcrumb, .pcrumbs, .crumbs){
+  color:#3E5668 !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :where(.pcrumb, .pcrumbs, .crumbs) :where(span, a){
+  color:#3E5668 !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :where(.blk-h, .ghead h2, .ghead h3){
+  color:var(--gold-ink) !important;
+}
+
+/* ==========================================================================
+   ٧) الزجاج — الهيدر والألواح الطافية فقط (بلور حقيقي)
+   الكروت بتاخد صقيع باللون والحد والظل بدون blur: أخف على جهاز سامي.
+   ========================================================================== */
+header.hdr, header.top, header.jn-bar, .sami-header, header.site{
+  -webkit-backdrop-filter:blur(var(--glass-blur-md)) saturate(var(--glass-sat));
+  backdrop-filter:blur(var(--glass-blur-md)) saturate(var(--glass-sat));
+  border-bottom:1px solid var(--glass-border-soft);
+  box-shadow:0 8px 26px rgba(23,58,82,.14);
+}
+.ibtn{
+  border-radius:var(--jr-pill);
+  transition:background-color .2s var(--ease-2), border-color .2s var(--ease-2), transform .2s var(--ease-2);
+}
+@media (hover:hover){
+  .ibtn:hover{background-color:rgba(255,255,255,.14);border-color:var(--glass-border-hi);transform:translateY(-1px)}
+}
+.card, .tile, .qa-item, .rq-item, .jn-tile{
+  border-radius:var(--jr-lg);
+  transition:box-shadow .25s var(--ease-2), transform .25s var(--ease-2), border-color .25s var(--ease-2);
+}
+@media (hover:hover){
+  .card:hover, .tile:hover, .qa-item:hover, .rq-item:hover{
+    box-shadow:var(--soft-2);
+    transform:translateY(-2px);
+  }
+}
+.jn-drawer, #drawer, .sc-panel, .jn-modal, dialog, .more-btn{
+  -webkit-backdrop-filter:blur(var(--glass-blur-lg)) saturate(var(--glass-sat));
+  backdrop-filter:blur(var(--glass-blur-lg)) saturate(var(--glass-sat));
+  border:1px solid var(--glass-border);
+  box-shadow:var(--soft-3);
+}
+
+/* ==========================================================================
+   ٨) حماية كروم ١٠٩ — البلور جوه أب قاطع (overflow:hidden / transform) بيتكسر
+   jn-soft-glass.js بيحط .jn-flat على أي عنصر زجاجي جوّه أب قاطع.
+   ========================================================================== */
+.jn-flat{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.hdr, header.top, header.jn-bar, .sami-header, header.site,
+  .jn-drawer, #drawer, .sc-panel, .jn-modal, dialog, .hero-copy{
+    background:rgba(11,21,36,.97) !important;
+  }
+}
+
+/* ==========================================================================
+   ٩) كلاسات جاهزة
+   ========================================================================== */
+.jn-glass{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--jr-lg);box-shadow:var(--soft-1),var(--soft-inset);-webkit-backdrop-filter:blur(var(--glass-blur-sm));backdrop-filter:blur(var(--glass-blur-sm))}
+.jn-glass--strong{background:var(--glass-bg-2);border-color:var(--glass-border-hi);-webkit-backdrop-filter:blur(var(--glass-blur-lg)) saturate(var(--glass-sat));backdrop-filter:blur(var(--glass-blur-lg)) saturate(var(--glass-sat))}
+.jn-glass--navy{background:var(--glass-navy);border-color:var(--glass-border-soft);color:#E8F0F8}
+.jn-pill{border-radius:var(--jr-pill)}
+.jn-card{background:var(--surface-light);border:1px solid var(--line-light);border-radius:var(--jr-lg);box-shadow:var(--soft-light);padding:16px 18px;color:var(--ink-2)}
+.jn-sky{background:linear-gradient(180deg,var(--sky-0),var(--sky-1));color:var(--ink-1)}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.tile,.qa-item,.rq-item,.ibtn{transition:none !important}
+  .card:hover,.tile:hover,.qa-item:hover,.rq-item:hover,.ibtn:hover{transform:none !important}
+}
+
+/* --------------------------------------------------------------------------
+   ١١) شريط الإحصاءات ونص بحث الهيرو على الموبايل — تباين مقيس ١.١٣:١
+   -------------------------------------------------------------------------- */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .sbar, .sbar .stat){
+  background-color:#FFFFFF !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.99),rgba(238,247,253,.97)) !important;
+  border-color:rgba(18,58,90,.16) !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .sbar, .sbar .stat) :where(span,b,small,div,strong){
+  color:#0A1F33 !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .sbar) :where(.ico,svg,use){ color:#5C420F !important; }
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .hero-search, .hero-search-top, .hs-hint){
+  color:#0A1F33 !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .hero-search) :where(p,span,small,input,label,div){
+  color:#123A5A !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+
+/* ١٢) شريط «ابدأ من هنا» وصندوق بحث الهيرو: أسطح فاتحة */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  #jn-scope, .sh-strip, .start-here, .sh-head, .sh-paths, .sh-path, .hero-search, .hero-search-top
+){
+  background-color:#FFFFFF !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.98),rgba(240,248,254,.96)) !important;
+  border-color:rgba(18,58,90,.14) !important;
+  color:#0A1F33 !important;
+  box-shadow:0 6px 20px rgba(23,58,82,.10) !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(
+  #jn-scope, .sh-strip, .start-here, .sh-head, .sh-paths, .sh-path, .hero-search
+) :where(h1,h2,h3,p,span,b,small,div,a,strong,label,input){
+  color:#123A5A !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .sh-head) :where(h2,.sh-h){ color:#0A1F33 !important; }
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .sh-head) :where(.sh-sub,p){ color:#1B4A6B !important; }
+
+/* --------------------------------------------------------------------------
+   ١٣) تثبيت نهائي — عناصر تحت الطية كانت لسه بحبرها القديم
+   (تخصيص id داخل :is عشان أي قاعدة في الموقع تغلب)
+   -------------------------------------------------------------------------- */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, nav.quick-strip) :where(a, span, b, small){
+  color:#123A5A !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, nav.quick-strip) :where(a, span):hover{ color:#0A1F33 !important; }
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .ghead) :where(h2, h3, .blk-h, .sh2){
+  color:var(--gold-ink) !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .page-body) :where(a){
+  color:#123A5A !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, #jnLive, #jnTasbih, .jn-tasbih){
+  background-color:#FFFFFF !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.98),rgba(240,248,254,.96)) !important;
+  color:#0A1F33 !important;
+  border-color:rgba(18,58,90,.14) !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, #jnLive, #jnTasbih, .jn-tasbih) :where(span, b, small, div, p, button){
+  color:#123A5A !important;
+  -webkit-text-fill-color:currentColor !important;
+  background-color:transparent !important;
+  background-image:none !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, #jnLive, #jnTasbih) :where(b, #jnTbDhikr, .jn-tb-title){
+  color:#0A1F33 !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, main#sections) > :where(.wrap, div){
+  color:#123A5A !important;
+}
+
+/* ١٤) فوتر: شيل أي خلفية صغيرة ورا اللينكات والنص */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, footer, .jn-foot, .jn-net, .fgrid, .foot) :where(a, span, b, small, p, div, li){
+  background-color:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, footer, .jn-foot, .jn-net, .fgrid, .foot) :where(p.sadaqa, .sadaqa){
+  color:#123A5A !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, footer, .jn-foot, .jn-net, .fgrid) :where(.flink-big, .flinks a, a){
+  color:#1B4A6B !important;
+}
+
+/* ==========================================================================
+   ١٥) إصلاحات مراجعة main (١ يناير ٢٠٢٧ ١١:٥١م)
+   ========================================================================== */
+
+/* (١) كارت «آية اليوم» كحلي في وسط صفحة فاتحة — النص الغامق عليه كان غير مقروء */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .ayah-day, #ayahDay){
+  background-color:#FFFFFF !important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.98),rgba(240,248,254,.96)) !important;
+  border:1px solid rgba(201,162,78,.45) !important;
+  color:#0A1F33 !important;
+  box-shadow:0 6px 20px rgba(23,58,82,.10) !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .ayah-day, #ayahDay) :where(h1,h2,h3,p,span,b,small,div,li,a){
+  color:#123A5A !important;
+  -webkit-text-fill-color:currentColor !important;
+  text-shadow:none !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .ayah-day, #ayahDay) :where(h2, .ad-text){
+  color:#0A1F33 !important;
+}
+/* النص القرآني في الكارت يفضل بخط المصحف */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, .ayah-day) :where(.ad-text, [class*="ayah"]){
+  font-family:var(--font-mushaf,"Amiri",serif);
+}
+
+/* (٢) أيقونات الهيدر: خطية بلون واحد — الملوّن الوحيد هو زر الألوان */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(header.hdr, header.top, header.jn-bar) .ibtn{
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  color:#E9C46F !important;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(header.hdr, header.top, header.jn-bar) .ibtn :where(svg, use, path){
+  filter:none;
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(header.hdr, header.top, header.jn-bar) .ibtn svg{
+  filter:grayscale(1) brightness(1.6) contrast(.9);
+}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(header.hdr, header.top, header.jn-bar) .ibtn#c-open svg,
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(header.hdr, header.top, header.jn-bar) .ibtn[aria-label*="الألوان"] svg{
+  filter:none !important;
+}
+
+/* (٣) سطر الصدقة: شيل أي خط تحت */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :where(.sadaqa, p.sadaqa, footer .sadaqa){
+  text-decoration:none !important;
+  border-bottom:0 !important;
+  text-underline-offset:0 !important;
+}
+
+/* (٤) تصغير الهيدر من غير ما نلمس ترتيب الصفوف — الصف الواحد محتاج مكوّن هيدر
+   جديد (شغل الدفعة الجاية)، وده تقليل آمن للارتفاع دلوقتي. */
+@media (min-width:900px){
+  html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(header.hdr, header.top, header.jn-bar) :where(.nav a){
+    padding:5px 9px !important;
+    font-size:.78rem !important;
+  }
+  html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(header.hdr, header.top, header.jn-bar) :where(.ibtn){
+    width:32px !important;
+    height:32px !important;
+    padding:0 !important;
+  }
+}
