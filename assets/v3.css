@@ -101,7 +101,7 @@ img,video,iframe,table,pre{max-width:100%}
 pre{overflow-x:auto}
 .sheet p,.sheet li,.sheet h1,.sheet h2,.sheet h3,.sheet h4,.card p,.card h2,.rows *,.h-body,.h-matn,.isnad{overflow-wrap:anywhere;word-break:break-word}
 .h-body,.h-matn,.isnad{max-width:100%}
-/* إطار المصحف في قسم القرءان */
+/* إطار المصحف في قسم القرآن */
 .mframe{border:1px solid #E2DCCB;border-radius:16px;background:#FFFCF5;overflow:hidden;box-shadow:0 2px 10px rgba(23,70,56,.06);margin:6px 0 0}
 .mframe iframe{display:block;width:100%;height:78vh;min-height:520px;border:0;background:#FFFCF5}
 @media(max-width:520px){.mframe iframe{height:66vh;min-height:420px}}

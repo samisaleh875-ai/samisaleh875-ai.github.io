@@ -162,7 +162,7 @@ def main():
         'title': src['title'],
         'lead': src['lead'],
         'source_quran': 'quran-uthmani.txt — الرسم العثماني لمصحف الموقع',
-        'source_hadith': 'قسم الحديث في موقع جنة القرءان (بخاري، مسلم، السنن)',
+        'source_hadith': 'قسم الحديث في موقع جنة القرآن (بخاري، مسلم، السنن)',
         'total_verses': total_verses,
         'total_surahs': len(groups),
         'steps': src['steps'],
@@ -240,7 +240,7 @@ def main():
         for a in data['adab'])
 
     page = TEMPLATE.format(
-        title=E(data['title'] + ' — آيات وأدعية بتخريجها | جنة القرءان'),
+        title=E(data['title'] + ' — آيات وأدعية بتخريجها | جنة القرآن'),
         desc=E('الرقية الشرعية من القرآن والسنة: %d سورة و%d آية بالرسم العثماني، و%d أدعية ثابتة بتخريجها، وخطوات العمل بها وضوابطها.'
                % (data['total_surahs'], data['total_verses'], len(data['duas']))),
         h1=E(data['title']),
@@ -283,7 +283,7 @@ TEMPLATE = '''<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://samisaleh875-ai.github.io/ruqya.html">
-<meta property="og:site_name" content="جنة القرءان">
+<meta property="og:site_name" content="جنة القرآن">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/brand/jannat-v1/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1524">
@@ -443,12 +443,12 @@ html[data-rd="1"] body .rq-adab p{{text-align:start!important}}
 }}
 </style>
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"WebPage","name":"{h1}","inLanguage":"ar","url":"https://samisaleh875-ai.github.io/ruqya.html","description":"{desc}","isPartOf":{{"@type":"WebSite","name":"جنة القرءان","url":"https://samisaleh875-ai.github.io/"}}}}
+{{"@context":"https://schema.org","@type":"WebPage","name":"{h1}","inLanguage":"ar","url":"https://samisaleh875-ai.github.io/ruqya.html","description":"{desc}","isPartOf":{{"@type":"WebSite","name":"جنة القرآن","url":"https://samisaleh875-ai.github.io/"}}}}
 </script>
 </head>
 <body>
 <div class="wrap"><main>
-<nav class="rq-crumb" aria-label="مسار الصفحة"><a href="/">جنة القرءان</a> &rsaquo; الرقية الشرعية</nav>
+<nav class="rq-crumb" aria-label="مسار الصفحة"><a href="/">جنة القرآن</a> &rsaquo; الرقية الشرعية</nav>
 
 <div class="rq-hero">
 <h1>{h1}</h1>

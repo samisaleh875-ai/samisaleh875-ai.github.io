@@ -164,7 +164,7 @@ var darkCss=''
     { t: "المكتبة والوسائط", items: [["/maktaba/", "المكتبة الإسلامية"], ["/radio/", "إذاعة القرآن"], ["/kids/", "ركن الأطفال"], ["/sections/", "كل أقسام الموسوعة"], ["/app/", "تطبيق جنة القرآن"]] }
   ];
   function drawerHTML() {
-    var h = '<div class="jn-dr-head"><span class="jn-dr-t">جنة القرءان</span>'
+    var h = '<div class="jn-dr-head"><span class="jn-dr-t">جنة القرآن</span>'
       + '<button class="jn-dr-x" id="jnDrawerClose" type="button" aria-label="قفل القائمة">' + close + '</button></div>'
       + '<div class="jn-dr-body">'
       + '<a class="jn-dr-home" href="/" aria-label="الرئيسية">' + home + '<span>الرئيسية</span></a>'
@@ -184,9 +184,9 @@ var darkCss=''
   function build() {
     if (document.getElementById("jnBar")) return;
     var bar = document.createElement("div");
-    bar.className = "jn-bar"; bar.id = "jnBar"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "شريط جنة القرءان");
+    bar.className = "jn-bar"; bar.id = "jnBar"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "شريط جنة القرآن");
     /* اللوجو تعريف مش لينك — الرئيسية ليها زرارها */
-    bar.innerHTML = '<span class="jn-brand" aria-hidden="true">' + book + '<span>جنة القرءان</span></span>'
+    bar.innerHTML = '<span class="jn-brand" aria-hidden="true">' + book + '<span>جنة القرآن</span></span>'
       + '<a class="jn-home" id="jnHomeBtn" href="/" aria-label="الرئيسية" title="الرئيسية">' + home + '<span>الرئيسية</span></a>'
       + '<button class="jn-back" id="jnBackBtn" type="button" aria-label="رجوع" title="رجوع">' + arrow + '<span>رجوع</span></button>'
       + '<button id="jnThemeBtn" type="button"></button>'
@@ -195,7 +195,7 @@ var darkCss=''
     document.body.insertBefore(bar, document.body.firstChild);
     var dr = document.createElement("div");
     dr.className = "jn-drawer"; dr.id = "jnDrawer"; dr.setAttribute("role", "dialog"); dr.setAttribute("aria-modal", "true");
-    dr.setAttribute("aria-label", "قائمة جنة القرءان"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
+    dr.setAttribute("aria-label", "قائمة جنة القرآن"); dr.setAttribute("aria-hidden", "true"); dr.setAttribute("inert", "");
     dr.innerHTML = drawerHTML();
     document.body.appendChild(dr);
     var searchBox = document.getElementById("jnDrawerSearch");

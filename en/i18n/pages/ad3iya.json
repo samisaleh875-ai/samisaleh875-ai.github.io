@@ -7,8 +7,8 @@
  "title": "The supplications of the prophets | Jannat Al-Qur'an",
  "description": "Ten supplications from the Qur'an, each with its text, the name of the one who said it, and its place in the mushaf, with an English translation of the meanings credited to Pickthall (1930, public domain).",
  "strings": {
-  "أدعية الأنبياء | جنة القرءان": "The supplications of the prophets | Jannat Al-Qur'an",
-  "جنة القرءان": "Jannat Al-Qur'an",
+  "أدعية الأنبياء | جنة القرآن": "The supplications of the prophets | Jannat Al-Qur'an",
+  "جنة القرآن": "Jannat Al-Qur'an",
   "› أدعية الأنبياء": "› The supplications of the prophets",
   "أدعية الأنبياء": "The supplications of the prophets",
   "عشر دعوات من القرآن، كل واحدة بنصها وباسم صاحبها وبموضعها.": "Ten supplications from the Qur'an, each with its text, the name of the one who said it, and its place in the mushaf.",
@@ -35,7 +35,7 @@
   "سورة النمل، الآية ١٩": "Surah an-Naml, verse 19",
   "النبي صلى الله عليه وسلم": "The Prophet, peace and blessings be upon him",
   "سورة المؤمنون، الآية ١١٨": "Surah al-Mu'minun, verse 118",
-  "نسخة ثابتة من قسم «أدعية الأنبياء» في تطبيق جنة القرءان، عشان تفتح من جوجل بسرعة. المصادر مكتوبة جوه المحتوى.": "A fixed copy of the \"Supplications of the prophets\" section of the Jannat Al-Qur'an app, so it opens quickly from Google. The sources are named within the content."
+  "نسخة ثابتة من قسم «أدعية الأنبياء» في تطبيق جنة القرآن، عشان تفتح من جوجل بسرعة. المصادر مكتوبة جوه المحتوى.": "A fixed copy of the \"Supplications of the prophets\" section of the Jannat Al-Qur'an app, so it opens quickly from Google. The sources are named within the content."
  },
  "blocks": {
   "﴿قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ﴾": "<div class=\"ar\" lang=\"ar\" dir=\"rtl\">﴿قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ﴾</div><div class=\"tr\" lang=\"en\" dir=\"ltr\" style=\"margin-top:8px;font-size:16px;line-height:1.7\">They said: Our Lord! We have wronged ourselves. If thou forgive us not and have not mercy on us, surely we are of the lost!</div><div class=\"tr-credit\" lang=\"en\" dir=\"ltr\" style=\"margin-top:4px;font-size:12px;opacity:.8\">Translation: Mohammed Marmaduke Pickthall, The Meaning of the Glorious Koran (1930). Public domain.</div>",

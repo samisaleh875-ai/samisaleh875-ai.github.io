@@ -333,7 +333,7 @@
   }
 
   function subjLabel(s) {
-    return String(s).replace(/القرآن/g, "القرءان");
+    return String(s).replace(/القرآن/g, "القرآن");
   }
 
   function applyHashToUI() {

@@ -724,7 +724,7 @@ footer .wrap{display:flex;flex-direction:column}
 }
 /* صورة الكارت: قوس من فوق */
 .card .cimg{border-radius:88px 88px 0 0}
-/* كارت القرءان: زر ذهبي مملّي */
+/* كارت القرآن: زر ذهبي مملّي */
 .card.gold .cbtn{background:linear-gradient(180deg,#f7e7bb,#dcbb6f);border-color:#8a6a1f;color:#2a1d06}
 /* زر اللغة في الهيدر */
 .ibtn.lang-btn{width:auto;padding:0 10px;gap:6px;display:inline-flex;align-items:center}

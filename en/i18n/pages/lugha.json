@@ -7,12 +7,12 @@
  "title": "Word pairs | Jannat Al-Qur'an",
  "description": "The difference between two close words in the Qur'an, from al-Askari's al-Furuq al-Lughawiyya, with the verse and the source for each entry.",
  "strings": {
-  "جنة القرءان": "Jannat Al-Qur'an",
+  "جنة القرآن": "Jannat Al-Qur'an",
   "› لطائف لغوية": "› Word pairs",
   "لطائف لغوية": "Word pairs",
-  "الفرق بين كلمتين متقاربتين في القرءان، من كتاب «الفروق اللغوية» للعسكري.": "The difference between two close words in the Qur'an, from al-Askari's «al-Furuq al-Lughawiyya».",
+  "الفرق بين كلمتين متقاربتين في القرآن، من كتاب «الفروق اللغوية» للعسكري.": "The difference between two close words in the Qur'an, from al-Askari's «al-Furuq al-Lughawiyya».",
   "الرئيسية": "Home",
-  "الفرق بين كلمتين متقاربتين في القرءان، من كتاب «الفروق اللغوية» لأبي هلال العسكري. تحت كل بطاقة الآية ومصدر المادة.": "The difference between two close words in the Qur'an, from Abu Hilal al-Askari's «al-Furuq al-Lughawiyya». Each card carries the verse and the source of the entry.",
+  "الفرق بين كلمتين متقاربتين في القرآن، من كتاب «الفروق اللغوية» لأبي هلال العسكري. تحت كل بطاقة الآية ومصدر المادة.": "The difference between two close words in the Qur'an, from Abu Hilal al-Askari's «al-Furuq al-Lughawiyya». Each card carries the verse and the source of the entry.",
   "الخوف والخشية": "Fear and dread",
   "الخوف يتعلق بالمكروه ... والخشية تتعلق بمنزل المكروه، ولا يسمى الخوف من نفس المكروه خشية.": "Fear relates to the disliked thing itself, while dread relates to the place where it happens; fear of the thing itself is not called dread.",
   "الخوف والرهبة": "Fear and awe",
@@ -29,7 +29,7 @@
   "الإثم في أصل اللغة التقصير.": "Sin, in the root of the language, is falling short.",
   "الرجاء والطمع": "Hope and greed",
   "الرجاء هو الظن بوقوع الخير الذي يعترى صاحبه الشك فيه إلا أن ظنه أغلب.": "Hope is expecting a good to come about, with doubt creeping in, though the expectation is the stronger.",
-  "نسخة ثابتة من قسم «لطائف لغوية» في تطبيق جنة القرءان. المصادر مكتوبة جوه المحتوى.": "A static copy of the Word pairs section of the Jannat Al-Qur'an app. Sources are given inside the content.",
+  "نسخة ثابتة من قسم «لطائف لغوية» في تطبيق جنة القرآن. المصادر مكتوبة جوه المحتوى.": "A static copy of the Word pairs section of the Jannat Al-Qur'an app. Sources are given inside the content.",
   "الفروق اللغوية، أبو هلال العسكري، تحقيق محمد إبراهيم سليم، دار العلم والثقافة. مادة: الفرق بين الخوف والخشية": "al-Furuq al-Lughawiyya, Abu Hilal al-Askari, edited by Muhammad Ibrahim Salim, Dar al-Ilm wa al-Thaqafa. Entry: the difference between fear and dread",
   "الفروق اللغوية، أبو هلال العسكري، تحقيق محمد إبراهيم سليم، دار العلم والثقافة. مادة: الفرق بين الخوف والرهبة": "al-Furuq al-Lughawiyya, Abu Hilal al-Askari, edited by Muhammad Ibrahim Salim, Dar al-Ilm wa al-Thaqafa. Entry: the difference between fear and awe",
   "الفروق اللغوية، أبو هلال العسكري، تحقيق محمد إبراهيم سليم، دار العلم والثقافة. مادة: الفرق بين الشح والبخل": "al-Furuq al-Lughawiyya, Abu Hilal al-Askari, edited by Muhammad Ibrahim Salim, Dar al-Ilm wa al-Thaqafa. Entry: the difference between stinginess and meanness",
@@ -41,7 +41,7 @@
  },
  "post_regex": [
   [
-   "الفرق بين كلمتين متقاربتين في القرءان، من كتاب ",
+   "الفرق بين كلمتين متقاربتين في القرآن، من كتاب ",
    "The difference between two close words in the Qur'an, from "
   ],
   [

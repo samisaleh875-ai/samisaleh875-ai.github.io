@@ -1,4 +1,4 @@
-/* أزرار تنقل ثابتة: رجوع، تقدم، أعلى، أسفل — تعمل في كل صفحات جنة القرءان */
+/* أزرار تنقل ثابتة: رجوع، تقدم، أعلى، أسفل — تعمل في كل صفحات جنة القرآن */
 (function(){
  if(window.__nav4)return; window.__nav4=1;
  var css='.nav4{position:fixed;left:12px;bottom:12px;z-index:45;display:flex;flex-direction:column;gap:8px;direction:ltr}'
@@ -1105,7 +1105,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     var body = T('النوع: ', 'Type: ') + type + '\n' +
       T('الاسم: ', 'Name: ') + (name || T('بدون اسم', 'Anonymous')) + '\n' +
       T('وسيلة التواصل: ', 'Contact: ') + (contact || T('غير مذكورة', 'not given')) + '\n\n' + msg;
-    return 'mailto:' + TO + '?subject=' + encodeURIComponent(T('رأي من موقع جنة القرءان', 'Feedback from Jannat Al-Quran')) + '&body=' + encodeURIComponent(body);
+    return 'mailto:' + TO + '?subject=' + encodeURIComponent(T('رأي من موقع جنة القرآن', 'Feedback from Jannat Al-Quran')) + '&body=' + encodeURIComponent(body);
   }
 
   function render() {
@@ -1167,7 +1167,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     out('');
 
     var payload = {
-      _subject: T('رأي من موقع جنة القرءان', 'Feedback from Jannat Al-Quran') + ' — ' + t,
+      _subject: T('رأي من موقع جنة القرآن', 'Feedback from Jannat Al-Quran') + ' — ' + t,
       _template: 'table',
       _captcha: 'false',
       'النوع': t,

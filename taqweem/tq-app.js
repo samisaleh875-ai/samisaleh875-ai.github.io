@@ -470,7 +470,7 @@
   }
 
   var PLAN_ITEMS = {
-    ramadan: ['صيام رمضان', 'صلاة التراويح', 'ورد قرءاني يومي', 'صدقة يومية ولو قليلة', 'دعاء عند الفطر', 'اعتكاف إن أمكن'],
+    ramadan: ['صيام رمضان', 'صلاة التراويح', 'ورد قرآني يومي', 'صدقة يومية ولو قليلة', 'دعاء عند الفطر', 'اعتكاف إن أمكن'],
     ten: ['صيام ما تيسر من العشر (لغير الحاج)', 'تكبير وتهليل وذكر', 'صدقة', 'صلة رحم', 'الأضحية إن كانت', 'الإمساك عن الشعر والأظفار لمن أراد الأضحية'],
     last: ['قيام الليل', 'الدعاء: اللهم إنك عفو تحب العفو فاعف عني', 'اعتكاف', 'صدقة', 'تحرّي أوتار العشر']
   };
@@ -664,7 +664,7 @@
     L.push('PRODID:-//Jannat al-Quran//Taqweem AR//');
     L.push('CALSCALE:GREGORIAN');
     L.push('METHOD:PUBLISH');
-    L.push(foldLine('X-WR-CALNAME:جنة القرءان — مناسبات ' + hy + ' هـ'));
+    L.push(foldLine('X-WR-CALNAME:جنة القرآن — مناسبات ' + hy + ' هـ'));
     var evs = TQ.allEvents().filter(function (e) { return e.rule.t === 'h' || e.rule.t === 'hr'; });
     evs.forEach(function (e) {
       var x = TQ.eventDateInYear(e, hy, S.method);

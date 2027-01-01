@@ -5,7 +5,7 @@
    • تُحمَّل آخر شيء في <head> بعد janna-theme.css و sami-colors.css.
    • الفاتح هو الافتراضي؛ الوضع الليلي يفضل شغّال عبر html[data-jn-dark="1"].
    • خط الواجهة والنصوص: Cairo — ملف واحد مستضاف محليًا، أوزان ٤٠٠–٧٠٠.
-   • نص القرءان لا يُلمس: مستثنى صريحًا في آخر الملف.
+   • نص القرآن لا يُلمس: مستثنى صريحًا في آخر الملف.
    ========================================================================== */
 
 @font-face{
@@ -317,7 +317,7 @@ html[data-jn-dark="1"] .a.hz > b, html[data-jn-theme="dark"] .a.hz > b{
 html[data-jn-dark="1"] body > .wrap a, html[data-jn-theme="dark"] body > .wrap a{color:var(--rd-link)!important}
 html[data-jn-dark="1"] .foot, html[data-jn-theme="dark"] .foot{background:var(--rd-foot-bg)!important}
 
-/* ---------- ١١) استثناء نص القرءان: خط المصحف لا يُلمس ---------- */
+/* ---------- ١١) استثناء نص القرآن: خط المصحف لا يُلمس ---------- */
 [data-quran], .quran, .quran-text, .mushaf, .ayah, .aya, .ay, .qtext, .q-txt, .jq-aya, .jn-aya,
 .bis, .basmala, .quran-page, #mushaf, #quranText, #ayaText,
 /* نصوص الآيات والأحاديث والأذكار: خط عربي كامل الحركات — خط Cairo بيطلّع مربعات

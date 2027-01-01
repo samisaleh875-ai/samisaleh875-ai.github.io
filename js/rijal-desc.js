@@ -9,7 +9,7 @@ var RJ_DESC = {
     rO9kFzqoldA: "وصفه النبي صلى الله عليه وسلم بأنه أعلم الأمة بالحلال والحرام، وبعثه معلّماً إلى اليمن."
   },
   RJD = {
-    ar: ["رجال حول الرسول صلى الله عليه وسلم", "أحدث حلقات السلسلة من قناة جنة القرءان، وتُحدَّث تلقائيًا مع كل حلقة جديدة. اضغط على الصورة لمشاهدة الحلقة على يوتيوب."],
+    ar: ["رجال حول الرسول صلى الله عليه وسلم", "أحدث حلقات السلسلة من قناة جنة القرآن، وتُحدَّث تلقائيًا مع كل حلقة جديدة. اضغط على الصورة لمشاهدة الحلقة على يوتيوب."],
     en: ["Men Around the Prophet ﷺ", "Short videos on the Companions of the Prophet ﷺ."],
     fr: ["Les Compagnons du Prophète ﷺ", "Courtes vidéos sur les Compagnons du Prophète ﷺ."],
     ur: ["رسول اللہ ﷺ کے ساتھی", "صحابہ کرام کی زندگی پر مختصر ویڈیوز۔"],
@@ -44,7 +44,7 @@ function renderRijal() {
 function rjDraw() {
   var e = document.getElementById("rj_l");
   if (e) {
-    var t = '<p class="rjnote"><a href="' + RJ_CH + '" target="_blank" rel="noopener">كل الحلقات على قناة جنة القرءان</a></p>';
+    var t = '<p class="rjnote"><a href="' + RJ_CH + '" target="_blank" rel="noopener">كل الحلقات على قناة جنة القرآن</a></p>';
     if (RJ_STATE === 3) {
       e.innerHTML = '<p class="rjnote">تعذّر تحميل قائمة الحلقات الآن.</p>' + t;
       return;

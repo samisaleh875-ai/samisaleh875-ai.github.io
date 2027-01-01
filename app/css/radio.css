@@ -52,7 +52,7 @@ body.rsheetOpen{overflow:hidden}
 .rbar .rbMute .icn{width:20px;height:20px}
 .rbar .rbVol{flex:0 0 74px;width:74px;accent-color:var(--brand)}
 
-/* ===== مطابقة شكل إذاعة جنة القرءان (٣٩٠) ===== */
+/* ===== مطابقة شكل إذاعة جنة القرآن (٣٩٠) ===== */
 .rsheet{background:#f6efe2}
 .rhead{background:#fffdf8;border-bottom:1px solid #dfd3c2;padding:14px}
 .rhead .rIcon{background:#1b5a52;border-radius:14px;width:42px;height:42px;flex:0 0 42px}
@@ -75,7 +75,7 @@ body.rsheetOpen{overflow:hidden}
 .rbar .rbMute,.rbar .rbClose{background:#1b5a52;border:0;border-radius:50%;color:#fff;width:42px;height:42px;flex:0 0 42px}
 .rbar .rbVol{accent-color:#7fd1bd;flex:0 0 72px;width:72px}
 
-/* ===== نسخة مطابقة لإذاعة جنة القرءان — مقاسات مأخوذة من الموقع نفسه عند ٣٩٠ ===== */
+/* ===== نسخة مطابقة لإذاعة جنة القرآن — مقاسات مأخوذة من الموقع نفسه عند ٣٩٠ ===== */
 .rsheet{background:#fffdf8}
 .rhead{background:#85572e;border-bottom:0;min-height:52px;padding:4px 12px;padding-top:calc(4px + env(safe-area-inset-top));gap:10px;justify-content:space-between}
 .rhead .rTitles{flex:0 1 auto;min-width:0}

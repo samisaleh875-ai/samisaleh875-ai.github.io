@@ -4908,7 +4908,7 @@
       c.fillStyle = '#f0dda6'; c.font = '700 40px ' + F_UI;
       c.fillText(L('الآية ', 'Ayah ') + ar(n), W / 2, y + lines.length * lh + 40);
       c.fillStyle = 'rgba(240,221,166,.75)'; c.font = '400 30px ' + F_UI;
-      c.fillText('تطبيق جَنَّة القرءان', W / 2, H - 70);
+      c.fillText('تطبيق جَنَّة القرآن', W / 2, H - 70);
       return toBlob(cv);
     }).then(function (b) {
       if (!b) { toast('تعذّر إنشاء الصورة'); return null; }
@@ -5047,7 +5047,7 @@
       }
 
       c.fillStyle = 'rgba(240,221,166,.75)'; c.font = '400 30px ' + F_UI;
-      c.fillText('تطبيق جَنَّة القرءان', W / 2, H - 60);
+      c.fillText('تطبيق جَنَّة القرآن', W / 2, H - 60);
       return toBlob(cv);
     }).then(function (b) {
       if (!b) { toast('تعذّر إنشاء التقرير'); return null; }
@@ -5914,7 +5914,7 @@
 })();
 
 /* ==== js/ui-extras.js ==== */
-/* أزرار التنقل الثابتة + مبدّل ألوان الموقع — بنفس شكل «جنة القرءان» */
+/* أزرار التنقل الثابتة + مبدّل ألوان الموقع — بنفس شكل «جنة القرآن» */
 (function () {
   'use strict';
   if (window.__qxExtras) return;

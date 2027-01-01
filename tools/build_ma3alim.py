@@ -168,16 +168,16 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معالم إسلامية — مساجد وقباب وأماكن موثقة | جنة القرءان</title>
+<title>معالم إسلامية — مساجد وقباب وأماكن موثقة | جنة القرآن</title>
 <meta name="description" content="معالم إسلامية: المسجد الحرام والمسجد النبوي والمسجد الأقصى ومساجد وقباب ومعالم تاريخية، لكل معلم موضعه وعصره ودليله ومصادره ودرجة اليقين في تحديده.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="__SITE__/ma3alim/">
 <link rel="alternate" hreflang="ar" href="__SITE__/ma3alim/">
 <link rel="alternate" hreflang="x-default" href="__SITE__/ma3alim/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="جنة القرءان">
+<meta property="og:site_name" content="جنة القرآن">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="معالم إسلامية — مساجد وقباب وأماكن موثقة | جنة القرءان">
+<meta property="og:title" content="معالم إسلامية — مساجد وقباب وأماكن موثقة | جنة القرآن">
 <meta property="og:description" content="المسجد الحرام والمسجد النبوي والمسجد الأقصى ومساجد وقباب ومعالم تاريخية، بمصادرها ودرجة اليقين في تحديدها.">
 <meta property="og:url" content="__SITE__/ma3alim/">
 <meta property="og:image" content="__SITE__/brand/jannat-v1/og.jpg">

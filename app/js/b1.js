@@ -11,7 +11,7 @@
   var D = {
     ar: {
       highLatNote: 'لا يوجد ليل حقيقي في هذه الفترة — اتبع مسجدك المحلي.', pickCity: 'اختر مدينتك', pickCityHint: 'اختر مدينتك أولًا لتحسب المواقيت بدقة.',
-      appTitle: 'جَنَّة القرءان', index: 'فهرس', search: 'بحث', settings: 'الإعدادات',
+      appTitle: 'جَنَّة القرآن', index: 'فهرس', search: 'بحث', settings: 'الإعدادات',
       prev: '‹ السابقة', next: 'التالية ›', pageOf: 'صفحة {p} من {t}', sura: 'سورة', ayas: '{n} آية',
       indexTitle: 'فهرس السور', pray: 'مواقيت الصلاة', qibla: 'اتجاه القبلة',
       wardEmpty: 'لم يُفتح ورد اليوم بعد', wardOpen: 'افتح الورد', wardDone: 'تم الورد', wardDoneOk: 'تم ✓',
@@ -42,7 +42,7 @@
       bkFail: 'الملف ليس نسخة احتياطية صالحة للتطبيق.',
       guideStep: 'الخطوة {n} من ثلاث خطوات', guideNext: 'التالي', guideBack: 'السابق', guideSkip: 'تخطَّ التعريف',
       guideLabel: 'دليل البدء', guideReplay: 'اعرض الدليل', guideOpen: 'افتح المصحف',
-      guideTitle1: 'جَنَّة القرءان', guideBody1: 'اقرأ القرآن واستمع إليه، واطّلع على مواقيت الصلاة واتجاه القبلة.',
+      guideTitle1: 'جَنَّة القرآن', guideBody1: 'اقرأ القرآن واستمع إليه، واطّلع على مواقيت الصلاة واتجاه القبلة.',
       guideTitle2: 'من أين تبدأ؟', guideBody2: 'اختر «المصحف» للقراءة، أو «القبلة» لمعرفة الاتجاه. تجد الأذكار وركن الأطفال في «المزيد».',
       guideTitle3: 'ابدأ القراءة', guideBody3: 'اضغط «افتح المصحف» للبدء. وللقراءة بخط أكبر، غيّر حجم الخط من الإعدادات.',
       tsmIntro: 'التسميع اختياري. يقارن التطبيق ما يتعرّف عليه من تلاوتك بنص الآيات، على جهازك دون إرسال الصوت.',
@@ -97,7 +97,7 @@
       tasbihRound: 'الدورات: {a} من {b}', tasbihTotal: 'الإجمالي: {n}',
       tasbihNote: 'المسبحة أداة عدّ فقط. وصيغة الأذكار كما هي في «حصن المسلم» على hisnmuslim.com',
       footer: 'نص القرآن من مشروع تنزيل — رسم عثماني، إصدار النص ١.١',
-      linksTitle: 'روابط قرآنية', jannat: 'موقع جنة القرءان', radio: 'إذاعة القرآن الكريم', radioNote: 'بث مباشر لتلاوة القرآن الكريم فقط. المصدر: mp3quran.net',
+      linksTitle: 'روابط قرآنية', jannat: 'موقع جنة القرآن', radio: 'إذاعة القرآن الكريم', radioNote: 'بث مباشر لتلاوة القرآن الكريم فقط. المصدر: mp3quran.net',
       failLoad: 'تعذّر تحميل نص المصحف. تأكد من الاتصال ثم أعد تحميل الصفحة.', close: 'إغلاق',
       fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
       recite: 'تلاوة', reciteTitle: 'تلاوة', reciterLbl: 'المقرئ', surahLbl: 'السورة', reciteNote: 'التلاوات من mp3quran.net. ويمكنك تنزيل السورة على الجهاز مرة واحدة ثم سماعها دون اتصال. المصدر: mp3quran.net',
@@ -696,7 +696,7 @@
   function apply() {
     document.documentElement.lang = cur;
     document.documentElement.dir = dir(cur);
-    document.title = cur === 'ar' ? 'جَنَّة القرءان | التطبيق' : t('appTitle');
+    document.title = cur === 'ar' ? 'جَنَّة القرآن | التطبيق' : t('appTitle');
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (el.hasAttribute('data-i18n-ph')) el.placeholder = t(k);

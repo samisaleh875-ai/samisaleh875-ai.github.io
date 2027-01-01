@@ -7,7 +7,7 @@
  "title": "Supplications | Jannat Al-Qur'an",
  "description": "Supplications from the Qur'an and the Sunnah: the supplications of the prophets, and supplications arranged by situation, each with its source. The Arabic text is the original; an English translation is in preparation.",
  "strings": {
-  "جنة القرءان": "Jannat Al-Qur'an",
+  "جنة القرآن": "Jannat Al-Qur'an",
   "› الأدعية": "› Supplications",
   "الأدعية": "Supplications",
   "امسح": "Clear",
@@ -58,7 +58,7 @@
   "حقوق الملكية": "Copyright"
  },
  "allow_arabic": [
-  "أدعية من القرآن ومن حصن المسلم — أدعية الأنبياء والأدعية المبوّبة | جنة القرءان",
+  "أدعية من القرآن ومن حصن المسلم — أدعية الأنبياء والأدعية المبوّبة | جنة القرآن",
   "دعوات الأنبياء من القرآن بنص المصحف وموضعها، وأدعية مبوّبة حسب الحال، ومصدر كل دعاء مكتوب تحته.",
   "﴿قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ﴾",
   "﴿رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًۭا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ وَلَا تَزِدِ ٱلظَّٰلِمِينَ إِلَّا تَبَارًۢا﴾",

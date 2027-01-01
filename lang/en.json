@@ -110,7 +110,7 @@
    "en": "Android app"
   },
   "footer.apps": {
-   "ar": "تطبيق القرءان والقبلة",
+   "ar": "تطبيق القرآن والقبلة",
    "en": "Quran and qibla app"
   },
   "footer.contact": {
@@ -150,11 +150,11 @@
    "en": "Privacy policy"
   },
   "footer.quran": {
-   "ar": "القرءان الكريم كامل بالرسم العثماني",
+   "ar": "القرآن الكريم كامل بالرسم العثماني",
    "en": "The complete Holy Quran in the Uthmani script"
   },
   "footer.radio": {
-   "ar": "إذاعة القرءان الكريم مباشر",
+   "ar": "إذاعة القرآن الكريم مباشر",
    "en": "Live Quran radio"
   },
   "footer.rawabti": {
@@ -166,7 +166,7 @@
    "en": "Sections"
   },
   "footer.tafsir": {
-   "ar": "تفسير القرءان الكريم",
+   "ar": "تفسير القرآن الكريم",
    "en": "Commentary of the Holy Quran"
   },
   "footer.terms": {
@@ -206,7 +206,7 @@
    "en": "All branches of Islamic knowledge in one unified platform"
   },
   "full.011": {
-   "ar": "المصحفُ كاملًا، وتفسيرُه، وعلومُ القرءان، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: ٦٠ بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.",
+   "ar": "المصحفُ كاملًا، وتفسيرُه، وعلومُ القرآن، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: ٦٠ بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.",
    "en": "The complete Quran, its Tafsir, Quranic sciences, Hadith, the Prophetic biography, Adhkar and Ruqyah, the library and lessons: 60 sections accessible from one place, free of charge and without advertisements."
   },
   "full.012": {
@@ -386,7 +386,7 @@
    "en": "Simplified Rules of Quran Recitation"
   },
   "full.056": {
-   "ar": "علوم القرءان",
+   "ar": "علوم القرآن",
    "en": "Quranic Sciences"
   },
   "full.057": {
@@ -438,7 +438,7 @@
    "en": "Recitation Practice"
   },
   "full.069": {
-   "ar": "استمع للقرءان بصوت كبار القراء",
+   "ar": "استمع للقرآن بصوت كبار القراء",
    "en": "Listen to the Quran Recited by Renowned Reciters"
   },
   "full.070": {
@@ -526,7 +526,7 @@
    "en": "Stories of the Prophets"
   },
   "full.091": {
-   "ar": "قصص الأنبياء والرسل من القرءان الكريم",
+   "ar": "قصص الأنبياء والرسل من القرآن الكريم",
    "en": "Stories of the Prophets and Messengers from the Holy Quran"
   },
   "full.092": {
@@ -546,11 +546,11 @@
    "en": "Video and Audio Lessons"
   },
   "full.096": {
-   "ar": "أعلام وأماكن القرءان",
+   "ar": "أعلام وأماكن القرآن",
    "en": "People and Places Mentioned in the Quran"
   },
   "full.097": {
-   "ar": "كل اسم ومكان في القرءان وآياته",
+   "ar": "كل اسم ومكان في القرآن وآياته",
    "en": "Every Name and Place in the Quran and Its Related Verses"
   },
   "full.098": {
@@ -606,7 +606,7 @@
    "en": "Supplications of the Prophets"
   },
   "full.111": {
-   "ar": "أدعية مأثورة من القرءان الكريم للأنبياء عليهم السلام",
+   "ar": "أدعية مأثورة من القرآن الكريم للأنبياء عليهم السلام",
    "en": "Reported Supplications of the Prophets from the Holy Quran"
   },
   "full.112": {
@@ -614,7 +614,7 @@
    "en": "Islamic Ruqyah"
   },
   "full.113": {
-   "ar": "رقية بالقرءان والسنة",
+   "ar": "رقية بالقرآن والسنة",
    "en": "Ruqyah from the Quran and Sunnah"
   },
   "full.114": {
@@ -626,7 +626,7 @@
    "en": "Selected verses on prayer, the Shar'i intent and self-purification"
   },
   "full.116": {
-   "ar": "إذاعات القرءان",
+   "ar": "إذاعات القرآن",
    "en": "Quran Radio Stations"
   },
   "full.117": {
@@ -722,7 +722,7 @@
    "en": "Children's Corner"
   },
   "full.140": {
-   "ar": "تعليم القرءان والقيم الإسلامية",
+   "ar": "تعليم القرآن والقيم الإسلامية",
    "en": "Learning the Quran and Islamic Values"
   },
   "full.141": {
@@ -774,7 +774,7 @@
    "en": "Islamic Questions and Answers"
   },
   "full.153": {
-   "ar": "إجابات موثوقة ومدعومة بأدلة من القرءان والسنة",
+   "ar": "إجابات موثوقة ومدعومة بأدلة من القرآن والسنة",
    "en": "Reliable Answers Supported by Evidence from the Quran and Sunnah"
   },
   "full.154": {
@@ -810,7 +810,7 @@
    "en": "Linguistic Subtleties"
   },
   "full.162": {
-   "ar": "الفرق بين كلمتين متقاربتين في القرءان",
+   "ar": "الفرق بين كلمتين متقاربتين في القرآن",
    "en": "The Difference Between Two Similar Words in the Quran"
   },
   "full.163": {
@@ -914,7 +914,7 @@
    "en": "Live View"
   },
   "full.188": {
-   "ar": "القرءان الكريم",
+   "ar": "القرآن الكريم",
    "en": "The Holy Quran"
   },
   "full.189": {
@@ -1070,7 +1070,7 @@
    "en": "Prayers of the Prophets"
   },
   "sections.ad3iya.desc": {
-   "ar": "أدعية مأثورة من القرءان الكريم للأنبياء عليهم السلام",
+   "ar": "أدعية مأثورة من القرآن الكريم للأنبياء عليهم السلام",
    "en": "Supplications from the Holy Quran for the Prophets, peace be upon them"
   },
   "sections.adawat": {
@@ -1090,11 +1090,11 @@
    "en": "Morning and evening remembrances and the remembrance of Allah"
   },
   "sections.alam": {
-   "ar": "أعلام وأماكن القرءان",
+   "ar": "أعلام وأماكن القرآن",
    "en": "Names and places of the Quran"
   },
   "sections.alam.desc": {
-   "ar": "كل اسم ومكان في القرءان وآياته",
+   "ar": "كل اسم ومكان في القرآن وآياته",
    "en": "Every name and place in the Quran and its verses"
   },
   "sections.app": {
@@ -1218,7 +1218,7 @@
    "en": "Favorites"
   },
   "sections.favorites.desc": {
-   "ar": "أقسامك المفضلة في جنة القرءان محفوظة على جهازك",
+   "ar": "أقسامك المفضلة في جنة القرآن محفوظة على جهازك",
    "en": "Your favorite sections in Jannat al-Quran, saved on your device"
   },
   "sections.fiqh": {
@@ -1278,7 +1278,7 @@
    "en": "Children's corner"
   },
   "sections.kids.desc": {
-   "ar": "تعليم القرءان والقيم الإسلامية",
+   "ar": "تعليم القرآن والقيم الإسلامية",
    "en": "Teaching the Quran and Islamic values"
   },
   "sections.langs": {
@@ -1286,7 +1286,7 @@
    "en": "Languages"
   },
   "sections.langs.desc": {
-   "ar": "القرءان الكريم بأربع عشرة لغة",
+   "ar": "القرآن الكريم بأربع عشرة لغة",
    "en": "The Holy Quran in fourteen languages"
   },
   "sections.lugha": {
@@ -1294,7 +1294,7 @@
    "en": "Language gems"
   },
   "sections.lugha.desc": {
-   "ar": "الفرق بين كلمتين متقاربتين في القرءان",
+   "ar": "الفرق بين كلمتين متقاربتين في القرآن",
    "en": "The difference between two close words in the Quran"
   },
   "sections.m3jam": {
@@ -1374,7 +1374,7 @@
    "en": "Recitation"
   },
   "sections.muraja3a.desc": {
-   "ar": "استمع للقرءان بصوت كبار القراء",
+   "ar": "استمع للقرآن بصوت كبار القراء",
    "en": "Listen to the Quran in the voices of the great reciters"
   },
   "sections.nawawi": {
@@ -1406,7 +1406,7 @@
    "en": "Documented Islamic questions and answers — 179 questions with their sources"
   },
   "sections.qaall.desc": {
-   "ar": "إجابات موثوقة ومدعومة بأدلة من القرءان والسنة",
+   "ar": "إجابات موثوقة ومدعومة بأدلة من القرآن والسنة",
    "en": "Reliable answers backed by evidence from the Quran and the Sunnah"
   },
   "sections.qasas": {
@@ -1414,7 +1414,7 @@
    "en": "Stories of the Prophets"
   },
   "sections.qasas.desc": {
-   "ar": "قصص الأنبياء والرسل من القرءان الكريم",
+   "ar": "قصص الأنبياء والرسل من القرآن الكريم",
    "en": "Stories of the Prophets and Messengers from the Holy Quran"
   },
   "sections.qiraat": {
@@ -1426,7 +1426,7 @@
    "en": "Hafs · Warsh · Qalun · al-Duri"
   },
   "sections.quran": {
-   "ar": "القرءان الكريم",
+   "ar": "القرآن الكريم",
    "en": "The Holy Quran"
   },
   "sections.qurra": {
@@ -1438,7 +1438,7 @@
    "en": "Listen to any surah in the reciters' voices"
   },
   "sections.radio": {
-   "ar": "إذاعات القرءان",
+   "ar": "إذاعات القرآن",
    "en": "Quran radio"
   },
   "sections.radio.desc": {
@@ -1466,7 +1466,7 @@
    "en": "Ruqyah"
   },
   "sections.ruqya.desc": {
-   "ar": "رقية بالقرءان والسنة",
+   "ar": "رقية بالقرآن والسنة",
    "en": "Healing recitation from the Quran and the Sunnah"
   },
   "sections.salahayat": {
@@ -1558,7 +1558,7 @@
    "en": "Heritage and lives of the leading figures of the Ummah"
   },
   "sections.ulum": {
-   "ar": "علوم القرءان",
+   "ar": "علوم القرآن",
    "en": "Quranic sciences"
   },
   "sections.ulum.desc": {
@@ -1697,7 +1697,7 @@
   "أداة للمعلّم وولي الأمر": "A tool for teachers and parents",
   "أدعية الأنبياء": "Prayers of the Prophets",
   "أدعية الأنبياء وأدعية حصن المسلم": "Prayers of the Prophets and the Fortress of the Muslim",
-  "أدعية مأثورة من القرءان الكريم للأنبياء عليهم السلام": "Supplications from the Holy Quran for the Prophets, peace be upon them",
+  "أدعية مأثورة من القرآن الكريم للأنبياء عليهم السلام": "Supplications from the Holy Quran for the Prophets, peace be upon them",
   "أدوات أسرية": "Family tools",
   "أدوات إسلامية": "Islamic tools",
   "أذكار الصباح والمساء": "Morning and evening adhkar",
@@ -1712,18 +1712,18 @@
   "أشهر التفاسير الموثقة": "The best-known documented commentaries",
   "أصحاب النبي صلى الله عليه وسلم وحلقات السلسلة": "The Prophet's companions, peace be upon him, and the series episodes",
   "أطلس جنة": "Jannat Atlas",
-  "أعلام وأماكن القرءان": "Names and places of the Quran",
+  "أعلام وأماكن القرآن": "Names and places of the Quran",
   "أغسطس": "August",
   "أقسام وصفحات إضافية من الموقع.": "Additional Sections and Pages on the Website.",
-  "أقسامك المفضلة في جنة القرءان محفوظة على جهازك": "Your favorite sections in Jannat al-Quran, saved on your device",
+  "أقسامك المفضلة في جنة القرآن محفوظة على جهازك": "Your favorite sections in Jannat al-Quran, saved on your device",
   "أكتوبر": "October",
   "أندرويد (APK)": "Android (APK)",
   "أنماط القراءة": "Reading modes",
   "أين تسأل عن فتواك": "Where to ask about your fatwa",
   "أ−": "A−",
-  "إجابات موثوقة ومدعومة بأدلة من القرءان والسنة": "Reliable answers backed by evidence from the Quran and the Sunnah",
-  "إذاعات القرءان": "Quran radio",
-  "إذاعة القرءان الكريم مباشر": "Live Quran radio",
+  "إجابات موثوقة ومدعومة بأدلة من القرآن والسنة": "Reliable answers backed by evidence from the Quran and the Sunnah",
+  "إذاعات القرآن": "Quran radio",
+  "إذاعة القرآن الكريم مباشر": "Live Quran radio",
   "إستانبول": "Istanbul",
   "إغلاق": "Close",
   "ابحث بمشكلتك": "Search by Your Problem",
@@ -1734,7 +1734,7 @@
   "اختر بلدك لتعرف جهة الفتوى الرسمية فيه ومواقيت الصلاة اليوم في عاصمته.": "Choose your country to find its official fatwa authority and today's prayer times in its capital.",
   "استخدم موقعي": "Use my location",
   "استمع لأي سورة بأصوات القراء": "Listen to any surah in the reciters' voices",
-  "استمع للقرءان بصوت كبار القراء": "Listen to the Quran in the voices of the great reciters",
+  "استمع للقرآن بصوت كبار القراء": "Listen to the Quran in the voices of the great reciters",
   "الأحد": "Sunday",
   "الأدعية": "Supplications",
   "الأذكار": "Adhkar",
@@ -1826,17 +1826,17 @@
   "الفارسية": "Persian",
   "الفتاوى والإرشادات": "Fatwas and guidance",
   "الفجر": "Fajr",
-  "الفرق بين كلمتين متقاربتين في القرءان": "The difference between two close words in the Quran",
+  "الفرق بين كلمتين متقاربتين في القرآن": "The difference between two close words in the Quran",
   "الفرنسية": "French",
   "الفقه الإسلامي": "Islamic jurisprudence",
   "الفيوم": "Fayoum",
   "القائمة": "Menu",
   "القاهرة": "Cairo",
   "القدس": "Jerusalem",
-  "القرءان": "Qur'an",
-  "القرءان الكريم": "The Holy Quran",
-  "القرءان الكريم بأربع عشرة لغة": "The Holy Quran in fourteen languages",
-  "القرءان الكريم كامل بالرسم العثماني": "The complete Holy Quran in the Uthmani script",
+  "القرآن": "Qur'an",
+  "القرآن الكريم": "The Holy Quran",
+  "القرآن الكريم بأربع عشرة لغة": "The Holy Quran in fourteen languages",
+  "القرآن الكريم كامل بالرسم العثماني": "The complete Holy Quran in the Uthmani script",
   "القرآن": "Qur'an",
   "القرآن وعلومه": "The Quran and its sciences",
   "القراءات": "Qira'at",
@@ -1856,7 +1856,7 @@
   "المصادر والحقوق": "Sources and Copyright",
   "المصحف": "Mushaf",
   "المصحف بالرسم العثماني، القراءات، التجويد، وأسباب النزول، ثم التفسير.": "The Quran in Uthmani script, Qira'at, Tajweed, reasons for revelation, and Tafsir.",
-  "المصحفُ كاملًا، وتفسيرُه، وعلومُ القرءان، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: ٦٠ بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.": "The complete Quran, its Tafsir, Quranic sciences, Hadith, the Prophetic biography, Adhkar and Ruqyah, the library and lessons: 60 sections accessible from one place, free of charge and without advertisements.",
+  "المصحفُ كاملًا، وتفسيرُه، وعلومُ القرآن، والحديثُ الشريف، والسيرةُ، والأذكارُ والرقية، والمكتبةُ والدروس: ٦٠ بابًا تُفتحُ من مكانٍ واحد، مجانًا وبلا إعلانات.": "The complete Quran, its Tafsir, Quranic sciences, Hadith, the Prophetic biography, Adhkar and Ruqyah, the library and lessons: 60 sections accessible from one place, free of charge and without advertisements.",
   "المغرب": "Maghrib",
   "المفضلة": "Favorites",
   "المقالات والدراسات": "Articles and studies",
@@ -1903,13 +1903,13 @@
   "تصفير": "Reset",
   "تصفَّح الأبواب": "Browse the sections",
   "تطبيق الأندرويد": "Android app",
-  "تطبيق القرءان والقبلة": "Quran and qibla app",
+  "تطبيق القرآن والقبلة": "Quran and qibla app",
   "تطبيقاتي": "My apps",
   "تعريفات ودروس وفتاوى العلماء": "Profiles, lessons and fatwas of the scholars",
-  "تعليم القرءان والقيم الإسلامية": "Teaching the Quran and Islamic values",
+  "تعليم القرآن والقيم الإسلامية": "Teaching the Quran and Islamic values",
   "تعمل في جهازك بلا إرسال بيانات": "Works on your device without sending any data",
   "تفسير الآية": "Verse commentary",
-  "تفسير القرءان الكريم": "Commentary of the Holy Quran",
+  "تفسير القرآن الكريم": "Commentary of the Holy Quran",
   "تكبير الخط": "Larger text",
   "تم نسخ رابط الصفحة": "Page link copied",
   "تونس": "Tunis",
@@ -1918,7 +1918,7 @@
   "جدة": "Jeddah",
   "جمادى الآخرة": "Jumada al-Akhira",
   "جمادى الأولى": "Jumada al-Ula",
-  "جنة القرءان": "Jannat Al-Qur'an",
+  "جنة القرآن": "Jannat Al-Qur'an",
   "جهات الفتوى الرسمية": "Official fatwa bodies",
   "جهات موثوقة للصدقة والوقف": "Trusted bodies for charity and endowment",
   "جَنَّةُ القُرآنِ — ١٫١٫٠": "جَنَّةُ القُرآنِ — 1.1.0",
@@ -1955,7 +1955,7 @@
   "رجال حول الرسول": "Men around the Messenger",
   "رجب": "Rajab",
   "رجوع": "Back",
-  "رقية بالقرءان والسنة": "Healing recitation from the Quran and the Sunnah",
+  "رقية بالقرآن والسنة": "Healing recitation from the Quran and the Sunnah",
   "ركن الأطفال": "Children's corner",
   "رمضان": "Ramadan",
   "روابط لمتاحف ومصادر تراثية مصرية رسمية.": "Links to official Egyptian museums and heritage sources.",
@@ -1984,7 +1984,7 @@
   "عدد أيام الشهر الهجري": "Days in the Hijri month",
   "عدّ التسبيح على جهازك": "Count your remembrance on your device",
   "عرض الكل": "See all",
-  "علوم القرءان": "Quranic sciences",
+  "علوم القرآن": "Quranic sciences",
   "عمّان": "Amman",
   "عن الموقع": "About the site",
   "غزة": "Gaza",
@@ -1995,12 +1995,12 @@
   "فهرس سور القرآن الكريم كاملًا — ١١٤ سورة بالترتيب.": "The complete index of the Holy Quran — 114 surahs in order.",
   "قسمًا رئيسيًا": "main sections",
   "قصص الأنبياء": "Stories of the Prophets",
-  "قصص الأنبياء والرسل من القرءان الكريم": "Stories of the Prophets and Messengers from the Holy Quran",
+  "قصص الأنبياء والرسل من القرآن الكريم": "Stories of the Prophets and Messengers from the Holy Quran",
   "قنا": "Qena",
   "كتب إسلامية للقراءة والتحميل": "Islamic books to read and download",
   "كتب إسلامية مجانية قانونًا، ومكتبات ومصادر، وركن الأطفال.": "Islamic books legally available for free, libraries and resources, and a children's corner.",
   "كفر الشيخ": "Kafr El Sheikh",
-  "كل اسم ومكان في القرءان وآياته": "Every name and place in the Quran and its verses",
+  "كل اسم ومكان في القرآن وآياته": "Every name and place in the Quran and its verses",
   "كل اللغات ومترجموها": "All languages and their translators",
   "كل تطبيقاتي في مكان واحد": "All my apps in one place",
   "كلُّ أبوابِ العلمِ الشرعيِّ في منظومةٍ واحدة": "All branches of Islamic knowledge in one unified platform",

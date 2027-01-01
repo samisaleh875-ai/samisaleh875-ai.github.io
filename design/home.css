@@ -1897,7 +1897,7 @@ html[data-jn-ds] .jn-card-title{
   html[data-jn-ds] .jn-card-title{font-size:clamp(30px,8vw,46px)!important;line-height:1.55!important}
 }
 
-/* ٢٧ ديسمبر — ضبط لوحة الترحيب: منع قص عنوان «جنة القرءان» وتقليل أبعاد اللوحة */
+/* ٢٧ ديسمبر — ضبط لوحة الترحيب: منع قص عنوان «جنة القرآن» وتقليل أبعاد اللوحة */
 html[data-jn-ds] .jn-card{
   width:min(calc(100% - 36px),1160px)!important;
   min-height:clamp(280px,29vw,390px)!important;

@@ -1,4 +1,4 @@
-/* جنة القرءان — يوميات تدبر: خواطر سامي محفوظة في المتصفح */
+/* جنة القرآن — يوميات تدبر: خواطر سامي محفوظة في المتصفح */
 (function(){
 'use strict';
 var KEY='jq_tadabbur_log_v1';
@@ -46,7 +46,7 @@ function save(){
 function exportAll(){
  var a=read();
  if(!a.length){var m=document.getElementById('tdl_msg');if(m)m.textContent='لا يوجد ما يمكن تنزيله.';return}
- var out='يوميات تدبر — جنة القرءان\n\n';
+ var out='يوميات تدبر — جنة القرآن\n\n';
  a.forEach(function(e){out+=(e.ref?('['+e.ref+']\n'):'')+e.txt+'\n('+dt(e.ts)+')\n\n---\n\n'});
  var b=new Blob([out],{type:'text/plain;charset=utf-8'});
  var u=URL.createObjectURL(b);

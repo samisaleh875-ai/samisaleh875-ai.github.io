@@ -21,7 +21,7 @@
       '</div>'+
       '<div class="jn-arena-art" aria-hidden="true">'+
         '<img src="brand/jannat-live/design.webp" width="1200" height="900" alt="" fetchpriority="high" decoding="async">'+
-        '<span class="jn-arena-art-caption">جنة القرءان<small>معرفةٌ تُقرأ.. وأثرٌ يبقى</small></span>'+
+        '<span class="jn-arena-art-caption">جنة القرآن<small>معرفةٌ تُقرأ.. وأثرٌ يبقى</small></span>'+
       '</div>';
     var mosque=document.querySelector(".jn-mosque");
     if(mosque&&mosque.parentNode)mosque.parentNode.insertBefore(hero,mosque);

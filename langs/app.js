@@ -1,4 +1,4 @@
-/* جَنَّة القرءان — القرءان بلغات العالم. ES5 فقط: مفيش let/const/=>/template literals. */
+/* جَنَّة القرآن — القرآن بلغات العالم. ES5 فقط: مفيش let/const/=>/template literals. */
 (function () {
   'use strict';
 

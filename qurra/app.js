@@ -235,7 +235,7 @@
     if ('mediaSession' in navigator) {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: 'سورة ' + N[s - 1], artist: r.n, album: splitName(t).rew + ' — جنة القرءان'
+          title: 'سورة ' + N[s - 1], artist: r.n, album: splitName(t).rew + ' — جنة القرآن'
         });
       } catch (e) {}
     }

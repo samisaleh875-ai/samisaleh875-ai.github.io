@@ -213,7 +213,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         de: "Jannat Al-Quran"
       },
       heroName: {
-        ar: "جَنَّة القرءان",
+        ar: "جَنَّة القرآن",
         en: "Jannat Al-Quran",
         fr: "Jannat Al-Quran",
         ur: "جنة القرآن",
@@ -243,7 +243,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         de: "Alles, was Muslimen überall auf der Welt brauchen"
       },
       heroSearch: {
-        ar: "ابحث في موسوعة جَنَّة القرءان ...",
+        ar: "ابحث في موسوعة جَنَّة القرآن ...",
         en: "Search the Jannat Al-Quran encyclopedia…",
         fr: "Rechercher dans l'encyclopédie Jannat Al-Quran…",
         ur: "جنة القرآن انسائیکلوپیڈیا میں تلاش کریں…",
@@ -535,10 +535,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         fa: "نظر شما"
       },
       siteName: {
-        ar: "جنة القرءان",
+        ar: "جنة القرآن",
         en: "Jannat Al-Quran",
         fr: "Jannat Al-Quran",
-        ur: "جنة القرءان",
+        ur: "جنة القرآن",
         id: "Jannat Al-Quran",
         tr: "Jannat Al-Quran",
         es: "Jannat Al-Quran",
@@ -550,7 +550,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         zh: "詹纳特古兰",
         de: "Jannat Al-Quran",
         sw: "Jannat Al-Quran",
-        fa: "جنة القرءان"
+        fa: "جنة القرآن"
       },
       searchSite: {
         ar: "ابحث في هذه الصفحة…",

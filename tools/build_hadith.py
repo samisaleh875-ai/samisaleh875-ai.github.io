@@ -60,7 +60,7 @@ def build(rel):
     s=re.sub(r'<p class="meta">[^<]*</p>','<p class="meta">%s · Book %s · %s hadiths</p>'%(book_en,num,count),s,count=1)
 
     # chrome outside the cards only
-    CH={'الحديث الشريف':'The hadith','الرئيسية':'Home','جنة القرءان':"Jannat Al-Qur'an",
+    CH={'الحديث الشريف':'The hadith','الرئيسية':'Home','جنة القرآن':"Jannat Al-Qur'an",
         'فهرس الكتاب':'Book index','الكتاب':'The book','الأبواب':'Chapters',
         'بحث في الكتاب':'Search in this book','عدد الأحاديث':'Number of hadiths',
         'حديثًا':'hadiths','حديث':'Hadith','المصدر':'Source',

@@ -137,13 +137,13 @@
   function buildFooter() {
     var f = el("footer", "ft");
     f.innerHTML = '<div class="wrap"><div class="cols">' +
-      '<div><h3>جَنَّةُ القُرْآن</h3><p style="margin:0;line-height:1.9;font-size:.95rem">بوابتك المتكاملة إلى القرءان وعلومه والعبادة.</p></div>' +
+      '<div><h3>جَنَّةُ القُرْآن</h3><p style="margin:0;line-height:1.9;font-size:.95rem">بوابتك المتكاملة إلى القرآن وعلومه والعبادة.</p></div>' +
       '<div><h3>المحتوى</h3><ul>' + GATES.map(function (g) { return '<li><a href="' + href(g.h) + '">' + g.t + "</a></li>"; }).join("") + "</ul></div>" +
       '<div><h3>الموقع</h3><ul><li><a href="/about/" data-i18n="footer.about">عن الموقع</a></li><li><a href="' + HOME + 'sources.html" data-i18n="footer.masader">مصادرنا وتراخيصنا</a></li><li><a href="' + HOME + 'articles/" data-i18n="sections.articles">المقالات</a></li><li><a href="/privacy/" data-i18n="footer.privacy">سياسة الخصوصية</a></li><li><a href="/contact/" data-i18n="footer.contact">تواصل</a></li></ul></div>' +
       '<div><h3>الفتوى</h3><ul><li>الموقع لا يُصدر فتوى ولا ينقلها.</li><li>للأسئلة: جهات الفتوى الرسمية في بلدك.</li></ul></div>' +
       "</div>" +
       '<div class="copy"><span>© sami saleh — جميع الحقوق محفوظة</span><span class="sadaqa">صدقة جارية · بلا إعلانات · بلا تبرعات</span>' +
-      '<span>نص القرءان: <a href="https://tanzil.net" rel="noopener" target="_blank">Tanzil</a> — CC BY 3.0</span></div></div>';
+      '<span>نص القرآن: <a href="https://tanzil.net" rel="noopener" target="_blank">Tanzil</a> — CC BY 3.0</span></div></div>';
     document.body.appendChild(f);
   }
 

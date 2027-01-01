@@ -1518,7 +1518,7 @@ try {
     return '<a class="scard" target="_blank" rel="noopener" href="' + t[2] + '"><span class="sic">' + icE(a[1]) + "</span><b>" + t[0] + '</b><span class="sd">' + t[1] + "</span></a>";
   }).join("");
 } catch (_unused7) {}
-$("share").href = "https://wa.me/?text=" + encodeURIComponent("موقع جنة القرءان: القرآن والتفسير والحديث والأذكار والإذاعة. انشر تؤجر 🤍 " + SITE);
+$("share").href = "https://wa.me/?text=" + encodeURIComponent("موقع جنة القرآن: القرآن والتفسير والحديث والأذكار والإذاعة. انشر تؤجر 🤍 " + SITE);
 function menu(a) {
   document.body.classList.toggle("open", !!a);
 }
@@ -1684,7 +1684,7 @@ function secDownload() {
   var a = document.querySelector("section.on");
   if (a) {
     var t = a.querySelector("h2"),
-      e = (t ? t.textContent : "").replace(/\s+/g, " ").trim() || "جنة القرءان",
+      e = (t ? t.textContent : "").replace(/\s+/g, " ").trim() || "جنة القرآن",
       n = [].slice.call(a.querySelectorAll(".bk")),
       r = [];
     n.forEach(function (l) {

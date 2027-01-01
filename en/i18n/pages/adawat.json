@@ -7,7 +7,7 @@
  "title": "Islamic tools: prayer times, qibla and remembrances | Jannat Al-Qur'an",
  "description": "Four daily tools in one place: prayer times worked out on your device, the qibla direction, selected remembrances with a counter, and an electronic tally. No account and nothing sent to any server.",
  "strings": {
-  "الأدوات الإسلامية — المواقيت والقبلة والأذكار والسبحة | جَنَّة القرءان": "Islamic tools: prayer times, qibla, remembrances and a tally | Jannat Al-Qur'an",
+  "الأدوات الإسلامية — المواقيت والقبلة والأذكار والسبحة | جَنَّة القرآن": "Islamic tools: prayer times, qibla, remembrances and a tally | Jannat Al-Qur'an",
   "‹ الرئيسية": "‹ Home",
   "جَنَّةُ القُرءَانِ — الأدوات الإسلامية": "JANNAT AL-QUR'AN — Islamic tools",
   "الرئيسية": "Home",
@@ -109,7 +109,7 @@
   "اختر الذكر": "Choose the remembrance",
   "حدّ العدّ": "Set the limit",
   "عدّاد هذا الذكر": "This remembrance's counter",
-  "قسم الأدوات الإسلامية في جَنَّة القرءان: مواقيت الصلاة محسوبة في جهازك، واتجاه القبلة بالدرجات، وأذكار مختارة ": "The Islamic tools section of Jannat Al-Qur'an: prayer times worked out on your device, the qibla direction in degrees, selected remembrances ",
+  "قسم الأدوات الإسلامية في جَنَّة القرآن: مواقيت الصلاة محسوبة في جهازك، واتجاه القبلة بالدرجات، وأذكار مختارة ": "The Islamic tools section of Jannat Al-Qur'an: prayer times worked out on your device, the qibla direction in degrees, selected remembrances ",
   "تُحسب المواقيت في جهازك من إحداثيات المدينة، بلا اتصال بأي خدمة خارجية. اختر مدينتك أو اسمح بتحديد موقعك.": "The times are worked out on your device from the city's coordinates, with no call to any outside service. Choose your city or allow your location.",
   "المساجد تختلف في دقائق الأذان. ما تعدّله هنا منك وحدك، ويُحفظ في متصفحك، ويدخل في العدّاد التنازلي.": "Mosques differ by a few minutes in the call to prayer. What you adjust here is yours alone, is saved in your browser, and feeds the countdown.",
   "البوصلة المغناطيسية تتأثر بالمعادن والأجهزة القريبة، وقد تحتاج معايرةً (تحريك الهاتف على شكل رقم ٨). الاتجاه الرقمي أعلاه هو المرجع، والدرجة محسوبة إلى الشمال الحقيقي.": "A magnetic compass is affected by metal and nearby devices, and may need calibrating (moving the phone in a figure of eight). The digital direction above is the reference, and the degree is measured from true north.",

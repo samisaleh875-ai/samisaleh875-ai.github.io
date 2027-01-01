@@ -7,8 +7,8 @@
  "title": "Charities — official Egyptian bodies | Jannat Al-Qur'an",
  "description": "Registered Egyptian charities with links to their official sites. Jannat Al-Qur'an collects no donations and shows no account numbers.",
  "strings": {
-  "الجمعيات الخيرية | جنة القرءان": "Charities | Jannat Al-Qur'an",
-  "جنة القرءان": "Jannat Al-Qur'an",
+  "الجمعيات الخيرية | جنة القرآن": "Charities | Jannat Al-Qur'an",
+  "جنة القرآن": "Jannat Al-Qur'an",
   "› الجمعيات الخيرية": "› Charities",
   "الجمعيات الخيرية": "Charities",
   "جهات خيرية مصرية مسجّلة وروابط مواقعها الرسمية. الموقع لا يجمع تبرعات ولا يعرض أرقام حسابات.": "Registered Egyptian charities and links to their official sites. This site collects no donations and shows no account numbers.",
@@ -28,6 +28,6 @@
   "جمعية خيرية تعمل في رعاية الأسر والأيتام والمساعدات الموسمية والخدمات الاجتماعية.": "A charity working in the care of families and orphans, seasonal relief and social services.",
   "احذر من أي رابط أو رقم حساب يصل إليك من مصدر غير رسمي؛ ادخل إلى الجهة من موقعها بنفسك ولا تُرسل بيانات دفع لأحد.": "Beware of any link or account number that reaches you from an unofficial source; go to the charity through its own site and never send payment details to anyone.",
   "بيانات كل جهة مذكورة كما وردت على موقعها الرسمي، وهذا دليل تعريفي وليس توصية بالتبرع لجهة بعينها.": "The details of each body are given as they appear on its official site; this is an introductory guide, not a recommendation to donate to any particular body.",
-  "نسخة ثابتة من قسم «الجمعيات الخيرية» في تطبيق جنة القرءان، عشان تفتح من جوجل بسرعة. المصادر مكتوبة جوه المحتوى.": "A static copy of the “Charities” section of the Jannat Al-Qur'an app, so that it opens quickly from Google. The sources are written inside the content."
+  "نسخة ثابتة من قسم «الجمعيات الخيرية» في تطبيق جنة القرآن، عشان تفتح من جوجل بسرعة. المصادر مكتوبة جوه المحتوى.": "A static copy of the “Charities” section of the Jannat Al-Qur'an app, so that it opens quickly from Google. The sources are written inside the content."
  }
 }

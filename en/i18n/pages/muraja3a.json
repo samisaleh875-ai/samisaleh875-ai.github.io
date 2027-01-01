@@ -7,7 +7,7 @@
  "title": "Recitation review — spaced repetition over what you have memorised | Jannat Al-Qur'an",
  "description": "Recitation review with spaced repetition over what you have memorised: it reads your recitation record and tells you what to review today.",
  "strings": {
-  "مراجعة التسميع — تكرار متباعد على اللي حفظته | جنة القرءان": "Recitation review — spaced repetition over what you have memorised | Jannat Al-Qur'an",
+  "مراجعة التسميع — تكرار متباعد على اللي حفظته | جنة القرآن": "Recitation review — spaced repetition over what you have memorised | Jannat Al-Qur'an",
   "مراجعة التسميع": "Recitation review",
   "ده بيكمّل التسميع اللي إنت بتسجله في الموقع. بيفرأ اللي حفظته، ويقولك تراجع إيه النهارده، وكل مرة تراجع فيها بيبعّد المراجعة الجاية.": "This builds on the recitation you record on the site. It reads what you have memorised, tells you what to review today, and each time you review it pushes the next review further out.",
   "النهارده": "Today",

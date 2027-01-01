@@ -7,13 +7,13 @@
  "title": "Verse of the week — archive | Jannat Al-Qur'an",
  "description": "The verse of the week archive: every week a verse with its tafsir and a reflection question, and every week a fixed page at its own link.",
  "strings": {
-  "آية الأسبوع — الأرشيف | جنة القرءان": "Verse of the week — archive | Jannat Al-Qur'an",
-  "جنة القرءان": "Jannat Al-Qur'an",
+  "آية الأسبوع — الأرشيف | جنة القرآن": "Verse of the week — archive | Jannat Al-Qur'an",
+  "جنة القرآن": "Jannat Al-Qur'an",
   "آية الأسبوع — الأرشيف": "Verse of the week — archive",
   "كل أسبوع صفحة جديدة، والقديمة تفضل موجودة برابطها.": "Every week a new page, and the old ones stay at their own link.",
   "١٨ ديسمبر ٢٠٢٦ — سورة الكهف، الآية ١٠": "18 December 2026 — Surah al-Kahf, verse 10",
   "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا": "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا",
-  "النص بالرسم العثماني كما في المصحف · جنة القرءان": "Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an"
+  "النص بالرسم العثماني كما في المصحف · جنة القرآن": "Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an"
  },
  "allow_arabic": [
   "ربنا آتنا من لدنك رحمة وهيّئ لنا من أمرنا رشدًا"

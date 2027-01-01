@@ -1,4 +1,4 @@
-/* جنة القرءان — أُفرغ هذا الملف: أُزيل صوت الآيات.
+/* جنة القرآن — أُفرغ هذا الملف: أُزيل صوت الآيات.
    السبب: الصوت كان يُجلب من Quran Foundation عبر api.quran.com و verses.quran.com،
    وشروطهم (https://quran.com/terms-and-conditions) تمنع عرض المحتوى للعامة بدون موافقة كتابية:
    - البند 1.4: «... available by means of the Service FOR YOUR PERSONAL, NON-COMMERCIAL USE ONLY ... for individual, noncommercial, informational purposes only»

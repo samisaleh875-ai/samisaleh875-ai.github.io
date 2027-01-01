@@ -1,5 +1,5 @@
 import os, re
-ANCHOR = re.compile(r'<a\b[^>]*href="/apps/"[^>]*>\s*تطبيق القرءان والقبلة\s*</a>')
+ANCHOR = re.compile(r'<a\b[^>]*href="/apps/"[^>]*>\s*تطبيق القرآن والقبلة\s*</a>')
 EXT = ('.html', '.htm', '.js', '.json', '.py', '.css')
 links = typo = files = 0
 for root, dirs, names in os.walk('.'):

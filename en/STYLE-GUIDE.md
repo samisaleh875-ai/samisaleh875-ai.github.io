@@ -13,7 +13,7 @@ Version 1.0 · 28 December 2026 · applies to every English page under `/en/`.
 
 | Arabic | English | Rule |
 | --- | --- | --- |
-| القرءان الكريم | the Noble Qur'an / the Qur'an | `Qur'an` with a straight apostrophe; never `Koran` |
+| القرآن الكريم | the Noble Qur'an / the Qur'an | `Qur'an` with a straight apostrophe; never `Koran` |
 | ترجمة معاني القرآن | translation of the meanings of the Qur'an | never "Qur'an translation" alone |
 | المصحف | the mushaf | lower case; "Mushaf" only as a section name |
 | التفسير | tafsir | italic only when referring to a named work |
