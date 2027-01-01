@@ -1225,3 +1225,7 @@ section.jn-wrap .card:hover{
 /* بطاقة المواقيت: اسم المدينة وطريقة الحساب ظاهرين للزائر + تغيير المدينة */
 .console-city{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .console-city select{font:inherit;font-size:var(--fs-xs);padding:7px 10px;border-radius:var(--r-xs);border:1px solid var(--c-line-soft);background:var(--c-surface);color:var(--c-ink)}
+
+/* فصل الخطوط: المزخرف لنص القرآن وأسماء السور فقط — كل نصوص الواجهة بخط واضح */
+.hero2-h1,.hero2-kicker,.hero2-tag,h1,h2,h3,h4,.jn-res-txt,.jn-btn,.num,.foot-nums,.scard-t,.console-lbl,.console-city,.most-lbl,.most a{font-family:var(--ff-ui)!important}
+.msh-line,.msh-surah-t,.msh-line--bismillah,.sic-t{font-family:var(--ff-q)!important}
