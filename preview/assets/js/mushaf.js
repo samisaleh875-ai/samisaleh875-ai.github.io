@@ -101,48 +101,50 @@
      الطول من عرض الإطار (نسبة ١٫٤٢ × العرض × التكبير)،
      والمحتوى يتوزّع جواه: ارتفاع السطر الأول، وبعد حده مقاس الخط.
      ============================================================ */
+  /* ============================================================
+     كارت واحد لكل الـ٦٠٤ صفحة، ومقاس الحرف ثابت ومقروء.
+     الطول بيتحدد من أكثف صفحة (page-565: ١٦١٥ حرفًا) مقيسة فعليًا،
+     والباقي يتوزّع رأسيًا جواها. الحرف ما يتغيّرش أبدًا.
+     ============================================================ */
+  var FIXED_FS = 38, FIXED_LH = 1.45, DENSEST = 565;
+  var cardH = 0, cardW = 0;
+
+  function measureDensest(cb) {
+    fetchPage(DENSEST).then(function (d) {
+      var probe = document.createElement('div');
+      probe.className = 'msh-page';
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden;height:auto!important;max-height:none!important;min-height:0!important;display:block;justify-content:flex-start!important;';
+      probe.style.setProperty('--msh-fs-cur', FIXED_FS + 'px');
+      probe.style.setProperty('--msh-lh', String(FIXED_LH));
+      probe.style.fontSize = FIXED_FS + 'px';
+      (d.lines || []).forEach(function (line) { probe.appendChild(renderLine(line, false)); });
+      document.body.appendChild(probe);
+      var w = probe.clientWidth || (pageEl.clientWidth || 340);
+      var h = Math.round(probe.scrollHeight);
+      document.body.removeChild(probe);
+      if (h > 200) { cardH = h + 8; cardW = w; }
+      if (cb) cb();
+    }).catch(function () { if (cb) cb(); });
+  }
+
   function fitCard() {
     if (!pageEl) return;
-    var frameEl = pageEl.closest('.msh-frame') || pageEl.parentElement;
-    if (!frameEl) return;
-    var cs = getComputedStyle(frameEl);
-    var W = frameEl.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
-    if (!W || W < 120) return;
-    var scale = parseFloat(getComputedStyle(frameEl).getPropertyValue('--msh-scale')) || 1;
-    var H = Math.round(Math.max(320, Math.min(1100, W * 1.42 * scale)));
-    pageEl.style.setProperty('--msh-h', H + 'px');
-
-    /* ارتفاع المحتوى الحقيقي: آخر عنصر داخل الكارت (scrollHeight بيرجّع ارتفاع
-       الصندوق الثابت نفسه لما المحتوى أصغر، فمش صالح للقياس هنا) */
-    var contentHeight = function () {
-      var kids = pageEl.children;
-      if (!kids.length) return 0;
-      var last = kids[kids.length - 1];
-      var c2 = getComputedStyle(last);
-      return Math.round(last.getBoundingClientRect().bottom - pageEl.getBoundingClientRect().top
-        + (parseFloat(c2.marginBottom) || 0));
-    };
-
-    /* مقاس حرف واحد لكل الـ٦٠٤ صفحة: الحرف ثابت، المسافة بين السطور هي اللي بتتحرك */
-    var F = Math.round(Math.min(34, Math.max(19, W / 27)) * scale * 100) / 100;
-    var LMIN = 1.35, LMAX = 3.4;
-    pageEl.style.setProperty('--msh-fs-cur', F.toFixed(2) + 'px');
-    var setL = function (l) { pageEl.style.setProperty('--msh-lh', l.toFixed(3)); };
-    var L = 1.95;
-    setL(L);
-    for (var i = 0; i < 6; i++) {
-      var h = contentHeight();
-      if (!h) break;
-      if (Math.abs(H - h) <= 4) break;
-      var k = H / h;
-      L = (h < H) ? Math.min(LMAX, L * Math.min(1.3, k)) : Math.max(LMIN, L * Math.max(0.85, k));
-      setL(L);
-    }
-    /* ضمان: الصفحة الأكثف ما تفيضش — نقلّل المسافة مش الحرف */
-    var guard2 = 0;
-    while (contentHeight() > H - 2 && L > 1.35 && guard2 < 12) { L -= 0.04; setL(L); guard2++; }
-    pageEl.setAttribute('data-card-h', String(H));
+    pageEl.style.setProperty('--msh-fs-cur', FIXED_FS + 'px');
+    pageEl.style.setProperty('--msh-lh', String(FIXED_LH));
+    if (!cardH) return;                       /* لسه ما قِسناش أكثف صفحة */
+    pageEl.style.setProperty('--msh-h', cardH + 'px');
+    pageEl.setAttribute('data-card-h', String(cardH));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
+  }
+
+  function contentHeight() {
+    var kids = pageEl.children;
+    if (!kids.length) return 0;
+    var last = kids[kids.length - 1];
+    var c2 = getComputedStyle(last);
+    return Math.round(last.getBoundingClientRect().bottom - pageEl.getBoundingClientRect().top
+      + (parseFloat(c2.marginBottom) || 0));
   }
 
   /* ننتظر تحميل خط المصحف نفسه قبل أي قياس — الخط البديل أعرض فيطلع مقاس أصغر */
@@ -306,7 +308,11 @@
   }
 
   var rsz;
-  window.addEventListener('resize', function () { clearTimeout(rsz); rsz = setTimeout(function () { fitCard(); layoutPage(); }, 150); });
+  var rsz2;
+  window.addEventListener('resize', function () {
+    clearTimeout(rsz2);
+    rsz2 = setTimeout(function () { cardH = 0; measureDensest(function () { fitCard(); layoutPage(); }); }, 200);
+  });
   var scaleIdx = SCALES.indexOf(parseFloat(ls('jn:msh-scale') || '1'));
   if (scaleIdx < 0) scaleIdx = 2;
   applyScale(scaleIdx, false);
@@ -328,5 +334,5 @@
       if (m) m.setAttribute('content', b.build);
     }).catch(function () {});
 
-  show(pageFromHash(), false);
+  measureDensest(function () { fitCard(); show(pageFromHash(), false); });
 })();
