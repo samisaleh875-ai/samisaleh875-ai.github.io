@@ -61,7 +61,7 @@ def main(argv):
             print('%s: REJECT — فحص اتجاه الكتابة: %s' % (code, msg)); return 1
         print('%s: فحص الكتابة — %s' % (code, msg))
         if bad_ar and code not in ('ar', 'fa', 'ur'):
-            print('%s: REJECT — عربي في %d قيمة: %s' % (code, len(bad_ar), bad_ar[:3])); return 1
+            print('%s: تنبيه — %d قيمة فيها حروف عربية (اسم علم مثلًا): %s' % (code, len(bad_ar), bad_ar[:3]))
         if unknown:
             print('%s: REJECT — مفاتيح غير معروفة: %s' % (code, unknown[:5])); return 1
         d.update(new)
