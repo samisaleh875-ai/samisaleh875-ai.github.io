@@ -56,7 +56,7 @@
 
   function isFlow() {
     /* الموبايل: نص متدفّق مريح. الديسكتوب: الصفحة المطبوعة سطر بسطر */
-    return window.innerWidth < 700;
+    return true;   /* الديسكتوب كمان تدفّق ملفوف: ١٥ سطر، خط من الارتفاع، بلا nowrap */
   }
 
   /* {{12}} ← دائرة رقم الآية؛ وأنواع السطور: نص · اسم سورة · بسملة */
@@ -140,21 +140,21 @@
       pageEl.setAttribute('data-card-content', String(contentHeight()));
       return;
     }
-    /* الكارت يتقيّد بارتفاع الشاشة، والحرف يتحدد من الارتفاع المتاح */
+    /* كارت بنسبة ٠٫٧ من ارتفاع الشاشة، وخط من الارتفاع على ١٥ سطر (بحد أدنى ١٨px مقروء) */
     var frameEl2 = pageEl.closest('.msh-frame') || pageEl.parentElement;
     var cs2 = getComputedStyle(frameEl2);
     var pad = parseFloat(cs2.paddingLeft || 0) + parseFloat(cs2.paddingRight || 0);
-    var availW = Math.min(980, window.innerWidth - 24) - pad;   /* من عرض الشاشة، مش من الإطار بعد تصغيره */
+    var availW = Math.min(980, window.innerWidth - 24) - pad;
     var availH = Math.max(320, window.innerHeight - 170);
-    /* نسبة صفحة مصحف حقيقية: العرض ≈ ٠٫٧ × الطول، والطول مقيّد بالشاشة */
     var H = Math.min(availH, Math.round(availW / 0.7));
     var W2 = Math.round(H * 0.7);
-    if (frameEl2) frameEl2.style.maxWidth = (W2 + pad) + 'px';   /* العرض الصافي للصفحة = ٠٫٧ × الارتفاع */
-    var f = Math.round(FIXED_FS * Math.sqrt(H / 1722) * 100) / 100;
-    f = Math.max(18, Math.min(FIXED_FS, f));
+    if (frameEl2) frameEl2.style.maxWidth = (W2 + pad) + 'px';
+    var LINES = 15, MIN_FS = 18, MAX_FS = 26;
+    var f = Math.max(MIN_FS, Math.min(MAX_FS, Math.round(H / (LINES * 2) * 100) / 100));
     pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px');
-    pageEl.style.setProperty('--msh-lh', String(FIXED_LH));
+    pageEl.style.setProperty('--msh-lh', '2');
     pageEl.style.setProperty('--msh-h', H + 'px');
+    for (var q = 0; q < pageEl.children.length; q++) pageEl.children[q].style.lineHeight = '2';
     pageEl.setAttribute('data-card-h', String(H));
     pageEl.setAttribute('data-card-h', String(cardH));
     pageEl.setAttribute('data-card-content', String(contentHeight()));

@@ -571,3 +571,9 @@ html[data-mode="night"] .tj-silent,html[data-theme="dark"] .tj-silent{color:#A1A
 /* أولوية أعلى: توزيع السطور رأسيًا داخل كارت المصحف (كان بيتغلب عليه flex-start) */
 .msh-page.msh-page{justify-content:flex-start!important}
 @media (max-width:699px){ .msh-page.msh-page{justify-content:flex-start!important} }
+
+/* ===== الديسكتوب: تدفّق ملفوف — ١٥ سطر بخط من الارتفاع، بلا nowrap وبلا تمديد ===== */
+html[data-msh] .msh-page{height:auto!important;max-height:none!important;min-height:var(--msh-h,0)!important;display:block!important;justify-content:flex-start!important}
+html[data-msh] .msh-page .msh-line{white-space:normal!important;text-align:justify!important;text-align-last:justify!important;overflow-wrap:break-word!important;word-spacing:normal!important}
+html[data-msh] .msh-page .msh-line--surah,html[data-msh] .msh-page .msh-line--bismillah{text-align:center!important;text-align-last:center!important}
+html[data-msh] .msh-page .msh-line--short{text-align:justify!important;text-align-last:justify!important}
