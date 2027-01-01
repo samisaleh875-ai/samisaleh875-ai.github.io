@@ -198,6 +198,16 @@
     f.appendChild(rights);
     f.appendChild(net);
     if (fl && fl.parentNode) { fl.parentNode.insertBefore(f, fl); } else { document.body.appendChild(f); }
+
+    /* المسافة الأخيرة قبل الفوتر: .wrap اللي قبله كان بيسيب padding+margin (22+22 عند 390، 40+40 عند 1366) */
+    try {
+      var prev = f.previousElementSibling, hops = 0;
+      while (prev && hops++ < 6 && !(prev.classList && prev.classList.contains('wrap'))) { prev = prev.previousElementSibling; }
+      if (prev && prev.classList && prev.classList.contains('wrap')) {
+        prev.style.paddingBottom = '8px';
+        prev.style.marginBottom = '0';
+      }
+    } catch (e) {}
   });
 })();
 
