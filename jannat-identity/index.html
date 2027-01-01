@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جَنَّةُ القُرءانِ — نسخة الهوية التجريبية</title>
+<meta name="description" content="جَنَّةُ القُرءانِ — الموسوعة الإسلامية الشاملة: قرآنٌ كريم، علمٌ نافع، معرفةٌ موثوقة.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('jn:theme');
+    if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);
+    var s=parseInt(localStorage.getItem('jn:scale')||'100',10);
+    if(s===112||s===125)document.documentElement.style.fontSize=s+'%';
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/world.css">
+</head>
+<body>
+
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<canvas id="jn-world" aria-hidden="true"></canvas>
+<div class="jn-glow" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+  <symbol id="ni-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="3.4" stroke-linecap="round"><path d="M32 6v7"/><path d="M32 51v7"/><path d="M6 32h7"/><path d="M51 32h7"/><path d="M13.6 13.6l5 5"/><path d="M45.4 45.4l5 5"/><path d="M50.4 13.6l-5 5"/><path d="M18.6 45.4l-5 5"/></g></symbol>
+</svg>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="#top" aria-label="جَنَّةُ القُرءانِ">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <circle cx="24" cy="24" r="21.2" opacity=".45"/>
+          <path d="M15.5 34.5V23.4a8.5 8.5 0 0 1 17 0v11.1"/>
+          <path d="M11.6 34.5h24.8"/>
+          <path d="M24 12.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor" stroke="none" opacity=".9"/>
+          <path d="M15.5 38.2h17" opacity=".5"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرءانِ</b>
+        <span>موسوعةٌ إسلاميةٌ شاملة</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="#top" aria-current="page">الرئيسية</a>
+      <a href="#sections">الأقسام</a>
+      <a href="/maktaba/">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث" title="بحث">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20 20"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#ni-colors"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+      <a class="jn-icon-btn" href="/app/jannat-alquran.apk" aria-label="ثبّت التطبيق" title="ثبّت التطبيق">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="jn-main" id="jnMain">
+  <div id="top"></div>
+
+  <!-- المشهد الافتتاحي -->
+  <section class="hero2">
+    <div class="jn-wrap hero2-stage" id="jnHeroStage">
+      <div class="hero2-tilt" id="jnHeroTilt">
+      <p class="hero2-kicker">موسوعةٌ إسلاميةٌ شاملة</p>
+      <h1 class="hero2-h1">جَنَّةُ القُرءانِ</h1>
+      <p class="hero2-tag">قرآنٌ كريم .. علمٌ نافع .. معرفةٌ موثوقة</p>
+      <div class="hero2-cta">
+        <a class="jn-btn" href="/quran/">اقرأ المصحف</a>
+        <a class="jn-btn jn-btn--ghost" href="#sections">تصفّح الأقسام</a>
+      </div>
+      <ul class="hero2-stats">
+        <li><b>١١٤</b><span>سورة</span></li>
+        <li><b>٦٢٣٦</b><span>آية كريمة</span></li>
+        <li><b>١٥٨٤٦</b><span>حديثًا</span></li>
+        <li><b>٦١</b><span>قسمًا رئيسيًا</span></li>
+      </ul>
+      <div class="hero2-search">
+        <label class="jn-sr" for="jnHeroSearch">ابحث في الموسوعة</label>
+        <input id="jnHeroSearch" type="search" placeholder="ابحث في السور والأقسام…" autocomplete="off">
+      </div>
+      <div class="strip">
+        <a href="/quran/">المصحف</a><a href="/prayer-times/">المواقيت</a><a href="/adhkar/">الأذكار</a>
+        <a href="/radio/">الإذاعة</a><a href="/maktaba/">المكتبة</a><a href="/atlas/">الأطلس</a><a href="/maqalat/">مقالات</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- آية للتدبّر: سطح ورقي معتم -->
+  <section class="jn-wrap readzone">
+    <article class="jn-readcard" id="jnReadCard">
+      <div class="jn-readcard-top">
+        <span class="jn-readcard-lab">آية للتدبّر</span>
+        <span class="jn-readcard-src">نص عثماني · من بيانات المشروع</span>
+      </div>
+      <p class="jn-ayah" id="jnAyahText">جارٍ تحميل نص الآية…</p>
+      <p class="jn-ref" id="jnAyahRef"></p>
+      <div class="jn-read-act">
+        <div class="jn-player">
+          <button type="button" id="jnPrev" aria-label="التلاوة السابقة"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h2v14H7zM19 5v14l-9-7z"/></svg></button>
+          <button type="button" class="jn-play" id="jnPlay" aria-label="تشغيل التلاوة"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <button type="button" id="jnNext" aria-label="التلاوة التالية"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M15 5h2v14h-2zM5 5v14l9-7z"/></svg></button>
+          <span class="jn-player-meta"><b id="jnPlayerMeta">تلاوة: مشاري العفاسي</b><span>ملفات صوت معتمدة</span></span>
+        </div>
+        <a class="jn-btn jn-btn--ghost" href="/quran/">افتح المصحف</a>
+      </div>
+      <p class="jn-audio-err" id="jnAudioErr" role="status" aria-live="polite"></p>
+      <audio id="jnAudio" preload="none"></audio>
+    </article>
+  </section>
+
+  <!-- لوحة الوقت والمواقيت -->
+  <section class="jn-wrap">
+    <div class="console">
+      <div class="console-time">
+        <span class="console-lbl">الوقت الآن</span>
+        <b id="jnClock">—</b>
+        <span class="console-date" id="jnHijri">—</span>
+        <span class="console-date" id="jnGreg">—</span>
+      </div>
+      <div class="console-next">
+        <span class="console-lbl">الصلاة القادمة</span>
+        <b id="jnNextName">—</b>
+        <span class="console-count" id="jnCountdown">—</span>
+        <a class="jn-btn jn-btn--quiet" href="/prayer-times/">المواقيت كاملة</a>
+      </div>
+      <p class="console-src" id="jnTimesStatus" role="status" aria-live="polite">جارٍ جلب المواقيت…</p>
+    </div>
+  </section>
+
+  <!-- ابدأ من هنا -->
+  <section class="jn-wrap start-here">
+    <div class="sec-head">
+      <h2 class="sec-h">ابدأ من هنا</h2>
+      <p class="sec-sub">هذه زيارتك الأولى؟ ابدأ بهذه الأقسام الستة، واكتشف بقية الأقسام تدريجيًا.</p>
+    </div>
+    <div class="start-grid">
+      <a class="start-card" href="/quran/">
+        <span class="start-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 5.2A1.7 1.7 0 015.2 3.5H10a2 2 0 012 2v15a2 2 0 00-2-2H3.5z"/><path d="M20.5 5.2A1.7 1.7 0 0018.8 3.5H14a2 2 0 00-2 2v15a2 2 0 012-2h6.5z"/></svg></span>
+        <b>المصحف</b><span>الرسم العثماني</span>
+      </a>
+      <a class="start-card" href="/tafsir/">
+        <span class="start-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 4.5h9a3 3 0 013 3V20H7.5a3 3 0 01-3-3z"/><path d="M8.5 8.5h6M8.5 12h6M8.5 15.5h3.5"/></svg></span>
+        <b>التفسير</b><span>تفسير ميسّر</span>
+      </a>
+      <a class="start-card" href="/adhkar/">
+        <span class="start-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><circle cx="12" cy="4.8" r="1.8"/><circle cx="12" cy="9.6" r="1.8"/><circle cx="12" cy="14.4" r="1.8"/><circle cx="12" cy="19.2" r="1.8"/></svg></span>
+        <b>الأذكار</b><span>ذكر اليوم</span>
+      </a>
+      <a class="start-card" href="/hadith/">
+        <span class="start-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3.5h9l3 3V20a1.4 1.4 0 01-1.4 1.4H6A1.4 1.4 0 014.6 20V5A1.4 1.4 0 016 3.5z"/><path d="M14.6 3.6V7h3.3"/><path d="M8 11h7M8 14.5h7"/></svg></span>
+        <b>الحديث</b><span>حديث شريف</span>
+      </a>
+      <a class="start-card" href="/maktaba/">
+        <span class="start-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5.5h4v14H4zM9.5 4h4v15.5h-4z"/><path d="M15.2 5.1l3.7-1 3 13.6-3.8 1z"/></svg></span>
+        <b>المكتبة</b><span>كتب ومراجع</span>
+      </a>
+      <a class="start-card" href="/prayer-times/">
+        <span class="start-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16.4 3.8a8.4 8.4 0 100 16.4 8.8 8.8 0 010-16.4z"/><path d="M19.4 8.6l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z"/></svg></span>
+        <b>مواقيت الصلاة</b><span>وقت الصلاة</span>
+      </a>
+    </div>
+    <div class="most">
+      <span class="most-lbl">الأكثر قراءة</span>
+      <a href="/quran/">فهرس السور</a>
+      <a href="/nawawi/">الأربعون النووية</a>
+      <a href="/ruqya/">الرقية الشرعية</a>
+      <a href="/qasas/">قصص الأنبياء</a>
+    </div>
+  </section>
+
+  <!-- الأقسام: كروت سامي بترتيبها -->
+  <div class="jn-wrap" id="sections">
+    <div class="sec-head">
+      <h2 class="sec-h">الأقسام</h2>
+      <p class="sec-sub">٦١ قسمًا في ست مجموعات — بأسمائها وترتيبها.</p>
+    </div>
+  <section class="grp" id="g1">
+    <div class="grp-head">
+      <h2 class="grp-h">القرآن وعلومه</h2>
+      <p class="grp-sub">المصحف بالرسم العثماني، التفسير، التجويد، القراءات، علوم القرآن، أسباب النزول، والقرّاء.</p>
+    </div>
+    <div class="sgrid">
+      <a class="scard scard--gold" href="/quran/"><span class="scard-t">القرآن الكريم</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/tafsir/"><span class="scard-t">التفسير</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/qiraat/"><span class="scard-t">القراءات</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/tajweed/"><span class="scard-t">التجويد</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/atlas/"><span class="scard-t">أطلس جَنَّة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/asbab/"><span class="scard-t">أسباب النزول</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/ulum/"><span class="scard-t">علوم القرآن</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/qurra/"><span class="scard-t">القرّاء</span><span class="scard-a" aria-hidden="true">←</span></a>
+    </div>
+  </section>
+  <section class="grp" id="g2">
+    <div class="grp-head">
+      <h2 class="grp-h">الحديث والسيرة</h2>
+      <p class="grp-sub">السيرة النبوية، الحديث الشريف، والمكتبة الإسلامية.</p>
+    </div>
+    <div class="sgrid">
+      <a class="scard" href="/hadith/"><span class="scard-t">الحديث الشريف</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/maktaba/"><span class="scard-t">المكتبة الإسلامية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/seera/"><span class="scard-t">السيرة النبوية</span><span class="scard-a" aria-hidden="true">←</span></a>
+    </div>
+  </section>
+  <section class="grp" id="g3">
+    <div class="grp-head">
+      <h2 class="grp-h">العلم والعلماء</h2>
+      <p class="grp-sub">موسوعة العلماء، موسوعة الشيوخ، والموسوعة الإسلامية.</p>
+    </div>
+    <div class="sgrid">
+      <a class="scard" href="/mawsu/"><span class="scard-t">الموسوعة الإسلامية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/ulama/"><span class="scard-t">موسوعة العلماء</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/shuyukh/"><span class="scard-t">موسوعة الشيوخ</span><span class="scard-a" aria-hidden="true">←</span></a>
+    </div>
+  </section>
+  <section class="grp" id="g4">
+    <div class="grp-head">
+      <h2 class="grp-h">الفقه والفتوى</h2>
+      <p class="grp-sub">الفقه الإسلامي، الفتاوى الموثقة، وجهات الفتوى الرسمية.</p>
+    </div>
+    <div class="sgrid">
+      <a class="scard" href="/fatwa/"><span class="scard-t">جهات الفتوى الرسمية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/fatawa/"><span class="scard-t">فتاوى موثقة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/fiqh/"><span class="scard-t">الفقه الإسلامي</span><span class="scard-a" aria-hidden="true">←</span></a>
+    </div>
+  </section>
+  <section class="grp" id="g5">
+    <div class="grp-head">
+      <h2 class="grp-h">العبادة والأذكار</h2>
+      <p class="grp-sub">أسماء الله الحسنى، والأذكار والأدعية.</p>
+    </div>
+    <div class="sgrid">
+      <a class="scard" href="/adhkar/"><span class="scard-t">الأذكار والأدعية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/asma/"><span class="scard-t">أسماء الله الحسنى</span><span class="scard-a" aria-hidden="true">←</span></a>
+    </div>
+  </section>
+  <section class="grp" id="g6" hidden>
+    <div class="grp-head">
+      <h2 class="grp-h">المزيد من الأقسام والصفحات</h2>
+      <p class="grp-sub">42 قسمًا إضافيًا — افتحها واختر ما تحتاجه.</p>
+    </div>
+    <div class="sgrid">
+      <a class="scard" href="/ad3iya/"><span class="scard-t">أدعية الأنبياء</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/ayah/"><span class="scard-t">تفسير الآية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/surah/"><span class="scard-t">فهرس السور</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/map/"><span class="scard-t">خريطة المصحف</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/lugha/"><span class="scard-t">لطائف لغوية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/moallem/"><span class="scard-t">ورقة حفظ ومراجعة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/m3jam/"><span class="scard-t">معجم</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/wasaya/"><span class="scard-t">وصايا نبوية مختصرة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/adawat/"><span class="scard-t">الأدوات الإسلامية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/irth/"><span class="scard-t">حاسبة الميراث: الفروض والتعصيب والحجب بأمثلة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/favorites/"><span class="scard-t">المفضلة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/sites/"><span class="scard-t">مواقع إسلامية مفيدة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/problems/"><span class="scard-t">ابحث بمشكلتك — كلام بسيط وآية تناسب حالك</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/sira/"><span class="scard-t">تقويم السيرة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/maqalat/"><span class="scard-t">مقالات جَنَّة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/rights/"><span class="scard-t">المصادر والحقوق</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/ayah-week/"><span class="scard-t">آية الأسبوع</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/hifz/"><span class="scard-t">شجرة الحفظ</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/muraja3a/"><span class="scard-t">التسميع</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/khatma/"><span class="scard-t">ختمة العائلة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/qasas/"><span class="scard-t">قصص الأنبياء</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/rijal/"><span class="scard-t">رجال حول الرسول</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/alam/"><span class="scard-t">أعلام وأماكن القرآن</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/articles/"><span class="scard-t">المقالات والدراسات</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/durus/"><span class="scard-t">الدروس والمحاضرات</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/prayer-times/"><span class="scard-t">مواقيت الصلاة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/ma3alim/"><span class="scard-t">معالم إسلامية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/nawawi/"><span class="scard-t">الأربعون النووية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/ruqya/"><span class="scard-t">الرقية الشرعية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/salahayat/"><span class="scard-t">آيات الصلاة والحفظ</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/radio/"><span class="scard-t">إذاعات القرآن</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/manasik/"><span class="scard-t">دليل الحج والعمرة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/ramadan/"><span class="scard-t">مخطط رمضان</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/zakat/"><span class="scard-t">الزكاة والصدقة</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/charity/"><span class="scard-t">الجمعيات الخيرية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/usra/"><span class="scard-t">الأسرة والمجتمع</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/muhtadi/"><span class="scard-t">بوابة المهتدين الجدد</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/qaall/"><span class="scard-t">أسئلة وأجوبة إسلامية موثّقة — ١٧٩ سؤالًا بمصادرها</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/books/"><span class="scard-t">الكتب</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/masader/"><span class="scard-t">المكتبات والمصادر</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/heritage/"><span class="scard-t">المتاحف الإسلامية</span><span class="scard-a" aria-hidden="true">←</span></a>
+      <a class="scard" href="/kids/"><span class="scard-t">ركن الأطفال</span><span class="scard-a" aria-hidden="true">←</span></a>
+    </div>
+    <button class="jn-btn jn-btn--quiet jn-more-btn" type="button" id="jnMoreBtn" aria-expanded="false" aria-controls="g6">المزيد من الأقسام (٤٢)</button>
+  </section>
+  </div>
+</main>
+
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل">
+      <a href="/sites/">تطبيقاتي</a><a href="/rawabti/">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/contact/">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
+    <p class="foot-nums">الأقسام ٦١ · الصفحات ٧٤ · الأحاديث ١٥٨٤٦</p>
+  </div>
+</footer>
+
+<div class="jn-search" id="jnSearch" hidden role="dialog" aria-modal="true" aria-label="البحث في الموسوعة">
+  <div class="jn-search-box">
+    <div class="jn-search-row">
+      <label class="jn-sr" for="jnSearchInput">ابحث</label>
+      <input id="jnSearchInput" type="search" placeholder="ابحث في السور والأقسام…" autocomplete="off">
+      <button class="jn-btn jn-btn--quiet" type="button" id="jnSearchClose">إغلاق</button>
+    </div>
+    <div class="jn-search-results" id="jnSearchResults"></div>
+  </div>
+</div>
+
+<script src="assets/js/identity-bg.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

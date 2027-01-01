@@ -1,0 +1,138 @@
+/* ============================================================
+   جَنَّة القرءان — صفحة القراءة (سورة)
+   نفس هوية الرئيسية، مع قاعدة واحدة: لا حركة خلف نص الآيات.
+   كل آية على سطح ورقي معتم فوق طبقة العالم.
+   ============================================================ */
+
+.read-top{padding:var(--sp-5) 0 var(--sp-3)}
+.read-crumb{
+  display:flex;
+  align-items:center;
+  gap:var(--sp-2);
+  font-size:var(--fs-xs);
+  color:var(--c-muted);
+  flex-wrap:wrap;
+}
+.read-crumb a{color:var(--c-accent)}
+.read-crumb a:hover{color:var(--c-gold-2)}
+.read-crumb span[aria-hidden]{opacity:.5}
+
+.read-grid{
+  display:grid;
+  gap:var(--sp-4);
+  padding-bottom:var(--sp-7);
+  align-items:start;
+}
+
+/* رأس السورة */
+.surah-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--sp-4);
+  flex-wrap:wrap;
+  padding:var(--sp-4) var(--sp-5);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-md);
+  background:var(--c-surface);
+  box-shadow:var(--shadow-1);
+}
+.surah-title{
+  font-family:var(--ff-q);
+  font-size:var(--fs-h2);
+  font-weight:var(--fw-b);
+  line-height:1.3;
+  color:var(--c-gold-2);
+}
+.surah-sub{margin-top:2px;font-size:var(--fs-xs);color:var(--c-muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  padding:3px 10px;
+  font-size:var(--fs-xs);
+  color:var(--c-gold);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-pill);
+  white-space:nowrap;
+}
+
+/* الآيات: سطح معتم — لا حركة خلف النص */
+.ayahs{display:grid;gap:var(--sp-3);margin-top:var(--sp-4)}
+.ayah{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:var(--sp-3);
+  align-items:start;
+  padding:var(--sp-4) var(--sp-5);
+  background:var(--c-paper);
+  color:var(--c-paper-ink);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-1);
+}
+.ayah-n{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;height:32px;
+  flex:0 0 auto;
+  font-size:var(--fs-xs);
+  font-weight:var(--fw-b);
+  color:#6b4e12;
+  border:1px solid rgba(125,95,31,.45);
+  border-radius:var(--r-pill);
+  background:rgba(233,196,111,.18);
+}
+.ayah-t{
+  font-family:var(--ff-q);
+  font-size:calc(var(--fs-ayah) * .92);
+  line-height:var(--lh-ayah);
+  color:var(--c-paper-ink);
+}
+
+/* فهرس السور */
+.side{
+  border:1px solid var(--c-line-soft);
+  border-radius:var(--r-md);
+  background:var(--c-surface);
+  overflow:hidden;
+}
+.side-h{
+  padding:var(--sp-3) var(--sp-4);
+  font-size:var(--fs-sm);
+  font-weight:var(--fw-b);
+  color:var(--c-ink);
+  border-bottom:1px solid var(--c-line-soft);
+}
+.side-list{max-height:62vh;overflow:auto;padding:var(--sp-2)}
+.side-list a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--sp-2);
+  padding:7px 9px;
+  border-radius:var(--r-xs);
+  font-size:var(--fs-xs);
+  color:var(--c-ink-2);
+}
+.side-list a:hover{background:var(--c-surface-2);color:var(--c-gold-2)}
+.side-list a[aria-current="true"]{
+  color:var(--c-gold-2);
+  background:var(--c-surface-2);
+  border:1px solid var(--c-line-soft);
+}
+.side-list b{font-weight:var(--fw-r);color:var(--c-muted)}
+
+.read-note{
+  margin-top:var(--sp-4);
+  padding:var(--sp-3) var(--sp-4);
+  border:1px dashed var(--c-line-soft);
+  border-radius:var(--r-md);
+  font-size:var(--fs-xs);
+  color:var(--c-muted);
+  line-height:1.7;
+}
+
+@media (min-width:1040px){
+  .read-grid{grid-template-columns:1fr 250px}
+  .side{position:sticky;top:calc(var(--bar-h) + 14px)}
+}

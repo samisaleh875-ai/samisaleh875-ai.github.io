@@ -1,0 +1,167 @@
+/* ============================================================
+   جَنَّة القرءان — Design Tokens (المصدر الوحيد للقيم)
+   لا يُكتب أي لون أو مقاس مباشرة في identity.css
+   السمات: night (افتراضي) · light · dim · contrast
+   ============================================================ */
+
+:root{
+  /* ---------- الخطوط ---------- */
+  --ff-ui:"Segoe UI","Tahoma","Noto Sans Arabic","Arial",sans-serif;
+  --ff-q:"Traditional Arabic","Simplified Arabic","Amiri","Noto Naskh Arabic","Times New Roman",serif;
+
+  --fs-xs:.78rem;
+  --fs-sm:.875rem;
+  --fs-md:1rem;
+  --fs-lg:1.125rem;
+  --fs-xl:1.375rem;
+  --fs-h2:clamp(1.25rem,2.6vw,1.6rem);
+  --fs-h1:clamp(1.9rem,5.4vw,3.15rem);
+  --fs-ayah:clamp(1.35rem,4.6vw,2rem);
+
+  --lh-tight:1.35;
+  --lh-body:1.8;
+  --lh-ayah:1.9;
+
+  --fw-r:400;
+  --fw-m:600;
+  --fw-b:700;
+
+  /* ---------- المسافات ---------- */
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:22px;
+  --sp-6:30px;
+  --sp-7:42px;
+  --sp-8:56px;
+
+  /* ---------- الاستدارة والظل ---------- */
+  --r-xs:8px;
+  --r-sm:11px;
+  --r-md:15px;
+  --r-lg:20px;
+  --r-pill:999px;
+
+  --shadow-1:0 2px 8px rgba(0,0,0,.16);
+  --shadow-2:0 14px 34px rgba(0,0,0,.28);
+
+  /* ---------- الحركة ---------- */
+  --dur-1:140ms;
+  --dur-2:260ms;
+  --ease:cubic-bezier(.2,.7,.3,1);
+
+  /* ---------- القياس ---------- */
+  --maxw:1120px;
+  --readw:64ch;
+  --bar-h:60px;
+}
+
+/* ============ السمة الافتراضية: ليل + ذهب مطفأ ============ */
+:root,
+html[data-theme="night"]{
+  --c-bg:#040711;
+  --c-bg-2:#0a1224;
+  --c-surface:#0a1224;
+  --c-surface-2:#101c34;
+  --c-paper:#f6f1e4;
+  --c-paper-ink:#1b2740;
+  --c-paper-ink-2:#3d4a60;
+  --c-ink:#ece7d8;
+  --c-ink-2:#d5d0c0;
+  --c-muted:#adaa99;
+  --c-gold:#e9c46f;
+  --c-gold-2:#f5c451;
+  --c-accent:#9cc2d2;
+  --c-line:rgba(233,196,111,.24);
+  --c-line-soft:rgba(233,196,111,.12);
+  --c-orn:rgba(233,196,111,.085);
+  --c-halo:rgba(233,196,111,.18);
+  --c-glass:rgba(7,14,28,.78);
+  --c-focus:#f5c451;
+  --c-on-gold:#141f36;
+  --c-ok:#9ec9a6;
+  --c-warn:#e0b98a;
+  color-scheme:dark;
+}
+
+/* ============ السمة الفاتحة: ورقي ============ */
+html[data-theme="light"]{
+  --c-bg:#f3eee2;
+  --c-bg-2:#ece6d7;
+  --c-surface:#fffdf7;
+  --c-surface-2:#f7f2e6;
+  --c-paper:#fffdf7;
+  --c-paper-ink:#1b2740;
+  --c-paper-ink-2:#41506a;
+  --c-ink:#22303f;
+  --c-ink-2:#38465a;
+  --c-muted:#5c6573;
+  --c-gold:#7d5f1f;
+  --c-gold-2:#634a12;
+  --c-accent:#1f5a70;
+  --c-line:rgba(125,95,31,.26);
+  --c-line-soft:rgba(125,95,31,.13);
+  --c-orn:rgba(125,95,31,.10);
+  --c-halo:rgba(196,164,92,.24);
+  --c-glass:rgba(255,253,247,.86);
+  --c-focus:#1f5a70;
+  --c-on-gold:#fffdf7;
+  --c-ok:#2f6b41;
+  --c-warn:#7a5216;
+  color-scheme:light;
+}
+
+/* ============ سمة مريحة منخفضة الإضاءة ============ */
+html[data-theme="dim"]{
+  --c-bg:#060c17;
+  --c-bg-2:#08101f;
+  --c-surface:#0c1524;
+  --c-surface-2:#0e1a2b;
+  --c-paper:#e9e4d6;
+  --c-paper-ink:#1a2438;
+  --c-paper-ink-2:#3a465c;
+  --c-ink:#c7c2b2;
+  --c-ink-2:#b0ac9d;
+  --c-muted:#918e80;
+  --c-gold:#c5a972;
+  --c-gold-2:#dcc492;
+  --c-accent:#8aa9b8;
+  --c-line:rgba(197,169,114,.18);
+  --c-line-soft:rgba(197,169,114,.09);
+  --c-orn:rgba(197,169,114,.06);
+  --c-halo:rgba(197,169,114,.11);
+  --c-glass:rgba(8,14,26,.88);
+  --c-focus:#dcc492;
+  --c-on-gold:#121c2e;
+  --c-ok:#8fb897;
+  --c-warn:#d0aa7e;
+  color-scheme:dark;
+}
+
+/* ============ سمة عالية التباين للقراءة ============ */
+html[data-theme="contrast"]{
+  --c-bg:#000000;
+  --c-bg-2:#000000;
+  --c-surface:#0b0b0b;
+  --c-surface-2:#111111;
+  --c-paper:#ffffff;
+  --c-paper-ink:#000000;
+  --c-paper-ink-2:#1a1a1a;
+  --c-ink:#ffffff;
+  --c-ink-2:#f2f2f2;
+  --c-muted:#dedede;
+  --c-gold:#ffd479;
+  --c-gold-2:#ffe7b3;
+  --c-accent:#a8e0ff;
+  --c-line:rgba(255,212,121,.55);
+  --c-line-soft:rgba(255,212,121,.3);
+  --c-orn:rgba(255,255,255,.05);
+  --c-halo:rgba(255,212,121,.10);
+  --c-glass:#000000;
+  --c-focus:#ffd479;
+  --c-on-gold:#000000;
+  --c-ok:#b6f0bf;
+  --c-warn:#ffcf9e;
+  color-scheme:dark;
+}

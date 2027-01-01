@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سُورَةُ الفاتحة — جَنَّةُ القُرءانِ</title>
+<meta name="description" content="صفحة قراءة في هوية جَنَّة القرءان: النص العثماني على سطح ورقي معتم، والعالم الحيّ خلفه.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('jn:theme');
+    if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);
+    var s=parseInt(localStorage.getItem('jn:scale')||'100',10);
+    if(s===112||s===125)document.documentElement.style.fontSize=s+'%';
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/world.css">
+<link rel="stylesheet" href="assets/css/reading.css">
+</head>
+<body>
+
+<a class="jn-skip" href="#readMain">تجاوز إلى النص</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<canvas id="jn-world" aria-hidden="true"></canvas>
+<div class="jn-glow" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="index.html" aria-label="جَنَّةُ القُرءانِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرءانِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#sections">الأقسام</a>
+      <a href="/maktaba/">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#ni-colors"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+
+<main class="jn-main" id="readMain">
+  <div class="jn-wrap">
+    <div class="read-top">
+      <nav class="read-crumb" aria-label="مسار الصفحة">
+        <a href="index.html">الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <span>المصحف</span>
+        <span aria-hidden="true">/</span>
+        <span>سُورَةُ الفاتحة</span>
+      </nav>
+    </div>
+
+    <div class="read-grid">
+      <div>
+        <div class="surah-head">
+          <div>
+            <h1 class="surah-title" id="surahName">سُورَةُ ٱلْفَاتِحَةِ</h1>
+            <p class="surah-sub" id="surahSub">مكية · ٧ آيات · النص العثماني كما هو</p>
+          </div>
+          <div class="chips">
+            <span class="chip">ترتيبها ١</span>
+            <span class="chip">الجزء ١</span>
+            <span class="chip" id="ayahCountChip">٧ آيات</span>
+          </div>
+        </div>
+
+        <div class="ayahs" id="ayahList" aria-live="polite">
+          <p class="jn-inline-note">جارٍ تحميل الآيات من بيانات المشروع…</p>
+        </div>
+
+        <p class="read-note">
+          قاعدة ثابتة في هذه الهوية: لا تمرّ حركة الخلفية خلف نص الآيات. كل آية على سطح ورقي معتم،
+          والعالم الحيّ يبقى حوالين الصفحة وخلف الهيدر والكروت فقط. النص عثماني كما هو من بيانات المشروع، بلا توليد أو تحرير.
+        </p>
+      </div>
+
+      <aside class="side" aria-labelledby="sideH">
+        <h2 class="side-h" id="sideH">فهرس السور</h2>
+        <div class="side-list" id="sideList">
+          <p class="jn-inline-note" style="padding:8px">جارٍ التحميل…</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل">
+      <a href="/sites/">تطبيقاتي</a><a href="/rawabti/">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/contact/">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="assets/js/identity-bg.js" defer></script>
+<script src="assets/js/page.js" defer></script>
+</body>
+</html>
