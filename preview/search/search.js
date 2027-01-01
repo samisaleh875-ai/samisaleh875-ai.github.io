@@ -588,12 +588,13 @@ export function mountSearch(root, opts = {}) {
         return;
       }
       renderFilters(res);
-      renderResults(res);
+      /* الحالة تتحدّث قبل رسم البطاقات: «جارٍ التحميل» تختفي بمجرد معرفة النتائج */
       setStatus(
         `${arNum(res.total)} ${UI_TEXT.resultsWord} ${UI_TEXT.inWord} ${arSeconds(res.ms)} ${UI_TEXT.second}` +
         (res.expanded.length ? ` · ${UI_TEXT.corrected} ${res.expanded.slice(0, 3).join('، ')}` : ''),
         'ok'
       );
+      renderResults(res);
       more.hidden = res.total <= state.limit;
     } catch (err) {
       if (my !== state.seq) return;
