@@ -582,3 +582,11 @@ html body button#jn-read.jn-float{top:96px!important;bottom:auto!important;inset
 @media(max-width:1099px){
   html body button#jn-read.jn-float{top:auto!important;bottom:14px!important;left:auto!important;inset-inline-end:12px!important;right:12px!important}
 }
+
+/* ===== v6.7 — لوحة خفيفة خلف سطر الشرح لضمان تباين ≥ 4.5:1 فوق الصورة ===== */
+@media(min-width:560px) and (max-width:1099px){
+  html body .hero-copy .tag{background:rgba(3,7,16,.56)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;
+    padding:8px 16px!important;border-radius:18px!important;max-width:520px!important}
+  html body .hero-copy .sub{background:rgba(3,7,16,.60)!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important;
+    padding:4px 12px!important;border-radius:12px!important;display:inline-block!important}
+}
