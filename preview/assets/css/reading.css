@@ -578,16 +578,16 @@ html[data-msh] .msh-page .msh-line{white-space:normal!important;text-align:justi
 html[data-msh] .msh-page .msh-line--surah,html[data-msh] .msh-page .msh-line--bismillah{text-align:center!important;text-align-last:center!important}
 html[data-msh] .msh-page .msh-line--short{text-align:justify!important;text-align-last:justify!important}
 
-/* وضع «صفحة كاملة»: الصفحة تاخد الشاشة، والهيدر والأدوات يختفوا */
-html[data-msh-full="1"] header.jn-bar,
-html[data-msh-full="1"] nav.jn-nav2,
-html[data-msh-full="1"] nav.read-crumb,
-html[data-msh-full="1"] .msh-head,
-html[data-msh-full="1"] .jn-main{margin-top:0!important;padding-top:8px!important}
-
 /* زر الخروج من وضع الصفحة الكاملة — ظاهر وثابت، مش جوه شريط مخفي */
 .msh-exit{display:none}
 html[data-msh-full="1"] .msh-exit{display:inline-flex;align-items:center;gap:6px;position:fixed;top:10px;inset-inline-start:10px;z-index:9999;
   padding:10px 14px;min-height:44px;border-radius:12px;border:1px solid rgba(233,196,111,.5);background:#16233f;color:#e6c36e;
   font:inherit;font-size:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 html[data-msh-full="1"] .msh-exit:hover{background:#1d2d4f}
+
+/* وضع «صفحة كاملة»: الهيدر والمسار والعنوان يختفوا، وأزرار التنقل والخروج يفضلوا ظاهرين */
+html[data-msh-full="1"] header.jn-bar,
+html[data-msh-full="1"] nav.jn-nav2,
+html[data-msh-full="1"] nav.read-crumb,
+html[data-msh-full="1"] .msh-head{display:none!important}
+html[data-msh-full="1"] .jn-main{margin-top:0!important;padding-top:8px!important}
