@@ -29,7 +29,8 @@
 <link rel="stylesheet" href="assets/css/system.6d5777c1.css">
 
 <script>
-(function(){window.__jnLangSwitch=1;var d=document.documentElement;d.className+=' js';
+(function(){
+  try{ if(!window.__AD_NAMES && window.HF_NAMES) window.__AD_NAMES = window.HF_NAMES; }catch(e){}window.__jnLangSwitch=1;var d=document.documentElement;d.className+=' js';
 try{
  var t=localStorage.getItem('jn.theme');
  if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}
@@ -861,7 +862,7 @@ ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,
   try{ var tiles=document.querySelectorAll('#jndTimes .jnd-t'); for(var ti=0;ti<tiles.length;ti++){ tiles[ti].classList.toggle('is-next', ti===best.idx); } }catch(e){}
   var s=Math.floor((best.d-now)/1000);
   var hh=Math.floor(s/3600), mm=Math.floor((s%3600)/60), ss=s%60;
-  e.textContent='باقي على '+best.n+' '+ar(pad(hh))+':'+ar(pad(mm))+':'+ar(pad(ss));
+  e.textContent='باقي على '+((best&&best.n)||0)+' '+ar(pad(hh))+':'+ar(pad(mm))+':'+ar(pad(ss));
  }
  function start(){ clock(); tick(); setInterval(clock,1000); setInterval(tick,1000); }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
@@ -1011,13 +1012,14 @@ if ('serviceWorker' in navigator) {
     var i=((doy% d.ayat.length)+d.ayat.length)%d.ayat.length;
     var a=d.ayat[i];
     document.getElementById('adText').textContent='﴿ '+a.t+' ﴾';
-    document.getElementById('adRef').textContent='سورة '+a.n+' · الآية '+a.a;
+    var adName = a.n || (window.__AD_NAMES && window.__AD_NAMES[a.s-1]) || ('رقم '+((typeof ar==='function')?ar(a.s):a.s));
+    document.getElementById('adRef').textContent='سورة '+adName+' · الآية '+(a.a||'');
     document.getElementById('adLink').href='/quran/'+a.s+'.html';
     el.hidden=false;
   }
   try{
     if(window.__AD) { show(window.__AD); return; }
-    fetch('/data/ayah-of-day.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){window.__AD=d;show(d)}).catch(function(){});
+    fetch('/data/ayah-of-day.json?v=2',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){window.__AD=d;show(d)}).catch(function(){});
   }catch(e){}
 })();
 </script>
