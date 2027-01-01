@@ -58,9 +58,6 @@ html[data-mode="night"] .legacy h2,
 html[data-mode="night"] .legacy h3,
 html[data-mode="night"] .legacy .bc h2,
 html[data-mode="night"] .legacy p,
-html[data-mode="night"] .legacy .card h3,
-html[data-mode="night"] .legacy .card p,
-html[data-mode="night"] .legacy .card .meta,
 html[data-mode="night"] .legacy .bmeta,
 html[data-mode="night"] .legacy .bnote,
 html[data-mode="night"] .legacy .lead,
@@ -70,7 +67,15 @@ html[data-mode="night"] .legacy .r-s,
 html[data-mode="night"] .legacy .btag,
 html[data-mode="night"] .legacy .chip,
 html[data-mode="night"] .jn-main > .jn-wrap > h2,
+html[data-mode="night"] .jn-main .chip{color:var(--c-ink)}
+
+/* الكروت في الليل بتفضل ورق فاتح — فنصها ياخد حبر الورق الغامق (نفس التوكن) */
+html[data-mode="night"] .legacy .card,
+html[data-mode="night"] .legacy .card h3,
+html[data-mode="night"] .legacy .card p,
+html[data-mode="night"] .legacy .card .meta,
+html[data-mode="night"] .legacy .chip,
 html[data-mode="night"] .jn-main .card h3,
 html[data-mode="night"] .jn-main .card p,
 html[data-mode="night"] .jn-main .card .meta,
-html[data-mode="night"] .jn-main .chip{color:var(--c-ink)}
+html[data-mode="night"] .jn-main .chip{color:var(--c-paper-ink)}
