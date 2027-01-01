@@ -2871,3 +2871,7 @@ html[data-theme="light"] section.start-here .sh-item{background:rgba(0,0,0,.03);
 /* آخر مخالفة: كروت الإحصاءات في الهيرو كانت بدون خلفية (حدود 1.57:1) */
 div.hero-stats .sbar .stat{background:rgba(255,255,255,.07);border:1px solid rgba(233,196,111,.5)}
 html[data-theme="light"] div.hero-stats .sbar .stat{background:rgba(0,0,0,.03);border-color:rgba(120,90,20,.5)}
+
+/* تباين ١ يناير ٢٠٢٧: .wird-entry كان #26332d على خلفية غامقة = ١.١٥:١ — نفس غلطة .flink-big/.wrap */
+p.wird-entry,.wird-entry{color:#e9e4d4}
+html[data-theme="light"] p.wird-entry,html[data-theme="light"] .wird-entry{color:#1f3d2b}

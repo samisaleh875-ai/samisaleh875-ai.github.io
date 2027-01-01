@@ -291,7 +291,10 @@ MEASURE_JS = r"""
       const bw = parseFloat(s.borderTopWidth) || 0;
       const bvis = bw > 0 && s.borderTopStyle !== 'none';
       const behind = backdrop(el, false);
-      const hasBg = !!(own && own.a > 0.005);
+      // خلفية الكارت ممكن تكون gradient (backgroundImage) وbackgroundColor شفاف —
+      // الكارت ساعتها متفرّز فعلًا، والقياس هنا بيقرا backgroundColor بس.
+      const hasImg = !!(s.backgroundImage && s.backgroundImage !== 'none');
+      const hasBg = !!(own && own.a > 0.005) || hasImg;
       const hasBorder = !!(bcol && bvis && bcol.a > 0.005);
       if (hasBg || hasBorder) {
        if (!behind.photo) {
@@ -315,7 +318,7 @@ MEASURE_JS = r"""
             if (rr > bdRatio) { bdRatio = rr; wbc = bc; }
           }
         }
-        if (bgRatio < 1.2 && bdRatio < 2.0) {
+        if (!hasImg && bgRatio < 1.2 && bdRatio < 2.0) {
           nCard++;
           out.push({
             check: 'card',

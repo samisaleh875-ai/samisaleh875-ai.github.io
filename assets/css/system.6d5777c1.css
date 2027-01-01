@@ -1170,3 +1170,7 @@ html[data-font="cairo"] body,html[data-font="cairo"] .hdr,html[data-font="cairo"
 /* تباين: روابط الكروت الكبيرة كانت #26332d على خلفية #050d1c = 1.15:1 (تحت 4.5) */
 .fgrid .flink-big{color:#e9e4d4}
 html[data-theme="light"] .fgrid .flink-big{color:#1f3d2b}
+
+/* تباين ١ يناير ٢٠٢٧: .wird-entry كان #26332d على خلفية غامقة = ١.١٥:١ — نفس غلطة .flink-big/.wrap */
+p.wird-entry,.wird-entry{color:#e9e4d4}
+html[data-theme="light"] p.wird-entry,html[data-theme="light"] .wird-entry{color:#1f3d2b}
