@@ -1,6 +1,7 @@
 /* ═══ الخطوط — مستضافة محليًا، مقطوعة على العربية واللاتيني فقط ═══ */
 @font-face{font-family:"Amiri";src:url("../fonts/amiri-ar.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0020;}
 @font-face{font-family:"Reem Kufi";src:url("../fonts/reemkufi-ar.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;}
+@font-face{font-family:"Readex";src:url("../fonts/readex-ar.woff2") format("woff2");font-weight:200 700;font-style:normal;font-display:swap;}
 @font-face{font-family:"Plex Arabic";src:url("../fonts/plex-ar.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
 /* ============================================================
    tokens.css — مُولَّد آليًا من src/tokens.json
@@ -9,6 +10,7 @@
 
 :root{
   --ff-ui:"Plex Arabic","Segoe UI","Tahoma","Noto Sans Arabic","Arial",sans-serif;
+  --ff-num:"Readex","Amiri",sans-serif;
   --ff-q:"Amiri","Traditional Arabic","Noto Naskh Arabic",serif;
   --fs-xs:.78rem;
   --fs-sm:.875rem;
