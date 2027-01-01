@@ -211,6 +211,9 @@
       mk('نسخ الرابط', function () {
         copyText(url).then(function () { flash('اتنسخ الرابط'); });
       });
+      mk('طباعة', function () {
+        printCard(card, (NAMES[coll] || coll) + (book ? ' — ' + book : '') + ' — حديث ' + num);
+      });
       var fav = favList().indexOf(url) >= 0;
       var fb = mk(fav ? 'محفوظ ✓' : 'حفظ', function () {
         var a = favList(), i = a.indexOf(url);
@@ -220,6 +223,42 @@
       }, fav);
     });
     renderFavs();
+  }
+
+  /* طباعة حديث واحد في ورقة نظيفة — إطار مخفي، من غير نوافذ منبثقة */
+  function printCard(card, title) {
+    var matn = card.querySelector('.hx-matn');
+    if (!matn) return;
+    var meta = card.querySelector('.hx-meta');
+    var old = document.getElementById('jn-print-frame');
+    if (old) old.parentNode.removeChild(old);
+    var f = document.createElement('iframe');
+    f.id = 'jn-print-frame'; f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0';
+    document.body.appendChild(f);
+    var d = f.contentDocument || f.contentWindow.document;
+    d.open();
+    d.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' +
+      '@page{size:A4;margin:18mm 16mm}html,body{margin:0;background:#fff;color:#111}' +
+      'body{font-family:"Amiri",serif;font-size:15pt;line-height:2.1}' +
+      '.jp-h{font-family:system-ui,sans-serif;font-size:11pt;color:#7a6320;border-bottom:1px solid #d9c68a;padding-bottom:6px;margin:0 0 12px}' +
+      '.jp-m{font-family:system-ui,sans-serif;font-size:10pt;color:#444;margin-top:12px;border-top:1px dashed #d9c68a;padding-top:8px}' +
+      '.jp-f{font-family:system-ui,sans-serif;font-size:8.5pt;color:#888;margin-top:14px}' +
+      '</style></head><body><div class="jp-h">' + esc(title) + '</div><div>' + matn.innerHTML + '</div>' +
+      (meta ? '<div class="jp-m">' + esc(meta.textContent.replace(/\s+/g, ' ').trim()) + '</div>' : '') +
+      '<div class="jp-f">جَنَّةُ القُرءَانِ — samisaleh875-ai.github.io</div></body></html>');
+    d.close();
+    var go = function () {
+      try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {}
+      setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 60000);
+    };
+    if (f.contentWindow.document.readyState === 'complete') setTimeout(go, 120);
+    else f.contentWindow.addEventListener('load', function () { setTimeout(go, 120); });
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
   }
 
   function flash(msg) {

@@ -63,12 +63,28 @@
     '<button class="jns-b" type="button" id="jnsNext">التالية</button>' +
     '<select id="jnsRec" aria-label="القارئ">' +
     RECS.map(function (r) { return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('') +
-    '</select></div>';
+    '</select></div>' +
+    '<div class="jns-f jns-f2">' +
+    '<button class="jns-b" type="button" id="jnsCopy" title="انسخ الآية وتفسيرها">نسخ</button>' +
+    '<button class="jns-b" type="button" id="jnsPrint" title="اطبع الآية وتفسيرها">طباعة</button>' +
+    '<button class="jns-b gold" type="button" id="jnsImg" title="اعمل صورة للآية وشاركها">صورة</button>' +
+    '<span class="jns-note" id="jnsNote" role="status" aria-live="polite"></span></div>';
   /* صفحات السور عندها سكربت بيشيل أي عنصر مباشر في body غير معروف،
      فبنعلّق الورقة جوه main عشان ما تتشالش. */
   var host = document.querySelector('main') || document.body;
   host.appendChild(back);
   host.appendChild(sheet);
+  /* أنماط صف النسخ/الطباعة/الصورة — من غير ما نلمس ملفات الـCSS المتفرّعة */
+  if (!document.getElementById('jns-share-css')) {
+    var st = document.createElement('style');
+    st.id = 'jns-share-css';
+    st.textContent = '.jns-f2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:8px}' +
+      '.jns-f2 .jns-b{min-height:44px}' +
+      '.jns-b.gold{background:#e3c07a;color:#0a1226;border-color:#e3c07a;font-weight:700}' +
+      '.jns-note{font-size:13px;color:#e3c07a;min-height:1em}' +
+      '@media print{.jns-back,.jns-sheet,.hdr,.nav,.jn-net,footer,.jns-hint{display:none!important}}';
+    document.head.appendChild(st);
+  }
   var qEl = sheet.querySelector('#jnsQ'), tEl = sheet.querySelector('#jnsT'),
       titleEl = sheet.querySelector('#jnsTitle'), recSel = sheet.querySelector('#jnsRec');
   recSel.value = rec;
@@ -122,12 +138,14 @@
   }
 
   /* ---------------- الفتح والإغلاق ---------------- */
+  var cur = 0, curTxt = '', curTafsir = '';
   function open(a, announce) {
     var p = byN[a];
     if (!p) return;
     cur = a;
     titleEl.textContent = suraName + ' · الآية ' + ar(a);
     var txt = p.textContent.replace(/\s*[\u0660-\u0669]+\s*$/, '').trim();
+    curTxt = txt; curTafsir = '';
     qEl.textContent = txt;
     var end = document.createElement('span');
     end.className = 'ayah-end';
@@ -138,6 +156,7 @@
     tafsirFor(a).then(function (j) {
       if (cur !== a) return;
       var t = j && j.x ? j.x[String(a)] : '';
+      curTafsir = t || '';
       tEl.className = 'jns-t';
       tEl.textContent = t || 'لا يوجد نص تفسير لهذه الآية في ملف الميسر.';
     });
@@ -162,6 +181,62 @@
   sheet.querySelector('#jnsPlay').addEventListener('click', function () { play(cur); });
   sheet.querySelector('#jnsPrev').addEventListener('click', function () { if (byN[cur - 1]) { stop(); open(cur - 1); } });
   sheet.querySelector('#jnsNext').addEventListener('click', function () { if (byN[cur + 1]) { stop(); open(cur + 1); } });
+
+  /* ---------------- نسخ · طباعة · صورة ---------------- */
+  var noteEl = sheet.querySelector('#jnsNote');
+  var shareLoading = null;
+  function withShare(fn) {
+    if (window.JNShare) { fn(window.JNShare); return; }
+    if (!shareLoading) {
+      shareLoading = new Promise(function (res) {
+        var s = document.createElement('script');
+        s.src = '/js/jn-share.js'; s.async = true;
+        s.onload = function () { res(true); };
+        s.onerror = function () { res(false); };
+        document.head.appendChild(s);
+      });
+    }
+    shareLoading.then(function (ok) {
+      if (window.JNShare) fn(window.JNShare);
+      else note('تعذّر تحميل أدوات المشاركة — تأكد من الاتصال');
+    });
+  }
+  function note(t) {
+    if (!noteEl) return;
+    noteEl.textContent = t;
+    clearTimeout(note._t);
+    note._t = setTimeout(function () { noteEl.textContent = ''; }, 2800);
+  }
+  function cite() { return suraName + ' · الآية ' + ar(cur) + ' — جَنَّةُ القُرءَانِ'; }
+
+  sheet.querySelector('#jnsCopy').addEventListener('click', function () {
+    withShare(function (SH) {
+      var t = curTxt + (curTafsir ? '\n\nالتفسير (الميسر): ' + curTafsir : '') + '\n\n' + cite();
+      Promise.resolve(SH.copy(t)).then(function (ok) {
+        note(ok === false ? 'النسخ مش متاح — حدّد النص وانسخه' : 'اتنسخت الآية والتفسير');
+      });
+    });
+  });
+  sheet.querySelector('#jnsPrint').addEventListener('click', function () {
+    withShare(function (SH) {
+      var h = '<div class="jp-h">' + suraName + ' · الآية ' + ar(cur) + '</div>' +
+        '<div class="jp-b" style="font-size:18pt;line-height:2.3;text-align:center">' + curTxt +
+        ' <span class="ayah-end">۝' + ar(cur) + '</span></div>' +
+        (curTafsir ? '<div class="jp-t"><b>التفسير (الميسر):</b> ' + curTafsir + '</div>' : '');
+      SH.printHTML(h, suraName + ' · ' + ar(cur));
+    });
+  });
+  sheet.querySelector('#jnsImg').addEventListener('click', function () {
+    var b = this, old = b.textContent;
+    b.disabled = true; b.textContent = 'جارٍ التحضير…';
+    withShare(function (SH) {
+      SH.ayahImage({ surah: suraName, ayah: cur, text: curTxt, tafsir: curTafsir })
+        .then(function (blob) { return SH.saveOrShare(blob, 'jannat-ayah-' + S + '-' + cur + '.png', suraName + ' · ' + ar(cur)); })
+        .then(function () { note('الصورة جاهزة — احفظها أو شاركها'); })
+        .catch(function () { note('تعذّر إنشاء الصورة'); })
+        .then(function () { b.disabled = false; b.textContent = old; });
+    });
+  });
 
   PS.forEach(function (p) {
     p.addEventListener('click', function (e) {

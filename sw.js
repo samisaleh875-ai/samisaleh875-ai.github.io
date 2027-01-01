@@ -19,7 +19,8 @@ const CORE = [
   'rights/', 'privacy.html', 'terms.html', 'contact.html', 'offline.html',
   'assets/css/tokens.css', 'assets/css/layer.css',
   'assets/css/system.6d5777c1.css', 'assets/js/system.d6b45b90.js',
-  'assets/js/jn-state.a10e4e15.js'
+  'assets/js/jn-state.a10e4e15.js',
+  'wird/', 'js/wirds.js', 'js/jn-share.js'
 ];
 
 function isOther(path) {
