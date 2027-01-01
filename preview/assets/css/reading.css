@@ -548,15 +548,15 @@ html[data-mode="night"] .tj-silent,html[data-theme="dark"] .tj-silent{color:#A1A
   }
   .ayah-t{
     display:inline;
-    font-size:calc(var(--fs-ayah) * .92);
-    line-height:2.05;
+    font-size:clamp(17.2px,4.4vw,18px);
+    line-height:1.8;
   }
   .ayah-n{
     display:inline-flex;
-    width:30px;height:30px;
-    margin:0 4px;
+    width:28px;height:28px;
+    margin:0 3px;
     vertical-align:middle;
-    font-size:.62rem;
+    font-size:.6rem;
   }
   .ayah::after{content:" ";white-space:pre}
 }
