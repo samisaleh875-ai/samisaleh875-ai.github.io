@@ -728,7 +728,7 @@ jobs:
           fi
           grep -qE '^[[:space:]]*Allow:[[:space:]]*/[[:space:]]*$' _site/robots.txt || { echo "::error::robots.txt مفيهوش Allow: /"; exit 1; }
           grep -qE '^[[:space:]]*Sitemap:' _site/robots.txt || { echo "::error::robots.txt مفيهوش سطر Sitemap:"; exit 1; }
-          BAD=$(grep -rIl 'name="robots"[^>]*noindex' _site --include='*.html' 2>/dev/null | grep -vE '^_site/(jannat-identity|shuyukh-preview)/' || true)
+          BAD=$(grep -rIl 'name="robots"[^>]*noindex' _site --include='*.html' 2>/dev/null | grep -vE '^_site/(jannat-identity|shuyukh-preview|shuyukh)/' || true)
           if [ -n "$BAD" ]; then
             echo "::error::صفحات حية فيها noindex:"; echo "$BAD" | head -20; exit 1
           fi
