@@ -41,26 +41,48 @@
       var nn = document.createElement('p'); nn.className = 'n'; nn.textContent = 'الآية ' + ar(rec.a); d.appendChild(nn);
       var ay = document.createElement('p'); ay.className = 'ay'; ay.textContent = esc(rec.t); d.appendChild(ay);
       NAMES.forEach(function (pair) {
-        var txt = rec.x && rec.x[pair[0]];
-        if (!txt) return;
+        var key = pair[0];
+        var txt = rec.x && rec.x[key];
+        var cf = rec.c && rec.c[key];
+        var miss = rec.n && rec.n.indexOf(key) >= 0;
+        if (!txt && !cf && !miss) return;
         var b = document.createElement('div'); b.className = 'tfbox';
         var ed = document.createElement('p'); ed.className = 'ed'; ed.textContent = pair[1]; b.appendChild(ed);
-        var tf = document.createElement('p'); tf.className = 'tf'; tf.textContent = txt; b.appendChild(tf);
-        d.appendChild(b);
+        var tf = document.createElement('p'); tf.className = 'tf';
+        if (txt) {
+          tf.textContent = txt;
+        } else if (cf) {
+          tf.className = 'tf tf-cont';
+          tf.appendChild(document.createTextNode('تكملة تفسير المقطع — يبدأ من الآية ' + ar(cf) + '. '));
+          var lnk = document.createElement('a'); lnk.href = '#a' + cf; lnk.textContent = 'اذهب للآية ' + ar(cf);
+          tf.appendChild(lnk);
+        } else {
+          tf.className = 'tf tf-none';
+          tf.textContent = (n === '1' && rec.a === 1 && key === 'jalalayn')
+            ? 'لا تفسير للجلالين في البسملة (ليست آية عنده).'
+            : 'لا نص لهذا التفسير في هذه الآية.';
+        }
+        b.appendChild(tf); d.appendChild(b);
       });
       frag.appendChild(d);
     });
     box.appendChild(frag);
   }
   function done() { if (status && status.parentNode) status.parentNode.removeChild(status); }
-  var i = 1;
+  var i = 1, watchdog = setTimeout(function () {
+    if (status && !box.querySelector('.t')) {
+      status.textContent = 'محتاج نت لتحميل التفسير — نص القرآن شغال.';
+      status.style.color = '#7A1F1F';
+    }
+  }, 12000);
   function step() {
-    if (i > parts) { done(); return; }
+    if (i > parts) { clearTimeout(watchdog); done(); return; }
     fetchPart(i).then(function (list) {
       render(list); i++;
       if (status) status.textContent = 'جارٍ تحميل التفسير… (' + ar(Math.min(i - 1, parts)) + ' من ' + ar(parts) + ')';
       step();
     }).catch(function () {
+      clearTimeout(watchdog);
       if (status) {
         status.textContent = 'محتاج نت لتحميل التفسير — نص القرآن شغال.';
         status.style.color = '#7A1F1F';

@@ -149,7 +149,7 @@
     /* نسبة صفحة مصحف حقيقية: العرض ≈ ٠٫٧ × الطول، والطول مقيّد بالشاشة */
     var H = Math.min(availH, Math.round(availW / 0.7));
     var W2 = Math.round(H * 0.7);
-    if (frameEl2) frameEl2.style.maxWidth = W2 + 'px';
+    if (frameEl2) frameEl2.style.maxWidth = (W2 + pad) + 'px';   /* العرض الصافي للصفحة = ٠٫٧ × الارتفاع */
     var f = Math.round(FIXED_FS * Math.sqrt(H / 1722) * 100) / 100;
     f = Math.max(18, Math.min(FIXED_FS, f));
     pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px');
