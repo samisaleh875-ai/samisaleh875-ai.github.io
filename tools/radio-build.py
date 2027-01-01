@@ -61,50 +61,70 @@ def station_html(s):
     if s.get("gate"):
         badge = '<a class="rd-st-ext" href="%s" target="_blank" rel="noopener" aria-label="الموقع الرسمي">↗</a>' % s["gate"]
     if s.get("src"):
-        inner = ('<button type="button" class="rd-station-main" data-id="%s" data-src="%s" data-fmt="%s">'
+        inner = ('<button type="button" class="rd-station-main" data-id="%s">'
                  '<span class="rd-st-play" aria-hidden="true">▶</span>'
                  '<span class="rd-st-tx"><span class="rd-st-name">%s</span>'
                  '<span class="rd-st-sub">%s</span></span></button>') % (
-            s["id"], s["src"], s.get("format", "mp3"), s["name"], s.get("entity", ""))
+            s["id"], s["name"], s.get("entity", ""))
     else:
         inner = ('<a class="rd-station-main" href="%s" target="_blank" rel="noopener" style="text-decoration:none">'
                  '<span class="rd-st-play rd-st-ext" aria-hidden="true">↗</span>'
                  '<span class="rd-st-tx"><span class="rd-st-name">%s</span>'
                  '<span class="rd-st-sub">%s</span></span></a>') % (
             s.get("gate", "#"), s["name"], s.get("entity", ""))
-    return ('<div class="rd-station" data-kind="%s" data-cat="%s" data-id="%s" data-name="%s">\n'
+    # data-src على الـdiv نفسه — radio.js بيقرا منه (getAttribute('data-src') على البطاقة)
+    extra = ''
+    if s.get("src"):
+        extra = ' data-src="%s" data-entity="%s" data-fmt="%s"' % (
+            s["src"], s.get("entity", ""), s.get("format", "mp3"))
+    return ('<div class="rd-station" data-kind="%s" data-cat="%s" data-id="%s" data-name="%s"%s>\n'
             '        %s%s\n      </div>') % (
-        "live" if s.get("src") else "gate", s.get("type", "live"), s["id"], s["name"], inner, badge)
+        "live" if s.get("src") else "gate", s.get("type", "live"), s["id"], s["name"], extra, inner, badge)
 
 
-CONTROLS = """<div class="rd-ctl rd-ctl-big" role="group" aria-label="تحكم المشغّل">
+CONTROLS = """<div class="rd-bigrow" role="group" aria-label="تحكم المشغّل">
         <button type="button" class="rd-bigbtn" id="rdBtnPlay">▶ تشغيل</button>
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnPause">⏸ إيقاف مؤقت</button>
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnVolUp" aria-label="صوت أعلى">🔊 صوت +</button>
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnVolDown" aria-label="صوت أقل">🔉 صوت −</button>
       </div>
-      <label class="rd-volrow" for="rdVol"><span>الصوت</span>
-        <input id="rdVol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="مستوى الصوت">
-      </label>
+      <!-- نفس أدوات المشغّل الأصلية (radio.js بيعتمد عليها) + شريط الصوت ظاهر -->
+      <div class="rd-ctl">
+        <label class="rd-vol"><span>مستوى الصوت</span><input id="rdVol" type="range" min="0" max="100" value="100" step="5" aria-label="مستوى الصوت"></label>
+        <button id="rdMute" type="button" class="rd-btn" aria-pressed="false">كتم الصوت</button>
+        <button id="rdStop" type="button" class="rd-btn">إيقاف</button>
+        <a id="rdSrc" class="rd-btn" href="#" target="_blank" rel="noopener" hidden>المصدر الرسمي</a>
+      </div>
       <script>
       (function(){
         var play=document.getElementById('rdPlay'), vol=document.getElementById('rdVol');
         function click(el){ if(el) el.click(); }
-        document.getElementById('rdBtnPlay').addEventListener('click',function(){ click(play); });
-        document.getElementById('rdBtnPause').addEventListener('click',function(){ if(play && play.getAttribute('aria-pressed')==='true') click(play); });
-        document.getElementById('rdBtnVolUp').addEventListener('click',function(){ if(vol){ vol.value=Math.min(1,(parseFloat(vol.value)||0)+0.1); vol.dispatchEvent(new Event('input',{bubbles:true})); } });
-        document.getElementById('rdBtnVolDown').addEventListener('click',function(){ if(vol){ vol.value=Math.max(0,(parseFloat(vol.value)||0)-0.1); vol.dispatchEvent(new Event('input',{bubbles:true})); } });
+        function nudge(d){
+          if(!vol) return;
+          var v=(parseFloat(vol.value)||0)+d*10;
+          vol.value=Math.max(0,Math.min(100,v));
+          vol.dispatchEvent(new Event('input',{bubbles:true}));
+          vol.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        var bp=document.getElementById('rdBtnPlay'), bpa=document.getElementById('rdBtnPause');
+        if(bp) bp.addEventListener('click',function(){ click(play); });
+        if(bpa) bpa.addEventListener('click',function(){ if(play && play.getAttribute('aria-pressed')==='true') click(play); });
+        var up=document.getElementById('rdBtnVolUp'), dn=document.getElementById('rdBtnVolDown');
+        if(up) up.addEventListener('click',function(){ nudge(1); });
+        if(dn) dn.addEventListener('click',function(){ nudge(-1); });
       })();
       </script>"""
 
 BIGBTN_CSS = """/* أزرار المشغّل الكبيرة — ١ يناير ٢٠٢٧ (طلب سامي: أزرار كبيرة مقروءة) */
-.rd-ctl-big{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rd-bigrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}  /* مش .rd-ctl: ده مخفي على الموبايل */
 .rd-bigbtn{flex:1 1 150px;min-height:56px;font:inherit;font-size:19px;font-weight:800;border-radius:14px;
   border:2px solid #0b2035;background:#0b2035;color:#fff;cursor:pointer;padding:12px 16px}
 .rd-bigbtn2{background:#fff;color:#0b2035}
 .rd-bigbtn:active{transform:translateY(1px)}
 .rd-volrow{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:17px;font-weight:700;color:#0b2035}
 .rd-volrow input[type=range]{flex:1 1 auto;height:28px}
+/* صفحة الإذاعة عندها مشغّل واحد كبير — نشيل الشريط العايم ونجمة «حفظ هذا القسم» */
+.jn-secfav,.rd-bar,#jnBar,.jn-bar,.jn-live-bar{display:none!important}
 """
 
 
@@ -145,7 +165,7 @@ def build(site):
             s = s[:m.start()] + BEGIN_CTL + '\n      ' + END_CTL + s[m.end():]
         else:
             print("WARN: مفيش rd-ctl — الأزرار الكبيرة ما اتحطتش")
-    if 'rd-ctl-big' not in s.split('</style>')[0]:
+    if 'rd-bigrow' not in s.split('</style>')[0]:
         s = s.replace('</style>', BIGBTN_CSS + '</style>', 1)
 
     s = re.sub(re.escape(BEGIN_GRID) + r'.*?' + re.escape(END_GRID),
@@ -193,10 +213,21 @@ def test(site, net=True):
         print("%s زرار %s" % ("PASS" if ok else "FAIL", label))
         if not ok:
             fails.append(el)
+    for el in ("rdVol", "rdMute", "rdStop", "rdSrc"):
+        ok = ('id="%s"' % el) in s
+        print("%s أداة المشغّل الأصلية %s" % ("PASS" if ok else "FAIL", el))
+        if not ok:
+            fails.append(el)
     ok = 'id="rdVol" type="range"' in s
     print("%s شريط الصوت ظاهر" % ("PASS" if ok else "FAIL"))
     if not ok:
         fails.append("volume")
+
+    # ٣ب) مشغّل واحد بس: النجمة والشريط العايم متشالين
+    ok = '.jn-secfav,.rd-bar,#jnBar' in s
+    print("%s نجمة «حفظ هذا القسم» والشريط العايم متشالين" % ("PASS" if ok else "FAIL"))
+    if not ok:
+        fails.append("secfav")
 
     # ٤) كل رابط بث بيرجع ٢٠٠
     if net:
