@@ -1233,3 +1233,9 @@ section.jn-wrap .card:hover{
 }
 .hero2-stats b{font-size:clamp(20px,4.6vw,26px);line-height:1.15;font-weight:600}
 .hero2-stats span{font-family:var(--ff-ui);letter-spacing:0}
+
+
+/* ===== أسطح الكروت: خلفية صلبة تحت التدرّج — بوابة العرض لازم تلاقي خلفية للكارت ===== */
+.scard,.start-card,.hero2-stats li,section.jn-wrap .card{background-color:#16233f!important}
+.scard--gold{background-color:#1b2a4a!important}
+.scard:hover,.start-card:hover{background-color:#1b2a4a!important}
