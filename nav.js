@@ -1021,6 +1021,8 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     s.id = CSS_ID;
     s.textContent = [
       '#rayk_in{font-size:18px;line-height:1.9;color:#0b3f4a}',
+      '#rayk_send{background:#0f766e !important;color:#ffffff !important}',
+      '#rayk_hp{width:1px !important;max-width:1px !important;height:1px !important;overflow:hidden !important}',
       '#rayk_in h2{display:flex;align-items:center;gap:10px;justify-content:flex-start}',
       '.rayk_lbl{display:block;font-size:18px;font-weight:800;margin:16px 0 8px;color:#0b3f4a}',
       '.rayk_opt{font-size:15px;font-weight:600;color:#4a6b74}',
