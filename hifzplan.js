@@ -124,7 +124,7 @@ function addEntry(){
  try{
   var sc=document.getElementById('shortcuts');
   if(sc&&!document.getElementById('sc_hp')){
-   var b=document.createElement('button');b.id='sc_hp';b.type='button';b.textContent='🎯 خطة الحفظ';
+   var b=document.createElement('button');b.id='sc_hp';b.type='button';b.textContent='خطة الحفظ';
    b.onclick=function(){show('hifzplan')};
    sc.appendChild(b);
   }
@@ -132,7 +132,7 @@ function addEntry(){
   if(nav&&!document.getElementById('nav_hp')){
    var g=document.createElement('div');g.className='navg';g.textContent='خطة الحفظ';
    var bb=document.createElement('button');bb.id='nav_hp';bb.type='button';bb.setAttribute('data-id','hifzplan');
-   bb.textContent='🎯 خطة الحفظ';bb.onclick=function(){show('hifzplan')};
+   bb.textContent='خطة الحفظ';bb.onclick=function(){show('hifzplan')};
    nav.appendChild(g);nav.appendChild(bb);
   }
  }catch(e){}
