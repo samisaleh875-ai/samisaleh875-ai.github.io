@@ -705,7 +705,7 @@ ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,
    <a href="/terms.html">الشروط والأحكام</a>
    <a href="/contact.html">التواصل</a>
   </nav>
-  <p class="copy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>
+  <p class="copy">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
 <div class="jn-live" id="jnLive" role="status" aria-live="polite">
  <span class="dot" aria-hidden="true"></span>
  <span class="g" data-g="sections"><span class="sep"></span><span class="k">الأقسام</span><b data-live="sections">61</b></span>
@@ -989,5 +989,6 @@ function sync(){var v=(f&&f.value||'').trim();if(!v){nr.hidden=true;return;}
 document.addEventListener('input',function(e){if(f&&e.target===f)setTimeout(sync,120);},true);
 document.addEventListener('click',function(){setTimeout(sync,200);},true);
 window.addEventListener('pageshow',sync);setTimeout(sync,600);})();</script>
-<script>(function(){var b=document.getElementById("jnSecCount");if(!b)return;var n=document.querySelectorAll("a.card").length;if(n)b.textContent=String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});})();</script></body>
+<script>(function(){var b=document.getElementById("jnSecCount");if(!b)return;var n=document.querySelectorAll("a.card").length;if(n)b.textContent=String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});})();</script><script id="sami-year">(function(){var A="٠١٢٣٤٥٦٧٨٩",y=String(new Date().getFullYear()).replace(/[0-9]/g,function(c){return A[+c]}),re=/(٢٠\d{2}|20\d{2})/;function go(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n;while(n=w.nextNode()){var p=n.parentNode;if(!p||!p.textContent)continue;if(p.textContent.indexOf("\u00a9")<0&&p.textContent.indexOf("الحقوق محفوظة")<0)continue;if(re.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(re,y)}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",function(){go();setTimeout(go,1500)})})();</script>
+</body>
 </html>

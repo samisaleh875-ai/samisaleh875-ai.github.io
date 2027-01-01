@@ -688,8 +688,8 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
         }
       }
     } catch (e) {}
-    d.innerHTML = T('<span style="white-space:nowrap">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</span>',
-      '<span style="white-space:nowrap">© 2026 Sami Saleh</span> — All rights reserved');
+    d.innerHTML = T('<span style="white-space:nowrap">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</span>',
+      '<span style="white-space:nowrap">© ٢٠٢٧ Sami Saleh</span> — All rights reserved');
     d.setAttribute('style', 'text-align:center;font-size:16px;font-weight:700;color:#0d4f5c;line-height:1.8;padding:10px 12px 16px;direction:rtl');
     /* سطر الحقوق آخر الفوتر، والصدقة قبله، وزرار «روابطي» من غير خلفية بيضا */
     function fixFoot(){
@@ -2113,3 +2113,7 @@ window.__secDefV331 = 1;
 })();
 
 window.__secDefV335 = 1;
+
+/*sami-year-inline*/
+/* سنة الحقوق من تاريخ الجهاز — ١ يناير ٢٠٢٧ */
+(function(){var A="٠١٢٣٤٥٦٧٨٩",y=String(new Date().getFullYear()).replace(/[0-9]/g,function(c){return A[+c]}),re=/(٢٠\d{2}|20\d{2})/;function go(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n;while(n=w.nextNode()){var p=n.parentNode;if(!p||!p.textContent)continue;if(p.textContent.indexOf("\u00a9")<0&&p.textContent.indexOf("الحقوق محفوظة")<0)continue;if(re.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(re,y)}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",function(){go();setTimeout(go,1500)})})();

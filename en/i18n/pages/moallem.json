@@ -21,7 +21,7 @@
   "التاريخ:": "Date:",
   "النص من المصحف بالرسم العثماني. الورقة تُطبع على ورقة واحدة، والخط كبير ليسهل التصحيح.": "The text is from the mushaf in the Uthmani script. The sheet prints on one page, with large type to make marking easy.",
   "النص بالرسم العثماني كما في المصحف · جنة القرآن": "Text in the Uthmani script as in the mushaf · Jannat Al-Qur'an",
-  "&copy; ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© 2026 Sami Saleh — all rights reserved",
+  "&copy; ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© ٢٠٢٧ Sami Saleh — all rights reserved",
   "عن الموقع": "About the site",
   "اتصل بنا": "Contact us",
   "حقوق الملكية": "Copyright",
@@ -147,10 +147,10 @@
  },
  "blocks": {
   "\n      <a href=\"/about/\">عن الموقع</a>\n      <a href=\"/contact\">اتصل بنا</a>\n      <a href=\"/copyright\">حقوق الملكية</a>\n      <a href=\"/privacy\">الخصوصية</a>\n      <a href=\"/terms\">الشروط</a>\n    ": "\n      <a href=\"/about/\">About the site</a><a href=\"/contact\">Contact us</a><a href=\"/copyright\">Copyright</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a>\n    ",
-  "\n    \n    <p class=\"copy\">&copy; ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>\n    <div class=\"links\">\n      <a href=\"/about/\">عن الموقع</a>\n      <a href=\"/contact\">اتصل بنا</a>\n      <a href=\"/copyright\">حقوق الملكية</a>\n      <a href=\"/privacy\">الخصوصية</a>\n      <a href=\"/terms\">الشروط</a>\n    ": "\n    \n    <p class=\"copy\">© 2026 Sami Saleh — all rights reserved</p><div class=\"links\"><a href=\"/about/\">About the site</a><a href=\"/contact\">Contact us</a><a href=\"/copyright\">Copyright</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a>\n    "
+  "\n    \n    <p class=\"copy\">&copy; ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p>\n    <div class=\"links\">\n      <a href=\"/about/\">عن الموقع</a>\n      <a href=\"/contact\">اتصل بنا</a>\n      <a href=\"/copyright\">حقوق الملكية</a>\n      <a href=\"/privacy\">الخصوصية</a>\n      <a href=\"/terms\">الشروط</a>\n    ": "\n    \n    <p class=\"copy\">© ٢٠٢٧ Sami Saleh — all rights reserved</p><div class=\"links\"><a href=\"/about/\">About the site</a><a href=\"/contact\">Contact us</a><a href=\"/copyright\">Copyright</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a>\n    "
  },
  "final_strings": {
-  "&copy; ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© 2026 Sami Saleh — all rights reserved",
+  "&copy; ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة": "© ٢٠٢٧ Sami Saleh — all rights reserved",
   "زوار الموقع": "Site visitors",
   "اليوم": "Today",
   "تحميلات التطبيق": "App downloads"
