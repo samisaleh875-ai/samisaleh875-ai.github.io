@@ -33,7 +33,6 @@ function loadLive() {
   var url = document.documentElement.getAttribute('data-counts-url') || '/jannat-v3/counts.json';
   fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(paintLive).catch(function () { });
 }
-});
 loadLive();
 setInterval(loadLive, 15000);
 
