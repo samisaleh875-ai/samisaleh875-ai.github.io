@@ -53,9 +53,41 @@
   }
 
   /* ---------- لوحة اللغات ---------- */
+  /* jn-lang-wire2: ربط زرار اللغة بشكل مستقل عن بناء اللوحة، وبعيد عن أي
+     handler في الصفحة: بنسيب الصفحة تفتح اللوحة، ولو مفتحتش بعد ٦٠ms بنفتحها
+     إحنا. كده الزرار شغال حتى بعد إعادة بناء الهيدر أو لو سكربت الصفحة وقع. */
+  var LANG_OPEN = null, LANG_CLOSE = null;
+  function wireLang(btn) {
+    if (!btn || btn.getAttribute('data-jn-wire2') === '1') return;
+    btn.setAttribute('data-jn-wire2', '1');
+    if (btn.getAttribute('aria-expanded') === null) btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function () {
+      var sh0 = document.getElementById('l-sheet');
+      var wasOpen = !!(sh0 && sh0.classList.contains('open'));
+      setTimeout(function () {
+        var sh = document.getElementById('l-sheet');
+        if (!sh || wasOpen || sh.classList.contains('open')) return;
+        sh.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }, 60);
+    });
+    if (!wireLang._esc) {
+      wireLang._esc = 1;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var sh = document.getElementById('l-sheet');
+        if (sh && sh.classList.contains('open')) {
+          sh.classList.remove('open');
+          var b2 = document.getElementById('l-open');
+          if (b2) b2.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  }
   function ensureLang() {
     var btn = document.getElementById('l-open');
-    if (!btn || document.getElementById('l-sheet')) return;
+    if (!btn) return;
+    if (document.getElementById('l-sheet')) { wireLang(btn); return; }
     var LANGS = [['/', 'العربية', 'ar'], ['/en/', 'English', 'en'], ['/fr/', 'Français', 'fr'],
       ['/de/', 'Deutsch', 'de'], ['/es/', 'Español', 'es'], ['/ru/', 'Русский', 'ru'],
       ['/tr/', 'Türkçe', 'tr'], ['/ur/', 'اردو', 'ur'], ['/fa/', 'فارسی', 'fa'],
@@ -79,11 +111,8 @@
     document.body.appendChild(sheet);
     function open() { sheet.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
     function close() { sheet.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
-    btn.setAttribute('aria-expanded', 'false');
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (sheet.classList.contains('open')) { close(); } else { open(); }
-    });
+    LANG_OPEN = open; LANG_CLOSE = close;
+    wireLang(btn);
     sheet.addEventListener('click', function (e) {
       var t = e.target;
       while (t && t !== sheet) { if (t.getAttribute && t.getAttribute('data-jn-close') !== null) { e.preventDefault(); close(); return; } t = t.parentNode; }

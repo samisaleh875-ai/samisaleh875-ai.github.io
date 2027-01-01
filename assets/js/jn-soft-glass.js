@@ -31,8 +31,11 @@
   }
 
   /* تحميل طبقة الهيدر والفوتر الموحّد — ملف واحد، مفيش تعديل على أي صفحة */
+  /* jn-no-double-chrome: ٥٦٧٧ صفحة فيها <script src="/js/jn-chrome.js" defer> أصلًا.
+     نحقن بس لو مفيش تاج خالص — كان بيتحمّل مرتين في كل صفحة. */
   try {
-    if (!document.getElementById('jn-chrome-js')) {
+    if (!document.getElementById('jn-chrome-js') &&
+        !document.querySelector('script[src*="jn-chrome.js"]')) {
       var s = document.createElement('script');
       s.id = 'jn-chrome-js';
       s.src = '/js/jn-chrome.js';

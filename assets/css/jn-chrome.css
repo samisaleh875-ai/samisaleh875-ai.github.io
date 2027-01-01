@@ -49,6 +49,21 @@
 /* ---------- ٣) لوحة اللغات ---------- */
 .jn-lang-sheet{ position:fixed !important; inset:0 !important; z-index:2147483000 !important; display:none !important; }
 .jn-lang-sheet.open{ display:block !important; }
+/* ---------- ٢ب) إصلاح الستارة (jn-sheet-overlay-fix) ----------
+   أي صفحة فيها div.sheet{display:block!important} (specificity 0,1,1) كانت
+   بتغلب .jn-lang-sheet{display:none!important} (0,1,0) → لوحة «كل اللغات»
+   تظهر فوق الصفحة بستارة رمادية لكل زائر. القواعد دي (0,3,3) و(0,2,3)
+   بتغلبها في أي صفحة، من غير لمس الصفحات. */
+html body div.sheet.jn-lang-sheet{
+  margin:0 !important; max-width:none !important; padding:0 !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:transparent !important;
+}
+html body div.sheet.jn-lang-sheet:not(.open){ display:none !important; }
+html body div.sheet.jn-lang-sheet.open{ display:block !important; }
+/* ---------- نهاية إصلاح الستارة ---------- */
+
+
 .jn-lang-sheet .scrim{ position:absolute !important; inset:0 !important; background:rgba(6,12,24,.55) !important; }
 .jn-lang-sheet .panel{
   position:absolute !important; inset-inline-start:50% !important; top:50% !important; transform:translate(-50%,-50%) !important;

@@ -1,4 +1,4 @@
-/* جَنَّة — service worker v19 (31 ديسمبر 2026) — أيقونات jannat-v2
+/* جَنَّة — service worker v20 (2 يناير 2027) — أيقونات jannat-v2
    HTML: شبكة أولًا دايمًا، والكاش للأوفلاين بس لما الشبكة تفشل.
    الأصول الثابتة (css/js/fonts/images): stale-while-revalidate.
    الصوت والفيديو: شبكة بس، من غير كاش.
@@ -84,6 +84,16 @@ async function put(req, res) {
   try { const c = await caches.open(V); c.put(req, res.clone()); } catch (err) {}
 }
 
+/* jn-sw-nav-20270102: تخزين صفحة تنقّل ناجحة بمفتاحين — الطلب الأصلي والمسار بلا query */
+async function putDoc(req, url, res) {
+  try {
+    const c = await caches.open(V);
+    try { await c.put(req, res.clone()); } catch (e) {}
+    const key = new URL(url.pathname, url.origin).href;
+    if (key !== req.url) { try { await c.put(key, res.clone()); } catch (e) {} }
+  } catch (err) {}
+}
+
 async function offlinePage() {
   const c = await caches.open(V);
   return (await c.match(new URL('offline.html', SCOPE).href)) || (await caches.match(new URL('offline.html', SCOPE).href)) || null;
@@ -107,14 +117,17 @@ self.addEventListener('fetch', (e) => {
   const isAsset = /\.(css|js|mjs|json|webmanifest|webp|png|jpg|jpeg|gif|svg|avif|ico|woff2?|ttf)$/.test(url.pathname);
 
   if (isDoc) {
+    /* jn-sw-nav-20270102: تخزين صفحة التنقّل بعد نجاح الشبكة، والرجوع للكاش أولًا */
     e.respondWith((async () => {
       if (V === BOOT) await resolveV();
       try {
         const res = await fetch(req, { cache: 'reload' });
-        if (res && res.ok) put(req, res);
+        if (res && res.ok) await putDoc(req, url, res);
         return res;
       } catch (err) {
-        const hit = await caches.match(req);
+        const hit = (await caches.match(req)) ||
+                    (await caches.match(req, { ignoreSearch: true })) ||
+                    (await caches.match(new URL(url.pathname, url.origin).href));
         if (hit) return hit;
         const off = await offlinePage();
         if (off) return off;

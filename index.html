@@ -1027,5 +1027,26 @@ if ('serviceWorker' in navigator) {
   }catch(e){}
 })();
 </script>
+<style id="jn-hero-fit">
+/* شريط البحث جوّه الهيرو بالكامل — مقيس على ١٦ عرض */
+@media(max-width:559px){
+  .hero-stage{ height:auto !important; min-height:0 !important; aspect-ratio:auto !important; }
+  .hero-copy{ position:relative !important; inset:auto !important; height:auto !important;
+    width:100% !important; max-width:100% !important; flex:0 0 auto !important;
+    box-sizing:border-box !important; padding-bottom:18px !important; }
+}
+@media(min-width:900px) and (max-width:1099px){
+  .hero-stage{ height:540px !important; min-height:540px !important; }
+}
+@media(min-width:1100px){
+  .hero-stage{ height:610px !important; min-height:610px !important; }
+}
+/* المستطيل الأبيض حوالين سطر التلميح: خلفية .hero-search كانت بيضاء (470x99)
+   تحت الحقل المستدير (470x64) → زاوية بيضاء طالعة من اليمين. */
+/* لازم id: قاعدة soft-glass بتستخدم :is(#jn-scope,…) = specificity فيها ID (1,3,1) */
+html body #top .hero-search.hero-search-top{ background:transparent !important; box-shadow:none !important; border:0 !important; }
+html body #top .hero-search.hero-search-top .hs-hint{ background:transparent !important; color:#F3E8D0 !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.55) !important; }
+</style>
 </body>
 </html>
