@@ -880,7 +880,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:var(--x-paper-gold-ink)}
 }
 .hero2-stats b{font-size:var(--fs-lg);color:var(--c-gold-2);font-weight:var(--fw-b)}
 .hero2-stats span{font-size:var(--fs-xs);color:var(--c-muted)}
-@media (min-width:760px){.hero2-stats{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:760px){.hero2-stats{grid-template-columns:repeat(3,1fr)}}
 
 .hero2-search{max-width:520px;margin:var(--sp-4) auto 0}
 .hero2-search input{
@@ -1006,7 +1006,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:var(--x-paper-gold-ink)}
   background:var(--c-surface);
 }
 .most-lbl{font-size:var(--fs-xs);color:var(--c-muted)}
-.most a{font-size:var(--fs-xs);color:var(--c-accent)}
+.most a{font-size:var(--fs-xs);color:var(--c-accent);min-width:0;line-height:1.7;overflow-wrap:anywhere;text-decoration:none}
 .most a:hover{color:var(--c-gold-2)}
 
 /* مجموعات الأقسام وكروت سامي */
