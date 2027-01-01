@@ -596,3 +596,12 @@ html body button#jn-read.jn-float{top:96px!important;bottom:auto!important;inset
   .hero-art-l,.hero-art-r{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)!important;
     mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)!important}
 }
+
+/* v4.6 — شريط البحث كان بيتقصّ تحت حافة الهيرو (12px على 1440، 23px على 500)
+   الحل: نطوّل صندوق الهيرو نفسه بالمساحة الناقصة — بدون لمس الـDOM وبدون شيل overflow:hidden */
+@media(min-width:1100px){
+ .hero-stage{height:472px!important;min-height:472px!important}
+}
+@media(max-width:559px){
+ .hero-stage{height:340px!important;min-height:340px!important}
+}

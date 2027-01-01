@@ -406,6 +406,13 @@ var darkCss=''
     }
     var paused = false;
     try { paused = localStorage.getItem("jn_scene_motion") === "off"; } catch (e) {}
+    /* v4.6 — المشهد يبدأ واقف افتراضيًا على الأجهزة الضعيفة؛ الزرار يفضل زي ما هو */
+    var weak = false;
+    try {
+      var dm = navigator.deviceMemory, hc = navigator.hardwareConcurrency;
+      weak = (typeof dm === "number" && dm > 0 && dm <= 4) || (typeof hc === "number" && hc > 0 && hc <= 4);
+    } catch (e) {}
+    if (!paused && (weak || document.hidden)) paused = true;
     function paintToggle() {
       sceneButton.setAttribute("aria-pressed", paused ? "false" : "true");
       sceneButton.setAttribute("aria-label", paused ? "تشغيل المشهد الحي" : "إيقاف المشهد الحي");
@@ -563,7 +570,7 @@ var darkCss=''
       pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
     }, { passive: true });
     window.addEventListener("pointerleave", function () { pointer.active = false; }, { passive: true });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) sleep(); else wake(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) sleep(); else if (!paused) wake(); });
     resize();
     if (!reduced) wake();
     else { draw(window.performance && performance.now ? performance.now() : 0); if (raf) cancelAnimationFrame(raf); raf = 0; }
