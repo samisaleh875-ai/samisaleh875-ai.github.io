@@ -632,7 +632,7 @@ jobs:
           bid = sys.argv[1]
           n = 0
           for f in glob.glob('_site/**/*.html', recursive=True):
-              if f.startswith('_site/shuyukh/'):
+              if f.startswith('_site/shuyukh/') or f.startswith('_site/jannat-identity/'):
                   continue
               s = open(f, encoding='utf-8').read()
               o = s
