@@ -35,25 +35,34 @@
   st.textContent = CSS;
   document.head.appendChild(st);
 
-  /* الإخفاء بأنماط سطرية !important — أقوى من أي ورقة أنماط في الصفحة. */
-  var saved = [];
+  /* الإخفاء بأنماط سطرية !important على كل عنصر كروم.
+     الصفحة بتبني الـbody من جديد بعد التحميل، فبنعيد التطبيق مع كل تغيير في الـDOM. */
   function hideChrome() {
-    if (saved.length) { return; }
     var nodes = document.querySelectorAll(CHROME);
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.id === 'jnReadBtn') { continue; }
-      saved.push([el, el.getAttribute('style')]);
-      el.style.setProperty('display', 'none', 'important');
+      if (!el.hasAttribute('data-jn-read-hidden')) {
+        el.setAttribute('data-jn-read-hidden', '1');
+        el.setAttribute('data-jn-read-prev', el.getAttribute('style') || '');
+        el.style.setProperty('display', 'none', 'important');
+      }
     }
   }
   function showChrome() {
-    for (var i = 0; i < saved.length; i++) {
-      var el = saved[i][0], prev = saved[i][1];
-      if (prev === null) { el.removeAttribute('style'); }
-      else { el.setAttribute('style', prev); }
+    var nodes = document.querySelectorAll(CHROME);
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.hasAttribute('data-jn-read-hidden')) {
+        var prev = el.getAttribute('data-jn-read-prev') || '';
+        el.removeAttribute('data-jn-read-hidden');
+        el.removeAttribute('data-jn-read-prev');
+        if (prev) { el.setAttribute('style', prev); } else { el.removeAttribute('style'); }
+      }
     }
-    saved = [];
+  }
+  function reading() {
+    return document.documentElement.classList.contains('jn-read');
   }
 
   var btn = document.createElement('button');
@@ -63,9 +72,14 @@
   btn.setAttribute('aria-pressed', 'false');
 
   function mount() {
-    if (!document.getElementById('jnReadBtn') && document.body) {
-      document.body.appendChild(btn);
-    }
+    if (document.getElementById('jnReadBtn')) { return; }
+    var host = document.body || document.documentElement;
+    if (host) { host.appendChild(btn); }
+  }
+
+  function sync() {
+    if (reading()) { hideChrome(); }
+    mount();
   }
 
   function paint() {
@@ -78,8 +92,7 @@
 
   function on() {
     document.documentElement.classList.add('jn-read');
-    hideChrome();
-    mount();
+    sync();
     paint();
     window.scrollTo(0, 0);
   }
@@ -87,7 +100,6 @@
   function off() {
     document.documentElement.classList.remove('jn-read');
     showChrome();
-    mount();
     paint();
   }
 
@@ -101,7 +113,17 @@
   });
 
   mount();
-  window.addEventListener('load', function () { mount(); if (document.documentElement.classList.contains('jn-read')) { hideChrome(); } paint(); });
+  var syncTimer = null;
+  function schedule() {
+    if (syncTimer) { return; }
+    syncTimer = setTimeout(function () { syncTimer = null; sync(); }, 80);
+  }
+  try {
+    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  window.addEventListener('load', sync);
+  setTimeout(sync, 400);
+  setTimeout(sync, 1200);
 
   var q = new URLSearchParams(location.search);
   var want = q.get('read');
