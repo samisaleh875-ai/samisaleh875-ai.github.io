@@ -36,10 +36,23 @@ def rel_of(f):
 stats = dict(pages=0, boot=0, canon_fixed=0, canon_added=0, hl_pages=0, hl_old_removed=0,
              lang_flipped=0, notice=0)
 
+NOTICE_EN = ('<div class="jn-tr-note" dir="ltr" lang="en" style="max-width:900px;margin:12px auto;'
+             'padding:10px 14px;border:1px solid #d9c48a;border-radius:12px;background:#fdf8ea;'
+             'color:#5a4a1f;font:16px/1.7 Tahoma,Arial,sans-serif">The text of this page is in Arabic. '
+             'The headings and interface are in English.</div>')
+
 NOTICE_AR = ('<div class="jn-tr-note" dir="rtl" lang="ar" style="max-width:900px;margin:12px auto;'
              'padding:10px 14px;border:1px solid #d9c48a;border-radius:12px;background:#fdf8ea;'
              'color:#5a4a1f;font:16px/1.7 Tahoma,Arial,sans-serif">هذه الصفحة بالعربية فقط — '
              'الترجمة الإنجليزية قيد الإعداد.</div>')
+
+SURAH_CL = {}
+for _n in range(1, 115):
+    _a = '/quran/%d.html' % _n
+    _e = '/en/surah/%d.html' % _n
+    if os.path.exists(os.path.join(ROOT, _a.lstrip('/'))) and os.path.exists(os.path.join(ROOT, _e.lstrip('/'))):
+        SURAH_CL[_a] = {'ar': _a, 'en': _e}
+        SURAH_CL[_e] = {'ar': _a, 'en': _e}
 
 def cluster_for(rel):
     i = paths['map'].get(rel)
@@ -97,32 +110,30 @@ def process(f):
         s = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>', '', s)
         stats['hl_old_removed'] += n_old
     s = s.replace(HL_MARK, '')
-    cl = cluster_for(rel)
+    cl = cluster_for(rel) or SURAH_CL.get(rel) or PAIR_CL.get(rel)
     if cl and rel in cl.values():
         s = s.replace('</head>', build_hl(cl) + '</head>', 1)
         stats['hl_pages'] += 1
-    elif rel.startswith('/en/'):
-        # صفحة إنجليزية لها مقابل عربي في lang/pairs.json ⇒ بديلين فقط
-        pair = AR_EN.get(rel)
-        if pair and ENGLISH_OK.get(rel):
-            blk = [HL_MARK,
-                   '<link rel="alternate" hreflang="en" href="%s">' % absu(rel),
-                   '<link rel="alternate" hreflang="ar" href="%s">' % absu(pair),
-                   '<link rel="alternate" hreflang="x-default" href="%s">' % absu(pair)]
-            s = s.replace('</head>', ''.join(blk) + '</head>', 1)
-            stats['hl_pages'] += 1
+
 
     # ---- ٤) lang للصفحات العربية المعلّمة إنجليزي ----
-    if rel in FLIP_TO_AR:
-        s = re.sub(r'(<html[^>]*?)\slang="en"', r'\1 lang="ar"', s, count=1)
-        stats['lang_flipped'] += 1
-        if 'jn-tr-note' not in s and '<body' in s:
-            s = re.sub(r'(<body[^>]*>)', r'\1' + NOTICE_AR, s, count=1)
-            stats['notice'] += 1
-    elif rel in NOTICE_ONLY:
-        if 'jn-tr-note' not in s and '<body' in s:
-            s = re.sub(r'(<body[^>]*>)', r'\1' + NOTICE_AR, s, count=1)
-            stats['notice'] += 1
+    if rel in FLIP_TO_AR or rel in NOTICE_ONLY:
+        # قاعدة سامي (٢ يناير): الصفحة في /en/ تفضل lang="en" dir="ltr"،
+        # وبلوكات العربي جوّاها هي اللي تاخد lang="ar" dir="rtl".
+        if rel.startswith('/en/'):
+            s2 = re.sub(r'(<html[^>]*?)\slang="ar"', r'\1 lang="en"', s, count=1)
+            s2 = re.sub(r'(<html[^>]*?)\sdir="rtl"', r'\1 dir="ltr"', s2, count=1)
+            if s2 != s:
+                stats['lang_restored'] = stats.get('lang_restored', 0) + 1
+            s = s2
+            s = re.sub(r'<div class="jn-tr-note"[^>]*>.*?</div>', '', s, count=1, flags=re.S)
+            if '<body' in s:
+                s = re.sub(r'(<body[^>]*>)', r'\1' + NOTICE_EN, s, count=1)
+                stats['notice_en'] = stats.get('notice_en', 0) + 1
+        else:
+            if 'jn-tr-note' not in s and '<body' in s:
+                s = re.sub(r'(<body[^>]*>)', r'\1' + NOTICE_AR, s, count=1)
+                stats['notice'] += 1
 
     if s != orig and not DRY:
         with io.open(f, 'w', encoding='utf-8', newline='') as fh:
@@ -158,13 +169,21 @@ for f in sorted(set(os.path.join(dp, fn) for dp, _, fs in os.walk(os.path.join(R
     marks = s.count('lang="ar"')
     if marks >= 20:
         NOTICE_ONLY.add(rel)      # الكتل العربية معلّمة صح ⇒ الصفحة تفضل إنجليزي + لافتة
-        ENGLISH_OK[rel] = False
+        ENGLISH_OK[rel] = True    # صفحة إنجليزية فعلاً (الغلاف إنجليزي والعربي معلّم) ⇒ تتعلن
     else:
-        FLIP_TO_AR.add(rel)       # محتواها عربي مش معلّم ⇒ تترجع عربي
-        ENGLISH_OK[rel] = False
+        FLIP_TO_AR.add(rel)       # محتواها عربي مش معلّم ⇒ لافتة بس، واللغة تفضل en
+        ENGLISH_OK[rel] = True    # صفحة /en/ ⇒ إنجليزية في الإعلان، والعربي جوّاها يتعلّم
 
 print('en pages: flip=%d notice=%d english_ok=%d' % (len(FLIP_TO_AR), len(NOTICE_ONLY),
       sum(1 for v in ENGLISH_OK.values() if v)))
+PAIR_CL = {}
+for _e, _a in AR_EN.items():
+    if _a.startswith('/surah/') or _e.startswith('/en/surah/'):
+        continue   # السور ليها عنقودها الخاص على /quran/N.html (الكانونيكال)
+    if ENGLISH_OK.get(_e):
+        PAIR_CL[_a] = {'ar': _a, 'en': _e}
+        PAIR_CL[_e] = {'ar': _a, 'en': _e}
+
 files = [os.path.join(dp, fn) for dp, _, fs in os.walk(ROOT) for fn in fs
          if fn.endswith('.html') and '/.git/' not in os.path.join(dp, fn)]
 changed = 0
