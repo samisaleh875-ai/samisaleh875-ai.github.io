@@ -178,3 +178,11 @@ body.has-rd-bar{padding-bottom:84px}
 .hdr svg, .hdr .ico, .hdr .ni{width:22px !important;height:22px !important;flex:0 0 auto !important}
 .hdr .tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;height:auto !important;min-height:0 !important}
 .hdr .tools > *{flex:0 0 auto}
+
+/* ===== مسافة الفوتر: من آخر محتوى لـfooter.jn-net ≤ ٢٤ بكسل =====
+   قاعدة سامي (٦ ديسمبر): مفيش مساحات فاضية. كانت ٤٦ (page-body) + ٤٠ (page-main)
+   + ٣٤ (jn-net margin) = ١٢٠ بكسل فاضي قبل الفوتر. */
+body>main.page-main,html body main.page-main{padding-bottom:0!important}
+html body .page-body,body>main .page-body{padding-bottom:8px!important}
+html body footer.jn-net,body>footer.jn-net,html body .jn-net{margin-top:0!important}
+body>main{min-height:0!important}
