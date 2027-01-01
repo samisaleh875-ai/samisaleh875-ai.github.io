@@ -129,9 +129,10 @@
 
   /* ---------- اللغة الحالية ---------- */
   try {
-    var cur = localStorage.getItem('jannat.lang') || 'ar';
+    var path = location.pathname.replace(/index\.html$/, '');
     $$('.langs a').forEach(function (a) {
-      if (a.getAttribute('href') === '?lang=' + cur) a.setAttribute('aria-current', 'true');
+      var href = a.getAttribute('href') || '';
+      if (href === path) a.setAttribute('aria-current', 'true');
     });
   } catch (e) {}
 
