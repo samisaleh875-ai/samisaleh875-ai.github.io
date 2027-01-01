@@ -204,9 +204,12 @@
     var measure = function (l) { var r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().width; };
     pageEl.classList.add('msh-measuring');
     var probe = 100;
+    var prevCur = pageEl.style.getPropertyValue('--msh-fs-cur');
     pageEl.style.setProperty('--msh-fs', probe + 'px');
     pageEl.style.setProperty('--msh-fs-fit', probe + 'px');
-    pageEl.style.fontSize = probe + 'px';   /* القياس دائمًا عند ١٠٠px مهما كان مقاس الوضع */
+    /* القياس عند ١٠٠px: لازم عبر المتغيّر لأن قاعدة !important بتتغلّب على inline font-size */
+    pageEl.style.setProperty('--msh-fs-cur', probe + 'px');
+    pageEl.style.fontSize = probe + 'px';
     var maxW = 0;
     for (var k = 0; k < lines.length; k++) maxW = Math.max(maxW, measure(lines[k]));
     if (!maxW) return;
@@ -233,6 +236,7 @@
     var fsFinal = Math.max(MIN_FS, Math.min(fs, fsH));
     pageEl.style.setProperty('--msh-fs-cur', fsFinal.toFixed(2) + 'px');
     pageEl.style.setProperty('--msh-lh', '2');
+    for (var m = 0; m < pageEl.children.length; m++) pageEl.children[m].style.lineHeight = '2';
     /* السطور القصيرة (أقل من ٤٠٪ من العرض) تتوسّط زي المصحف المطبوع */
     for (var j = 0; j < lines.length; j++) {
       var w = measure(lines[j]);
@@ -240,6 +244,7 @@
     }
     pageEl.style.fontSize = '';
     pageEl.classList.remove('msh-measuring');
+    if (prevCur) pageEl.style.setProperty('--msh-fs-cur', prevCur);
   }
 
   function show(n, push) {
