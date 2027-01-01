@@ -106,7 +106,9 @@
   var sf = $('#sform');
   if (sf) sf.addEventListener('submit', function (e) {
     e.preventDefault();
-    filter(q ? q.value : '');
+    var v = q ? q.value.trim() : '';
+    if (v) { location.href = '/quran/search.html?q=' + encodeURIComponent(v); return; }
+    filter('');
     var m = $('#sections'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
