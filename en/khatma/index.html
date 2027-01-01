@@ -55,7 +55,7 @@ footer.jfoot a{color:var(--brand)}
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-hreflang --><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/khatma/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/khatma/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/khatma/"><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --></head>
+<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-hreflang --><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/khatma/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/khatma/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/khatma/"><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --><script src="/en/assets/en-ui.js?v=20270102a" defer></script></head>
 <body><div class="wrap">
 <main>
 <h1>Family khatmah</h1>
@@ -83,7 +83,7 @@ footer.jfoot a{color:var(--brand)}
 
 <div class="card">
   <h2>Members of the khatmah</h2>
-  <div class="row"><input type="text" id="newname" placeholder="اسم الشخص"><button class="btn" id="add" type="button">Add</button></div>
+  <div class="row"><input type="text" id="newname" placeholder="Person name"><button class="btn" id="add" type="button">Add</button></div>
   <div id="members"></div>
 </div>
 
@@ -94,9 +94,9 @@ footer.jfoot a{color:var(--brand)}
 </main>
 <div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div><footer class="jn-net">
  <div class="wrap">
-  <span class="jn-net-t">شبكة المعرفة</span>
-  <nav aria-label="مواقع شبكة المعرفة">
-   <a href="https://samisaleh875-ai.github.io/miraj/" target="_blank" rel="noopener">مِعراج</a>
+  <span class="jn-net-t">Knowledge network</span>
+  <nav aria-label="Knowledge network sites">
+   <a href="https://samisaleh875-ai.github.io/miraj/" target="_blank" rel="noopener">Mi&#39;raj</a>
   </nav>
  </div>
 <!-- jn-foot:start --><p class="jn-sadaqa">Ongoing charity on behalf of Sami Saleh, his parents, his siblings and their children.</p><p class="jn-rights">© 2026 Sami Saleh — All rights reserved</p><p class="jn-supervised">Supervised by Sami Saleh</p><!-- jn-foot:end --></footer>
@@ -108,17 +108,7 @@ footer.jfoot a{color:var(--brand)}
 
 (function(){
   var K='sami.khatma.v1';
-  var U=['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة'];
-  var TEEN=['عشرة','حداشر','اتناشر','تلتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر'];
-  var TEN=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'];
-  function words(n){
-    n=+n||0;
-    if(n<10) return U[n];
-    if(n<20) return TEEN[n-10];
-    if(n<100){ var t=Math.floor(n/10), u=n%10; return u? (U[u]+' و'+TEN[t]) : TEN[t]; }
-    if(n===100) return 'مية';
-    return String(n);
-  }
+  function words(n){ return String(+n||0); }
   function arNum(n){ return String(n).replace(/\d/g,function(d){return '0123456789'[+d]}); }
 
   var membersEl=document.getElementById('members'), progText=document.getElementById('progText'),
@@ -160,13 +150,13 @@ footer.jfoot a{color:var(--brand)}
   function render(){
     membersEl.innerHTML='';
     if(!state.people.length){
-      membersEl.innerHTML='<div class="meta">لسه مفيش أسماء. اكتب اسم أول واحد فوق واضغط «ضيف».</div>';
+      membersEl.innerHTML='<div class="meta">No names yet. Type the first name above and press “Add”.</div>';
     }
     state.people.forEach(function(p, i){
       var el=document.createElement('div'); el.className='member';
       var cnt=(p.done||[]).length;
       el.innerHTML='<div class="mhead"><div class="mname">'+p.name+'</div>'+
-        '<div class="meta">خلص '+words(cnt)+' من تلاتين · <button class="btn" type="button" data-del="'+i+'" style="padding:4px 10px;font-size:16px">امسح الاسم</button></div></div>';
+        '<div class="meta">Completed '+words(cnt)+' of thirty · <button class="btn" type="button" data-del="'+i+'" style="padding:4px 10px;font-size:16px">Remove the name</button></div></div>';
       var grid=document.createElement('div'); grid.className='juz';
       for(var j=1;j<=30;j++){
         var lab=document.createElement('label');
@@ -193,7 +183,7 @@ footer.jfoot a{color:var(--brand)}
     membersEl.querySelectorAll('[data-del]').forEach(function(b){
       b.addEventListener('click', function(){
         var i=+b.dataset.del;
-        if(!confirm('تمسح «'+state.people[i].name+'» من الختمة؟')) return;
+        if(!confirm('Remove “'+state.people[i].name+'” from the khatmah?')) return;
         state.people.splice(i,1); save(); render();
       });
     });
@@ -204,9 +194,9 @@ footer.jfoot a{color:var(--brand)}
     var done=totalDone();
     var pct=Math.round(done*100/30);
     fill.style.width=pct+'%';
-    if(!state.people.length){ progText.textContent='لسه مفيش حد اتضاف.'; }
-    else { progText.textContent='الأجزاء اللي خلصت: '+words(done)+' من تلاتين · '+arNum(pct)+'٪'; }
-    srcEl.textContent = fromLink? 'إنت فاتح نسخة من لينك مشترك. أي تعديل هيتحفظ على جهازك، وبعد ما تعدّل اضغط «اعمل لينك المشاركة» وابعت اللينك الجديد.' : 'الختمة محفوظة على الجهاز ده لحد ما تعمل لينك وتشاركه.';
+    if(!state.people.length){ progText.textContent='Nobody has been added yet.'; }
+    else { progText.textContent='Parts completed: '+words(done)+' of thirty · '+arNum(pct)+'%'; }
+    srcEl.textContent = fromLink? 'You have opened a copy from a shared link. Any change is saved on your device; after you edit, press “Make a sharing link” and send the new link.' : 'The khatmah is saved on this device until you make a link and share it.';
   }
 
   function buildLink(){
@@ -237,10 +227,10 @@ footer.jfoot a{color:var(--brand)}
     var ok=false;
     try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
     if(navigator.clipboard){ navigator.clipboard.writeText(linkout.value).catch(function(){}); }
-    alert(ok? 'اتنسخ. ابعته لأهل البيت.' : 'انسخ اللينك اللي تحت بإيدك.');
+    alert(ok? 'Copied. Send it to the family.' : 'Copy the link below by hand.');
   });
   document.getElementById('reset').addEventListener('click', function(){
-    if(!confirm('تبدأ ختمة جديدة؟ الأسماء والعلامات هتتمسح من الجهاز.')) return;
+    if(!confirm('Start a new khatmah? The names and the marks will be erased from this device.')) return;
     state={people:[]}; fromLink=false; save();
     try{ history.replaceState(null,'',location.pathname); }catch(e){}
     linkwrap.hidden=true; render();
