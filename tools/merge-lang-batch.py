@@ -5,11 +5,46 @@
 الفحوص: JSON صحيح · صفر حرف عربي في أي قيمة · المفاتيح المعروفة بس (pages.* · sections.*)
 بعد الدمج يشغّل tools/build_langs.py ويطبع رقم كل صفحة + عدد مسارات الـsitemap.
 """
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, unicodedata
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = re.compile(r'[\u0600-\u06FF]')
 OK = re.compile(r'^(pages\.(about|privacy|terms|contact|sadaqa)|sections\.[a-z0-9-]+(\.intro)?)$')
+
+# نطاق الحروف المتوقع لكل لغة — ملف بلغة تانية يتوقف
+SCRIPTS = {
+    'ar': ('عربي', r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]'),
+    'fa': ('عربي', r'[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]'),
+    'ur': ('عربي', r'[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]'),
+    'bn': ('بنغالي', r'[\u0980-\u09FF]'),
+    'hi': ('ديفاناغري', r'[\u0900-\u097F]'),
+    'zh': ('هان', r'[\u4E00-\u9FFF\u3400-\u4DBF]'),
+    'ja': ('كانا/كانجي', r'[\u3040-\u30FF\u4E00-\u9FFF]'),
+    'ko': ('هانغول', r'[\uAC00-\uD7AF\u1100-\u11FF]'),
+    'ru': ('كيريلي', r'[\u0400-\u04FF]'),
+}
+LATIN = ('لاتيني', r'[A-Za-z\u00C0-\u024F]')
+
+def script_check(code, new):
+    """يرجع (ok, رسالة) — الحروف المتوقعة لازم تكون أغلب الحروف الأبجدية في الملف كله."""
+    name, pat = SCRIPTS.get(code, LATIN)
+    rx = re.compile(pat)
+    want = got = 0
+    for v in new.values():
+        if not isinstance(v, str):
+            continue
+        for ch in v:
+            if ch.isalpha():
+                got += 1
+                if rx.match(ch):
+                    want += 1
+    if got == 0:
+        return False, 'مفيش حروف خالص'
+    share = want / got
+    other = ''
+    if share < 0.5:
+        other = ' — أغلب الحروف مش %s (نسبة %s %.0f%%)' % (name, name, share * 100)
+    return share >= 0.5, ('الحروف %s %.0f%%' % (name, share * 100)) + other
 
 def main(argv):
     pairs = list(zip(argv[0::2], argv[1::2]))
@@ -21,7 +56,11 @@ def main(argv):
         new = json.load(open(path, encoding='utf-8'))
         bad_ar = [k for k, v in new.items() if isinstance(v, str) and AR.search(v)]
         unknown = [k for k in new if not OK.match(k)]
-        if bad_ar:
+        ok, msg = script_check(code, new)
+        if not ok:
+            print('%s: REJECT — فحص اتجاه الكتابة: %s' % (code, msg)); return 1
+        print('%s: فحص الكتابة — %s' % (code, msg))
+        if bad_ar and code not in ('ar', 'fa', 'ur'):
             print('%s: REJECT — عربي في %d قيمة: %s' % (code, len(bad_ar), bad_ar[:3])); return 1
         if unknown:
             print('%s: REJECT — مفاتيح غير معروفة: %s' % (code, unknown[:5])); return 1
