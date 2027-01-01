@@ -30,3 +30,18 @@
 /* عنوان بطاقة الكتاب: مش عنوان صفحة — ما يبقاش بحجم h2 الافتراضي */
 .legacy .bc h2{font-size:1.05rem;margin:0 0 4px;color:var(--c-paper-ink,#22303f)}
 .legacy .bw{max-width:100%}
+
+/* فهرس الكتب: كارت الكتاب زي الحي بالظبط (كان .card غير معرّف فبقى نص متصل) */
+.legacy .card{
+  background:var(--c-paper,#fffdf8);
+  color:var(--c-paper-ink,#22303f);
+  border:1px solid var(--c-line,#ddd0b0);
+  border-radius:16px;
+  padding:14px 16px 16px;
+  margin:0 0 14px;
+  box-shadow:0 10px 24px -22px rgba(13,39,69,.5);
+}
+.legacy .card h3{margin:0 0 6px;font-size:1.05rem;line-height:1.7;color:var(--c-paper-ink,#22303f)}
+.legacy .card p{margin:0 0 8px;line-height:1.95;color:var(--c-paper-ink,#22303f)}
+.legacy .card .meta,.legacy .card .b{font-size:.82rem;line-height:1.9;color:var(--c-paper-ink-2,#38465a)}
+.legacy .chip{display:inline-block;margin:0 4px 6px 0;padding:3px 9px;border:1px solid var(--c-line,#ddd0b0);border-radius:999px;font-size:.72rem;background:var(--c-paper,#fffdf8);color:var(--c-paper-ink-2,#38465a)}
