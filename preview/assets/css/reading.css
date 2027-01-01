@@ -303,7 +303,7 @@
 }
 
 /* ============================================================
-   المصحف المطبوع — ١٥ سطرًا في الصفحة، مبرَّرة مثل المطبعة
+   صفحة المصحف — نص متصل يتدفّق طبيعيًا
    ============================================================ */
 .msh-head{padding:var(--sp-4) 0 var(--sp-2)}
 .msh-bar{
@@ -478,3 +478,7 @@ html[data-msh="fit"] .msh-page{font-size:calc(var(--msh-fs-fit, 1.2rem) * var(--
 .msh-page{font-size:clamp(19px,4.6vw,26px)!important}
 /* وضع التدفّق: المحتوى يبدأ مباشرة تحت البسملة — مفيش توزيع رأسي ولا ارتفاع أدنى */
 .msh-page{justify-content:flex-start!important;min-height:auto!important;gap:0!important}
+
+/* ارتفاع صفحة المصحف تلقائي: تلمّ محتواها بالظبط — لا ارتفاع ثابت ولا حد أدنى */
+.msh-page,.msh-frame{height:auto!important;min-height:0!important;max-height:none!important}
+.msh-page{justify-content:flex-start!important;align-content:flex-start!important}
