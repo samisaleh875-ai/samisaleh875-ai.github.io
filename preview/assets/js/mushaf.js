@@ -293,6 +293,7 @@
         });
       }
       pageEl.setAttribute('aria-busy', 'false');
+      fitCard();   /* الضبط التلقائي للخط بعد رسم النص (قبل كده مفيش أطفال نقيسهم) */
       fitCard();
       if (numEl) numEl.textContent = ar(n);
       if (juzEl) juzEl.textContent = 'الجزء ' + ar(d.juz || 1);
