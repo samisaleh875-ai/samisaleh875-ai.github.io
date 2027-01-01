@@ -138,7 +138,8 @@
     setState('connecting', TT('connecting','جارٍ الاتصال…'));
     setMsg(TT('connectingMsg','جارٍ الاتصال بالمصدر…'));
     /* HLS (m3u8) مش بيتشغل في كروم الديسكتوب — hls.js بيتحمّل مرة واحدة عند أول تشغيل */
-    if (/\.m3u8(\?|$)/.test(item.src) && !audio.canPlayType('application/vnd.apple.mpegurl')) {
+    /* m3u8 على أي متصفح فيه MSE → hls.js. canPlayType مش موثوقة (كروم بيرجّع "maybe" ومايشغّلهاش). */
+    if (/\.m3u8(\?|$)/.test(item.src) && (window.MediaSource || window.ManagedMediaSource)) {
       playHls(item.src);
       return;
     }
