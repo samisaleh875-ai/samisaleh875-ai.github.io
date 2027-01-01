@@ -1226,3 +1226,8 @@ section.jn-wrap .card:hover{
 .scard,.start-card,.hero2-stats li,section.jn-wrap .card{background-color:#16233f!important}
 .scard--gold{background-color:#1b2a4a!important}
 .scard:hover,.start-card:hover{background-color:#1b2a4a!important}
+
+
+/* ===== تنقّل السورة (السابق/التالي): خلفية صلبة وحدود ذهبية — بوابة العرض ===== */
+.snav-a,.snav-a--next,.surah-nav a{background-color:#16233f!important;border:1px solid rgba(233,196,111,.30)!important}
+.snav-a:hover,.snav-a--next:hover,.surah-nav a:hover{background-color:#1b2a4a!important;border-color:rgba(233,196,111,.62)!important}
