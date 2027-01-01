@@ -1,12 +1,16 @@
-/* الإذاعة الإسلامية — مشغّل موحد لمصدر صوتي واحد، بحالة اتصال حقيقية وإعادة محاولة محدودة. */
+/* الإذاعة الإسلامية — واجهة صفحة /radio/.
+ * التشغيل والإيقاف وإعادة الاتصال ومؤقت النوم في radio/engine.js (نواة مقتبسة من
+ * melied/quran-radio — MIT). الملف ده بيوصل الواجهة بالنواة ويحمل التبويبات والقراء والمفضلة.
+ */
 (function () {
   'use strict';
-  var LS_FAV = 'jannat.radio.fav.v1', LS_LAST = 'jannat.radio.last.v1', LS_VOL = 'jannat.radio.vol.v1';
+  var LS_LAST = 'jannat.radio.last.v2', LS_VOL = 'jannat.radio.vol.v1', LS_SLEEP = 'jannat.radio.sleep.v1';
   var S = window.RD_STRINGS || {};
   var EN = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
   function TT(k, d) { return (S[k] !== undefined && S[k] !== null) ? S[k] : d; }
   function recName(r) { return (EN && r.e) ? r.e : r.n; }
   function recMoshaf(r) { return (EN && r.me) ? r.me : (r.m || ''); }
+
   var audio = document.getElementById('rdAudio');
   if (!audio) { return; }
   var playBtn = document.getElementById('rdPlay'), stopBtn = document.getElementById('rdStop'),
@@ -15,9 +19,7 @@
       stateEl = document.getElementById('rdState'), msgEl = document.getElementById('rdMsg'),
       altsEl = document.getElementById('rdAlts'), srcLink = document.getElementById('rdSrc');
 
-  var cur = null;            /* {kind:'live'|'reciter', id, name, sub, src, official} */
-  var tries = 0, retryTimer = null, watchdog = null, lastTime = 0, stalledFor = 0, userStopped = false;
-  var MAX_TRIES = 2, BACKOFF = [1600, 4200];
+  var cur = null;
 
   function setState(key, text) { stateEl.setAttribute('data-s', key); stateEl.textContent = text; }
   function setMsg(text, type) {
@@ -28,12 +30,13 @@
     playBtn.textContent = on ? '❚❚' : '▶';
     playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     playBtn.setAttribute('aria-label', on ? 'إيقاف' : 'تشغيل');
-    /* الأزرار الكبيرة: تشغيل مفعّل وهو واقف، وإيقاف مفعّل وهو شغال */
-    var bPlay = document.getElementById('rdBtnPlay'), bStop = document.getElementById('rdBtnPause');
-    if (bPlay) { bPlay.disabled = on; bPlay.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-    if (bStop) { bStop.disabled = !on; }
+    var bPlay = document.getElementById('rdBtnPlay');
+    if (bPlay) {
+      bPlay.textContent = on ? '■ إيقاف' : '▶ تشغيل';
+      bPlay.disabled = false;
+      bPlay.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
   }
-  function clearRetry() { if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; } }
   function hideAlts() { altsEl.hidden = true; while (altsEl.children.length > 1) { altsEl.removeChild(altsEl.lastChild); } }
 
   function showAlts() {
@@ -58,7 +61,7 @@
     if (cur && cur.official) {
       var a = document.createElement('a');
       a.className = 'rd-btn'; a.href = cur.official; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = TT('official','المصدر الرسمي ↗');
+      a.textContent = TT('official', 'المصدر الرسمي ↗');
       altsEl.appendChild(a);
     }
     altsEl.hidden = false;
@@ -81,151 +84,167 @@
     }
   }
 
-  function fail(reason) {
-    if (userStopped) { return; }
-    if (tries < MAX_TRIES) {
-      var n = tries + 1;
-      setState('connecting', TT('retrying','إعادة المحاولة') + ' (' + n + ' / ' + MAX_TRIES + ')');
-      setMsg(reason === 'stalled' ? TT('stalledRetry','انقطع البث فجأة، وجارٍ إعادة الاتصال بالمصدر نفسه.') : TT('connRetry','تعذّر الاتصال بالمصدر، وجارٍ إعادة المحاولة.'), 'warn');
-      clearRetry();
-      retryTimer = setTimeout(function () { tries = n; attempt(); }, BACKOFF[tries] || 4000);
-      return;
-    }
-    setState('error', TT('failed','تعذّر تشغيل المصدر'));
-    setMsg(TT('failedMsg','لم يستجب هذا المصدر. جرّب مصدرًا بديلًا من الأزرار التالية، أو افتح المشغّل الرسمي.'), 'err');
-    setPlaying(false);
-    showAlts();
-  }
-
-  function attempt() {
-    if (!cur) { return; }
-    clearRetry();
-    setState('connecting', TT('connecting','جارٍ الاتصال…'));
-    var p;
-    try { p = audio.play(); } catch (e) { fail('error'); return; }
-    if (p && typeof p.then === 'function') {
-      p.then(function () {
-        setState('playing', TT('playing','يعمل الآن'));
-        setMsg('');
-        hideAlts();
-      })['catch'](function (err) {
-        var name = (err && err.name) || '';
-        if (name === 'NotAllowedError') {
-          setState('blocked', TT('blocked','بانتظار ضغطة التشغيل'));
-          setMsg(TT('blockedMsg','منع المتصفح بدء الصوت تلقائيًا. اضغط زر التشغيل ▶ للسماح به.'), 'warn');
-          setPlaying(false);
-          return;
-        }
-        fail('error');
+  /* ---- قائمة المحطات من الصفحة نفسها (مولّدة من radio/stations.json) ---- */
+  function stationList() {
+    var out = [], cards = document.querySelectorAll('.rd-station[data-kind="live"]');
+    for (var i = 0; i < cards.length; i++) {
+      out.push({
+        id: cards[i].getAttribute('data-id'),
+        name: cards[i].getAttribute('data-name'),
+        sub: cards[i].getAttribute('data-entity') || '',
+        src: cards[i].getAttribute('data-src'),
+        official: cards[i].getAttribute('data-official') || ''
       });
     }
+    return out;
   }
 
-  function stopAll() {
-    clearRetry();
-    userStopped = true;
-    if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; }
-    try { audio.pause(); } catch (e) {}
-    try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
-    setPlaying(false);
-    setState('idle', TT('stopped','متوقف'));
-  }
+  /* ---- النواة ---- */
+  var ENG = window.JannatRadioEngine.create({
+    audio: audio,
+    hlsUrl: '/js/hls.light.min.js',
+    stations: stationList,
+    onStation: function (item, meta) {
+      cur = item;
+      remember();
+      paintNow();
+      if (meta && meta.failover) { setMsg('تعذّر الاتصال — جارٍ التحويل تلقائيًا إلى «' + item.name + '».', 'warn'); }
+    },
+    onFailover: function () {},
+    onState: function (s, x) {
+      if (s === 'connecting') {
+        setState('connecting', x && x.tries ? TT('retrying', 'إعادة المحاولة') + ' (' + x.tries + ' / ' + (x.max || 4) + ')' : TT('connecting', 'جارٍ الاتصال…'));
+        setMsg(x && x.buffering ? TT('loading', 'جارٍ التحميل…') : TT('connectingMsg', 'جارٍ الاتصال بالمصدر…'));
+        setPlaying(false);
+      } else if (s === 'reconnecting') {
+        setState('connecting', x && x.tries ? TT('retrying', 'إعادة المحاولة') + ' (' + x.tries + ' / ' + (x.max || 4) + ')' : TT('loading', 'جارٍ التحميل…'));
+      } else if (s === 'playing') {
+        setPlaying(true);
+        setState('playing', TT('playing', 'يعمل الآن'));
+        setMsg('');
+        hideAlts();
+        syncMini();
+      } else if (s === 'stopped') {
+        setPlaying(false);
+        setState('idle', TT('stopped', 'متوقف'));
+        setMsg(x && x.reason === 'sleep' ? TT('sleepDone', 'انتهى مؤقت النوم وأوقف التشغيل.') : TT('stoppedMsg', 'أوقف التشغيل.'));
+        syncMini();
+      } else if (s === 'blocked') {
+        setPlaying(false);
+        setState('blocked', TT('blocked', 'بانتظار ضغطة التشغيل'));
+        setMsg(TT('blockedMsg', 'منع المتصفح بدء الصوت تلقائيًا. اضغط زر التشغيل ▶ للسماح به.'), 'warn');
+      } else if (s === 'error') {
+        setPlaying(false);
+        setState('error', TT('failed', 'متعذّر التشغيل'));
+        setMsg(TT('failedMsg', 'لم يستجب هذا المصدر. جرّب مصدرًا بديلًا من الأزرار التالية، أو افتح المشغّل الرسمي.'), 'err');
+        showAlts();
+      } else if (s === 'hls-unavailable') {
+        setPlaying(false);
+        var dead = x && x.station && x.station.id;
+        var card = dead ? document.querySelector('.rd-station[data-id="' + dead + '"]') : null;
+        if (card) { card.parentNode.removeChild(card); }
+        try { sessionStorage.setItem('jannat.radio.hls-off', '1'); } catch (e) {}
+        var n2 = document.querySelectorAll('.rd-station[data-kind="live"]').length;
+        var t2 = document.getElementById('rdStTotal'), c2 = document.getElementById('rdStCount');
+        if (t2) { t2.textContent = toArabicDigits(n2); }
+        if (c2) { c2.textContent = '(' + toArabicDigits(n2) + ')'; }
+        setState('error', TT('hlsOff', 'البث ده محتاج HLS'));
+        setMsg(TT('hlsOffMsg', 'البث الرسمي المصري بيلزمه مشغّل HLS ومش متاح على المتصفح ده — شيلناه من القايمة. باقي المحطات شغالة عادي.'), 'warn');
+        showAlts();
+      } else if (s === 'other-tab') {
+        setPlaying(false);
+        setState('idle', TT('otherTab', 'يعمل في تبويب آخر'));
+        setMsg(TT('otherTabMsg', 'الإذاعة شغالة في تبويب تاني — وقفت هنا عشان متشتغلش مرتين.'), 'warn');
+        syncMini();
+      } else if (s === 'sleep-set') {
+        setMsg(TT('sleepSet', 'هيتوقف التشغيل تلقائيًا بعد ') + x.minutes + TT('minutesUnit', ' دقيقة.'), '');
+      } else if (s === 'sleep-tick') {
+        var m = Math.floor(x.remain / 60000), ss = Math.round((x.remain % 60000) / 1000);
+        var lab = document.getElementById('rdSleepLeft');
+        if (lab) { lab.textContent = TT('sleepLeft', 'باقي ') + m + ':' + (ss < 10 ? '0' : '') + ss; }
+      } else if (s === 'sleep-done' || s === 'sleep-off') {
+        var l2 = document.getElementById('rdSleepLeft');
+        if (l2) { l2.textContent = ''; }
+      }
+    }
+  });
 
   function choose(item) {
-    userStopped = false;
-    tries = 0;
-    stopAll();
-    userStopped = false;
-    cur = item;
-    hideAlts();
-    paintNow();
-    remember();
-    setState('connecting', TT('connecting','جارٍ الاتصال…'));
-    setMsg(TT('connectingMsg','جارٍ الاتصال بالمصدر…'));
-    /* HLS (m3u8) مش بيتشغل في كروم الديسكتوب — hls.js بيتحمّل مرة واحدة عند أول تشغيل */
-    /* m3u8 على أي متصفح فيه MSE → hls.js. canPlayType مش موثوقة (كروم بيرجّع "maybe" ومايشغّلهاش). */
-    if (/\.m3u8(\?|$)/.test(item.src) && (window.MediaSource || window.ManagedMediaSource)) {
-      playHls(item.src);
-      return;
-    }
-    audio.src = item.src;
-    audio.load();
-    attempt();
+    setMsg('');
+    ENG.play(item);
   }
 
-  /* ---- HLS: تحميل hls.js عند الحاجة فقط (مش في كل صفحة) ---- */
-  var hlsLib = null, hlsInst = null;
-  function playHls(src) {
-    function start() {
-      try {
-        if (hlsInst) { hlsInst.destroy(); }
-        hlsInst = new window.Hls({ enableWorker: true });
-        hlsInst.loadSource(src);
-        hlsInst.attachMedia(audio);
-        hlsInst.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () {}); });
-        hlsInst.on(window.Hls.Events.ERROR, function (ev, d) {
-          if (d && d.fatal) setState('error', TT('error', 'متعذّر التشغيل'));
-        });
-        attempt();
-      } catch (e) { setState('error', TT('error', 'متعذّر التشغيل')); }
-    }
-    if (window.Hls) { start(); return; }
-    if (hlsLib) { hlsLib.addEventListener('load', start); return; }
-    hlsLib = document.createElement('script');
-    hlsLib.src = '/js/hls.light.min.js';
-    hlsLib.addEventListener('load', start);
-    hlsLib.addEventListener('error', function () { setState('error', TT('error', 'متعذّر التشغيل')); });
-    document.head.appendChild(hlsLib);
-  }
-
-  /* ---- أحداث عنصر الصوت ---- */
-  audio.addEventListener('playing', function () {
-    setPlaying(true); setState('playing', TT('playing','يعمل الآن')); setMsg(''); hideAlts();
-    lastTime = audio.currentTime; stalledFor = 0;
-  });
-  audio.addEventListener('pause', function () {
-    if (userStopped) { return; }
-    setPlaying(false);
-    if (audio.currentTime > 0 && !audio.ended) { setState('idle', TT('paused','متوقف مؤقتًا')); }
-  });
-  audio.addEventListener('ended', function () { setPlaying(false); setState('idle', TT('ended','انتهت التلاوة')); });
-  audio.addEventListener('error', function () { if (!userStopped) { fail('error'); } });
-  audio.addEventListener('timeupdate', function () { lastTime = audio.currentTime; stalledFor = 0; });
-
-  watchdog = setInterval(function () {
-    if (!cur || audio.paused || userStopped) { return; }
-    if (audio.currentTime === lastTime) {
-      stalledFor += 2;
-      if (stalledFor >= 16) { stalledFor = 0; fail('stalled'); }
-    } else { stalledFor = 0; }
-  }, 2000);
-
+  var lastToggle = 0;
   playBtn.addEventListener('click', function () {
-    if (!cur) { setMsg(TT('pickFirst','اختر محطة أو قارئًا أولًا.'), 'warn'); return; }
-    /* شغال؟ يبقى الزرار ده إيقاف حقيقي — البث المباشر مش بيتعمل له إيقاف مؤقت */
-    if (!audio.paused) { stopAll(); setMsg(TT('stoppedMsg','أوقف التشغيل.')); return; }
-    userStopped = false;
-    tries = 0;
-    if (/\.m3u8(\?|$)/.test(cur.src) && (window.MediaSource || window.ManagedMediaSource)) { playHls(cur.src); return; }
-    if (!audio.getAttribute('src')) { audio.src = cur.src; audio.load(); }
-    attempt();
+    if (!cur) { setMsg(TT('pickFirst', 'اختر محطة أو قارئًا أولًا.'), 'warn'); return; }
+    /* ضغطتين متتاليتين في أقل من نص ثانية = ضغطة واحدة (بعض سكربتات الصفحة بتعيد النداء) */
+    var now = Date.now();
+    if (now - lastToggle < 500) { return; }
+    lastToggle = now;
+    ENG.toggle();
   });
-  stopBtn.addEventListener('click', function () { stopAll(); setMsg(TT('stoppedMsg','أوقف التشغيل.')); });
+  stopBtn.addEventListener('click', function () { ENG.stop('user'); });
 
   function setVol(v) {
-    v = Math.max(0, Math.min(100, parseInt(v, 10) || 0));
-    audio.volume = v / 100;
-    if (v === 0) { audio.muted = true; muteBtn.setAttribute('aria-pressed', 'true'); }
-    else { audio.muted = false; muteBtn.setAttribute('aria-pressed', 'false'); }
+    v = ENG.setVolume(v);
+    volEl.value = v;
+    if (muteBtn) {
+      var on = v === 0;
+      muteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      muteBtn.textContent = on ? TT('unmute', 'إلغاء الكتم') : TT('mute', 'كتم الصوت');
+    }
     try { localStorage.setItem(LS_VOL, String(v)); } catch (e) {}
   }
   volEl.addEventListener('input', function () { setVol(volEl.value); });
-  muteBtn.addEventListener('click', function () {
-    var on = muteBtn.getAttribute('aria-pressed') === 'true';
-    audio.muted = !on;
-    muteBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
-    muteBtn.textContent = on ? TT('mute','كتم الصوت') : TT('unmute','إلغاء الكتم');
-  });
+  if (muteBtn) {
+    muteBtn.addEventListener('click', function () {
+      var m = ENG.toggleMute();
+      muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+      muteBtn.textContent = m ? TT('unmute', 'إلغاء الكتم') : TT('mute', 'كتم الصوت');
+    });
+  }
+
+  /* ---- مؤقت النوم ---- */
+  var sleepBtns = document.querySelectorAll('[data-sleep]');
+  for (var sb = 0; sb < sleepBtns.length; sb++) {
+    (function (b) {
+      b.addEventListener('click', function () {
+        var mins = parseInt(b.getAttribute('data-sleep'), 10) || 0;
+        for (var k = 0; k < sleepBtns.length; k++) { sleepBtns[k].setAttribute('aria-pressed', 'false'); }
+        b.setAttribute('aria-pressed', 'true');
+        if (!mins) { ENG.sleepCancel(); setMsg(''); } else { ENG.sleep(mins); }
+        try { localStorage.setItem(LS_SLEEP, String(mins)); } catch (e) {}
+      });
+    })(sleepBtns[sb]);
+  }
+
+  /* ---- بحث المحطات ---- */
+  var stSearch = document.getElementById('rdStationSearch');
+  if (stSearch) {
+    stSearch.addEventListener('input', function () { filterStations(); });
+  }
+  function normAr(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ').trim();
+  }
+  var activeCat = 'all';
+  function filterStations() {
+    var q = normAr(stSearch ? stSearch.value : '');
+    var cards = document.querySelectorAll('.rd-station[data-kind="live"]');
+    var visible = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var catOk = activeCat === 'all' || cards[i].getAttribute('data-cat') === activeCat;
+      var textOk = !q || normAr(cards[i].getAttribute('data-name')).indexOf(q) >= 0 ||
+                   normAr(cards[i].getAttribute('data-entity')).indexOf(q) >= 0;
+      var show = catOk && textOk;
+      cards[i].style.display = show ? '' : 'none';
+      if (show) { visible++; }
+    }
+    var empty = document.getElementById('rdStationEmpty');
+    if (empty) { empty.hidden = visible !== 0; }
+  }
 
   /* ---- المحطات ---- */
   var liveCards = document.querySelectorAll('.rd-station[data-kind="live"]');
@@ -563,24 +582,45 @@
   /* تحميل أسماء السور من الملف نفسه عند الحاجة */
   window.rdSetSurahNames = function (arr) { surahNames = arr || []; };
   /* ---- تصفية المحطات ---- */
+  /* ---- شرائح تصنيف المحطات (مع البحث) ---- */
   var sChips = document.querySelectorAll('.rd-chip[data-scat]');
-  if (sChips.length) {
-    var applyStationCat = function (cat) {
-      var cards = document.querySelectorAll('.rd-station[data-kind="live"]');
-      for (var i = 0; i < cards.length; i++) {
-        cards[i].style.display = (cat === 'all' || cards[i].getAttribute('data-cat') === cat) ? '' : 'none';
-      }
-    };
-    for (var sc = 0; sc < sChips.length; sc++) {
-      (function (chip) {
-        chip.addEventListener('click', function () {
-          for (var k = 0; k < sChips.length; k++) { sChips[k].classList.remove('is-on'); }
-          chip.classList.add('is-on');
-          applyStationCat(chip.getAttribute('data-scat'));
-        });
-      })(sChips[sc]);
-    }
+  function countInCat(c) {
+    if (c === 'all') { return document.querySelectorAll('.rd-station[data-kind="live"]').length; }
+    return document.querySelectorAll('.rd-station[data-kind="live"][data-cat="' + c + '"]').length;
   }
+  for (var sc = 0; sc < sChips.length; sc++) {
+    (function (chip) {
+      var c = chip.getAttribute('data-scat');
+      if (c !== 'all' && countInCat(c) === 0) { chip.hidden = true; return; }
+      chip.addEventListener('click', function () {
+        for (var k = 0; k < sChips.length; k++) { sChips[k].classList.remove('is-on'); }
+        chip.classList.add('is-on');
+        activeCat = c;
+        filterStations();
+      });
+    })(sChips[sc]);
+  }
+  /* ---- HLS: لو المتصفح مش بيدعم MSE، أو المكتبة فشلت قبل كده، نشيل محطات m3u8 من القايمة ---- */
+  (function () {
+    var noMse = !(window.MediaSource || window.ManagedMediaSource);
+    var known = false;
+    try { known = sessionStorage.getItem('jannat.radio.hls-off') === '1'; } catch (e) {}
+    if (!noMse && !known) { return; }
+    var hs = document.querySelectorAll('.rd-station[data-fmt="hls"]');
+    for (var i = 0; i < hs.length; i++) { hs[i].parentNode.removeChild(hs[i]); }
+    if (hs.length) {
+      setMsg(TT('hlsOffMsg', 'البث الرسمي المصري بيلزمه مشغّل HLS ومش متاح على المتصفح ده — شيلناه من القايمة. باقي المحطات شغالة عادي.'), 'warn');
+    }
+  })();
+
+  /* ---- عدّاد المحطات: من الصفحة نفسها، مش رقم مكتوب بالإيد ---- */
+  (function () {
+    var n = document.querySelectorAll('.rd-station[data-kind="live"]').length;
+    var t = document.getElementById('rdStTotal'), c = document.getElementById('rdStCount');
+    if (t) { t.textContent = toArabicDigits(n); }
+    if (c) { c.textContent = '(' + toArabicDigits(n) + ')'; }
+  })();
+
   /* ---- زر الاستماع بجانب بوابة الحرمين ---- */
   var gatePlay = document.querySelector('.rd-gate-play');
   if (gatePlay) {

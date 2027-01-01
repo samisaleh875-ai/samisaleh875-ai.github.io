@@ -49,7 +49,9 @@ def sort_key(s):
 
 def load(path):
     d = json.load(open(path, encoding="utf-8"))
-    st = sorted(d["stations"], key=sort_key)
+    # المحطات اللي فشل التحقق منها وقت التوليد ما تنزلش الصفحة (السجل باقي في الملف)
+    st = [x for x in d["stations"] if (x.get("verified") or {}).get("ok") is not False]
+    st = sorted(st, key=sort_key)
     for i, s in enumerate(st):
         s["order"] = i + 1
     return st
@@ -84,7 +86,6 @@ def station_html(s):
 
 CONTROLS = """<div class="rd-bigrow" role="group" aria-label="تحكم المشغّل">
         <button type="button" class="rd-bigbtn" id="rdBtnPlay">▶ تشغيل</button>
-        <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnPause">⏸ إيقاف مؤقت</button>
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnVolUp" aria-label="صوت أعلى">🔊 صوت +</button>
         <button type="button" class="rd-bigbtn rd-bigbtn2" id="rdBtnVolDown" aria-label="صوت أقل">🔉 صوت −</button>
         <label class="rd-volrow"><span>مستوى الصوت</span>
@@ -108,9 +109,8 @@ CONTROLS = """<div class="rd-bigrow" role="group" aria-label="تحكم المش�
           vol.dispatchEvent(new Event('input',{bubbles:true}));
           vol.dispatchEvent(new Event('change',{bubbles:true}));
         }
-        var bp=document.getElementById('rdBtnPlay'), bpa=document.getElementById('rdBtnPause');
+        var bp=document.getElementById('rdBtnPlay');
         if(bp) bp.addEventListener('click',function(){ click(play); });
-        if(bpa) bpa.addEventListener('click',function(){ if(play && play.getAttribute('aria-pressed')==='true') click(play); });
         var up=document.getElementById('rdBtnVolUp'), dn=document.getElementById('rdBtnVolDown');
         if(up) up.addEventListener('click',function(){ nudge(1); });
         if(dn) dn.addEventListener('click',function(){ nudge(-1); });
@@ -212,7 +212,7 @@ def test(site, net=True):
         fails.append("fav")
 
     # ٣) أزرار المشغّل الأربعة + شريط الصوت
-    for el, label in (("rdBtnPlay", "تشغيل"), ("rdBtnPause", "إيقاف مؤقت"),
+    for el, label in (("rdBtnPlay", "تشغيل/إيقاف"),
                       ("rdBtnVolUp", "صوت +"), ("rdBtnVolDown", "صوت −")):
         ok = ('id="%s"' % el) in s
         print("%s زرار %s" % ("PASS" if ok else "FAIL", label))

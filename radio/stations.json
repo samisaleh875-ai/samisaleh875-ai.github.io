@@ -1,17 +1,45 @@
 {
- "_readme": "بيانات محطات /radio/ — tools/radio-build.py بيقرا الملف ده ويولّد الشبكة. الترتيب: القاهرة ١ · السعودية ٢ · بعدهم قرآن كريم ومصر قبل غيرهم. order في الملف هو الترتيب النهائي؛ السكربت بيتحقق منه.",
+ "_readme": "ملف مولّد — متعدّلش فيه بالإيد. المصدر: tools/radio-fetch.mjs (radio/live.json + واجهة mp3quran v3). أعِد التوليد بدل التعديل.",
+ "generator": "tools/radio-fetch.mjs",
+ "generated_at": "2027-01-01T20:14:02Z",
+ "sources": [
+  {
+   "name": "radio/live.json",
+   "kind": "local",
+   "note": "البثات الرسمية المباشرة"
+  },
+  {
+   "name": "https://www.mp3quran.net/api/v3/radios?language=ar",
+   "kind": "api",
+   "ok": true,
+   "count": 178
+  }
+ ],
+ "totals": {
+  "stations": 181,
+  "verified_ok": 180,
+  "verified_failed": 1
+ },
  "stations": [
   {
    "order": 1,
    "id": "station-cairo",
    "name": "إذاعة القرآن الكريم — القاهرة",
    "country": "مصر",
-   "type": "gate",
+   "type": "live",
    "src": "https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eDj2EPG1TJSZ96I3501GHL8PEQn19iEPIDOufl8yq2RY/a_8zddwpw4qxwk.m3u8",
    "format": "hls",
    "gate": "https://misrquran.gov.eg/",
-   "entity": "إذاعة القرآن الكريم المصرية",
-   "note": "من الموقع الرسمي misrquran.gov.eg — مشغّل الصفحة الرسمية (m3u8)"
+   "entity": "إذاعة القرآن الكريم المصرية — البث الرسمي",
+   "note": "من الموقع الرسمي misrquran.gov.eg",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "application/vnd.apple.mpegurl",
+    "bytes": 15600,
+    "magic": "828816d6",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
    "order": 2,
@@ -21,309 +49,3598 @@
    "type": "live",
    "src": "https://stream.radiojar.com/0tpy1h0kxtzuv",
    "format": "mp3",
-   "gate": "https://api.mp3quran.net/api/v3/radios?language=ar",
+   "gate": "https://quran.com/radio",
    "entity": "بث من مكة المكرمة",
-   "note": ""
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 8504,
+    "magic": "fffb7064",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
   },
   {
    "order": 3,
    "id": "station-sharjah",
    "name": "إذاعة القرآن الكريم — الشارقة",
-   "country": "",
+   "country": "الإمارات",
    "type": "live",
    "src": "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio",
-   "format": "mp3",
+   "format": "aac",
    "gate": "https://maraya.sba.net.ae/live/8",
    "entity": "هيئة الشارقة للإذاعة والتلفزيون",
-   "note": ""
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/aacp",
+    "bytes": 6992,
+    "magic": "fff14c80",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
    "order": 4,
-   "id": "station-32",
-   "name": "عبدالباسط عبدالصمد — مرتل",
-   "country": "",
-   "type": "mushaf",
-   "src": "https://backup.qurango.net/radio/abdulbasit_abdulsamad",
+   "id": "station-egypt",
+   "name": "إذاعة القرآن الكريم — مصر (بث بديل)",
+   "country": "مصر",
+   "type": "live",
+   "src": "https://stream.radiojar.com/8s5u5tpdtwzuv",
    "format": "mp3",
    "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "entity": "بث بديل من الشبكة نفسها",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 5159,
+    "magic": "fffb5064",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
   },
   {
    "order": 5,
-   "id": "station-30",
-   "name": "عبدالباسط عبدالصمد — مجود",
+   "id": "mp3q-1",
+   "name": "إبراهيم الأخضر",
    "country": "",
    "type": "mushaf",
-   "src": "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad",
+   "src": "https://backup.qurango.net/radio/ibrahim_alakdar",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
    "order": 6,
-   "id": "station-74",
-   "name": "محمود خليل الحصري — مرتل",
+   "id": "mp3q-2",
+   "name": "شيخ أبو بكر الشاطري",
    "country": "",
    "type": "mushaf",
-   "src": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary",
+   "src": "https://backup.qurango.net/radio/shaik_abu_bakr_al_shatri",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
    "order": 7,
-   "id": "station-69",
-   "name": "محمد صديق المنشاوي — مرتل",
+   "id": "mp3q-3",
+   "name": "أحمد العجمي",
    "country": "",
    "type": "mushaf",
-   "src": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi",
+   "src": "https://backup.qurango.net/radio/ahmad_alajmy",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
    "order": 8,
-   "id": "station-33",
-   "name": "عبدالرحمن السديس",
+   "id": "mp3q-4",
+   "name": "أحمد الحواشي",
    "country": "",
    "type": "mushaf",
-   "src": "https://backup.qurango.net/radio/abdulrahman_alsudaes",
+   "src": "https://backup.qurango.net/radio/ahmad_alhawashi",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
    "order": 9,
-   "id": "station-18",
+   "id": "mp3q-5",
+   "name": "أحمد صابر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ahmad_saber",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 10,
+   "id": "mp3q-6",
+   "name": "أحمد نعينع",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ahmad_nauina",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4992,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 11,
+   "id": "mp3q-7",
+   "name": "أكرم العلاقمي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/akram_alalaqmi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 12,
+   "id": "mp3q-8",
+   "name": "إدريس أبكر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/idrees_abkr",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 13,
+   "id": "mp3q-9",
+   "name": "الزين محمد أحمد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/alzain_mohammad_ahmad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4480,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 14,
+   "id": "mp3q-10",
+   "name": "القارئ ياسين",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/alqaria_yassen",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 15,
+   "id": "mp3q-11",
+   "name": "العيون الكوشي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/aloyoon_alkoshi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 16,
+   "id": "mp3q-12",
+   "name": "توفيق الصايغ",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/tawfeeq_assayegh",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4478,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 17,
+   "id": "mp3q-13",
+   "name": "جمال شاكر عبدالله",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/jamal_shaker_abdullah",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 18,
+   "id": "mp3q-14",
+   "name": "خالد القحطاني",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/khaled_alqahtani",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 19,
+   "id": "mp3q-15",
+   "name": "خالد عبدالكافي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/khalid_abdulkafi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 5175,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 20,
+   "id": "mp3q-16",
+   "name": "خليفة الطنيجي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/khalifa_altunaiji",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 21,
+   "id": "mp3q-17",
+   "name": "سعد الغامدي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/saad_alghamdi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 22,
+   "id": "mp3q-18",
    "name": "سعود الشريم",
    "country": "",
    "type": "mushaf",
    "src": "https://backup.qurango.net/radio/saud_alshuraim",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
-   "order": 10,
-   "id": "station-63",
-   "name": "ماهر المعيقلي",
+   "order": 23,
+   "id": "mp3q-19",
+   "name": "سهل ياسين",
    "country": "",
    "type": "mushaf",
-   "src": "https://backup.qurango.net/radio/maher",
+   "src": "https://backup.qurango.net/radio/sahl_yassin",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
   },
   {
-   "order": 11,
-   "id": "station-58",
+   "order": 24,
+   "id": "mp3q-20",
+   "name": "زكي داغستاني",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/zaki_daghistani",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:58Z"
+   }
+  },
+  {
+   "order": 25,
+   "id": "mp3q-21",
+   "name": "سيد رمضان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/sayeed_ramadan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 26,
+   "id": "mp3q-22",
+   "name": "شيرزاد عبدالرحمن طاهر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/shirazad_taher",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 5175,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 27,
+   "id": "mp3q-23",
+   "name": "صابر عبدالحكم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/saber_abdulhakm",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 28,
+   "id": "mp3q-24",
+   "name": "صلاح البدير",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/salah_albudair",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 29,
+   "id": "mp3q-25",
+   "name": "صلاح الهاشم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/salah_alhashim",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9040",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 30,
+   "id": "mp3q-26",
+   "name": "صلاح بو خاطر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/slaah_bukhatir",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4992,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 31,
+   "id": "mp3q-27",
+   "name": "عادل ريان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/adel_ryyan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 32,
+   "id": "mp3q-28",
+   "name": "عبدالبارئ الثبيتي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdelbari_altoubayti",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 33,
+   "id": "mp3q-29",
+   "name": "عبدالبارئ محمد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulbari_mohammad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 34,
+   "id": "mp3q-30",
+   "name": "عبدالباسط عبدالصمد — مجود",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 35,
+   "id": "mp3q-31",
+   "name": "عبدالباسط عبدالصمد — ورش",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulbasit_abdulsamad_warsh",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9040",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 36,
+   "id": "mp3q-32",
+   "name": "عبدالباسط عبدالصمد — النسخة الأساسية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulbasit_abdulsamad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 37,
+   "id": "mp3q-33",
+   "name": "عبدالرحمن السديس",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulrahman_alsudaes",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 38,
+   "id": "mp3q-34",
+   "name": "عبدالعزيز الأحمد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdul_aziz_alahmad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 39,
+   "id": "mp3q-35",
+   "name": "عبدالله المطرود",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdullah_almattrod",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 40,
+   "id": "mp3q-36",
+   "name": "عبدالله بصفر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdullah_basfer",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 41,
+   "id": "mp3q-37",
+   "name": "عبدالله خياط",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdullah_khayyat",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 42,
+   "id": "mp3q-38",
+   "name": "عبدالله عواد الجهني",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdullah_aljohany",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 5084,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 43,
+   "id": "mp3q-39",
+   "name": "عبدالرشيد صوفي — خلف",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulrasheed_soufi_khalaf",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 44,
+   "id": "mp3q-40",
+   "name": "عبدالرشيد صوفي — السوسي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulrasheed_soufi_assosi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4484,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 45,
+   "id": "mp3q-41",
+   "name": "عبدالمحسن الحارثي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulmohsin_alharthy",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 46,
+   "id": "mp3q-42",
+   "name": "عبدالمحسن القاسم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulmohsen_alqasim",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 47,
+   "id": "mp3q-43",
+   "name": "عبدالمحسن العبيكان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulmohsin_alobaikan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 48,
+   "id": "mp3q-44",
+   "name": "عبدالهادي أحمد كناكري",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulhadi_kanakeri",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 49,
+   "id": "mp3q-45",
+   "name": "عبدالودود حنيف",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulwadood_haneef",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4478,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 50,
+   "id": "mp3q-46",
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ali_alhuthaifi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 51,
+   "id": "mp3q-47",
+   "name": "علي الحذيفي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ali_alhuthaifi_qalon",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 52,
+   "id": "mp3q-48",
+   "name": "علي جابر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ali_jaber",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 53,
+   "id": "mp3q-49",
+   "name": "علي حجاج السويسي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ali_hajjaj_alsouasi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 54,
+   "id": "mp3q-50",
+   "name": "عماد زهير حافظ",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/emad_hafez",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 55,
+   "id": "mp3q-51",
+   "name": "عمر القزابري",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/omar_alqazabri",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 56,
+   "id": "mp3q-52",
+   "name": "فارس عباد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/fares_abbad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 57,
+   "id": "mp3q-53",
+   "name": "ناصر القطامي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/nasser_alqatami",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 58,
+   "id": "mp3q-54",
+   "name": "نبيل الرفاعي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/nabil_al_rifay",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 59,
+   "id": "mp3q-55",
+   "name": "نعمة الحسان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/neamah_alhassan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 60,
+   "id": "mp3q-56",
+   "name": "هاني الرفاعي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/hani_arrifai",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 61,
+   "id": "mp3q-57",
+   "name": "وليد النائحي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/waleed_alnaehi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 62,
+   "id": "mp3q-58",
    "name": "ياسر الدوسري",
    "country": "",
    "type": "mushaf",
    "src": "https://backup.qurango.net/radio/yasser_aldosari",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
   },
   {
-   "order": 12,
-   "id": "station-66",
+   "order": 63,
+   "id": "mp3q-59",
+   "name": "ياسر القرشي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/yasser_alqurashi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 64,
+   "id": "mp3q-60",
+   "name": "ياسر المزروعي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/yasser_almazroyee",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 5002,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 65,
+   "id": "mp3q-61",
+   "name": "يحيى حوا",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/yahya_hawwa",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4484,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 66,
+   "id": "mp3q-62",
+   "name": "يوسف الشويعي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/yousef_alshoaey",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 67,
+   "id": "mp3q-63",
+   "name": "ماهر المعيقلي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/maher",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 68,
+   "id": "mp3q-64",
+   "name": "محمد الطبلاوي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammad_altablaway",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 69,
+   "id": "mp3q-65",
+   "name": "محمد اللحيدان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammed_allohaidan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
+  },
+  {
+   "order": 70,
+   "id": "mp3q-66",
    "name": "محمد أيوب",
    "country": "",
    "type": "mushaf",
    "src": "https://backup.qurango.net/radio/mohammed_ayyub",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4474,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:13:59Z"
+   }
   },
   {
-   "order": 13,
-   "id": "station-123",
-   "name": "تراتيل قصيرة متميزة",
+   "order": 71,
+   "id": "mp3q-67",
+   "name": "محمد صالح عالم شاه",
    "country": "",
-   "type": "tartil",
-   "src": "https://backup.qurango.net/radio/tarateel",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammad_saleh_alim_shah",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 14,
-   "id": "station-10902",
-   "name": "آيات السكينة",
+   "order": 72,
+   "id": "mp3q-68",
+   "name": "محمد جبريل",
    "country": "",
-   "type": "tartil",
-   "src": "https://backup.qurango.net/radio/sakeenah",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammed_jibreel",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 15,
-   "id": "station-10904",
-   "name": "المختصر في تفسير القرآن الكريم",
+   "order": 73,
+   "id": "mp3q-69",
+   "name": "محمد صديق المنشاوي — النسخة الأساسية",
    "country": "",
-   "type": "tafsir",
-   "src": "https://backup.qurango.net/radio/mukhtasartafsir",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 16,
-   "id": "station-109076",
-   "name": "تفسير غريب القرآن",
+   "order": 74,
+   "id": "mp3q-70",
+   "name": "محمد صديق المنشاوي — مجود",
    "country": "",
-   "type": "tafsir",
-   "src": "https://backup.qurango.net/radio/gareeb-quran",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 17,
-   "id": "station-10906",
-   "name": "أذكار الصباح",
+   "order": 75,
+   "id": "mp3q-71",
+   "name": "محمد عبدالكريم — النسخة الأساسية",
    "country": "",
-   "type": "adhkar",
-   "src": "https://backup.qurango.net/radio/athkar_sabah",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammad_abdullkarem",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 18,
-   "id": "station-10907",
-   "name": "أذكار المساء",
+   "order": 76,
+   "id": "mp3q-72",
+   "name": "محمد عبدالحكيم سعيد العبدالله — البزي",
    "country": "",
-   "type": "adhkar",
-   "src": "https://backup.qurango.net/radio/athkar_masa",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammad_alabdullah_albizi",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 19,
-   "id": "station-109069",
-   "name": "قصص الأنبياء",
+   "order": 77,
+   "id": "mp3q-73",
+   "name": "محمد عبدالحكيم سعيد العبدالله — الدوري",
    "country": "",
-   "type": "sira",
-   "src": "https://backup.qurango.net/radio/alanbiya",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammad_alabdullah_aldorai",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 20,
-   "id": "station-21114",
-   "name": "في ظلال السيرة النبوية",
+   "order": 78,
+   "id": "mp3q-74",
+   "name": "محمود خليل الحصري — النسخة الأساسية",
    "country": "",
-   "type": "sira",
-   "src": "https://backup.qurango.net/radio/fi_zilal_alsiyra",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 21,
-   "id": "station-109046",
-   "name": "ترجمة معاني القرآن — الإنجليزية",
+   "order": 79,
+   "id": "mp3q-75",
+   "name": "محمود خليل الحصري — مجود",
    "country": "",
-   "type": "langs",
-   "src": "https://backup.qurango.net/radio/translation_quran_english_basit",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 22,
-   "id": "station-109055",
-   "name": "ترجمة معاني القرآن — الفرنسية",
+   "order": 80,
+   "id": "mp3q-76",
+   "name": "محمود خليل الحصري — ورش",
    "country": "",
-   "type": "langs",
-   "src": "https://backup.qurango.net/radio/translation_quran_french",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary_warsh",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 23,
-   "id": "station-109045",
-   "name": "ترجمة معاني القرآن — الأوردية",
+   "order": 81,
+   "id": "mp3q-77",
+   "name": "محمود علي البنا — النسخة الأساسية",
    "country": "",
-   "type": "langs",
-   "src": "https://backup.qurango.net/radio/translation_quran_urdu_minsh",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mahmoud_ali__albanna",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 24,
-   "id": "station-108",
-   "name": "تلاوات متنوعة",
+   "order": 82,
+   "id": "mp3q-78",
+   "name": "محمود علي البنا — مجود",
    "country": "",
-   "type": "other",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mahmoud_ali__albanna_mojawwad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 83,
+   "id": "mp3q-79",
+   "name": "مشاري العفاسي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mishary_alafasi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 84,
+   "id": "mp3q-80",
+   "name": "مصطفى إسماعيل",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mustafa_ismail",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 85,
+   "id": "mp3q-81",
+   "name": "مصطفى اللاهوني",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mustafa_allahoni",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 86,
+   "id": "mp3q-82",
+   "name": "مصطفى رعد العزاوي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mustafa_raad_alazawy",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 87,
+   "id": "mp3q-83",
+   "name": "مفتاح السلطني — الدوري an abi amr",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/muftah_alsaltany_aldori_an_abi_amr",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 88,
+   "id": "mp3q-84",
+   "name": "ماهر شخاشيرو",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/maher_shakhashero",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 89,
+   "id": "mp3q-85",
+   "name": "محمود الشيمي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mahmood_alsheimy",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 90,
+   "id": "mp3q-86",
+   "name": "خالد المهنا",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/khalid_almohana",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 91,
+   "id": "mp3q-87",
+   "name": "عادل الكلباني",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/adel_alkhalbany",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 92,
+   "id": "mp3q-88",
+   "name": "موسى بلال",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mousa_bilal",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 93,
+   "id": "mp3q-89",
+   "name": "حاتم فريد الواعر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/hatem_fareed_alwaer",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 94,
+   "id": "mp3q-90",
+   "name": "محمود الرفاعي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mahmood_al_rifai",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 95,
+   "id": "mp3q-91",
+   "name": "ابراهيم الدوسري",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ibrahim_aldosari",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4484,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 96,
+   "id": "mp3q-92",
+   "name": "مفتاح السلطني — الدوري",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/muftah_alsaltany_aldorai",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4480,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 97,
+   "id": "mp3q-93",
+   "name": "جمعان العصيمي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/jamaan_alosaimi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 98,
+   "id": "mp3q-94",
+   "name": "مفتاح السلطني — النسخة الأساسية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/muftah_alsaltany",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 99,
+   "id": "mp3q-95",
+   "name": "يوسف بن نوح أحمد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/yousef_bin_noah_ahmad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 100,
+   "id": "mp3q-96",
+   "name": "مفتاح السلطني — النسخة الأساسية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/muftah_alsaltany_ibn_thakwan_an_ibn_amr",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 101,
+   "id": "mp3q-97",
+   "name": "معيض الحارثي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/moeedh_alharthi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 102,
+   "id": "mp3q-98",
+   "name": "محمد رشاد الشريف",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammad_rashad_alshareef",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 5002,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 103,
+   "id": "mp3q-99",
+   "name": "أحمد خضر الطرابلسي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ahmad_khader_altarabulsi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4489,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 104,
+   "id": "mp3q-100",
+   "name": "أحمد الطرابلسي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ahmed_altrabulsi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 105,
+   "id": "mp3q-101",
+   "name": "عبدالله الكندري",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdullah_alkandari",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 106,
+   "id": "mp3q-102",
+   "name": "أحمد عامر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ahmed_amer",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 107,
+   "id": "mp3q-103",
+   "name": "محمد عثمان خان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammed_osman_khan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4484,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 108,
+   "id": "mp3q-104",
+   "name": "الدوكالي محمد العالم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/addokali_mohammad_alalim",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 109,
+   "id": "mp3q-105",
+   "name": "محمد عبدالكريم — الأصفهاني",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mohammad_abdullkarem_alasbahani",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 110,
+   "id": "mp3q-106",
+   "name": "الفاتح محمد الزبير",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/alfateh_alzubair",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4478,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 111,
+   "id": "mp3q-107",
+   "name": "طارق عبدالغني دعوب",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/tareq_abdulgani_daawob",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 112,
+   "id": "mp3q-108",
+   "name": "العامة - متنوعة لمختلف القراء",
+   "country": "",
+   "type": "mushaf",
    "src": "https://backup.qurango.net/radio/mix",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4484,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 25,
-   "id": "station-115",
-   "name": "سورة البقرة",
+   "order": 113,
+   "id": "mp3q-109",
+   "name": "تلاوات خاشعة-",
    "country": "",
-   "type": "other",
-   "src": "https://backup.qurango.net/radio/albaqarah",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/salma",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 26,
-   "id": "station-114",
+   "order": 114,
+   "id": "mp3q-110",
+   "name": "تكبيرات العيد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/eid",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 115,
+   "id": "mp3q-111",
+   "name": "عبدالرحمن الماجد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdulrahman_almajed",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 116,
+   "id": "mp3q-113",
+   "name": "الفتاوى العامة",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/fatwa",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
+  },
+  {
+   "order": 117,
+   "id": "mp3q-114",
    "name": "الرقية الشرعية",
    "country": "",
-   "type": "other",
+   "type": "mushaf",
    "src": "https://backup.qurango.net/radio/roqiah",
    "format": "mp3",
-   "gate": "https://quran.com/radio",
-   "entity": "بث متواصل من كتالوج mp3quran",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:00Z"
+   }
   },
   {
-   "order": 27,
-   "id": "station-haram",
-   "name": "بث المسجد الحرام والمسجد النبوي",
+   "order": 118,
+   "id": "mp3q-115",
+   "name": "سورة البقرة - لعدد من القراء---",
    "country": "",
-   "type": "gate",
-   "src": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/albaqarah",
    "format": "mp3",
-   "gate": "https://gph.gov.sa/index.php/ar/",
-   "entity": "الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي",
-   "note": ""
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 119,
+   "id": "mp3q-116",
+   "name": "تفسير القران الكريم--",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/tafseer",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 120,
+   "id": "mp3q-117",
+   "name": "خالد الجليل",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/khalid_aljileel",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 121,
+   "id": "mp3q-118",
+   "name": "ناصر الماجد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/nasser_almajed",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 122,
+   "id": "mp3q-119",
+   "name": "هيثم الجدعاني",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/hitham_aljadani",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 123,
+   "id": "mp3q-120",
+   "name": "أحمد خليل شاهين",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ahmad_shaheen",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 124,
+   "id": "mp3q-121",
+   "name": "عبدالله الموسى",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdullah_almousa",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 125,
+   "id": "mp3q-122",
+   "name": "عبدالله الخلف",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/abdullah_alkhalaf",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 126,
+   "id": "mp3q-123",
+   "name": "تراتيل قصيرة متميزة-",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/tarateel",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 127,
+   "id": "mp3q-139",
+   "name": "ماجد الزامل",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/majed_alzamel",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 128,
+   "id": "mp3q-217",
+   "name": "بندر بليلة",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/bandar_balilah",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 129,
+   "id": "mp3q-248",
+   "name": "ناصر العصفور",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/nasser_alosfor",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4992,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 130,
+   "id": "mp3q-261",
+   "name": "محمد أيوب - قراءة مميزة-",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ayyoub2",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 131,
+   "id": "mp3q-265",
+   "name": "أحمد ديبان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ahmad_deban",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 132,
+   "id": "mp3q-274",
+   "name": "أذاعة محمد أبوسنينة",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/sneineh",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 133,
+   "id": "mp3q-275",
+   "name": "محمد الأمين قنيوة",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/qeniwa",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 134,
+   "id": "mp3q-287",
+   "name": "عبدالرحمن الشحات",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/a_alshahhat",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 135,
+   "id": "mp3q-307",
+   "name": "عبدالعزيز سحيم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/a_sheim",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 136,
+   "id": "mp3q-10902",
+   "name": "آيات السكينة",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/sakeenah",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 137,
+   "id": "mp3q-10903",
+   "name": "صور من حياة الصحابة والتابعين رضوان الله عليهم---",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/sahabah",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 138,
+   "id": "mp3q-10904",
+   "name": "المختصر في تفسير القرآن الكريم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mukhtasartafsir",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 139,
+   "id": "mp3q-10906",
+   "name": "أذكار الصباح",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/athkar_sabah",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 140,
+   "id": "mp3q-10907",
+   "name": "أذكار المساء",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/athkar_masa",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 141,
+   "id": "mp3q-21114",
+   "name": "في ظلال السيرة النبوية - 400 حلقة عن سيرة نبينا محمد صلى الله عليه وسلم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/fi_zilal_alsiyra",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 142,
+   "id": "mp3q-21115",
+   "name": "المختصر في السيرة النبوية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/almukhtasar_fi_alsiyra",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 143,
+   "id": "mp3q-21116",
+   "name": "كتاب الاختيارات الفقهية في مسائل العبادات والمعاملات",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/alaikhtiarat_alfiqhayh_bin_baz",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 144,
+   "id": "mp3q-21117",
+   "name": "تفسير القران الكريم-الخلاصة من تفسير الطبري",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/tabri",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 145,
+   "id": "mp3q-109038",
+   "name": "صالح الهبدان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/saleh_alhabdan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 146,
+   "id": "mp3q-109039",
+   "name": "ترجمة معاني القرآن باللغة الأوردية - عبدالباسط عبدالصمد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_urdu_basit",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 147,
+   "id": "mp3q-109040",
+   "name": "ترجمة معاني القرآن باللغة الأسبانية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_spanish_afs",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 148,
+   "id": "mp3q-109041",
+   "name": "ترجمة معاني القرآن باللغة الألبانية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_albanian",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 149,
+   "id": "mp3q-109042",
+   "name": "ترجمة معاني القرآن باللغة الألمانية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_german",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 150,
+   "id": "mp3q-109043",
+   "name": "ترجمة معاني القرآن باللغة الأمازيغية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_tamazight",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 151,
+   "id": "mp3q-109044",
+   "name": "ترجمة معاني القرآن باللغة الأوردية — النسخة الأساسية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_urdu_sds_shur",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 152,
+   "id": "mp3q-109045",
+   "name": "ترجمة معاني القرآن باللغة الأوردية — المنشاوي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_urdu_minsh",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 153,
+   "id": "mp3q-109046",
+   "name": "ترجمة معاني القرآن باللغة الإنجليزية — عبدالباسط",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_english_basit",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4481,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 154,
+   "id": "mp3q-109047",
+   "name": "ترجمة معاني القرآن باللغة الإنجليزية — بصفر",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_english_bsfr",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 155,
+   "id": "mp3q-109048",
+   "name": "ترجمة معاني القرآن باللغة الإنجليزية -ترجمة والك-",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_english_walk_basit",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4480,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 156,
+   "id": "mp3q-109049",
+   "name": "ترجمة معاني القرآن باللغة البرتغالية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_portuguese",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 157,
+   "id": "mp3q-109050",
+   "name": "ترجمة معاني القرآن باللغة البوسنية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_bosnia",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 158,
+   "id": "mp3q-109051",
+   "name": "ترجمة معاني القرآن باللغة التركية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_turkish",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 159,
+   "id": "mp3q-109052",
+   "name": "ترجمة معاني القرآن باللغة الروسية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_Russia",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4498,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 160,
+   "id": "mp3q-109053",
+   "name": "ترجمة معاني القرآن باللغة الصينية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_chinese",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 161,
+   "id": "mp3q-109054",
+   "name": "ترجمة معاني القرآن باللغة الفارسية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_farsi",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 162,
+   "id": "mp3q-109055",
+   "name": "ترجمة معاني القرآن باللغة الفرنسية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_french",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:01Z"
+   }
+  },
+  {
+   "order": 163,
+   "id": "mp3q-109056",
+   "name": "ترجمة معاني القرآن باللغة الكردية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_kurdish",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4488,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 164,
+   "id": "mp3q-109057",
+   "name": "ترجمة معاني القرآن باللغة الكورية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_Korean",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": false,
+    "http": 401,
+    "type": "",
+    "bytes": 0,
+    "magic": "",
+    "error": "HTTP 401",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 165,
+   "id": "mp3q-109058",
+   "name": "ترجمة معاني القرآن باللغة المجرية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_hungarian",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 166,
+   "id": "mp3q-109059",
+   "name": "ترجمة معاني القرآن باللغة اليونانية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/translation_quran_greek",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 167,
+   "id": "mp3q-109060",
+   "name": "سورة الملك",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/Surah_Al-Mulk",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 168,
+   "id": "mp3q-109061",
+   "name": "فضل شهر رمضان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/ramadan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4500,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 169,
+   "id": "mp3q-109062",
+   "name": "ترجمة معاني القرآن باللغة الهوسا",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/Translation_Quran_Hausa",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4482,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 170,
+   "id": "mp3q-109066",
+   "name": "صحيح مسلم",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/saheh-muslim",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4486,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 171,
+   "id": "mp3q-109067",
+   "name": "صحيح البخاري",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/saheh-bokharee",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 172,
+   "id": "mp3q-109069",
+   "name": "***قصص الأنبياء***",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/alanbiya",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 173,
+   "id": "mp3q-109073",
+   "name": "رياض الصالحين",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/riyad",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 174,
+   "id": "mp3q-109074",
+   "name": "عبدالله البعيجان",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/buajan",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 175,
+   "id": "mp3q-109075",
+   "name": "أحمد طالب بن حميد",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/a_binhameed",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4496,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 176,
+   "id": "mp3q-109076",
+   "name": "تفسير غريب القرآن",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/gareeb-quran",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 177,
+   "id": "mp3q-109077",
+   "name": "بدر التركي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/bader",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4490,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 178,
+   "id": "mp3q-109078",
+   "name": "هزاع البلوشي",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/hazza",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4492,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 179,
+   "id": "mp3q-109083",
+   "name": "الشمائل المحمدية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/shmaeel",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4476,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 180,
+   "id": "mp3q-109084",
+   "name": "نورين محمد صديق",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/nourin_siddig",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4494,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
+  },
+  {
+   "order": 181,
+   "id": "mp3q-109087",
+   "name": "المختصر في تفسير القرآن الكريم باللغة الفلبينية",
+   "country": "",
+   "type": "mushaf",
+   "src": "https://backup.qurango.net/radio/mokhtasr-filipino",
+   "format": "mp3",
+   "gate": "https://www.mp3quran.net/ar/radios",
+   "entity": "بث متواصل — كتالوج mp3quran",
+   "note": "",
+   "verified": {
+    "ok": true,
+    "http": 200,
+    "type": "audio/mpeg",
+    "bytes": 4500,
+    "magic": "fffb9060",
+    "checked_at": "2027-01-01T20:14:02Z"
+   }
   }
  ]
 }
