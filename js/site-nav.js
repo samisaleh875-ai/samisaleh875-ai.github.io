@@ -100,7 +100,7 @@
     ['/rawabti/', 'روابطي']
   ];
   var NET = [
-    ['https://miraj.pages.dev/', 'مِعراج'],
+    ['https://samisaleh875-ai.github.io/miraj/', 'مِعراج'],
     ['https://samisaleh875-ai.github.io/shuyukh/', 'موسوعة الشيوخ'],
     ['https://samisaleh875-ai.github.io/shatranj/', 'موسوعة الشطرنج'],
     ['https://samisaleh875-ai.github.io/apps.html', 'تطبيقاتي']
