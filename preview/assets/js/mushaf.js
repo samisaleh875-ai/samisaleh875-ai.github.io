@@ -55,8 +55,8 @@
   }
 
   function isFlow() {
-    /* نص متصل بيتدفّق طبيعي على كل المقاسات: لا تصغير خط آلي، لا تمديد فراغات */
-    return true;
+    /* الموبايل: نص متدفّق مريح. الديسكتوب: الصفحة المطبوعة سطر بسطر */
+    return window.innerWidth < 700;
   }
 
   /* {{12}} ← دائرة رقم الآية؛ وأنواع السطور: نص · اسم سورة · بسملة */
@@ -107,6 +107,7 @@
      والباقي يتوزّع رأسيًا جواها. الحرف ما يتغيّرش أبدًا.
      ============================================================ */
   var FIXED_FS = 38, FIXED_LH = 1.45, DENSEST = 565;
+  var MOBILE_FS = 22, MOBILE_LH = 2.0;
   var cardH = 0, cardW = 0;
 
   function measureDensest(cb) {
@@ -130,6 +131,15 @@
 
   function fitCard() {
     if (!pageEl) return;
+    if (isFlow()) {
+      /* موبايل: ارتفاع طبيعي، حرف ٢٢px، بلا كارت ثابت */
+      pageEl.style.setProperty('--msh-fs-cur', MOBILE_FS + 'px');
+      pageEl.style.setProperty('--msh-lh', String(MOBILE_LH));
+      pageEl.style.setProperty('--msh-h', 'auto');
+      pageEl.setAttribute('data-card-h', 'auto');
+      pageEl.setAttribute('data-card-content', String(contentHeight()));
+      return;
+    }
     pageEl.style.setProperty('--msh-fs-cur', FIXED_FS + 'px');
     pageEl.style.setProperty('--msh-lh', String(FIXED_LH));
     if (!cardH) return;                       /* لسه ما قِسناش أكثف صفحة */
@@ -217,7 +227,23 @@
       pageEl.innerHTML = '';
       pageEl.classList.toggle('msh-page--first', !!d.first);
       var lines = d.lines || [];
-      if (false) {
+      if (isFlow()) {
+        /* موبايل: النص يتدفّق كلمة ورا كلمة، وأرقام الآيات دوائر جوّه النص */
+        var flowP = null;
+        var flush = function () { if (flowP) { pageEl.appendChild(flowP); flowP = null; } };
+        lines.forEach(function (line, i) {
+          var kind = line.kind || 'text';
+          if (kind === 'text') {
+            if (!flowP) { flowP = document.createElement('p'); flowP.className = 'msh-line msh-flow'; }
+            else { flowP.appendChild(document.createTextNode(' ')); }
+            var tmp = renderLine(line, false);
+            while (tmp.firstChild) flowP.appendChild(tmp.firstChild);
+          } else {
+            flush();
+            pageEl.appendChild(renderLine(line, i === lines.length - 1));
+          }
+        });
+        flush();
       } else {
         lines.forEach(function (line, i) {
           pageEl.appendChild(renderLine(line, i === lines.length - 1));

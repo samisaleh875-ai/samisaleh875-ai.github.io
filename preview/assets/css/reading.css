@@ -354,7 +354,6 @@ html[data-msh-zoom="in"] .msh-line{white-space:normal;text-align:justify;text-al
 .msh-meta{font-size:16px;letter-spacing:.02em}
 .msh-line--bismillah{
   text-align:center;text-align-last:center;
-  font-size:.92em;
   padding:2px 0;
 }
 .msh-line--surah{padding:2px 0}
@@ -458,7 +457,7 @@ html[data-msh="fit"] .msh-line{line-height:1.55}
 html[data-msh="fit"] .msh-page{font-size:calc(var(--msh-fs-fit, 1.2rem) * var(--msh-scale))}
 @media (max-width:560px){
   /* موبايل — الافتراضي: الخط الكبير المريح بنهايات طبيعية (١٩٫٢px) */
-  .msh-page{font-size:calc(1.2rem * var(--msh-scale));line-height:2.05}
+  .msh-page{font-size:var(--msh-fs-cur,22px)!important;line-height:var(--msh-lh,2)}
   .msh-line{white-space:normal;text-align:justify;text-align-last:justify;overflow-wrap:break-word}
   .msh-flow{text-align:justify;text-align-last:justify;white-space:normal}
   .msh-line--bismillah{text-align:center;text-align-last:center}
@@ -560,4 +559,11 @@ html[data-mode="night"] .tj-silent,html[data-theme="dark"] .tj-silent{color:#A1A
     font-size:.6rem!important;
   }
   .ayah::after{content:" ";white-space:pre}
+}
+
+/* موبايل: مصحف مُعاد التدفّق — بلا كارت ثابت، الصفحة تتمرّر رأسي */
+@media (max-width:699px){
+  .msh-page{height:auto!important;display:block!important;justify-content:flex-start!important}
+  .msh-flow{display:block;text-align:justify;text-align-last:right;line-height:var(--msh-lh,2)}
+  .msh-flow .ayah-num{margin:0 3px}
 }
