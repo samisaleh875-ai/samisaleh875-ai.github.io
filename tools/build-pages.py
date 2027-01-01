@@ -285,7 +285,7 @@ PAGES = [
   <noscript><p class="pf-note">البحث يحتاج جافاسكريبت. تقدر تستخدم البحث العام في <a href="/search/">صفحة البحث</a>.</p></noscript>
  </div>
 </main>""",
-        scripts='<script src="/js/jn-pf.js?v=20270101a" defer></script>\n',
+        scripts='<script src="/js/jn-pf.js?v=20270101b" defer></script>\n',
     ),
     dict(
         path="quiz/index.html",
