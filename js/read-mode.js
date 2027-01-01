@@ -43,8 +43,10 @@
       var el = nodes[i];
       if (el.id === 'jnReadBtn') { continue; }
       if (!el.hasAttribute('data-jn-read-hidden')) {
-        el.setAttribute('data-jn-read-hidden', '1');
         el.setAttribute('data-jn-read-prev', el.getAttribute('style') || '');
+        el.setAttribute('data-jn-read-hidden', '1');
+      }
+      if (el.style.getPropertyValue('display') !== 'none') {
         el.style.setProperty('display', 'none', 'important');
       }
     }
