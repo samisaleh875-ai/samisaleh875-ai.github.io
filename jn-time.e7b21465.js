@@ -332,7 +332,7 @@
     if (window.CITIES && window.CITIES.length) return go();
     try {
       var sc = document.createElement('script');
-      sc.src = '/cities.dd242c31.js'; sc.onload = go; sc.onerror = go;
+      sc.src = '/cities.f613b9f3.js'; sc.onload = go; sc.onerror = go;
       document.head.appendChild(sc);
       setTimeout(go, 3000);
     } catch (e) { go(); }
