@@ -4,6 +4,8 @@
    لو الخدمة واقعة، الأرقام الستاتيك تفضل ظاهرة — العدّاد ما بيختفيش. */
 (function () {
   'use strict';
+  /* DISABLED: العدّاد الخارجي (workers.dev) اتشال بأمر سامي — الأرقام تتحسب محليًا. */
+  return;
   var SVC = 'https://sami-counters.samisaleh875.workers.dev/api/count';
   var SITE = 'quran';
   var LS = 'jn_q_v1';
