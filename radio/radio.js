@@ -30,7 +30,7 @@
     playBtn.setAttribute('aria-label', on ? 'إيقاف' : 'تشغيل');
     /* الأزرار الكبيرة: تشغيل مفعّل وهو واقف، وإيقاف مفعّل وهو شغال */
     var bPlay = document.getElementById('rdBtnPlay'), bStop = document.getElementById('rdBtnPause');
-    if (bPlay) { bPlay.textContent = on ? '■ إيقاف' : '▶ تشغيل'; bPlay.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (bPlay) { bPlay.disabled = on; bPlay.setAttribute('aria-pressed', on ? 'true' : 'false'); }
     if (bStop) { bStop.disabled = !on; }
   }
   function clearRetry() { if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; } }
