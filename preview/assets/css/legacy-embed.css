@@ -1,0 +1,19 @@
+/* تنسيق محتوى الأقسام المنقولة من الحي داخل ثيم المعاينة — أسطح الورق نفسها */
+.legacy{color:var(--c-paper-ink,#22303f)}
+.legacy .page-hero{margin:0 0 var(--sp-5,18px);padding:var(--sp-4,14px);background:var(--c-paper,#fffdf8);border:1px solid var(--c-line,#ddd0b0);border-radius:var(--r-md,12px)}
+.legacy .kicker{margin:0 0 4px;font-size:var(--fs-xs,.8rem);color:var(--c-ink-2,#38465a)}
+.legacy h1{margin:0 0 6px;font-size:clamp(1.3rem,3.6vw,1.8rem);color:var(--c-paper-ink,#22303f)}
+.legacy .lead{margin:0;font-size:.95rem;line-height:1.9;color:var(--c-ink-2,#38465a)}
+.legacy .hero-stats{display:flex;gap:12px;list-style:none;margin:10px 0 0;padding:0;flex-wrap:wrap}
+.legacy .hero-stats li{background:var(--c-paper,#fffdf8);border:1px solid var(--c-line-soft,rgba(125,95,31,.12));border-radius:var(--r-sm,8px);padding:6px 10px;font-size:.8rem}
+.legacy .crumbs{margin:0 0 12px;font-size:.78rem;color:var(--c-ink-2,#38465a)}
+.legacy .crumbs a{color:var(--c-ink-2,#38465a);text-decoration:underline}
+.legacy .hadith-card,.legacy .block{margin:0 0 14px;padding:var(--sp-4,14px);background:var(--c-paper,#fffdf8);border:1px solid var(--c-line,#ddd0b0);border-radius:var(--r-md,12px)}
+.legacy .hadith-card p{margin:0 0 10px;font-size:1.02rem;line-height:2.05;color:var(--c-paper-ink,#22303f)}
+.legacy .blk-h{margin:0 0 8px;font-size:1rem;color:var(--c-paper-ink,#22303f)}
+.legacy .rows,.legacy .r-t,.legacy .r-s{display:block}
+.legacy .r-t{font-size:.95rem;line-height:1.9}
+.legacy .r-s{font-size:.8rem;line-height:1.85;color:var(--c-ink-2,#38465a)}
+.legacy .hnav{display:flex;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+.legacy .hnav a{padding:8px 12px;border:1px solid var(--c-line,#ddd0b0);border-radius:var(--r-sm,8px);color:var(--c-paper-ink,#22303f);text-decoration:none}
+.legacy a{color:var(--c-ink-2,#38465a)}
