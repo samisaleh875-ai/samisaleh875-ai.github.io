@@ -718,21 +718,47 @@ jobs:
       # بوابة النشر: بتفحص النسخة المبنية (_site) قبل ما تترفع.
       # GATE_ENFORCE=1 يخليها تمنع النشر. سايبينها 0 لحد ما نتأكد إنها مش بتفشل
       # على حاجات مش أعطال — بعد كذا تشغيل نضيف، غيّر الرقم لـ1 وخلاص.
-      # بوابة robots/noindex: الموقع مايخرجش من نتايج البحث تاني (طلب سامي).
+      # بوابة robots/noindex: الاستثناء بالصفحة، مش بالمجلد. مجلد مستثنى = بوابة عمياء.
       - name: بوابة robots و noindex
         run: |
           set -euo pipefail
-          test -f _site/robots.txt || { echo "::error::robots.txt مش موجود في _site"; exit 1; }
-          if grep -qE '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$' _site/robots.txt; then
-            echo "::error::robots.txt فيه Disallow: / — الموقع كله بيخرج من البحث"; exit 1
-          fi
-          grep -qE '^[[:space:]]*Allow:[[:space:]]*/[[:space:]]*$' _site/robots.txt || { echo "::error::robots.txt مفيهوش Allow: /"; exit 1; }
-          grep -qE '^[[:space:]]*Sitemap:' _site/robots.txt || { echo "::error::robots.txt مفيهوش سطر Sitemap:"; exit 1; }
-          BAD=$(grep -rIl 'name="robots"[^>]*noindex' _site --include='*.html' 2>/dev/null | grep -vE '^_site/(jannat-identity|shuyukh-preview|shuyukh)/' || true)
-          if [ -n "$BAD" ]; then
-            echo "::error::صفحات حية فيها noindex:"; echo "$BAD" | head -20; exit 1
-          fi
-          echo "بوابة robots/noindex: عدّت — Allow: / · Sitemap موجود · صفر noindex على صفحة حية."
+          python3 - <<'PY_GATE'
+          import glob, os, re, sys
+          rp = '_site/robots.txt'
+          if not os.path.exists(rp):
+              print('::error::robots.txt مش موجود في _site'); sys.exit(1)
+          txt = open(rp, encoding='utf-8').read()
+          if re.search(r'^[ \t]*Disallow:[ \t]*/[ \t]*$', txt, re.M):
+              print('::error::robots.txt فيه Disallow: / — الموقع كله بيخرج من البحث'); sys.exit(1)
+          if not re.search(r'^[ \t]*Allow:[ \t]*/[ \t]*$', txt, re.M):
+              print('::error::robots.txt مفيهوش Allow: /'); sys.exit(1)
+          if not re.search(r'^[ \t]*Sitemap:', txt, re.M):
+              print('::error::robots.txt مفيهوش سطر Sitemap:'); sys.exit(1)
+          allow = set()
+          if os.path.exists('noindex-allowlist.txt'):
+              for line in open('noindex-allowlist.txt', encoding='utf-8'):
+                  line = line.strip()
+                  if line and not line.startswith('#'):
+                      allow.add(line)
+          PREVIEW = ('jannat-identity/',)  # معاينة متعمّدة — سامي طلب إنها تفضل noindex
+          bad = []
+          for f in glob.glob('_site/**/*.html', recursive=True):
+              s = open(f, encoding='utf-8', errors='replace').read()
+              if not re.search(r'name="robots"[^>]*noindex', s):
+                  continue
+              rel = f[len('_site/'):]
+              if rel.startswith(PREVIEW) or rel in allow:
+                  continue
+              if 'تم نقل الصفحة' in s:
+                  continue
+              bad.append(rel)
+          if bad:
+              print('::error::صفحات حية فيها noindex:')
+              for b in sorted(bad)[:40]:
+                  print('  ' + b)
+              sys.exit(1)
+          print('بوابة robots/noindex: عدّت — Allow: / · Sitemap موجود · صفر noindex على صفحة حية (غير المعاينات المعلنة).')
+          PY_GATE
 
       - name: بوابة النشر — فحص النسخة المبنية قبل الرفع
         id: publishgate
