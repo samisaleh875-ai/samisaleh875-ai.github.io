@@ -1,1 +1,45 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2KPZhtmF2KfYtyDZhtiq2KfYptisINin2YTYqNit2KsKICAg2YbYp9mB2LDYqSDYp9mE2KjYrdirINmI2KrZhtiz2YrZgtmH2Kcg2YHZiiB3b3JsZC5jc3PYmyDZh9mG2Kcg2K3Yp9mE2Kkg2KfZhNio2K3YqyDZiNmG2LUg2KfZhNii2YrYqS4KICAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgouam4tc2VhcmNoLXN0YXR1c3sKICBwYWRkaW5nOnZhcigtLXNwLTIpIHZhcigtLXNwLTMpIDA7CiAgZm9udC1zaXplOnZhcigtLWZzLXhzKTsKICBjb2xvcjp2YXIoLS1jLW11dGVkKTsKICBtaW4taGVpZ2h0OjEuMmVtOwp9Ci5qbi1yZXMtLWF5YWh7CiAgYWxpZ24taXRlbXM6ZmxleC1zdGFydDsKICBnYXA6dmFyKC0tc3AtMyk7Cn0KLmpuLXJlcy1yZWZ7CiAgZGlzcGxheTpibG9jazsKICBtYXJnaW4tYm90dG9tOjJweDsKICBmb250LWZhbWlseTp2YXIoLS1mZi11aSk7CiAgZm9udC1zaXplOnZhcigtLWZzLXhzKTsKICBmb250LXdlaWdodDp2YXIoLS1mdy1tKTsKICBjb2xvcjp2YXIoLS1jLWdvbGQtMik7Cn0KLmpuLXJlcy10eHR7CiAgZGlzcGxheTpibG9jazsKICBmb250LWZhbWlseTp2YXIoLS1mZi1xKTsKICBmb250LXNpemU6MS4wMnJlbTsKICBsaW5lLWhlaWdodDoxLjc1OwogIGNvbG9yOnZhcigtLWMtaW5rLTIpOwogIG92ZXJmbG93LXdyYXA6YW55d2hlcmU7Cn0KLmpuLXJlcy10YWd7ZmxleDowIDAgYXV0b30KQG1lZGlhIChtYXgtd2lkdGg6NDIwcHgpewogIC5qbi1yZXMtdHh0e2ZvbnQtc2l6ZTouOThyZW19Cn0KCi8qINmF2YjYrNipINin2YTYqtmE2KfZiNipOiDYqti42YfYsSDZgdmC2Lcg2KjYudivINin2YTYqti02LrZitmE2Iwg2KjYp9ix2KrZgdin2Lkg2KvYp9io2Kog2KjZhNinINmC2YHYsiDZgdmKINin2YTYqtiu2LfZiti3ICovCi5qbi13YXZlewogIG1hcmdpbi10b3A6dmFyKC0tc3AtMik7CiAgbWluLWhlaWdodDo0NnB4OwogIGJvcmRlci1yYWRpdXM6dmFyKC0tci14cyk7CiAgYmFja2dyb3VuZDp2YXIoLS1jLXN1cmZhY2UpOwogIGJvcmRlcjoxcHggc29saWQgdmFyKC0tYy1saW5lLXNvZnQpOwogIG92ZXJmbG93OmhpZGRlbjsKfQo=
+/* ============================================================
+   جَنَّة القرءان — أنماط نتائج البحث
+   نافذة البحث وتنسيقها في world.css؛ هنا حالة البحث ونص الآية.
+   ============================================================ */
+
+.jn-search-status{
+  padding:var(--sp-2) var(--sp-3) 0;
+  font-size:var(--fs-xs);
+  color:var(--c-muted);
+  min-height:1.2em;
+}
+.jn-res--ayah{
+  align-items:flex-start;
+  gap:var(--sp-3);
+}
+.jn-res-ref{
+  display:block;
+  margin-bottom:2px;
+  font-family:var(--ff-ui);
+  font-size:var(--fs-xs);
+  font-weight:var(--fw-m);
+  color:var(--c-gold-2);
+}
+.jn-res-txt{
+  display:block;
+  font-family:var(--ff-q);
+  font-size:1.02rem;
+  line-height:1.75;
+  color:var(--c-ink-2);
+  overflow-wrap:anywhere;
+}
+.jn-res-tag{flex:0 0 auto}
+@media (max-width:420px){
+  .jn-res-txt{font-size:.98rem}
+}
+
+/* موجة التلاوة: تظهر فقط بعد التشغيل، بارتفاع ثابت بلا قفز في التخطيط */
+.jn-wave{
+  margin-top:var(--sp-2);
+  min-height:46px;
+  border-radius:var(--r-xs);
+  background:var(--c-surface);
+  border:1px solid var(--c-line-soft);
+  overflow:hidden;
+}

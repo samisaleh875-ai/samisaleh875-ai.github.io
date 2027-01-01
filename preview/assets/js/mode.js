@@ -1,1 +1,33 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2LLYsSDYp9mE2YjYtti5INin2YTZhtmH2KfYsdmKL9in2YTZhNmK2YTZigogICDZhdiz2KrZgtmEINi52YYg2LLYsSDYp9mE2KPZhNmI2KfZhiAo2LLYsSDYp9mE2KPZhNmI2KfZhiA9INij2YrZgtmI2YbYqSDYp9mE2YXZiNmC2LkpLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KKGZ1bmN0aW9uICgpIHsKICAndXNlIHN0cmljdCc7CgogIHZhciBidG4gPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnam5Nb2RlJyk7CiAgdmFyIHJvb3QgPSBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQ7CgogIGZ1bmN0aW9uIGxhYmVsKG1vZGUpIHsKICAgIHJldHVybiBtb2RlID09PSAnbmlnaHQnID8gJ9in2YTZiNi22Lkg2KfZhNmG2YfYp9ix2YonIDogJ9in2YTZiNi22Lkg2KfZhNmE2YrZhNmKJzsKICB9CgogIGZ1bmN0aW9uIHNldChtb2RlLCBzYXZlKSB7CiAgICBpZiAobW9kZSAhPT0gJ25pZ2h0JyAmJiBtb2RlICE9PSAnZGF5JykgbW9kZSA9ICdkYXknOwogICAgcm9vdC5zZXRBdHRyaWJ1dGUoJ2RhdGEtbW9kZScsIG1vZGUpOwogICAgaWYgKHNhdmUpIHsgdHJ5IHsgbG9jYWxTdG9yYWdlLnNldEl0ZW0oJ2puOm1vZGUnLCBtb2RlKTsgfSBjYXRjaCAoZSkge30gfQogICAgaWYgKGJ0bikgewogICAgICBidG4uc2V0QXR0cmlidXRlKCdhcmlhLWxhYmVsJywgbGFiZWwobW9kZSkpOwogICAgICBidG4uc2V0QXR0cmlidXRlKCd0aXRsZScsIGxhYmVsKG1vZGUpKTsKICAgICAgYnRuLnNldEF0dHJpYnV0ZSgnYXJpYS1wcmVzc2VkJywgbW9kZSA9PT0gJ25pZ2h0JyA/ICd0cnVlJyA6ICdmYWxzZScpOwogICAgfQogICAgdHJ5IHsgZG9jdW1lbnQuZGlzcGF0Y2hFdmVudChuZXcgQ3VzdG9tRXZlbnQoJ2puOm1vZGUnLCB7IGRldGFpbDogbW9kZSB9KSk7IH0gY2F0Y2ggKGUyKSB7fQogIH0KCiAgaWYgKGJ0bikgewogICAgYnRuLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgZnVuY3Rpb24gKCkgewogICAgICBzZXQocm9vdC5nZXRBdHRyaWJ1dGUoJ2RhdGEtbW9kZScpID09PSAnbmlnaHQnID8gJ2RheScgOiAnbmlnaHQnLCB0cnVlKTsKICAgIH0pOwogIH0KICBzZXQocm9vdC5nZXRBdHRyaWJ1dGUoJ2RhdGEtbW9kZScpIHx8ICdkYXknLCBmYWxzZSk7Cn0pKCk7Cg==
+/* ============================================================
+   جَنَّة القرءان — زر الوضع النهاري/الليلي
+   مستقل عن زر الألوان (زر الألوان = أيقونة الموقع).
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var btn = document.getElementById('jnMode');
+  var root = document.documentElement;
+
+  function label(mode) {
+    return mode === 'night' ? 'الوضع النهاري' : 'الوضع الليلي';
+  }
+
+  function set(mode, save) {
+    if (mode !== 'night' && mode !== 'day') mode = 'day';
+    root.setAttribute('data-mode', mode);
+    if (save) { try { localStorage.setItem('jn:mode', mode); } catch (e) {} }
+    if (btn) {
+      btn.setAttribute('aria-label', label(mode));
+      btn.setAttribute('title', label(mode));
+      btn.setAttribute('aria-pressed', mode === 'night' ? 'true' : 'false');
+    }
+    try { document.dispatchEvent(new CustomEvent('jn:mode', { detail: mode })); } catch (e2) {}
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      set(root.getAttribute('data-mode') === 'night' ? 'day' : 'night', true);
+    });
+  }
+  set(root.getAttribute('data-mode') || 'day', false);
+})();

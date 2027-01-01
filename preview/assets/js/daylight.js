@@ -1,1 +1,51 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQgwqvZitmI2YUg2K3ZisK7CiAgINmF2LHYrdmE2Kkg2KfZhNmK2YjZhSDYqtmP2K3Ys9ioINi52YTZiSDYp9mE2KzZh9in2LIg2YXZhiDZhdmI2KfZgtmK2Kog2KfZhNi12YTYp9ipINin2YTZhdit2YXZkdmE2Kkg2KPYtdmE2YvYpyAoQWxhZGhhbinYjAogICDZiNiq2LrZitmR2LEg2KrYr9ix2ZHYrCDYp9mE2K7ZhNmB2YrYqSDZiNin2YTZh9in2YTYqSDZgdmC2LcuINio2YTYpyDYo9mKINi32YTYqCDYtNio2YPYqSDYrNiv2YrYry4KICAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCihmdW5jdGlvbiAoKSB7CiAgJ3VzZSBzdHJpY3QnOwoKICBmdW5jdGlvbiB0b01pbih0KSB7CiAgICB2YXIgbSA9IC9eKFxkezEsMn0pOihcZHsyfSkvLmV4ZWMoU3RyaW5nKHQgfHwgJycpKTsKICAgIHJldHVybiBtID8gKCttWzFdKSAqIDYwICsgKCttWzJdKSA6IG51bGw7CiAgfQoKICBmdW5jdGlvbiBhcHBseSh0aW1pbmdzKSB7CiAgICBpZiAoIXRpbWluZ3MpIHJldHVybjsKICAgIHZhciBub3cgPSBuZXcgRGF0ZSgpOwogICAgdmFyIGN1ciA9IG5vdy5nZXRIb3VycygpICogNjAgKyBub3cuZ2V0TWludXRlcygpOwogICAgdmFyIGYgPSB0b01pbih0aW1pbmdzLkZhanIpLCBzID0gdG9NaW4odGltaW5ncy5TdW5yaXNlKSwgZCA9IHRvTWluKHRpbWluZ3MuRGh1aHIpOwogICAgdmFyIGEgPSB0b01pbih0aW1pbmdzLkFzciksIGcgPSB0b01pbih0aW1pbmdzLk1hZ2hyaWIpLCBpID0gdG9NaW4odGltaW5ncy5Jc2hhKTsKCiAgICB2YXIgcGhhc2UgPSAnaXNoYSc7CiAgICBpZiAoZiAhPSBudWxsICYmIHMgIT0gbnVsbCAmJiBjdXIgPj0gZiAmJiBjdXIgPCBzKSBwaGFzZSA9ICdmYWpyJzsKICAgIGVsc2UgaWYgKHMgIT0gbnVsbCAmJiBkICE9IG51bGwgJiYgY3VyID49IHMgJiYgY3VyIDwgZCkgcGhhc2UgPSAnZHVoYSc7CiAgICBlbHNlIGlmIChkICE9IG51bGwgJiYgYSAhPSBudWxsICYmIGN1ciA+PSBkICYmIGN1ciA8IGEpIHBoYXNlID0gJ2RodWhyJzsKICAgIGVsc2UgaWYgKGEgIT0gbnVsbCAmJiBnICE9IG51bGwgJiYgY3VyID49IGEgJiYgY3VyIDwgZykgcGhhc2UgPSAnYXNyJzsKICAgIGVsc2UgaWYgKGcgIT0gbnVsbCAmJiBpICE9IG51bGwgJiYgY3VyID49IGcgJiYgY3VyIDwgaSkgcGhhc2UgPSAnbWFnaHJpYic7CiAgICBlbHNlIGlmIChpICE9IG51bGwgJiYgY3VyID49IGkpIHBoYXNlID0gJ2lzaGEnOwogICAgZWxzZSBpZiAoZiAhPSBudWxsICYmIGN1ciA8IGYpIHBoYXNlID0gJ2lzaGEnOwoKICAgIGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5zZXRBdHRyaWJ1dGUoJ2RhdGEtcGhhc2UnLCBwaGFzZSk7CiAgICB3aW5kb3cuX19waGFzZSA9IHBoYXNlOwogIH0KCiAgZnVuY3Rpb24gY2FjaGVkKCkgewogICAgdHJ5IHsKICAgICAgdmFyIHJhdyA9IGxvY2FsU3RvcmFnZS5nZXRJdGVtKCdqbjp0aW1lcycpOwogICAgICBpZiAoIXJhdykgcmV0dXJuIG51bGw7CiAgICAgIHZhciBib3ggPSBKU09OLnBhcnNlKHJhdyk7CiAgICAgIGlmICghYm94IHx8IGJveC5kICE9PSBuZXcgRGF0ZSgpLnRvRGF0ZVN0cmluZygpKSByZXR1cm4gbnVsbDsKICAgICAgcmV0dXJuIGJveC50OwogICAgfSBjYXRjaCAoZSkgeyByZXR1cm4gbnVsbDsgfQogIH0KCiAgaWYgKHdpbmRvdy5KTl9USU1FUykgYXBwbHkod2luZG93LkpOX1RJTUVTKTsKICBlbHNlIHsKICAgIHZhciB0ID0gY2FjaGVkKCk7CiAgICBpZiAodCkgYXBwbHkodCk7CiAgfQogIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ2puOnRpbWVzJywgZnVuY3Rpb24gKGUpIHsgYXBwbHkoZS5kZXRhaWwpOyB9KTsKICB3aW5kb3cuc2V0SW50ZXJ2YWwoZnVuY3Rpb24gKCkgeyBpZiAod2luZG93LkpOX1RJTUVTKSBhcHBseSh3aW5kb3cuSk5fVElNRVMpOyB9LCA2MDAwMCk7Cn0pKCk7Cg==
+/* ============================================================
+   جَنَّة القرءان — «يوم حي»
+   مرحلة اليوم تُحسب على الجهاز من مواقيت الصلاة المحمّلة أصلًا (Aladhan)،
+   وتغيّر تدرّج الخلفية والهالة فقط. بلا أي طلب شبكة جديد.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function toMin(t) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(t || ''));
+    return m ? (+m[1]) * 60 + (+m[2]) : null;
+  }
+
+  function apply(timings) {
+    if (!timings) return;
+    var now = new Date();
+    var cur = now.getHours() * 60 + now.getMinutes();
+    var f = toMin(timings.Fajr), s = toMin(timings.Sunrise), d = toMin(timings.Dhuhr);
+    var a = toMin(timings.Asr), g = toMin(timings.Maghrib), i = toMin(timings.Isha);
+
+    var phase = 'isha';
+    if (f != null && s != null && cur >= f && cur < s) phase = 'fajr';
+    else if (s != null && d != null && cur >= s && cur < d) phase = 'duha';
+    else if (d != null && a != null && cur >= d && cur < a) phase = 'dhuhr';
+    else if (a != null && g != null && cur >= a && cur < g) phase = 'asr';
+    else if (g != null && i != null && cur >= g && cur < i) phase = 'maghrib';
+    else if (i != null && cur >= i) phase = 'isha';
+    else if (f != null && cur < f) phase = 'isha';
+
+    document.documentElement.setAttribute('data-phase', phase);
+    window.__phase = phase;
+  }
+
+  function cached() {
+    try {
+      var raw = localStorage.getItem('jn:times');
+      if (!raw) return null;
+      var box = JSON.parse(raw);
+      if (!box || box.d !== new Date().toDateString()) return null;
+      return box.t;
+    } catch (e) { return null; }
+  }
+
+  if (window.JN_TIMES) apply(window.JN_TIMES);
+  else {
+    var t = cached();
+    if (t) apply(t);
+  }
+  document.addEventListener('jn:times', function (e) { apply(e.detail); });
+  window.setInterval(function () { if (window.JN_TIMES) apply(window.JN_TIMES); }, 60000);
+})();

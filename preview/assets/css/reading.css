@@ -1,1 +1,470 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2LXZgdit2Kkg2KfZhNmC2LHYp9ih2KkgKNiz2YjYsdipKQogICDZhtmB2LMg2YfZiNmK2Kkg2KfZhNix2KbZitiz2YrYqdiMINmF2Lkg2YLYp9i52K/YqSDZiNin2K3Yr9ipOiDZhNinINit2LHZg9ipINiu2YTZgSDZhti1INin2YTYotmK2KfYqi4KICAg2YPZhCDYotmK2Kkg2LnZhNmJINiz2LfYrSDZiNix2YLZiiDZhdi52KrZhSDZgdmI2YIg2LfYqNmC2Kkg2KfZhNi52KfZhNmFLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KCi5yZWFkLXRvcHtwYWRkaW5nOnZhcigtLXNwLTUpIDAgdmFyKC0tc3AtMyl9Ci5yZWFkLWNydW1iewogIGRpc3BsYXk6ZmxleDsKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAgZ2FwOnZhcigtLXNwLTIpOwogIGZvbnQtc2l6ZTp2YXIoLS1mcy14cyk7CiAgY29sb3I6dmFyKC0tYy1tdXRlZCk7CiAgZmxleC13cmFwOndyYXA7Cn0KLnJlYWQtY3J1bWIgYXtjb2xvcjp2YXIoLS1jLWFjY2VudCl9Ci5yZWFkLWNydW1iIGE6aG92ZXJ7Y29sb3I6dmFyKC0tYy1nb2xkLTIpfQoucmVhZC1jcnVtYiBzcGFuW2FyaWEtaGlkZGVuXXtvcGFjaXR5Oi41fQoKLnJlYWQtZ3JpZHsKICBkaXNwbGF5OmdyaWQ7CiAgZ2FwOnZhcigtLXNwLTQpOwogIHBhZGRpbmctYm90dG9tOnZhcigtLXNwLTcpOwogIGFsaWduLWl0ZW1zOnN0YXJ0Owp9CgovKiDYsdij2LMg2KfZhNiz2YjYsdipICovCi5zdXJhaC1oZWFkewogIGRpc3BsYXk6ZmxleDsKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAganVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47CiAgZ2FwOnZhcigtLXNwLTQpOwogIGZsZXgtd3JhcDp3cmFwOwogIHBhZGRpbmc6dmFyKC0tc3AtNCkgdmFyKC0tc3AtNSk7CiAgYm9yZGVyOjFweCBzb2xpZCB2YXIoLS1jLWxpbmUpOwogIGJvcmRlci1yYWRpdXM6dmFyKC0tci1tZCk7CiAgYmFja2dyb3VuZDp2YXIoLS1jLXN1cmZhY2UpOwogIGJveC1zaGFkb3c6dmFyKC0tc2hhZG93LTEpOwp9Ci5zdXJhaC10aXRsZXsKICBmb250LWZhbWlseTp2YXIoLS1mZi1xKTsKICBmb250LXNpemU6dmFyKC0tZnMtaDIpOwogIGZvbnQtd2VpZ2h0OnZhcigtLWZ3LWIpOwogIGxpbmUtaGVpZ2h0OjEuMzsKICBjb2xvcjp2YXIoLS1jLWdvbGQtMik7Cn0KLnN1cmFoLXN1YnttYXJnaW4tdG9wOjJweDtmb250LXNpemU6dmFyKC0tZnMteHMpO2NvbG9yOnZhcigtLWMtbXV0ZWQpfQouY2hpcHN7ZGlzcGxheTpmbGV4O2dhcDo2cHg7ZmxleC13cmFwOndyYXB9Ci5jaGlwewogIHBhZGRpbmc6M3B4IDEwcHg7CiAgZm9udC1zaXplOnZhcigtLWZzLXhzKTsKICBjb2xvcjp2YXIoLS1jLWdvbGQpOwogIGJvcmRlcjoxcHggc29saWQgdmFyKC0tYy1saW5lKTsKICBib3JkZXItcmFkaXVzOnZhcigtLXItcGlsbCk7CiAgd2hpdGUtc3BhY2U6bm93cmFwOwp9CgovKiDYp9mE2KLZitin2Ko6INiz2LfYrSDZhdi52KrZhSDigJQg2YTYpyDYrdix2YPYqSDYrtmE2YEg2KfZhNmG2LUgKi8KLmF5YWhze2Rpc3BsYXk6Z3JpZDtnYXA6dmFyKC0tc3AtMyk7bWFyZ2luLXRvcDp2YXIoLS1zcC00KX0KLmF5YWh7CiAgZGlzcGxheTpncmlkOwogIGdyaWQtdGVtcGxhdGUtY29sdW1uczphdXRvIDFmcjsKICBnYXA6dmFyKC0tc3AtMyk7CiAgYWxpZ24taXRlbXM6c3RhcnQ7CiAgcGFkZGluZzp2YXIoLS1zcC00KSB2YXIoLS1zcC01KTsKICBiYWNrZ3JvdW5kOnZhcigtLWMtcGFwZXIpOwogIGNvbG9yOnZhcigtLWMtcGFwZXItaW5rKTsKICBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWMtbGluZSk7CiAgYm9yZGVyLXJhZGl1czp2YXIoLS1yLW1kKTsKICBib3gtc2hhZG93OnZhcigtLXNoYWRvdy0xKTsKfQouYXlhaC1uewogIGRpc3BsYXk6aW5saW5lLWZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGp1c3RpZnktY29udGVudDpjZW50ZXI7CiAgd2lkdGg6MzJweDtoZWlnaHQ6MzJweDsKICBmbGV4OjAgMCBhdXRvOwogIGZvbnQtc2l6ZTp2YXIoLS1mcy14cyk7CiAgZm9udC13ZWlnaHQ6dmFyKC0tZnctYik7CiAgY29sb3I6dmFyKC0teC1heWFoLW51bS1pbmspOwogIGJvcmRlcjoxcHggc29saWQgdmFyKC0teC1heWFoLW51bS1saW5lKTsKICBib3JkZXItcmFkaXVzOnZhcigtLXItcGlsbCk7CiAgYmFja2dyb3VuZDp2YXIoLS14LWF5YWgtbnVtLWJnKTsKfQouYXlhaC10ewogIGZvbnQtZmFtaWx5OnZhcigtLWZmLXEpOwogIGZvbnQtc2l6ZTpjYWxjKHZhcigtLWZzLWF5YWgpICogLjkyKTsKICBsaW5lLWhlaWdodDp2YXIoLS1saC1heWFoKTsKICBjb2xvcjp2YXIoLS1jLXBhcGVyLWluayk7Cn0KCi8qINmB2YfYsdizINin2YTYs9mI2LEgKi8KLnNpZGV7CiAgYm9yZGVyOjFweCBzb2xpZCB2YXIoLS1jLWxpbmUtc29mdCk7CiAgYm9yZGVyLXJhZGl1czp2YXIoLS1yLW1kKTsKICBiYWNrZ3JvdW5kOnZhcigtLWMtc3VyZmFjZSk7CiAgb3ZlcmZsb3c6aGlkZGVuOwp9Ci5zaWRlLWh7CiAgcGFkZGluZzp2YXIoLS1zcC0zKSB2YXIoLS1zcC00KTsKICBmb250LWZhbWlseTp2YXIoLS1mZi11aSk7CiAgZm9udC1zaXplOnZhcigtLWZzLXNtKTsKICBmb250LXdlaWdodDp2YXIoLS1mdy1iKTsKICBjb2xvcjp2YXIoLS1jLWluayk7CiAgYm9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tYy1saW5lLXNvZnQpOwp9Ci5zaWRlLWxpc3R7bWF4LWhlaWdodDo2MnZoO292ZXJmbG93OmF1dG87cGFkZGluZzp2YXIoLS1zcC0yKX0KLnNpZGUtbGlzdCBhewogIGRpc3BsYXk6ZmxleDsKICBhbGlnbi1pdGVtczpjZW50ZXI7CiAganVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47CiAgZ2FwOnZhcigtLXNwLTIpOwogIHBhZGRpbmc6N3B4IDlweDsKICBib3JkZXItcmFkaXVzOnZhcigtLXIteHMpOwogIGZvbnQtc2l6ZTp2YXIoLS1mcy14cyk7CiAgY29sb3I6dmFyKC0tYy1pbmstMik7Cn0KLnNpZGUtbGlzdCBhOmhvdmVye2JhY2tncm91bmQ6dmFyKC0tYy1zdXJmYWNlLTIpO2NvbG9yOnZhcigtLWMtZ29sZC0yKX0KLnNpZGUtbGlzdCBhW2FyaWEtY3VycmVudD0idHJ1ZSJdewogIGNvbG9yOnZhcigtLWMtZ29sZC0yKTsKICBiYWNrZ3JvdW5kOnZhcigtLWMtc3VyZmFjZS0yKTsKICBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWMtbGluZS1zb2Z0KTsKfQouc2lkZS1saXN0IGJ7Zm9udC13ZWlnaHQ6dmFyKC0tZnctcik7Y29sb3I6dmFyKC0tYy1tdXRlZCl9CgoucmVhZC1ub3RlewogIG1hcmdpbi10b3A6dmFyKC0tc3AtNCk7CiAgcGFkZGluZzp2YXIoLS1zcC0zKSB2YXIoLS1zcC00KTsKICBib3JkZXI6MXB4IGRhc2hlZCB2YXIoLS1jLWxpbmUtc29mdCk7CiAgYm9yZGVyLXJhZGl1czp2YXIoLS1yLW1kKTsKICBmb250LXNpemU6dmFyKC0tZnMteHMpOwogIGNvbG9yOnZhcigtLWMtbXV0ZWQpOwogIGxpbmUtaGVpZ2h0OjEuNzsKfQoKQG1lZGlhIChtaW4td2lkdGg6MTA0MHB4KXsKICAucmVhZC1ncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMjUwcHh9CiAgLnNpZGV7cG9zaXRpb246c3RpY2t5O3RvcDpjYWxjKHZhcigtLWJhci1oKSArIDE0cHgpfQp9CgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KICAg2KXYttin2YHYp9iqIHYyIOKAlCDYp9mE2YXYtdit2YEg2KfZhNmD2KfZhdmEOiDYp9mE2KjYs9mF2YTYqdiMINin2YTYqtmG2YLZhCDYqNmK2YYg2KfZhNiz2YjYsdiMINmB2YfYsdizINin2YTYs9mI2LEKICAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCgovKiDYp9mE2KjYs9mF2YTYqTog2LPYt9ixINmF2LPYqtmC2YQg2LnZhNmJINiz2LfYrSDZiNix2YLZiiDZhdi52KrZhdiMINmF2LHYqSDZiNin2K3Yr9ipINmB2Yog2KPZiNmEINin2YTYs9mI2LHYqSAqLwouYmFzbWFsYXsKICBtYXJnaW46dmFyKC0tc3AtNCkgMCAwOwogIHBhZGRpbmc6dmFyKC0tc3AtMykgdmFyKC0tc3AtNCk7CiAgZm9udC1mYW1pbHk6dmFyKC0tZmYtcSk7CiAgZm9udC1zaXplOmNhbGModmFyKC0tZnMtYXlhaCkgKiAuODYpOwogIGxpbmUtaGVpZ2h0OjEuOTsKICB0ZXh0LWFsaWduOmNlbnRlcjsKICBjb2xvcjp2YXIoLS1jLXBhcGVyLWluayk7CiAgYmFja2dyb3VuZDp2YXIoLS1jLXBhcGVyKTsKICBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWMtbGluZSk7CiAgYm9yZGVyLXJhZGl1czp2YXIoLS1yLW1kKTsKICBib3gtc2hhZG93OnZhcigtLXNoYWRvdy0xKTsKfQoKLyog2KfZhNii2YrYqSDYp9mE2YXYt9mE2YjYqNipINmF2YYg2YbYqtmK2KzYqSDYqNit2KsgKi8KLmF5YWh7c2Nyb2xsLW1hcmdpbi10b3A6Y2FsYyh2YXIoLS1iYXItaCkgKyAxOHB4KX0KLmF5YWguaXMtaGl0LAouYXlhaDp0YXJnZXR7CiAgYm9yZGVyLWNvbG9yOnZhcigtLWMtZ29sZCk7CiAgYm94LXNoYWRvdzowIDAgMCAycHggdmFyKC0tYy1oYWxvKSwgdmFyKC0tc2hhZG93LTEpOwp9CgovKiDYp9mE2KrZhtmC2YQg2KjZitmGINin2YTYs9mI2LEgKi8KLnN1cmFoLW5hdnsKICBkaXNwbGF5OmZsZXg7CiAgYWxpZ24taXRlbXM6c3RyZXRjaDsKICBqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjsKICBnYXA6dmFyKC0tc3AtMyk7CiAgZmxleC13cmFwOndyYXA7CiAgbWFyZ2luLXRvcDp2YXIoLS1zcC01KTsKfQouc25hdi1hewogIGRpc3BsYXk6ZmxleDsKICBmbGV4LWRpcmVjdGlvbjpjb2x1bW47CiAgZ2FwOjJweDsKICBtaW4td2lkdGg6MTQwcHg7CiAgcGFkZGluZzp2YXIoLS1zcC0zKSB2YXIoLS1zcC00KTsKICBmb250LXNpemU6dmFyKC0tZnMteHMpOwogIGNvbG9yOnZhcigtLWMtaW5rLTIpOwogIGJhY2tncm91bmQ6dmFyKC0tYy1zdXJmYWNlKTsKICBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWMtbGluZS1zb2Z0KTsKICBib3JkZXItcmFkaXVzOnZhcigtLXItbWQpOwp9Ci5zbmF2LWE6aG92ZXIsLnNuYXYtYTpmb2N1cy12aXNpYmxle2NvbG9yOnZhcigtLWMtZ29sZC0yKTtib3JkZXItY29sb3I6dmFyKC0tYy1saW5lKX0KLnNuYXYtYSBie2ZvbnQtZmFtaWx5OnZhcigtLWZmLXEpO2ZvbnQtc2l6ZTp2YXIoLS1mcy1tZCk7Y29sb3I6dmFyKC0tYy1nb2xkLTIpO2ZvbnQtd2VpZ2h0OnZhcigtLWZ3LWIpfQouc25hdi1ke2NvbG9yOnZhcigtLWMtbXV0ZWQpfQouc25hdi1hLS1uZXh0e3RleHQtYWxpZ246bGVmdDttYXJnaW4taW5saW5lLXN0YXJ0OmF1dG99Ci5zbmF2LWlkeHsKICBhbGlnbi1zZWxmOmNlbnRlcjsKICBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOwogIG1pbi13aWR0aDphdXRvOwogIGZvbnQtc2l6ZTp2YXIoLS1mcy1zbSk7CiAgY29sb3I6dmFyKC0tYy1nb2xkKTsKfQoKLyog2YHZh9ix2LMg2KfZhNiz2YjYsSAqLwouc2lkeC1oZWFke3BhZGRpbmc6dmFyKC0tc3AtNCkgMCB2YXIoLS1zcC0zKX0KLnNpZHgtaHsKICBmb250LWZhbWlseTp2YXIoLS1mZi1xKTsKICBmb250LXNpemU6dmFyKC0tZnMtaDIpOwogIGNvbG9yOnZhcigtLWMtZ29sZC0yKTsKICBsaW5lLWhlaWdodDoxLjM7Cn0KLnNpZHgtc3Vie21hcmdpbi10b3A6NHB4O2ZvbnQtc2l6ZTp2YXIoLS1mcy1zbSk7Y29sb3I6dmFyKC0tYy1tdXRlZCl9Ci5zaWR4LWZpbHRlcntkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDp2YXIoLS1zcC0yKTttYXJnaW4tdG9wOnZhcigtLXNwLTQpO2ZsZXgtd3JhcDp3cmFwfQouc2lkeC1maWx0ZXIgaW5wdXR7CiAgZmxleDoxIDEgMjIwcHg7CiAgbWluLXdpZHRoOjA7CiAgcGFkZGluZzoxMHB4IDEycHg7CiAgZm9udDppbmhlcml0OwogIGZvbnQtc2l6ZTp2YXIoLS1mcy1zbSk7CiAgY29sb3I6dmFyKC0tYy1pbmspOwogIGJhY2tncm91bmQ6dmFyKC0tYy1zdXJmYWNlKTsKICBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWMtbGluZS1zb2Z0KTsKICBib3JkZXItcmFkaXVzOnZhcigtLXIteHMpOwp9Ci5zaWR4LWZpbHRlciBpbnB1dDo6cGxhY2Vob2xkZXJ7Y29sb3I6dmFyKC0tYy1tdXRlZCl9Ci5zaWR4LWNvdW50e2ZvbnQtc2l6ZTp2YXIoLS1mcy14cyk7Y29sb3I6dmFyKC0tYy1tdXRlZCl9Cgouc2lkeC1ncmlkewogIGRpc3BsYXk6Z3JpZDsKICBnYXA6dmFyKC0tc3AtMyk7CiAgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmcjsKICBwYWRkaW5nLWJvdHRvbTp2YXIoLS1zcC02KTsKfQouc2ljewogIGRpc3BsYXk6Z3JpZDsKICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6YXV0byAxZnI7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGdhcDp2YXIoLS1zcC0zKTsKICBwYWRkaW5nOnZhcigtLXNwLTMpIHZhcigtLXNwLTQpOwogIGJhY2tncm91bmQ6dmFyKC0tYy1zdXJmYWNlKTsKICBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWMtbGluZS1zb2Z0KTsKICBib3JkZXItcmFkaXVzOnZhcigtLXItbWQpOwogIGNvbG9yOnZhcigtLWMtaW5rKTsKfQouc2ljOmhvdmVyLC5zaWM6Zm9jdXMtdmlzaWJsZXtib3JkZXItY29sb3I6dmFyKC0tYy1saW5lKTtiYWNrZ3JvdW5kOnZhcigtLWMtc3VyZmFjZS0yKX0KLnNpYy1uewogIGRpc3BsYXk6aW5saW5lLWZsZXg7CiAgYWxpZ24taXRlbXM6Y2VudGVyOwogIGp1c3RpZnktY29udGVudDpjZW50ZXI7CiAgd2lkdGg6MzhweDtoZWlnaHQ6MzhweDsKICBmbGV4OjAgMCBhdXRvOwogIGZvbnQtc2l6ZTp2YXIoLS1mcy1zbSk7CiAgZm9udC13ZWlnaHQ6dmFyKC0tZnctYik7CiAgY29sb3I6dmFyKC0tYy1nb2xkLTIpOwogIGJvcmRlcjoxcHggc29saWQgdmFyKC0tYy1saW5lKTsKICBib3JkZXItcmFkaXVzOnZhcigtLXItcGlsbCk7Cn0KLnNpYy1ib2R5e2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47Z2FwOjJweDttaW4td2lkdGg6MH0KLnNpYy10e2ZvbnQtZmFtaWx5OnZhcigtLWZmLXEpO2ZvbnQtc2l6ZTp2YXIoLS1mcy1tZCk7Y29sb3I6dmFyKC0tYy1pbmspO2ZvbnQtd2VpZ2h0OnZhcigtLWZ3LWIpfQouc2ljLW1ldGF7Zm9udC1zaXplOnZhcigtLWZzLXhzKTtjb2xvcjp2YXIoLS1jLW11dGVkKX0KLnNpZHgtZW1wdHl7cGFkZGluZzp2YXIoLS1zcC00KTtmb250LXNpemU6dmFyKC0tZnMtc20pO2NvbG9yOnZhcigtLWMtbXV0ZWQpO3RleHQtYWxpZ246Y2VudGVyfQoKQG1lZGlhIChtaW4td2lkdGg6NTYwcHgpewogIC5zaWR4LWdyaWR7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCgyLG1pbm1heCgwLDFmcikpfQp9CkBtZWRpYSAobWluLXdpZHRoOjkwMHB4KXsKICAuc2lkeC1ncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoMyxtaW5tYXgoMCwxZnIpKX0KfQoKLyog2LPZhdin2KEg2KfZhNiz2YjYsSAqLwouc2t5LWhlYWR7cGFkZGluZzp2YXIoLS1zcC00KSAwIHZhcigtLXNwLTMpfQouc2t5LXN0YWdlewogIHBvc2l0aW9uOnJlbGF0aXZlOwogIGhlaWdodDptaW4oNzJ2aCw2MjBweCk7CiAgbWluLWhlaWdodDozNDBweDsKICBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWMtbGluZS1zb2Z0KTsKICBib3JkZXItcmFkaXVzOnZhcigtLXItbWQpOwogIGJhY2tncm91bmQ6cmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCA1MCUgNDUlLCAjMGExMjI0IDAlLCAjMDQwNzExIDcwJSk7CiAgb3ZlcmZsb3c6aGlkZGVuOwp9CiNza3lDYW52YXN7ZGlzcGxheTpibG9jazt3aWR0aDoxMDAlO2hlaWdodDoxMDAlO3RvdWNoLWFjdGlvbjptYW5pcHVsYXRpb259Ci5za3ktcmVhZG91dHsKICBwb3NpdGlvbjphYnNvbHV0ZTsKICBpbnNldC1pbmxpbmUtc3RhcnQ6dmFyKC0tc3AtMyk7CiAgYm90dG9tOnZhcigtLXNwLTMpOwogIGRpc3BsYXk6ZmxleDsKICBmbGV4LWRpcmVjdGlvbjpjb2x1bW47CiAgZ2FwOjJweDsKICBwYWRkaW5nOnZhcigtLXNwLTIpIHZhcigtLXNwLTMpOwogIGZvbnQtc2l6ZTp2YXIoLS1mcy14cyk7CiAgY29sb3I6dmFyKC0tYy1pbmspOwogIGJhY2tncm91bmQ6dmFyKC0tYy1nbGFzcyk7CiAgYm9yZGVyOjFweCBzb2xpZCB2YXIoLS1jLWxpbmUtc29mdCk7CiAgYm9yZGVyLXJhZGl1czp2YXIoLS1yLXNtKTsKICBwb2ludGVyLWV2ZW50czpub25lOwogIG1pbi1oZWlnaHQ6Mi42ZW07Cn0KLnNreS1yZWFkb3V0IGJ7Zm9udC1mYW1pbHk6dmFyKC0tZmYtdWkpO2ZvbnQtc2l6ZTp2YXIoLS1mcy1tZCk7Y29sb3I6dmFyKC0tYy1nb2xkLTIpO2ZvbnQtd2VpZ2h0OnZhcigtLWZ3LWIpfQouc2t5LXJlYWRvdXQgc3Bhbntjb2xvcjp2YXIoLS1jLW11dGVkKX0KLnNreS1saXN0e3Bvc2l0aW9uOmFic29sdXRlO3dpZHRoOjFweDtoZWlnaHQ6MXB4O292ZXJmbG93OmhpZGRlbjtjbGlwOnJlY3QoMCAwIDAgMCl9Ci5za3ktbm90ZXtwYWRkaW5nOnZhcigtLXNwLTMpIDAgdmFyKC0tc3AtNik7Zm9udC1zaXplOnZhcigtLWZzLXNtKTtjb2xvcjp2YXIoLS1jLW11dGVkKX0KLnNreS1ub3RlIGF7Y29sb3I6dmFyKC0tYy1hY2NlbnQpfQouc2lkeC1za3l7bWFyZ2luLXRvcDp2YXIoLS1zcC0zKX0KQG1lZGlhIChtYXgtd2lkdGg6NDgwcHgpewogIC5za3ktc3RhZ2V7aGVpZ2h0Om1pbig2NHZoLDQ2MHB4KX0KfQoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINin2YTZhdi12K3ZgSDYp9mE2YXYt9io2YjYuSDigJQg2aHZpSDYs9i32LHZi9inINmB2Yog2KfZhNi12YHYrdip2Iwg2YXYqNix2Y7Zkdix2Kkg2YXYq9mEINin2YTZhdi32KjYudipCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoubXNoLWhlYWR7cGFkZGluZzp2YXIoLS1zcC00KSAwIHZhcigtLXNwLTIpfQoubXNoLWJhcnsKICBkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDp2YXIoLS1zcC0yKTsKICBmbGV4LXdyYXA6d3JhcDttYXJnaW46dmFyKC0tc3AtMykgMDsKfQoubXNoLWp1bXB7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6NnB4O2ZvbnQtc2l6ZTp2YXIoLS1mcy14cyk7Y29sb3I6dmFyKC0tcGFnZS1tdXRlZCl9Ci5tc2gtanVtcCBpbnB1dHsKICB3aWR0aDo3NHB4O3BhZGRpbmc6NnB4IDhweDtmb250OmluaGVyaXQ7Zm9udC1zaXplOnZhcigtLWZzLXNtKTt0ZXh0LWFsaWduOmNlbnRlcjsKICBjb2xvcjp2YXIoLS1wYWdlLWluayk7YmFja2dyb3VuZDpyZ2JhKDI1NSwyNTUsMjU1LC43Mik7CiAgYm9yZGVyOjFweCBzb2xpZCB2YXIoLS1wYWdlLWxpbmUpO2JvcmRlci1yYWRpdXM6dmFyKC0tci14cyk7Cn0KaHRtbFtkYXRhLW1vZGU9Im5pZ2h0Il0gLm1zaC1qdW1wIGlucHV0e2JhY2tncm91bmQ6dmFyKC0tYy1zdXJmYWNlKTtjb2xvcjp2YXIoLS1jLWluayl9Ci5tc2gtbWV0YXtmb250LXNpemU6dmFyKC0tZnMteHMpO2NvbG9yOnZhcigtLXBhZ2UtbXV0ZWQpO21pbi1oZWlnaHQ6MS4yZW07bWFyZ2luLWJvdHRvbTp2YXIoLS1zcC0yKX0KCi5tc2gtZnJhbWV7CiAgYmFja2dyb3VuZDp2YXIoLS1jLXBhcGVyKTsKICBjb2xvcjp2YXIoLS1jLXBhcGVyLWluayk7CiAgYm9yZGVyOjFweCBzb2xpZCB2YXIoLS1jLWxpbmUpOwogIGJvcmRlci1yYWRpdXM6dmFyKC0tci1tZCk7CiAgcGFkZGluZzpjbGFtcCgxMHB4LDEuNnZ3LDIycHgpOwogIGJveC1zaGFkb3c6dmFyKC0tc2hhZG93LTIpOwogIG1heC13aWR0aDptaW4oMTAwJSw5ODBweCk7CiAgbWFyZ2luOjAgYXV0bzsKfQoubXNoLXBhZ2V7CiAgZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjsKICBnYXA6MDttaW4taGVpZ2h0Om1pbig2MnZoLDU2MHB4KTsKICBmb250LWZhbWlseTp2YXIoLS1mZi1xKTsKICBmb250LXNpemU6Y2FsYyh2YXIoLS1tc2gtZnMsIDEuNzVyZW0pICogdmFyKC0tbXNoLXNjYWxlKSk7CiAgbGluZS1oZWlnaHQ6Mi4xNTsKICB0ZXh0LWFsaWduOmp1c3RpZnk7CiAgdGV4dC1hbGlnbi1sYXN0Omp1c3RpZnk7Cn0KLm1zaC1saW5lewogIG1hcmdpbjowOwogIHdoaXRlLXNwYWNlOm5vd3JhcDsKICB0ZXh0LWFsaWduOmp1c3RpZnk7CiAgdGV4dC1hbGlnbi1sYXN0Omp1c3RpZnk7CiAgd29yZC1zcGFjaW5nOi4wMmVtOwogIG92ZXJmbG93LXdyYXA6bm9ybWFsOwp9Ci5tc2gtbGluZS0tbGFzdHt0ZXh0LWFsaWduOmp1c3RpZnk7dGV4dC1hbGlnbi1sYXN0Omp1c3RpZnl9Cmh0bWxbZGF0YS1tc2gtem9vbT0iaW4iXSAubXNoLWxpbmV7d2hpdGUtc3BhY2U6bm9ybWFsO3RleHQtYWxpZ246anVzdGlmeTt0ZXh0LWFsaWduLWxhc3Q6anVzdGlmeTtvdmVyZmxvdy13cmFwOmJyZWFrLXdvcmR9Ci5tc2gtbWVhc3VyaW5nIC5tc2gtbGluZXt3aGl0ZS1zcGFjZTpub3dyYXAhaW1wb3J0YW50O3RleHQtYWxpZ246cmlnaHQhaW1wb3J0YW50O3RleHQtYWxpZ24tbGFzdDpyaWdodCFpbXBvcnRhbnR9Ci8qINin2YTYs9i32LEg2KfZhNmC2LXZitixICjYo9mC2YQg2YXZhiDZpNmg2aog2YXZhiDYp9mE2LnYsdi2KSDZitiq2YjYs9mR2Lcg2LLZiiDYp9mE2YXYt9io2YjYuSDigJQg2YHZiiDYp9mE2YjYtti52YrZhiAqLwoubXNoLWxpbmUtLXNob3J0LGh0bWxbZGF0YS1tc2g9ImZpdCJdIC5tc2gtbGluZS0tc2hvcnR7dGV4dC1hbGlnbjpjZW50ZXI7dGV4dC1hbGlnbi1sYXN0OmNlbnRlcn0KLm1zaC1tZXRhe2ZvbnQtc2l6ZToxNnB4O2xldHRlci1zcGFjaW5nOi4wMmVtfQoubXNoLWxpbmUtLWJpc21pbGxhaHsKICB0ZXh0LWFsaWduOmNlbnRlcjt0ZXh0LWFsaWduLWxhc3Q6Y2VudGVyOwogIGZvbnQtc2l6ZTouOTJlbTsKICBwYWRkaW5nOjJweCAwOwp9Ci5tc2gtbGluZS0tc3VyYWh7cGFkZGluZzoycHggMH0KLm1zaC1zdXJhaHsKICBkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7Z2FwOjEwcHg7CiAgd2lkdGg6MTAwJTsKICBwYWRkaW5nOjNweCAxMHB4OwogIGJvcmRlci10b3A6MXB4IHNvbGlkIHZhcigtLXgtcGFwZXItbGluZS0zNSk7CiAgYm9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0teC1wYXBlci1saW5lLTM1KTsKICBiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCg5MGRlZyxyZ2JhKDIzMywxOTYsMTExLC4wNikscmdiYSgyMzMsMTk2LDExMSwuMTYpLHJnYmEoMjMzLDE5NiwxMTEsLjA2KSk7Cn0KLm1zaC1zdXJhaC10ewogIGZvbnQtZmFtaWx5OnZhcigtLWZmLXEpOwogIGZvbnQtc2l6ZTouODZlbTsKICBjb2xvcjp2YXIoLS14LXBhcGVyLWdvbGQtaW5rKTsKICBsZXR0ZXItc3BhY2luZzouMDFlbTsKfQoubXNoLXN1cmFoOjpiZWZvcmUsLm1zaC1zdXJhaDo6YWZ0ZXJ7CiAgY29udGVudDoiIjtmbGV4OjAgMCBhdXRvO3dpZHRoOjEwcHg7aGVpZ2h0OjEwcHg7CiAgYm9yZGVyOjFweCBzb2xpZCB2YXIoLS14LXBhcGVyLWdvbGQtMTApOwogIGJhY2tncm91bmQ6dmFyKC0teC1wYXBlci1nb2xkLTEwKTsKICB0cmFuc2Zvcm06cm90YXRlKDQ1ZGVnKTsKfQovKiDYpdi32KfYsSDYp9mE2YHYp9iq2K3YqSAqLwoubXNoLXBhZ2UtLWZpcnN0ewogIGJvcmRlcjoxcHggc29saWQgdmFyKC0tYy1saW5lKTsKICBib3JkZXItcmFkaXVzOnZhcigtLXItc20pOwogIHBhZGRpbmc6Y2xhbXAoOHB4LDEuNHZ3LDE2cHgpOwogIGJhY2tncm91bmQ6CiAgICByYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDUwJSAwJSxyZ2JhKDIzMywxOTYsMTExLC4xMCksdHJhbnNwYXJlbnQgNjAlKSwKICAgIHJlcGVhdGluZy1saW5lYXItZ3JhZGllbnQoOTBkZWcscmdiYSgyMzMsMTk2LDExMSwuMTApIDAgMnB4LHRyYW5zcGFyZW50IDJweCAxNHB4KSAwIDAvMTAwJSAycHggbm8tcmVwZWF0LAogICAgcmVwZWF0aW5nLWxpbmVhci1ncmFkaWVudCg5MGRlZyxyZ2JhKDIzMywxOTYsMTExLC4xMCkgMCAycHgsdHJhbnNwYXJlbnQgMnB4IDE0cHgpIDAgMTAwJS8xMDAlIDJweCBuby1yZXBlYXQ7Cn0KLm1zaC1wYWdlLS1maXJzdCAubXNoLWxpbmUtLXN1cmFoIC5tc2gtc3VyYWh7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoOTBkZWcscmdiYSgyMzMsMTk2LDExMSwuMTApLHJnYmEoMjMzLDE5NiwxMTEsLjI0KSxyZ2JhKDIzMywxOTYsMTExLC4xMCkpfQoubXNoLWxvYWRpbmd7bWFyZ2luOjA7Zm9udC1mYW1pbHk6dmFyKC0tZmYtdWkpO2ZvbnQtc2l6ZTp2YXIoLS1mcy1zbSk7Y29sb3I6dmFyKC0tYy1wYXBlci1pbmstMik7dGV4dC1hbGlnbjpjZW50ZXI7cGFkZGluZzp2YXIoLS1zcC02KSAwfQoKLyog2LHZgtmFINin2YTYotmK2Kk6INiv2KfYptix2Kkg2YXYstiu2LHZgdipIChDU1Mg2YHZgti3KSAqLwouYXlhaC1udW17CiAgZGlzcGxheTppbmxpbmUtZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmNlbnRlcjsKICBtaW4td2lkdGg6MS43ZW07aGVpZ2h0OjEuN2VtO21hcmdpbjowIC4yZW07CiAgcGFkZGluZzowIC4xMmVtOwogIGZvbnQtZmFtaWx5OnZhcigtLWZmLW51bSk7CiAgZm9udC1zaXplOi43MmVtOwogIGZvbnQtd2VpZ2h0OjcwMDsKICBsaW5lLWhlaWdodDoxOwogIGNvbG9yOnZhcigtLXgtYXlhaC1udW0taW5rKTsKICBiYWNrZ3JvdW5kOnJhZGlhbC1ncmFkaWVudChjaXJjbGUgYXQgNTAlIDM1JSwjZmZmOGU2LCNmM2U2YzQpOwogIGJvcmRlcjoxcHggc29saWQgdmFyKC0teC1heWFoLW51bS1saW5lKTsKICBib3JkZXItcmFkaXVzOjUwJTsKICBib3gtc2hhZG93Omluc2V0IDAgMCAwIDJweCByZ2JhKDI1NSwyNTUsMjU1LC41NSksMCAxcHggMnB4IHJnYmEoMjcsMzksNjQsLjE4KTsKICB2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7Cn0KLm1zaC1mb290ewogIGRpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47CiAgbWFyZ2luLXRvcDp2YXIoLS1zcC0zKTtwYWRkaW5nLXRvcDp2YXIoLS1zcC0yKTsKICBib3JkZXItdG9wOjFweCBzb2xpZCB2YXIoLS14LXBhcGVyLWxpbmUtMzUpOwogIGZvbnQtZmFtaWx5OnZhcigtLWZmLW51bSk7Zm9udC1zaXplOnZhcigtLWZzLXhzKTtjb2xvcjp2YXIoLS14LXBhcGVyLWdvbGQtaW5rKTsKfQpAbWVkaWEgKG1heC13aWR0aDo0ODBweCl7CiAgLm1zaC1wYWdle21pbi1oZWlnaHQ6YXV0bztmb250LXNpemU6Y2FsYyh2YXIoLS1tc2gtZnMsIDEuMnJlbSkgKiB2YXIoLS1tc2gtc2NhbGUpKTtsaW5lLWhlaWdodDoyLjF9CiAgLm1zaC1mcmFtZXtwYWRkaW5nOjEwcHh9Cn0KCi8qIC0tLS0g2KfZhNiq2YTZiNmK2YYg2KfZhNiq2KzZiNmK2K/ZiiAo2aHZpSDZg9mE2KfYsyDZhdmGIHF1cmFuLmNvbSkgLS0tLSAqLwoudGouZ2h1bm5haHtjb2xvcjojZmY3ZTFlfQoudGoucWFsYXFhaHtjb2xvcjojZGQwMDA4fQoudGouaWtoYWZhe2NvbG9yOiM5NDAwYTh9Ci50ai5pa2hhZmFfc2hhZmF3aXtjb2xvcjojZDUwMGI3fQoudGouaXFsYWJ7Y29sb3I6IzI2YmZmZH0KLnRqLmlkZ2hhbV9naHVubmFoLC50ai5pZGdoYW1fc2hhZmF3aXtjb2xvcjojMTY5MjAwfQoudGouaWRnaGFtX3dvX2dodW5uYWh7Y29sb3I6IzU4YjgwMH0KLnRqLm1hZGRhX25vcm1hbHtjb2xvcjojNTM3ZmZmfQoudGoubWFkZGFfcGVybWlzc2libGV7Y29sb3I6IzQwNTBmZn0KLnRqLm1hZGRhX29ibGlnYXRvcnlfbW90dGFzZWx7Y29sb3I6IzAwMGViY30KLnRqLm1hZGRhX29ibGlnYXRvcnlfbW9uZmFzZWx7Y29sb3I6IzIxNDRjMX0KLnRqLmhhbV93YXNsLC50ai5zbG50LC50ai5sYWFtX3NoYW1zaXlhaHtjb2xvcjojYThhOGE4fQpodG1sW2RhdGEtbW9kZT0ibmlnaHQiXSAudGouZ2h1bm5haHtjb2xvcjojZmZhMTVlfQpodG1sW2RhdGEtbW9kZT0ibmlnaHQiXSAudGoucWFsYXFhaHtjb2xvcjojZmY2YjZifQpodG1sW2RhdGEtbW9kZT0ibmlnaHQiXSAudGouaWtoYWZhe2NvbG9yOiNkMDdjZTB9Cmh0bWxbZGF0YS1tb2RlPSJuaWdodCJdIC50ai5pa2hhZmFfc2hhZmF3aXtjb2xvcjojZjA3YWQ5fQpodG1sW2RhdGEtbW9kZT0ibmlnaHQiXSAudGouaXFsYWJ7Y29sb3I6IzdmZDhmZn0KaHRtbFtkYXRhLW1vZGU9Im5pZ2h0Il0gLnRqLmlkZ2hhbV9naHVubmFoLGh0bWxbZGF0YS1tb2RlPSJuaWdodCJdIC50ai5pZGdoYW1fc2hhZmF3aXtjb2xvcjojNWZkNDVmfQpodG1sW2RhdGEtbW9kZT0ibmlnaHQiXSAudGouaWRnaGFtX3dvX2dodW5uYWh7Y29sb3I6I2E4ZTA2YX0KaHRtbFtkYXRhLW1vZGU9Im5pZ2h0Il0gLnRqLm1hZGRhX25vcm1hbHtjb2xvcjojOGZhOGZmfQpodG1sW2RhdGEtbW9kZT0ibmlnaHQiXSAudGoubWFkZGFfcGVybWlzc2libGV7Y29sb3I6IzhiOTNmZn0KaHRtbFtkYXRhLW1vZGU9Im5pZ2h0Il0gLnRqLm1hZGRhX29ibGlnYXRvcnlfbW90dGFzZWwsaHRtbFtkYXRhLW1vZGU9Im5pZ2h0Il0gLnRqLm1hZGRhX29ibGlnYXRvcnlfbW9uZmFzZWx7Y29sb3I6IzhlYTNmZn0KaHRtbFtkYXRhLW1vZGU9Im5pZ2h0Il0gLnRqLmhhbV93YXNsLGh0bWxbZGF0YS1tb2RlPSJuaWdodCJdIC50ai5zbG50LGh0bWxbZGF0YS1tb2RlPSJuaWdodCJdIC50ai5sYWFtX3NoYW1zaXlhaHtjb2xvcjojYmRiZGJkfQoKLyogLS0tLSDYo9mI2LbYp9i5INin2YTZgtix2KfYodipIC0tLS0gKi8KLm1zaC1tb2Rlc3tkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDo2cHg7ZmxleC13cmFwOndyYXB9Ci5tc2gtZnJhbWV7LS1tc2gtc2NhbGU6MX0KLm1zaC1wYWdlewogIGZvbnQtc2l6ZTpjYWxjKHZhcigtLW1zaC1mcywgMS43NXJlbSkgKiB2YXIoLS1tc2gtc2NhbGUpKTsKfQpodG1sW2RhdGEtbXNoPSJmaXQiXSAubXNoLXBhZ2V7CiAgaGVpZ2h0Om1pbig3OHZoLDc2MHB4KTsKICBtaW4taGVpZ2h0OjA7CiAganVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47Cn0KaHRtbFtkYXRhLW1zaD0iZml0Il0gLm1zaC1saW5le2xpbmUtaGVpZ2h0OjEuNTV9Cmh0bWxbZGF0YS1tc2g9ImZpdCJdIC5tc2gtcGFnZXtmb250LXNpemU6Y2FsYyh2YXIoLS1tc2gtZnMtZml0LCAxLjJyZW0pICogdmFyKC0tbXNoLXNjYWxlKSl9CkBtZWRpYSAobWF4LXdpZHRoOjU2MHB4KXsKICAvKiDZhdmI2KjYp9mK2YQg4oCUINin2YTYp9mB2KrYsdin2LbZijog2KfZhNiu2Lcg2KfZhNmD2KjZitixINin2YTZhdix2YrYrSDYqNmG2YfYp9mK2KfYqiDYt9io2YrYudmK2KkgKNmh2anZq9micHgpICovCiAgLm1zaC1wYWdle2ZvbnQtc2l6ZTpjYWxjKDEuMnJlbSAqIHZhcigtLW1zaC1zY2FsZSkpO2xpbmUtaGVpZ2h0OjIuMDV9CiAgLm1zaC1saW5le3doaXRlLXNwYWNlOm5vcm1hbDt0ZXh0LWFsaWduOmp1c3RpZnk7dGV4dC1hbGlnbi1sYXN0Omp1c3RpZnk7b3ZlcmZsb3ctd3JhcDpicmVhay13b3JkfQogIC5tc2gtZmxvd3t0ZXh0LWFsaWduOmp1c3RpZnk7dGV4dC1hbGlnbi1sYXN0Omp1c3RpZnk7d2hpdGUtc3BhY2U6bm9ybWFsfQogIC5tc2gtbGluZS0tYmlzbWlsbGFoe3RleHQtYWxpZ246Y2VudGVyO3RleHQtYWxpZ24tbGFzdDpjZW50ZXJ9CiAgLm1zaC1saW5lLS1zaG9ydHt0ZXh0LWFsaWduOmp1c3RpZnk7dGV4dC1hbGlnbi1sYXN0Omp1c3RpZnl9CiAgLyogwqvYtdmB2K3YqSDZg9in2YXZhNipwrsg2LnZhNmJINin2YTZhdmI2KjYp9mK2YQ6INi02KjZg9ipINin2YTZhdi32KjZiNi5INmh2aUg2LPYt9ixINmF2KjYsdmO2ZHYsdipINio2YTYpyDZg9iz2LEgKi8KICBodG1sW2RhdGEtbXNoPSJmaXQiXSAubXNoLXBhZ2V7aGVpZ2h0OmF1dG87Zm9udC1zaXplOmNhbGModmFyKC0tbXNoLWZzLWZpdCwgMXJlbSkgKiB2YXIoLS1tc2gtc2NhbGUpKX0KICBodG1sW2RhdGEtbXNoPSJmaXQiXSAubXNoLWxpbmV7d2hpdGUtc3BhY2U6bm93cmFwO3RleHQtYWxpZ246anVzdGlmeTt0ZXh0LWFsaWduLWxhc3Q6anVzdGlmeTtvdmVyZmxvdy13cmFwOm5vcm1hbH0KICBodG1sW2RhdGEtbXNoPSJmaXQiXSAubXNoLWxpbmUtLXNob3J0e3RleHQtYWxpZ246Y2VudGVyO3RleHQtYWxpZ24tbGFzdDpjZW50ZXJ9Cn0K
+/* ============================================================
+   جَنَّة القرءان — صفحة القراءة (سورة)
+   نفس هوية الرئيسية، مع قاعدة واحدة: لا حركة خلف نص الآيات.
+   كل آية على سطح ورقي معتم فوق طبقة العالم.
+   ============================================================ */
+
+.read-top{padding:var(--sp-5) 0 var(--sp-3)}
+.read-crumb{
+  display:flex;
+  align-items:center;
+  gap:var(--sp-2);
+  font-size:var(--fs-xs);
+  color:var(--c-muted);
+  flex-wrap:wrap;
+}
+.read-crumb a{color:var(--c-accent)}
+.read-crumb a:hover{color:var(--c-gold-2)}
+.read-crumb span[aria-hidden]{opacity:.5}
+
+.read-grid{
+  display:grid;
+  gap:var(--sp-4);
+  padding-bottom:var(--sp-7);
+  align-items:start;
+}
+
+/* رأس السورة */
+.surah-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--sp-4);
+  flex-wrap:wrap;
+  padding:var(--sp-4) var(--sp-5);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-md);
+  background:var(--c-surface);
+  box-shadow:var(--shadow-1);
+}
+.surah-title{
+  font-family:var(--ff-q);
+  font-size:var(--fs-h2);
+  font-weight:var(--fw-b);
+  line-height:1.3;
+  color:var(--c-gold-2);
+}
+.surah-sub{margin-top:2px;font-size:var(--fs-xs);color:var(--c-muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  padding:3px 10px;
+  font-size:var(--fs-xs);
+  color:var(--c-gold);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-pill);
+  white-space:nowrap;
+}
+
+/* الآيات: سطح معتم — لا حركة خلف النص */
+.ayahs{display:grid;gap:var(--sp-3);margin-top:var(--sp-4)}
+.ayah{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:var(--sp-3);
+  align-items:start;
+  padding:var(--sp-4) var(--sp-5);
+  background:var(--c-paper);
+  color:var(--c-paper-ink);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-1);
+}
+.ayah-n{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;height:32px;
+  flex:0 0 auto;
+  font-size:var(--fs-xs);
+  font-weight:var(--fw-b);
+  color:var(--x-ayah-num-ink);
+  border:1px solid var(--x-ayah-num-line);
+  border-radius:var(--r-pill);
+  background:var(--x-ayah-num-bg);
+}
+.ayah-t{
+  font-family:var(--ff-q);
+  font-size:calc(var(--fs-ayah) * .92);
+  line-height:var(--lh-ayah);
+  color:var(--c-paper-ink);
+}
+
+/* فهرس السور */
+.side{
+  border:1px solid var(--c-line-soft);
+  border-radius:var(--r-md);
+  background:var(--c-surface);
+  overflow:hidden;
+}
+.side-h{
+  padding:var(--sp-3) var(--sp-4);
+  font-family:var(--ff-ui);
+  font-size:var(--fs-sm);
+  font-weight:var(--fw-b);
+  color:var(--c-ink);
+  border-bottom:1px solid var(--c-line-soft);
+}
+.side-list{max-height:62vh;overflow:auto;padding:var(--sp-2)}
+.side-list a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--sp-2);
+  padding:7px 9px;
+  border-radius:var(--r-xs);
+  font-size:var(--fs-xs);
+  color:var(--c-ink-2);
+}
+.side-list a:hover{background:var(--c-surface-2);color:var(--c-gold-2)}
+.side-list a[aria-current="true"]{
+  color:var(--c-gold-2);
+  background:var(--c-surface-2);
+  border:1px solid var(--c-line-soft);
+}
+.side-list b{font-weight:var(--fw-r);color:var(--c-muted)}
+
+.read-note{
+  margin-top:var(--sp-4);
+  padding:var(--sp-3) var(--sp-4);
+  border:1px dashed var(--c-line-soft);
+  border-radius:var(--r-md);
+  font-size:var(--fs-xs);
+  color:var(--c-muted);
+  line-height:1.7;
+}
+
+@media (min-width:1040px){
+  .read-grid{grid-template-columns:1fr 250px}
+  .side{position:sticky;top:calc(var(--bar-h) + 14px)}
+}
+
+/* ============================================================
+   إضافات v2 — المصحف الكامل: البسملة، التنقل بين السور، فهرس السور
+   ============================================================ */
+
+/* البسملة: سطر مستقل على سطح ورقي معتم، مرة واحدة في أول السورة */
+.basmala{
+  margin:var(--sp-4) 0 0;
+  padding:var(--sp-3) var(--sp-4);
+  font-family:var(--ff-q);
+  font-size:calc(var(--fs-ayah) * .86);
+  line-height:1.9;
+  text-align:center;
+  color:var(--c-paper-ink);
+  background:var(--c-paper);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-1);
+}
+
+/* الآية المطلوبة من نتيجة بحث */
+.ayah{scroll-margin-top:calc(var(--bar-h) + 18px)}
+.ayah.is-hit,
+.ayah:target{
+  border-color:var(--c-gold);
+  box-shadow:0 0 0 2px var(--c-halo), var(--shadow-1);
+}
+
+/* التنقل بين السور */
+.surah-nav{
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:var(--sp-3);
+  flex-wrap:wrap;
+  margin-top:var(--sp-5);
+}
+.snav-a{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:140px;
+  padding:var(--sp-3) var(--sp-4);
+  font-size:var(--fs-xs);
+  color:var(--c-ink-2);
+  background:var(--c-surface);
+  border:1px solid var(--c-line-soft);
+  border-radius:var(--r-md);
+}
+.snav-a:hover,.snav-a:focus-visible{color:var(--c-gold-2);border-color:var(--c-line)}
+.snav-a b{font-family:var(--ff-q);font-size:var(--fs-md);color:var(--c-gold-2);font-weight:var(--fw-b)}
+.snav-d{color:var(--c-muted)}
+.snav-a--next{text-align:left;margin-inline-start:auto}
+.snav-idx{
+  align-self:center;
+  justify-content:center;
+  min-width:auto;
+  font-size:var(--fs-sm);
+  color:var(--c-gold);
+}
+
+/* فهرس السور */
+.sidx-head{padding:var(--sp-4) 0 var(--sp-3)}
+.sidx-h{
+  font-family:var(--ff-q);
+  font-size:var(--fs-h2);
+  color:var(--c-gold-2);
+  line-height:1.3;
+}
+.sidx-sub{margin-top:4px;font-size:var(--fs-sm);color:var(--c-muted)}
+.sidx-filter{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-4);flex-wrap:wrap}
+.sidx-filter input{
+  flex:1 1 220px;
+  min-width:0;
+  padding:10px 12px;
+  font:inherit;
+  font-size:var(--fs-sm);
+  color:var(--c-ink);
+  background:var(--c-surface);
+  border:1px solid var(--c-line-soft);
+  border-radius:var(--r-xs);
+}
+.sidx-filter input::placeholder{color:var(--c-muted)}
+.sidx-count{font-size:var(--fs-xs);color:var(--c-muted)}
+
+.sidx-grid{
+  display:grid;
+  gap:var(--sp-3);
+  grid-template-columns:1fr;
+  padding-bottom:var(--sp-6);
+}
+.sic{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:var(--sp-3);
+  padding:var(--sp-3) var(--sp-4);
+  background:var(--c-surface);
+  border:1px solid var(--c-line-soft);
+  border-radius:var(--r-md);
+  color:var(--c-ink);
+}
+.sic:hover,.sic:focus-visible{border-color:var(--c-line);background:var(--c-surface-2)}
+.sic-n{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;height:38px;
+  flex:0 0 auto;
+  font-size:var(--fs-sm);
+  font-weight:var(--fw-b);
+  color:var(--c-gold-2);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-pill);
+}
+.sic-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sic-t{font-family:var(--ff-q);font-size:var(--fs-md);color:var(--c-ink);font-weight:var(--fw-b)}
+.sic-meta{font-size:var(--fs-xs);color:var(--c-muted)}
+.sidx-empty{padding:var(--sp-4);font-size:var(--fs-sm);color:var(--c-muted);text-align:center}
+
+@media (min-width:560px){
+  .sidx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .sidx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* سماء السور */
+.sky-head{padding:var(--sp-4) 0 var(--sp-3)}
+.sky-stage{
+  position:relative;
+  height:min(72vh,620px);
+  min-height:340px;
+  border:1px solid var(--c-line-soft);
+  border-radius:var(--r-md);
+  background:radial-gradient(circle at 50% 45%, #0a1224 0%, #040711 70%);
+  overflow:hidden;
+}
+#skyCanvas{display:block;width:100%;height:100%;touch-action:manipulation}
+.sky-readout{
+  position:absolute;
+  inset-inline-start:var(--sp-3);
+  bottom:var(--sp-3);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:var(--sp-2) var(--sp-3);
+  font-size:var(--fs-xs);
+  color:var(--c-ink);
+  background:var(--c-glass);
+  border:1px solid var(--c-line-soft);
+  border-radius:var(--r-sm);
+  pointer-events:none;
+  min-height:2.6em;
+}
+.sky-readout b{font-family:var(--ff-ui);font-size:var(--fs-md);color:var(--c-gold-2);font-weight:var(--fw-b)}
+.sky-readout span{color:var(--c-muted)}
+.sky-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sky-note{padding:var(--sp-3) 0 var(--sp-6);font-size:var(--fs-sm);color:var(--c-muted)}
+.sky-note a{color:var(--c-accent)}
+.sidx-sky{margin-top:var(--sp-3)}
+@media (max-width:480px){
+  .sky-stage{height:min(64vh,460px)}
+}
+
+/* ============================================================
+   المصحف المطبوع — ١٥ سطرًا في الصفحة، مبرَّرة مثل المطبعة
+   ============================================================ */
+.msh-head{padding:var(--sp-4) 0 var(--sp-2)}
+.msh-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
+  flex-wrap:wrap;margin:var(--sp-3) 0;
+}
+.msh-jump{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--page-muted)}
+.msh-jump input{
+  width:74px;padding:6px 8px;font:inherit;font-size:var(--fs-sm);text-align:center;
+  color:var(--page-ink);background:rgba(255,255,255,.72);
+  border:1px solid var(--page-line);border-radius:var(--r-xs);
+}
+html[data-mode="night"] .msh-jump input{background:var(--c-surface);color:var(--c-ink)}
+.msh-meta{font-size:var(--fs-xs);color:var(--page-muted);min-height:1.2em;margin-bottom:var(--sp-2)}
+
+.msh-frame{
+  background:var(--c-paper);
+  color:var(--c-paper-ink);
+  border:1px solid var(--c-line);
+  border-radius:var(--r-md);
+  padding:clamp(10px,1.6vw,22px);
+  box-shadow:var(--shadow-2);
+  max-width:min(100%,980px);
+  margin:0 auto;
+}
+.msh-page{
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:0;min-height:min(62vh,560px);
+  font-family:var(--ff-q);
+  font-size:calc(var(--msh-fs, 1.75rem) * var(--msh-scale));
+  line-height:2.15;
+  text-align:justify;
+  text-align-last:justify;
+}
+.msh-line{
+  margin:0;
+  white-space:nowrap;
+  text-align:justify;
+  text-align-last:justify;
+  word-spacing:.02em;
+  overflow-wrap:normal;
+}
+.msh-line--last{text-align:justify;text-align-last:justify}
+html[data-msh-zoom="in"] .msh-line{white-space:normal;text-align:justify;text-align-last:justify;overflow-wrap:break-word}
+.msh-measuring .msh-line{white-space:nowrap!important;text-align:right!important;text-align-last:right!important}
+/* السطر القصير (أقل من ٤٠٪ من العرض) يتوسّط زي المطبوع — في الوضعين */
+.msh-line--short,html[data-msh="fit"] .msh-line--short{text-align:center;text-align-last:center}
+.msh-meta{font-size:16px;letter-spacing:.02em}
+.msh-line--bismillah{
+  text-align:center;text-align-last:center;
+  font-size:.92em;
+  padding:2px 0;
+}
+.msh-line--surah{padding:2px 0}
+.msh-surah{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;
+  padding:3px 10px;
+  border-top:1px solid var(--x-paper-line-35);
+  border-bottom:1px solid var(--x-paper-line-35);
+  background:linear-gradient(90deg,rgba(233,196,111,.06),rgba(233,196,111,.16),rgba(233,196,111,.06));
+}
+.msh-surah-t{
+  font-family:var(--ff-q);
+  font-size:.86em;
+  color:var(--x-paper-gold-ink);
+  letter-spacing:.01em;
+}
+.msh-surah::before,.msh-surah::after{
+  content:"";flex:0 0 auto;width:10px;height:10px;
+  border:1px solid var(--x-paper-gold-10);
+  background:var(--x-paper-gold-10);
+  transform:rotate(45deg);
+}
+/* إطار الفاتحة */
+.msh-page--first{
+  border:1px solid var(--c-line);
+  border-radius:var(--r-sm);
+  padding:clamp(8px,1.4vw,16px);
+  background:
+    radial-gradient(circle at 50% 0%,rgba(233,196,111,.10),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(233,196,111,.10) 0 2px,transparent 2px 14px) 0 0/100% 2px no-repeat,
+    repeating-linear-gradient(90deg,rgba(233,196,111,.10) 0 2px,transparent 2px 14px) 0 100%/100% 2px no-repeat;
+}
+.msh-page--first .msh-line--surah .msh-surah{background:linear-gradient(90deg,rgba(233,196,111,.10),rgba(233,196,111,.24),rgba(233,196,111,.10))}
+.msh-loading{margin:0;font-family:var(--ff-ui);font-size:var(--fs-sm);color:var(--c-paper-ink-2);text-align:center;padding:var(--sp-6) 0}
+
+/* رقم الآية: دائرة مزخرفة (CSS فقط) */
+.ayah-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.7em;height:1.7em;margin:0 .2em;
+  padding:0 .12em;
+  font-family:var(--ff-num);
+  font-size:.72em;
+  font-weight:700;
+  line-height:1;
+  color:var(--x-ayah-num-ink);
+  background:radial-gradient(circle at 50% 35%,#fff8e6,#f3e6c4);
+  border:1px solid var(--x-ayah-num-line);
+  border-radius:50%;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 1px 2px rgba(27,39,64,.18);
+  vertical-align:middle;
+}
+.msh-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:var(--sp-3);padding-top:var(--sp-2);
+  border-top:1px solid var(--x-paper-line-35);
+  font-family:var(--ff-num);font-size:var(--fs-xs);color:var(--x-paper-gold-ink);
+}
+@media (max-width:480px){
+  .msh-page{min-height:auto;font-size:calc(var(--msh-fs, 1.2rem) * var(--msh-scale));line-height:2.1}
+  .msh-frame{padding:10px}
+}
+
+/* ---- التلوين التجويدي (١٥ كلاس من quran.com) ---- */
+.tj.ghunnah{color:#ff7e1e}
+.tj.qalaqah{color:#dd0008}
+.tj.ikhafa{color:#9400a8}
+.tj.ikhafa_shafawi{color:#d500b7}
+.tj.iqlab{color:#26bffd}
+.tj.idgham_ghunnah,.tj.idgham_shafawi{color:#169200}
+.tj.idgham_wo_ghunnah{color:#58b800}
+.tj.madda_normal{color:#537fff}
+.tj.madda_permissible{color:#4050ff}
+.tj.madda_obligatory_mottasel{color:#000ebc}
+.tj.madda_obligatory_monfasel{color:#2144c1}
+.tj.ham_wasl,.tj.slnt,.tj.laam_shamsiyah{color:#a8a8a8}
+html[data-mode="night"] .tj.ghunnah{color:#ffa15e}
+html[data-mode="night"] .tj.qalaqah{color:#ff6b6b}
+html[data-mode="night"] .tj.ikhafa{color:#d07ce0}
+html[data-mode="night"] .tj.ikhafa_shafawi{color:#f07ad9}
+html[data-mode="night"] .tj.iqlab{color:#7fd8ff}
+html[data-mode="night"] .tj.idgham_ghunnah,html[data-mode="night"] .tj.idgham_shafawi{color:#5fd45f}
+html[data-mode="night"] .tj.idgham_wo_ghunnah{color:#a8e06a}
+html[data-mode="night"] .tj.madda_normal{color:#8fa8ff}
+html[data-mode="night"] .tj.madda_permissible{color:#8b93ff}
+html[data-mode="night"] .tj.madda_obligatory_mottasel,html[data-mode="night"] .tj.madda_obligatory_monfasel{color:#8ea3ff}
+html[data-mode="night"] .tj.ham_wasl,html[data-mode="night"] .tj.slnt,html[data-mode="night"] .tj.laam_shamsiyah{color:#bdbdbd}
+
+/* ---- أوضاع القراءة ---- */
+.msh-modes{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.msh-frame{--msh-scale:1}
+.msh-page{
+  font-size:calc(var(--msh-fs, 1.75rem) * var(--msh-scale));
+}
+html[data-msh="fit"] .msh-page{
+  height:min(78vh,760px);
+  min-height:0;
+  justify-content:space-between;
+}
+html[data-msh="fit"] .msh-line{line-height:1.55}
+html[data-msh="fit"] .msh-page{font-size:calc(var(--msh-fs-fit, 1.2rem) * var(--msh-scale))}
+@media (max-width:560px){
+  /* موبايل — الافتراضي: الخط الكبير المريح بنهايات طبيعية (١٩٫٢px) */
+  .msh-page{font-size:calc(1.2rem * var(--msh-scale));line-height:2.05}
+  .msh-line{white-space:normal;text-align:justify;text-align-last:justify;overflow-wrap:break-word}
+  .msh-flow{text-align:justify;text-align-last:justify;white-space:normal}
+  .msh-line--bismillah{text-align:center;text-align-last:center}
+  .msh-line--short{text-align:justify;text-align-last:justify}
+  /* «صفحة كاملة» على الموبايل: شبكة المطبوع ١٥ سطر مبرَّرة بلا كسر */
+  html[data-msh="fit"] .msh-page{height:auto;font-size:calc(var(--msh-fs-fit, 1rem) * var(--msh-scale))}
+  html[data-msh="fit"] .msh-line{white-space:nowrap;text-align:justify;text-align-last:justify;overflow-wrap:normal}
+  html[data-msh="fit"] .msh-line--short{text-align:center;text-align-last:center}
+}

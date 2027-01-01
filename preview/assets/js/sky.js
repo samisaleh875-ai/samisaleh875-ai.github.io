@@ -1,1 +1,163 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2LPZhdin2KEg2KfZhNiz2YjYsQogICDZodmh2aQg2YbYrNmF2KnYjCDZg9mEINmG2KzZhdipINiz2YjYsdipLiBDYW52YXMgMkQg2YHZgti3IOKAlCDYtdmB2LEg2YXZg9iq2KjYp9iqLgogICDYrdis2YUg2KfZhNmG2KzZhdipINmF2YYg2LnYr9ivINii2YrYp9iqINin2YTYs9mI2LHYqdiMINmI2KfZhNmF2YjYtti5INir2KfYqNiqICjYqtmI2LLZiti5INiw2YfYqNmKKS4KICAg2KfZhNit2LHZg9ipINmG2KjYtiDYqNi32YrYoSDYrNiv2YvYp9iMINmI2KrYqtmI2YLZgSDYqtmF2KfZhdmL2Kcg2YXYuSBwcmVmZXJzLXJlZHVjZWQtbW90aW9uLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KKGZ1bmN0aW9uICgpIHsKICAndXNlIHN0cmljdCc7CgogIHZhciBjYW52YXMgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2t5Q2FudmFzJyk7CiAgaWYgKCFjYW52YXMgfHwgIWNhbnZhcy5nZXRDb250ZXh0KSByZXR1cm47CiAgdmFyIGN0eCA9IGNhbnZhcy5nZXRDb250ZXh0KCcyZCcpOwogIHZhciBsYWJlbCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdza3lMYWJlbCcpOwogIHZhciBtZXRhID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NreU1ldGEnKTsKICB2YXIgZGF0YUVsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NreURhdGEnKTsKICBpZiAoIWRhdGFFbCkgcmV0dXJuOwoKICB2YXIgc3VyYWhzID0gW107CiAgdHJ5IHsgc3VyYWhzID0gSlNPTi5wYXJzZShkYXRhRWwudGV4dENvbnRlbnQpOyB9IGNhdGNoIChlKSB7IHJldHVybjsgfQogIGlmICghc3VyYWhzLmxlbmd0aCkgcmV0dXJuOwoKICB2YXIgUk9PVCA9IHdpbmRvdy5KTl9ST09UIHx8ICcnOwogIHZhciByZWR1Y2UgPSBmYWxzZTsKICB0cnkgeyByZWR1Y2UgPSAhISh3aW5kb3cubWF0Y2hNZWRpYSAmJiB3aW5kb3cubWF0Y2hNZWRpYSgnKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSknKS5tYXRjaGVzKTsgfSBjYXRjaCAoZSkge30KCiAgdmFyIEdPTEQgPSAnI2U5YzQ2Zic7CiAgdmFyIHN0YXJzID0gW107CiAgdmFyIGhvdmVyZWQgPSBudWxsOwogIHZhciB3ID0gMCwgaCA9IDAsIGRwciA9IDE7CgogIGZ1bmN0aW9uIG5mKG4pIHsKICAgIHRyeSB7IHJldHVybiBuZXcgSW50bC5OdW1iZXJGb3JtYXQoJ2FyLUVHJywgeyB1c2VHcm91cGluZzogZmFsc2UgfSkuZm9ybWF0KG4pOyB9IGNhdGNoIChlKSB7IHJldHVybiBTdHJpbmcobik7IH0KICB9CgogIC8qINiq2YjYstmK2Lkg2LDZh9io2Yo6INiy2KfZiNmK2Kkg2aHZo9mn2avZpcKwIOKAlCDZitmF2YTYoyDYp9mE2YLYsdi1INio2YTYpyDYqtis2YXZkdi5ICovCiAgZnVuY3Rpb24gbGF5b3V0KCkgewogICAgdmFyIG1heEF5YWggPSAyODY7CiAgICB2YXIgY291bnQgPSBzdXJhaHMubGVuZ3RoOwogICAgdmFyIGN4ID0gdyAvIDIsIGN5ID0gaCAvIDI7CiAgICB2YXIgbWF4UiA9IE1hdGgubWluKHcsIGgpICogMC40NDsKICAgIHN0YXJzID0gc3VyYWhzLm1hcChmdW5jdGlvbiAocywgaSkgewogICAgICB2YXIgdCA9IChpICsgMC41KSAvIGNvdW50OwogICAgICB2YXIgciA9IG1heFIgKiBNYXRoLnNxcnQodCk7CiAgICAgIHZhciBhID0gaSAqIDIuMzk5OTYzMjI5NzI4NjUzOwogICAgICB2YXIgc2l6ZSA9IDIuMiArIDcuMiAqIE1hdGgucG93KHMuYXlhaHMgLyBtYXhBeWFoLCAwLjQ1KTsKICAgICAgcmV0dXJuIHsKICAgICAgICBuOiBzLm4sIG5hbWU6IHMubmFtZSwgYXlhaHM6IHMuYXlhaHMsIHR5cGU6IHMudHlwZSwKICAgICAgICB4OiBjeCArIE1hdGguY29zKGEpICogciwKICAgICAgICB5OiBjeSArIE1hdGguc2luKGEpICogciwKICAgICAgICByOiBzaXplLAogICAgICAgIHBoYXNlOiAoaSAlIDMyKSAvIDMyICogTWF0aC5QSSAqIDIKICAgICAgfTsKICAgIH0pOwogICAgLyog2YfYr9mBINin2YTZhNmF2LMg2YTYpyDZitmC2YQg2LnZhiDZodmmINmG2LXZgSDZgti32LEgKNmj2aJweCDZgti32LHZi9inKSAqLwogICAgc3RhcnMuZm9yRWFjaChmdW5jdGlvbiAocykgeyBzLmhpdCA9IE1hdGgubWF4KDE2LCBzLnIgKyA4KTsgfSk7CiAgfQoKICBmdW5jdGlvbiByZXNpemUoKSB7CiAgICBkcHIgPSBNYXRoLm1pbih3aW5kb3cuZGV2aWNlUGl4ZWxSYXRpbyB8fCAxLCAyKTsKICAgIHZhciByZWN0ID0gY2FudmFzLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpOwogICAgdyA9IE1hdGgubWF4KDI4MCwgcmVjdC53aWR0aCk7CiAgICBoID0gTWF0aC5tYXgoMzIwLCByZWN0LmhlaWdodCk7CiAgICBjYW52YXMud2lkdGggPSBNYXRoLnJvdW5kKHcgKiBkcHIpOwogICAgY2FudmFzLmhlaWdodCA9IE1hdGgucm91bmQoaCAqIGRwcik7CiAgICBjdHguc2V0VHJhbnNmb3JtKGRwciwgMCwgMCwgZHByLCAwLCAwKTsKICAgIGxheW91dCgpOwogICAgZHJhdygwKTsKICB9CgogIGZ1bmN0aW9uIGRyYXcodCkgewogICAgY3R4LmNsZWFyUmVjdCgwLCAwLCB3LCBoKTsKCiAgICAvKiDZh9in2YTYqSDZhdix2YPYstmK2Kkg2K7ZgdmK2YHYqSAqLwogICAgdmFyIGcgPSBjdHguY3JlYXRlUmFkaWFsR3JhZGllbnQodyAvIDIsIGggLyAyLCAwLCB3IC8gMiwgaCAvIDIsIE1hdGgubWluKHcsIGgpICogMC41KTsKICAgIGcuYWRkQ29sb3JTdG9wKDAsICdyZ2JhKDIzMywxOTYsMTExLC4xMCknKTsKICAgIGcuYWRkQ29sb3JTdG9wKDEsICdyZ2JhKDIzMywxOTYsMTExLDApJyk7CiAgICBjdHguZmlsbFN0eWxlID0gZzsKICAgIGN0eC5maWxsUmVjdCgwLCAwLCB3LCBoKTsKCiAgICBmb3IgKHZhciBpID0gMDsgaSA8IHN0YXJzLmxlbmd0aDsgaSsrKSB7CiAgICAgIHZhciBzID0gc3RhcnNbaV07CiAgICAgIHZhciBwdWxzZSA9IHJlZHVjZSA/IDAuNzIgOiAwLjU4ICsgMC4yOCAqICgwLjUgKyAwLjUgKiBNYXRoLnNpbih0IC8gODAwMCAqIE1hdGguUEkgKiAyICsgcy5waGFzZSkpOwogICAgICB2YXIgaXNIb3ZlciA9IGhvdmVyZWQgJiYgaG92ZXJlZC5uID09PSBzLm47CiAgICAgIGN0eC5iZWdpblBhdGgoKTsKICAgICAgY3R4LmFyYyhzLngsIHMueSwgcy5yICsgKGlzSG92ZXIgPyAyLjUgOiAwKSwgMCwgTWF0aC5QSSAqIDIpOwogICAgICBjdHguZmlsbFN0eWxlID0gJ3JnYmEoMjMzLDE5NiwxMTEsJyArIChpc0hvdmVyID8gMSA6IHB1bHNlKSArICcpJzsKICAgICAgY3R4LmZpbGwoKTsKCiAgICAgIGlmIChpc0hvdmVyKSB7CiAgICAgICAgY3R4LmJlZ2luUGF0aCgpOwogICAgICAgIGN0eC5hcmMocy54LCBzLnksIHMuciArIDksIDAsIE1hdGguUEkgKiAyKTsKICAgICAgICBjdHguc3Ryb2tlU3R5bGUgPSAncmdiYSgyMzMsMTk2LDExMSwuNTUpJzsKICAgICAgICBjdHgubGluZVdpZHRoID0gMTsKICAgICAgICBjdHguc3Ryb2tlKCk7CiAgICAgIH0KICAgIH0KICB9CgogIGZ1bmN0aW9uIGZyYW1lKHQpIHsKICAgIGRyYXcodCk7CiAgICBpZiAoIXJlZHVjZSkgd2luZG93LnJlcXVlc3RBbmltYXRpb25GcmFtZShmcmFtZSk7CiAgfQoKICBmdW5jdGlvbiBhdCh4LCB5KSB7CiAgICB2YXIgYmVzdCA9IG51bGwsIGJlc3REID0gSW5maW5pdHk7CiAgICBmb3IgKHZhciBpID0gMDsgaSA8IHN0YXJzLmxlbmd0aDsgaSsrKSB7CiAgICAgIHZhciBzID0gc3RhcnNbaV07CiAgICAgIHZhciBkID0gTWF0aC5oeXBvdChzLnggLSB4LCBzLnkgLSB5KTsKICAgICAgaWYgKGQgPD0gcy5oaXQgJiYgZCA8IGJlc3REKSB7IGJlc3REID0gZDsgYmVzdCA9IHM7IH0KICAgIH0KICAgIHJldHVybiBiZXN0OwogIH0KCiAgZnVuY3Rpb24gc2hvd0xhYmVsKHMpIHsKICAgIGlmICghbGFiZWwgfHwgIW1ldGEpIHJldHVybjsKICAgIGlmICghcykgeyBsYWJlbC50ZXh0Q29udGVudCA9ICcnOyBtZXRhLnRleHRDb250ZW50ID0gJyc7IHJldHVybjsgfQogICAgbGFiZWwudGV4dENvbnRlbnQgPSBzLm5hbWU7CiAgICBtZXRhLnRleHRDb250ZW50ID0gbmYocy5heWFocykgKyAnINii2YrYqSDCtyAnICsgKHMudHlwZSA9PT0gJ01lY2NhbicgPyAn2YXZg9mK2KknIDogJ9mF2K/ZhtmK2KknKTsKICB9CgogIGZ1bmN0aW9uIGxvY2FsUG9pbnQoZXYpIHsKICAgIHZhciByZWN0ID0gY2FudmFzLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpOwogICAgcmV0dXJuIHsgeDogZXYuY2xpZW50WCAtIHJlY3QubGVmdCwgeTogZXYuY2xpZW50WSAtIHJlY3QudG9wIH07CiAgfQoKICBjYW52YXMuYWRkRXZlbnRMaXN0ZW5lcignbW91c2Vtb3ZlJywgZnVuY3Rpb24gKGV2KSB7CiAgICB2YXIgcCA9IGxvY2FsUG9pbnQoZXYpOwogICAgdmFyIHMgPSBhdChwLngsIHAueSk7CiAgICBpZiAoKHMgJiYgcy5uKSAhPT0gKGhvdmVyZWQgJiYgaG92ZXJlZC5uKSkgewogICAgICBob3ZlcmVkID0gczsKICAgICAgc2hvd0xhYmVsKHMpOwogICAgICBjYW52YXMuc3R5bGUuY3Vyc29yID0gcyA/ICdwb2ludGVyJyA6ICdkZWZhdWx0JzsKICAgICAgaWYgKHJlZHVjZSkgZHJhdygwKTsKICAgIH0KICB9KTsKCiAgY2FudmFzLmFkZEV2ZW50TGlzdGVuZXIoJ21vdXNlbGVhdmUnLCBmdW5jdGlvbiAoKSB7CiAgICBob3ZlcmVkID0gbnVsbDsgc2hvd0xhYmVsKG51bGwpOyBpZiAocmVkdWNlKSBkcmF3KDApOwogIH0pOwoKICBjYW52YXMuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBmdW5jdGlvbiAoZXYpIHsKICAgIHZhciBwID0gbG9jYWxQb2ludChldik7CiAgICB2YXIgcyA9IGF0KHAueCwgcC55KTsKICAgIGlmIChzKSB3aW5kb3cubG9jYXRpb24uaHJlZiA9IFJPT1QgKyAnc3VyYWgvJyArIHMubiArICcuaHRtbCc7CiAgfSk7CgogIGNhbnZhcy5hZGRFdmVudExpc3RlbmVyKCd0b3VjaHN0YXJ0JywgZnVuY3Rpb24gKGV2KSB7CiAgICBpZiAoIWV2LnRvdWNoZXMgfHwgIWV2LnRvdWNoZXMubGVuZ3RoKSByZXR1cm47CiAgICB2YXIgcCA9IGxvY2FsUG9pbnQoZXYudG91Y2hlc1swXSk7CiAgICB2YXIgcyA9IGF0KHAueCwgcC55KTsKICAgIHNob3dMYWJlbChzKTsKICAgIGlmIChzKSB7CiAgICAgIGhvdmVyZWQgPSBzOwogICAgICBpZiAocmVkdWNlKSBkcmF3KDApOwogICAgICBldi5wcmV2ZW50RGVmYXVsdCgpOwogICAgICB3aW5kb3cubG9jYXRpb24uaHJlZiA9IFJPT1QgKyAnc3VyYWgvJyArIHMubiArICcuaHRtbCc7CiAgICB9CiAgfSwgeyBwYXNzaXZlOiBmYWxzZSB9KTsKCiAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ3Jlc2l6ZScsIHJlc2l6ZSk7CiAgcmVzaXplKCk7CiAgd2luZG93LnJlcXVlc3RBbmltYXRpb25GcmFtZShmcmFtZSk7Cn0pKCk7Cg==
+/* ============================================================
+   جَنَّة القرءان — سماء السور
+   ١١٤ نجمة، كل نجمة سورة. Canvas 2D فقط — صفر مكتبات.
+   حجم النجمة من عدد آيات السورة، والموضع ثابت (توزيع ذهبي).
+   الحركة نبض بطيء جدًا، وتتوقف تمامًا مع prefers-reduced-motion.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('skyCanvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var label = document.getElementById('skyLabel');
+  var meta = document.getElementById('skyMeta');
+  var dataEl = document.getElementById('skyData');
+  if (!dataEl) return;
+
+  var surahs = [];
+  try { surahs = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  if (!surahs.length) return;
+
+  var ROOT = window.JN_ROOT || '';
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+  var GOLD = '#e9c46f';
+  var stars = [];
+  var hovered = null;
+  var w = 0, h = 0, dpr = 1;
+
+  function nf(n) {
+    try { return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n); } catch (e) { return String(n); }
+  }
+
+  /* توزيع ذهبي: زاوية ١٣٧٫٥° — يملأ القرص بلا تجمّع */
+  function layout() {
+    var maxAyah = 286;
+    var count = surahs.length;
+    var cx = w / 2, cy = h / 2;
+    var maxR = Math.min(w, h) * 0.44;
+    stars = surahs.map(function (s, i) {
+      var t = (i + 0.5) / count;
+      var r = maxR * Math.sqrt(t);
+      var a = i * 2.399963229728653;
+      var size = 2.2 + 7.2 * Math.pow(s.ayahs / maxAyah, 0.45);
+      return {
+        n: s.n, name: s.name, ayahs: s.ayahs, type: s.type,
+        x: cx + Math.cos(a) * r,
+        y: cy + Math.sin(a) * r,
+        r: size,
+        phase: (i % 32) / 32 * Math.PI * 2
+      };
+    });
+    /* هدف اللمس لا يقل عن ١٦ نصف قطر (٣٢px قطرًا) */
+    stars.forEach(function (s) { s.hit = Math.max(16, s.r + 8); });
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    w = Math.max(280, rect.width);
+    h = Math.max(320, rect.height);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layout();
+    draw(0);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+
+    /* هالة مركزية خفيفة */
+    var g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.min(w, h) * 0.5);
+    g.addColorStop(0, 'rgba(233,196,111,.10)');
+    g.addColorStop(1, 'rgba(233,196,111,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var pulse = reduce ? 0.72 : 0.58 + 0.28 * (0.5 + 0.5 * Math.sin(t / 8000 * Math.PI * 2 + s.phase));
+      var isHover = hovered && hovered.n === s.n;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r + (isHover ? 2.5 : 0), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(233,196,111,' + (isHover ? 1 : pulse) + ')';
+      ctx.fill();
+
+      if (isHover) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r + 9, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(233,196,111,.55)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  }
+
+  function frame(t) {
+    draw(t);
+    if (!reduce) window.requestAnimationFrame(frame);
+  }
+
+  function at(x, y) {
+    var best = null, bestD = Infinity;
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var d = Math.hypot(s.x - x, s.y - y);
+      if (d <= s.hit && d < bestD) { bestD = d; best = s; }
+    }
+    return best;
+  }
+
+  function showLabel(s) {
+    if (!label || !meta) return;
+    if (!s) { label.textContent = ''; meta.textContent = ''; return; }
+    label.textContent = s.name;
+    meta.textContent = nf(s.ayahs) + ' آية · ' + (s.type === 'Meccan' ? 'مكية' : 'مدنية');
+  }
+
+  function localPoint(ev) {
+    var rect = canvas.getBoundingClientRect();
+    return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+  }
+
+  canvas.addEventListener('mousemove', function (ev) {
+    var p = localPoint(ev);
+    var s = at(p.x, p.y);
+    if ((s && s.n) !== (hovered && hovered.n)) {
+      hovered = s;
+      showLabel(s);
+      canvas.style.cursor = s ? 'pointer' : 'default';
+      if (reduce) draw(0);
+    }
+  });
+
+  canvas.addEventListener('mouseleave', function () {
+    hovered = null; showLabel(null); if (reduce) draw(0);
+  });
+
+  canvas.addEventListener('click', function (ev) {
+    var p = localPoint(ev);
+    var s = at(p.x, p.y);
+    if (s) window.location.href = ROOT + 'surah/' + s.n + '.html';
+  });
+
+  canvas.addEventListener('touchstart', function (ev) {
+    if (!ev.touches || !ev.touches.length) return;
+    var p = localPoint(ev.touches[0]);
+    var s = at(p.x, p.y);
+    showLabel(s);
+    if (s) {
+      hovered = s;
+      if (reduce) draw(0);
+      ev.preventDefault();
+      window.location.href = ROOT + 'surah/' + s.n + '.html';
+    }
+  }, { passive: false });
+
+  window.addEventListener('resize', resize);
+  resize();
+  window.requestAnimationFrame(frame);
+})();

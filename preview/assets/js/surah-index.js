@@ -1,1 +1,38 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2KrYtdmB2YrYqSDZgdmH2LHYsyDYp9mE2LPZiNixINio2KfZhNin2LPZhQogICDZhNinINis2YTYqCDYqNmK2KfZhtin2Ko6INin2YTYqNi32KfZgtin2Kog2YXZg9iq2YjYqNipINmB2Yog2KfZhNi12YHYrdip2Iwg2YjYp9mE2KrYtdmB2YrYqSDYudmE2Ykg2KfZhNmG2LUg2KfZhNmF2LfYqNmR2LkuCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwooZnVuY3Rpb24gKCkgewogICd1c2Ugc3RyaWN0JzsKCiAgdmFyIGlucHV0ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NpY0ZpbHRlcicpOwogIHZhciBncmlkID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NpY0dyaWQnKTsKICB2YXIgZW1wdHkgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2ljRW1wdHknKTsKICB2YXIgY291bnQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2ljQ291bnQnKTsKICBpZiAoIWlucHV0IHx8ICFncmlkKSByZXR1cm47CgogIHZhciBOT1JNID0gd2luZG93LkpOX05PUk0gfHwgZnVuY3Rpb24gKHMpIHsgcmV0dXJuIFN0cmluZyhzIHx8ICcnKTsgfTsKICB2YXIgY2FyZHMgPSBbXS5zbGljZS5jYWxsKGdyaWQucXVlcnlTZWxlY3RvckFsbCgnLnNpYycpKTsKICB2YXIgdG90YWwgPSBjYXJkcy5sZW5ndGg7CgogIGZ1bmN0aW9uIG5mKG4pIHsKICAgIHRyeSB7IHJldHVybiBuZXcgSW50bC5OdW1iZXJGb3JtYXQoJ2FyLUVHJywgeyB1c2VHcm91cGluZzogZmFsc2UgfSkuZm9ybWF0KG4pOyB9CiAgICBjYXRjaCAoZSkgeyByZXR1cm4gU3RyaW5nKG4pOyB9CiAgfQoKICBmdW5jdGlvbiBhcHBseSgpIHsKICAgIHZhciBxID0gTk9STShpbnB1dC52YWx1ZSB8fCAnJykucmVwbGFjZSgvXHMrL2csICcgJykudHJpbSgpOwogICAgdmFyIHNob3duID0gMDsKICAgIGNhcmRzLmZvckVhY2goZnVuY3Rpb24gKGMpIHsKICAgICAgdmFyIG5hbWUgPSBOT1JNKGMuZ2V0QXR0cmlidXRlKCdkYXRhLW5hbWUnKSB8fCAnJyk7CiAgICAgIHZhciBvayA9ICFxIHx8IG5hbWUuaW5kZXhPZihxKSA+PSAwOwogICAgICBjLmhpZGRlbiA9ICFvazsKICAgICAgaWYgKG9rKSBzaG93biArPSAxOwogICAgfSk7CiAgICBpZiAoZW1wdHkpIGVtcHR5LmhpZGRlbiA9IHNob3duICE9PSAwOwogICAgaWYgKGNvdW50KSBjb3VudC50ZXh0Q29udGVudCA9IHEgPyAobmYoc2hvd24pICsgJyDZhdmGICcgKyBuZih0b3RhbCkpIDogJyc7CiAgfQoKICBpbnB1dC5hZGRFdmVudExpc3RlbmVyKCdpbnB1dCcsIGFwcGx5KTsKICBhcHBseSgpOwp9KSgpOwo=
+/* ============================================================
+   جَنَّة القرءان — تصفية فهرس السور بالاسم
+   لا جلب بيانات: البطاقات مكتوبة في الصفحة، والتصفية على النص المطبّع.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var input = document.getElementById('sicFilter');
+  var grid = document.getElementById('sicGrid');
+  var empty = document.getElementById('sicEmpty');
+  var count = document.getElementById('sicCount');
+  if (!input || !grid) return;
+
+  var NORM = window.JN_NORM || function (s) { return String(s || ''); };
+  var cards = [].slice.call(grid.querySelectorAll('.sic'));
+  var total = cards.length;
+
+  function nf(n) {
+    try { return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n); }
+    catch (e) { return String(n); }
+  }
+
+  function apply() {
+    var q = NORM(input.value || '').replace(/\s+/g, ' ').trim();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var name = NORM(c.getAttribute('data-name') || '');
+      var ok = !q || name.indexOf(q) >= 0;
+      c.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    if (empty) empty.hidden = shown !== 0;
+    if (count) count.textContent = q ? (nf(shown) + ' من ' + nf(total)) : '';
+  }
+
+  input.addEventListener('input', apply);
+  apply();
+})();

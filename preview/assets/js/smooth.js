@@ -1,1 +1,55 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2LPZg9ix2YjZhCDZhtin2LnZhSAoTGVuaXMpCiAgINmK2Y/YrdmF2Y7ZkdmEINmF2K3ZhNmK2YvYp9iMINmI2YTYpyDZiti52YXZhCDYpdi32YTYp9mC2YvYpyDYpdiw2Kcg2YPYp9mGINin2YTZhdiz2KrYrtiv2YUg2LfYp9mE2KjZi9inINiq2YLZhNmK2YQg2KfZhNit2LHZg9ipLgogICDZhNinINmK2LnYt9mR2YQg2KfZhNiq2YbZgtmEINio2KfZhNmD2YrYqNmI2LHYryDZiNmE2Kcg2YXZiNin2LbYuSDYp9mE2YBhbmNob3IuCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwooZnVuY3Rpb24gKCkgewogICd1c2Ugc3RyaWN0JzsKCiAgdmFyIFJPT1QgPSB3aW5kb3cuSk5fUk9PVCB8fCAnJzsKICB2YXIgcmVkdWNlID0gZmFsc2U7CiAgdHJ5IHsKICAgIHJlZHVjZSA9ICEhKHdpbmRvdy5tYXRjaE1lZGlhICYmIHdpbmRvdy5tYXRjaE1lZGlhKCcocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKScpLm1hdGNoZXMpOwogIH0gY2F0Y2ggKGUpIHsgcmVkdWNlID0gZmFsc2U7IH0KICBpZiAocmVkdWNlKSByZXR1cm47ICAgICAgICAgICAgICAgICAgICAgLyog2KrZgtmE2YrZhCDYp9mE2K3YsdmD2Kk6INin2YTYs9mD2LHZiNmEINin2YTYo9i12YTZiiDZg9mF2Kcg2YfZiCAqLwogIGlmICghKCdyZXF1ZXN0QW5pbWF0aW9uRnJhbWUnIGluIHdpbmRvdykpIHJldHVybjsKCiAgZnVuY3Rpb24gYm9vdCgpIHsKICAgIGlmICghd2luZG93LkxlbmlzKSByZXR1cm47CiAgICB2YXIgbGVuaXM7CiAgICB0cnkgewogICAgICBsZW5pcyA9IG5ldyB3aW5kb3cuTGVuaXMoewogICAgICAgIGR1cmF0aW9uOiAwLjksCiAgICAgICAgc21vb3RoV2hlZWw6IHRydWUsCiAgICAgICAgYW5jaG9yczogeyBvZmZzZXQ6IC03MCB9CiAgICAgIH0pOwogICAgfSBjYXRjaCAoZSkgeyByZXR1cm47IH0KCiAgICB3aW5kb3cuX19sZW5pcyA9IGxlbmlzOwogICAgZnVuY3Rpb24gcmFmKHRpbWUpIHsKICAgICAgbGVuaXMucmFmKHRpbWUpOwogICAgICB3aW5kb3cucmVxdWVzdEFuaW1hdGlvbkZyYW1lKHJhZik7CiAgICB9CiAgICB3aW5kb3cucmVxdWVzdEFuaW1hdGlvbkZyYW1lKHJhZik7CgogICAgLyog2KfZhNiq2YbZgtmEINio2KfZhNmD2YrYqNmI2LHYryDZitio2YLZiSDYo9i12YTZitmL2Kc6INmG2YXYsdmR2LEg2YXZgdin2KrZititINin2YTYo9iz2YfZhSDZiCBQYWdlVXAvRG93biDZhNmE2YXYqti12YHYrSAqLwogICAgZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigna2V5ZG93bicsIGZ1bmN0aW9uIChlKSB7CiAgICAgIGlmIChlLmtleSA9PT0gJ0Fycm93VXAnIHx8IGUua2V5ID09PSAnQXJyb3dEb3duJyB8fCBlLmtleSA9PT0gJ1BhZ2VVcCcgfHwgZS5rZXkgPT09ICdQYWdlRG93bicgfHwKICAgICAgICAgIGUua2V5ID09PSAnSG9tZScgfHwgZS5rZXkgPT09ICdFbmQnKSB7CiAgICAgICAgaWYgKGUudGFyZ2V0ICYmIC9eKElOUFVUfFRFWFRBUkVBfFNFTEVDVCkkLy50ZXN0KGUudGFyZ2V0LnRhZ05hbWUpKSByZXR1cm47CiAgICAgICAgZS5zdG9wUHJvcGFnYXRpb24oKTsKICAgICAgfQogICAgfSwgdHJ1ZSk7CgogICAgLyog2KPZiiBzY3JvbGxJbnRvVmlldyDYqNi52K8g2KfZhNiq2K3ZhdmK2YQg2YrZhdix2ZEg2LnYqNixINmE2YrZhtmK2LMgKi8KICAgIHdpbmRvdy5KTl9TQ1JPTExfVE8gPSBmdW5jdGlvbiAobm9kZSkgewogICAgICB0cnkgeyBsZW5pcy5zY3JvbGxUbyhub2RlLCB7IG9mZnNldDogLTcwIH0pOyB9IGNhdGNoIChlKSB7IG5vZGUuc2Nyb2xsSW50b1ZpZXcoKTsgfQogICAgfTsKICB9CgogIHZhciBzID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc2NyaXB0Jyk7CiAgcy5zcmMgPSBST09UICsgJ2Fzc2V0cy9qcy92ZW5kb3IvbGVuaXMubWluLmpzJzsKICBzLm9ubG9hZCA9IGJvb3Q7CiAgcy5vbmVycm9yID0gZnVuY3Rpb24gKCkge307CiAgZG9jdW1lbnQuaGVhZC5hcHBlbmRDaGlsZChzKTsKfSkoKTsK
+/* ============================================================
+   جَنَّة القرءان — سكرول ناعم (Lenis)
+   يُحمَّل محليًا، ولا يعمل إطلاقًا إذا كان المستخدم طالبًا تقليل الحركة.
+   لا يعطّل التنقل بالكيبورد ولا مواضع الـanchor.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var ROOT = window.JN_ROOT || '';
+  var reduce = false;
+  try {
+    reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  } catch (e) { reduce = false; }
+  if (reduce) return;                     /* تقليل الحركة: السكرول الأصلي كما هو */
+  if (!('requestAnimationFrame' in window)) return;
+
+  function boot() {
+    if (!window.Lenis) return;
+    var lenis;
+    try {
+      lenis = new window.Lenis({
+        duration: 0.9,
+        smoothWheel: true,
+        anchors: { offset: -70 }
+      });
+    } catch (e) { return; }
+
+    window.__lenis = lenis;
+    function raf(time) {
+      lenis.raf(time);
+      window.requestAnimationFrame(raf);
+    }
+    window.requestAnimationFrame(raf);
+
+    /* التنقل بالكيبورد يبقى أصليًا: نمرّر مفاتيح الأسهم و PageUp/Down للمتصفح */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' || e.key === 'PageDown' ||
+          e.key === 'Home' || e.key === 'End') {
+        if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        e.stopPropagation();
+      }
+    }, true);
+
+    /* أي scrollIntoView بعد التحميل يمرّ عبر لينيس */
+    window.JN_SCROLL_TO = function (node) {
+      try { lenis.scrollTo(node, { offset: -70 }); } catch (e) { node.scrollIntoView(); }
+    };
+  }
+
+  var s = document.createElement('script');
+  s.src = ROOT + 'assets/js/vendor/lenis.min.js';
+  s.onload = boot;
+  s.onerror = function () {};
+  document.head.appendChild(s);
+})();

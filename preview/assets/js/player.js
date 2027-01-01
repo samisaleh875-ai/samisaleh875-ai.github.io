@@ -1,1 +1,58 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2YXZiNis2Kkg2KfZhNiq2YTYp9mI2KkgKFdhdmVTdXJmZXIpCiAgINmE2Kcg2KrZj9it2YXZjtmR2YQg2KfZhNmF2YPYqtio2Kkg2KXZhNinINi52YbYryDYo9mI2YQg2KrYtNi62YrZhCDZgdi52YTZii4g2YTZiCDZgdi02YQg2KfZhNiq2K3ZhdmK2YQg2KPZiCDZhNmFINmK2YjYrNivCiAgINmF2YTZgSDYtdmI2KrYjCDZitio2YLZiSDYp9mE2YXYtNi62YQg2KfZhNi52KfYr9mKINmD2YXYpyDZh9mIICjYqNiv2YrZhCDYsdit2KgpLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KKGZ1bmN0aW9uICgpIHsKICAndXNlIHN0cmljdCc7CgogIHZhciBST09UID0gd2luZG93LkpOX1JPT1QgfHwgJyc7CiAgdmFyIGF1ZGlvID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcignYXVkaW9bZGF0YS13YXZlZm9ybV0nKTsKICB2YXIgaG9zdCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdqbldhdmUnKTsKICBpZiAoIWF1ZGlvIHx8ICFob3N0KSByZXR1cm47CgogIHZhciBzdGFydGVkID0gZmFsc2U7CgogIGZ1bmN0aW9uIHNyY09mKCkgewogICAgcmV0dXJuIGF1ZGlvLmN1cnJlbnRTcmMgfHwgYXVkaW8uZ2V0QXR0cmlidXRlKCdzcmMnKSB8fCAnJzsKICB9CgogIGZ1bmN0aW9uIHVwZ3JhZGUoKSB7CiAgICBpZiAoc3RhcnRlZCkgcmV0dXJuOwogICAgdmFyIHNyYyA9IHNyY09mKCk7CiAgICBpZiAoIXNyYyB8fCBzcmMgPT09ICd1bmRlZmluZWQnKSByZXR1cm47CiAgICBzdGFydGVkID0gdHJ1ZTsKCiAgICB2YXIgcyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NjcmlwdCcpOwogICAgcy5zcmMgPSBST09UICsgJ2Fzc2V0cy9qcy92ZW5kb3Ivd2F2ZXN1cmZlci5taW4uanMnOwogICAgcy5vbmVycm9yID0gZnVuY3Rpb24gKCkgeyBob3N0LmhpZGRlbiA9IHRydWU7IH07CiAgICBzLm9ubG9hZCA9IGZ1bmN0aW9uICgpIHsKICAgICAgaWYgKCF3aW5kb3cuV2F2ZVN1cmZlcikgeyBob3N0LmhpZGRlbiA9IHRydWU7IHJldHVybjsgfQogICAgICB0cnkgewogICAgICAgIHZhciB3cyA9IHdpbmRvdy5XYXZlU3VyZmVyLmNyZWF0ZSh7CiAgICAgICAgICBjb250YWluZXI6IGhvc3QsCiAgICAgICAgICB1cmw6IHNyYywKICAgICAgICAgIGhlaWdodDogNDYsCiAgICAgICAgICB3YXZlQ29sb3I6ICdyZ2JhKDIzMywxOTYsMTExLC4zOCknLAogICAgICAgICAgcHJvZ3Jlc3NDb2xvcjogJyNlOWM0NmYnLAogICAgICAgICAgY3Vyc29yQ29sb3I6ICcjZjVjNDUxJywKICAgICAgICAgIGJhcldpZHRoOiAyLAogICAgICAgICAgYmFyR2FwOiAyLAogICAgICAgICAgYmFyUmFkaXVzOiAyLAogICAgICAgICAgbm9ybWFsaXplOiB0cnVlCiAgICAgICAgfSk7CiAgICAgICAgaG9zdC5oaWRkZW4gPSBmYWxzZTsKICAgICAgICBob3N0LnJlbW92ZUF0dHJpYnV0ZSgnYXJpYS1oaWRkZW4nKTsKICAgICAgICB3aW5kb3cuX193YXZlc3VyZmVyID0gd3M7CiAgICAgICAgd3Mub24oJ2Vycm9yJywgZnVuY3Rpb24gKCkgeyBob3N0LmhpZGRlbiA9IHRydWU7IH0pOwogICAgICB9IGNhdGNoIChlKSB7CiAgICAgICAgaG9zdC5oaWRkZW4gPSB0cnVlOyAgIC8qINin2YTYqNiv2YrZhDog2YXYtNi62YQg2KfZhNi12YjYqiDYp9mE2LnYp9iv2YogKi8KICAgICAgfQogICAgfTsKICAgIGRvY3VtZW50LmhlYWQuYXBwZW5kQ2hpbGQocyk7CiAgfQoKICBhdWRpby5hZGRFdmVudExpc3RlbmVyKCdwbGF5JywgdXBncmFkZSwgeyBvbmNlOiB0cnVlIH0pOwogIHZhciBidG4gPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnam5QbGF5Jyk7CiAgaWYgKGJ0bikgYnRuLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgdXBncmFkZSwgdHJ1ZSk7Cn0pKCk7Cg==
+/* ============================================================
+   جَنَّة القرءان — موجة التلاوة (WaveSurfer)
+   لا تُحمَّل المكتبة إلا عند أول تشغيل فعلي. لو فشل التحميل أو لم يوجد
+   ملف صوت، يبقى المشغل العادي كما هو (بديل رحب).
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var ROOT = window.JN_ROOT || '';
+  var audio = document.querySelector('audio[data-waveform]');
+  var host = document.getElementById('jnWave');
+  if (!audio || !host) return;
+
+  var started = false;
+
+  function srcOf() {
+    return audio.currentSrc || audio.getAttribute('src') || '';
+  }
+
+  function upgrade() {
+    if (started) return;
+    var src = srcOf();
+    if (!src || src === 'undefined') return;
+    started = true;
+
+    var s = document.createElement('script');
+    s.src = ROOT + 'assets/js/vendor/wavesurfer.min.js';
+    s.onerror = function () { host.hidden = true; };
+    s.onload = function () {
+      if (!window.WaveSurfer) { host.hidden = true; return; }
+      try {
+        var ws = window.WaveSurfer.create({
+          container: host,
+          url: src,
+          height: 46,
+          waveColor: 'rgba(233,196,111,.38)',
+          progressColor: '#e9c46f',
+          cursorColor: '#f5c451',
+          barWidth: 2,
+          barGap: 2,
+          barRadius: 2,
+          normalize: true
+        });
+        host.hidden = false;
+        host.removeAttribute('aria-hidden');
+        window.__wavesurfer = ws;
+        ws.on('error', function () { host.hidden = true; });
+      } catch (e) {
+        host.hidden = true;   /* البديل: مشغل الصوت العادي */
+      }
+    };
+    document.head.appendChild(s);
+  }
+
+  audio.addEventListener('play', upgrade, { once: true });
+  var btn = document.getElementById('jnPlay');
+  if (btn) btn.addEventListener('click', upgrade, true);
+})();

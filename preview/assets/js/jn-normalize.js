@@ -1,1 +1,88 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2KrYt9io2YrYuSDYp9mE2YbYtSDYp9mE2LnYsdio2Yog2YTZhNio2K3YqwogICDZhdmE2YEg2YjYp9it2K8g2YrZj9iz2KrYrtiv2YUg2YHZiiDYp9mE2KjZhtin2KEgKG5vZGUpINmI2YHZiiDYp9mE2YXYqti12YHYrdiMINit2KrZiSDZhNinINmK2K7YqtmE2YEKICAg2KrYt9io2YrYuSDYp9mE2YHZh9ix2LMg2LnZhiDYqti32KjZiti5INmD2YTZhdipINin2YTYqNit2KsuCiAgINmE2Kcg2YrZhdiz2ZEg2YbYtSDYp9mE2KLZitin2Kog2KfZhNmF2K3ZgdmI2Lgg2KPZiCDYp9mE2YXYudix2YjYti4KICAgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCihmdW5jdGlvbiAocm9vdCwgZmFjdG9yeSkgewogIHZhciBmbiA9IGZhY3RvcnkoKTsKICBpZiAodHlwZW9mIG1vZHVsZSA9PT0gJ29iamVjdCcgJiYgbW9kdWxlLmV4cG9ydHMpIG1vZHVsZS5leHBvcnRzID0gZm47CiAgZWxzZSByb290LkpOX05PUk0gPSBmbjsKfSh0eXBlb2Ygc2VsZiAhPT0gJ3VuZGVmaW5lZCcgPyBzZWxmIDogdGhpcywgZnVuY3Rpb24gKCkgewogICd1c2Ugc3RyaWN0JzsKCiAgLyog2LnZhNin2YXYp9iqINin2YTYqti02YPZitmEINmI2KfZhNix2YXZiNiyINin2YTZgtix2KLZhtmK2Kkg4oCUINiq2Y/Ystin2YQg2YPZhNmH2KcgKi8KICB2YXIgTUFSS1MgPSAvW1x1MDYxMC1cdTA2MUFcdTA2NEItXHUwNjVGXHUwNjcwXHUwNkQ2LVx1MDZFRFx1MDhEMy1cdTA4RkZcdTA2NDBcdTA2NTMtXHUwNjU1XHVGRUZGXS9nOwogIC8qINmF2Kcg2YTZitizINi52LHYqNmK2YvYpyDZiNmE2Kcg2LHZgtmF2YvYpyDihpIg2YXYs9in2YHYqSAqLwogIHZhciBOT04gPSAvW15cdTA2MjEtXHUwNjRBXHUwNjYwLVx1MDY2OVx1MDZGMC1cdTA2RjlcdTAwMzAtXHUwMDM5XSsvZzsKCiAgZnVuY3Rpb24gYmFzZShzKSB7CiAgICByZXR1cm4gU3RyaW5nKHMgfHwgJycpCiAgICAgIC5yZXBsYWNlKE1BUktTLCAnJykKICAgICAgLnJlcGxhY2UoL1tcdTA2MjJcdTA2MjNcdTA2MjVcdTA2NzFcdTA2NzJcdTA2NzNdL2csICdcdTA2MjcnKSAvKiDYoyDYpSDYoiDZsSDihpIg2KcgKi8KICAgICAgLnJlcGxhY2UoL1x1MDYyMS9nLCAnJykgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAvKiDYoSDYqtmP2K3YsNmBOiDCq9ih2Y7Yp9mF2Y7ZhtmP2YjYp8K7IOKGkiDCq9in2YXZhtmI2KfCuyAqLwogICAgICAucmVwbGFjZSgvXHUwNjI5L2csICdcdTA2NDcnKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLyog2Kkg4oaSINmHICovCiAgICAgIC5yZXBsYWNlKC9cdTA2NDkvZywgJ1x1MDY0QScpICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAvKiDZiSDihpIg2YogKi8KICAgICAgLnJlcGxhY2UoL1x1MDYyNC9nLCAnXHUwNjQ4JykgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8qINikIOKGkiDZiCAqLwogICAgICAucmVwbGFjZSgvXHUwNjI2L2csICdcdTA2NEEnKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLyog2KYg4oaSINmKICovCiAgICAgIC5yZXBsYWNlKC9bXHUwNjYwLVx1MDY2OV0vZywgZnVuY3Rpb24gKGMpIHsgICAgICAgICAgICAgICAgICAgICAvKiDZoC3ZqSDihpIgMC05ICovCiAgICAgICAgcmV0dXJuIFN0cmluZy5mcm9tQ2hhckNvZGUoYy5jaGFyQ29kZUF0KDApIC0gMHgwNjYwICsgNDgpOwogICAgICB9KQogICAgICAucmVwbGFjZSgvW1x1MDZGMC1cdTA2RjldL2csIGZ1bmN0aW9uIChjKSB7CiAgICAgICAgcmV0dXJuIFN0cmluZy5mcm9tQ2hhckNvZGUoYy5jaGFyQ29kZUF0KDApIC0gMHgwNkYwICsgNDgpOwogICAgICB9KQogICAgICAucmVwbGFjZShOT04sICcgJykKICAgICAgLnJlcGxhY2UoL1xzKy9nLCAnICcpCiAgICAgIC50cmltKCk7CiAgfQoKICAvKiDCq9in2YTCuyDYp9mE2KrYudix2YrZgSDYp9iu2KrZitin2LHZitipOiDZhti12K/YsSDYtdmK2LrYqSDYo9iu2LHZiSDYqNmE2KcgwqvYp9mEwrsg2YjYqNmE2Kcg2K3YsdmBINis2LHZkSDZhdmE2KrYtdmCICovCiAgdmFyIFBSRUZJWCA9IC9eKFvZiNmB2KjZg9mEXT8pKNin2YQpPyguezMsfSkkLzsKCiAgZnVuY3Rpb24gc3RyaXAodG9rZW4pIHsKICAgIHZhciBtID0gUFJFRklYLmV4ZWModG9rZW4pOwogICAgaWYgKCFtKSByZXR1cm4gdG9rZW47CiAgICB2YXIgcmVzdCA9IG1bM107CiAgICAvKiDZhNinINmG2YLYtdmRINmD2YTZhdipINit2KrZiSDYqtio2YLZiSDYq9mE2KfYq9ipINij2K3YsdmBINi52YTZiSDYp9mE2KPZgtmEINio2LnYryDYp9mE2K3YsNmBICovCiAgICBpZiAoKG1bMV0gfHwgbVsyXSkgJiYgcmVzdC5sZW5ndGggPj0gMykgcmV0dXJuIHJlc3Q7CiAgICByZXR1cm4gdG9rZW47CiAgfQoKICBmdW5jdGlvbiBub3JtYWxpemUocykgewogICAgcmV0dXJuIGJhc2Uocyk7CiAgfQoKICAvKiDZhti1INin2YTZgdmH2LHYs9ipOiDYp9mE2YPZhNmF2KfYqiDZg9mF2Kcg2YfZiiArINi12YrYutmH2Kcg2KjZhNinIMKr2KfZhMK7INmI2K3YsdmBINin2YTYrNix2ZEgKi8KICBmdW5jdGlvbiBpbmRleFRleHQocykgewogICAgdmFyIGIgPSBiYXNlKHMpOwogICAgaWYgKCFiKSByZXR1cm4gJyc7CiAgICB2YXIgdG9rcyA9IGIuc3BsaXQoJyAnKTsKICAgIHZhciBleHRyYSA9IFtdOwogICAgZm9yICh2YXIgaSA9IDA7IGkgPCB0b2tzLmxlbmd0aDsgaSsrKSB7CiAgICAgIHZhciBzdCA9IHN0cmlwKHRva3NbaV0pOwogICAgICBpZiAoc3QgIT09IHRva3NbaV0pIGV4dHJhLnB1c2goc3QpOwogICAgfQogICAgcmV0dXJuIGV4dHJhLmxlbmd0aCA/IGIgKyAnICcgKyBleHRyYS5qb2luKCcgJykgOiBiOwogIH0KCiAgLyog2LXZiti6INin2YTYp9iz2KrYudmE2KfZhTog2YbZgdizINin2YTYtdmK2LrYjCDYrdiq2Ykg2KrZj9i32KfYqNmCINmF2Kcg2YHZj9mH2LHYsyAqLwogIGZ1bmN0aW9uIHF1ZXJ5VmFyaWFudHMocSkgewogICAgdmFyIGIgPSBiYXNlKHEpOwogICAgaWYgKCFiKSByZXR1cm4gW107CiAgICB2YXIgb3V0ID0gW2JdOwogICAgdmFyIHRva3MgPSBiLnNwbGl0KCcgJyk7CiAgICBmb3IgKHZhciBpID0gMDsgaSA8IHRva3MubGVuZ3RoOyBpKyspIHsKICAgICAgdmFyIHN0ID0gc3RyaXAodG9rc1tpXSk7CiAgICAgIGlmIChzdCAhPT0gdG9rc1tpXSkgewogICAgICAgIHZhciBjb3B5ID0gdG9rcy5zbGljZSgpOwogICAgICAgIGNvcHlbaV0gPSBzdDsKICAgICAgICBvdXQucHVzaChjb3B5LmpvaW4oJyAnKSk7CiAgICAgIH0KICAgIH0KICAgIHJldHVybiBvdXQ7CiAgfQoKICBub3JtYWxpemUuaW5kZXhUZXh0ID0gaW5kZXhUZXh0OwogIG5vcm1hbGl6ZS5xdWVyeVZhcmlhbnRzID0gcXVlcnlWYXJpYW50czsKICByZXR1cm4gbm9ybWFsaXplOwp9KSk7Cg==
+/* ============================================================
+   جَنَّة القرءان — تطبيع النص العربي للبحث
+   ملف واحد يُستخدم في البناء (node) وفي المتصفح، حتى لا يختلف
+   تطبيع الفهرس عن تطبيع كلمة البحث.
+   لا يمسّ نص الآيات المحفوظ أو المعروض.
+   ============================================================ */
+(function (root, factory) {
+  var fn = factory();
+  if (typeof module === 'object' && module.exports) module.exports = fn;
+  else root.JN_NORM = fn;
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* علامات التشكيل والرموز القرآنية — تُزال كلها */
+  var MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640\u0653-\u0655\uFEFF]/g;
+  /* ما ليس عربيًا ولا رقمًا → مسافة */
+  var NON = /[^\u0621-\u064A\u0660-\u0669\u06F0-\u06F9\u0030-\u0039]+/g;
+
+  function base(s) {
+    return String(s || '')
+      .replace(MARKS, '')
+      .replace(/[\u0622\u0623\u0625\u0671\u0672\u0673]/g, '\u0627') /* أ إ آ ٱ → ا */
+      .replace(/\u0621/g, '')                                          /* ء تُحذف: «ءَامَنُوا» → «امنوا» */
+      .replace(/\u0629/g, '\u0647')                                   /* ة → ه */
+      .replace(/\u0649/g, '\u064A')                                   /* ى → ي */
+      .replace(/\u0624/g, '\u0648')                                   /* ؤ → و */
+      .replace(/\u0626/g, '\u064A')                                   /* ئ → ي */
+      .replace(/[\u0660-\u0669]/g, function (c) {                     /* ٠-٩ → 0-9 */
+        return String.fromCharCode(c.charCodeAt(0) - 0x0660 + 48);
+      })
+      .replace(/[\u06F0-\u06F9]/g, function (c) {
+        return String.fromCharCode(c.charCodeAt(0) - 0x06F0 + 48);
+      })
+      .replace(NON, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* «ال» التعريف اختيارية: نصدر صيغة أخرى بلا «ال» وبلا حرف جرّ ملتصق */
+  var PREFIX = /^([وفبكل]?)(ال)?(.{3,})$/;
+
+  function strip(token) {
+    var m = PREFIX.exec(token);
+    if (!m) return token;
+    var rest = m[3];
+    /* لا نقصّ كلمة حتى تبقى ثلاثة أحرف على الأقل بعد الحذف */
+    if ((m[1] || m[2]) && rest.length >= 3) return rest;
+    return token;
+  }
+
+  function normalize(s) {
+    return base(s);
+  }
+
+  /* نص الفهرسة: الكلمات كما هي + صيغها بلا «ال» وحرف الجرّ */
+  function indexText(s) {
+    var b = base(s);
+    if (!b) return '';
+    var toks = b.split(' ');
+    var extra = [];
+    for (var i = 0; i < toks.length; i++) {
+      var st = strip(toks[i]);
+      if (st !== toks[i]) extra.push(st);
+    }
+    return extra.length ? b + ' ' + extra.join(' ') : b;
+  }
+
+  /* صيغ الاستعلام: نفس الصيغ، حتى تُطابق ما فُهرس */
+  function queryVariants(q) {
+    var b = base(q);
+    if (!b) return [];
+    var out = [b];
+    var toks = b.split(' ');
+    for (var i = 0; i < toks.length; i++) {
+      var st = strip(toks[i]);
+      if (st !== toks[i]) {
+        var copy = toks.slice();
+        copy[i] = st;
+        out.push(copy.join(' '));
+      }
+    }
+    return out;
+  }
+
+  normalize.indexText = indexText;
+  normalize.queryVariants = queryVariants;
+  return normalize;
+}));

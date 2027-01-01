@@ -1,1 +1,81 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINis2Y7ZhtmO2ZHYqSDYp9mE2YLYsdih2KfZhiDigJQg2KrZgdin2LnZhCDYtdmB2K3YqSDYp9mE2LPZiNix2KkKICAg2KfZhNiz2YXYqSDZiNit2KzZhSDYp9mE2K7YtyArINiq2KvYqNmK2Kog2KfZhNii2YrYqSDYp9mE2YXYt9mE2YjYqNipINmF2YYg2KfZhNio2K3YqyArINin2YTYqtmG2YLZhCDYqNin2YTYo9iz2YfZhS4KICAg2KfZhNmG2LUg2YXZg9iq2YjYqCDZgdmKINin2YTYtdmB2K3YqSDZiNmC2Kog2KfZhNio2YbYp9ih2Iwg2YHZhNinINis2YTYqCDYqNmK2KfZhtin2Kog2YfZhtinLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KKGZ1bmN0aW9uICgpIHsKICAndXNlIHN0cmljdCc7CgogIHZhciAkID0gZnVuY3Rpb24gKHMsIHIpIHsgcmV0dXJuIChyIHx8IGRvY3VtZW50KS5xdWVyeVNlbGVjdG9yKHMpOyB9OwogIGZ1bmN0aW9uIExTKGssIHYpIHsKICAgIHRyeSB7IGlmICh2ID09PSB1bmRlZmluZWQpIHJldHVybiBsb2NhbFN0b3JhZ2UuZ2V0SXRlbShrKTsgbG9jYWxTdG9yYWdlLnNldEl0ZW0oaywgdik7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuIG51bGw7IH0KICB9CiAgZnVuY3Rpb24gbmYobikgewogICAgdHJ5IHsgcmV0dXJuIG5ldyBJbnRsLk51bWJlckZvcm1hdCgnYXItRUcnLCB7IHVzZUdyb3VwaW5nOiBmYWxzZSB9KS5mb3JtYXQobik7IH0KICAgIGNhdGNoIChlKSB7IHJldHVybiBTdHJpbmcobik7IH0KICB9CgogIC8qIC0tLS0tLS0tLS0tLS0tLS0g2KfZhNiz2YXYqSAtLS0tLS0tLS0tLS0tLS0tICovCiAgdmFyIFRIRU1FUyA9IFsnbmlnaHQnLCAnbGlnaHQnLCAnZGltJywgJ2NvbnRyYXN0J107CiAgdmFyIExBQkVMID0geyBuaWdodDogJ9in2YTZiNi22Lkg2KfZhNmE2YrZhNmKJywgbGlnaHQ6ICfYp9mE2YjYtti5INin2YTZgdin2KrYrScsIGRpbTogJ9mI2LbYuSDZhdix2YrYrSDZhdmG2K7Zgdi2INin2YTYpdi22KfYodipJywgY29udHJhc3Q6ICfYqtio2KfZitmGINi52KfZhNmNJyB9OwoKICBmdW5jdGlvbiBzZXRUaGVtZSh0KSB7CiAgICBpZiAoVEhFTUVTLmluZGV4T2YodCkgPCAwKSB0ID0gJ25pZ2h0JzsKICAgIGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5zZXRBdHRyaWJ1dGUoJ2RhdGEtdGhlbWUnLCB0KTsKICAgIExTKCdqbjp0aGVtZScsIHQpOwogICAgdmFyIGIgPSAkKCcjam5UaGVtZScpOwogICAgaWYgKGIpIHsKICAgICAgYi5zZXRBdHRyaWJ1dGUoJ2FyaWEtbGFiZWwnLCAn2KrYutmK2YrYsSDYp9mE2YXYuNmH2LEg4oCUINin2YTYrdin2YTZijogJyArIExBQkVMW3RdKTsKICAgICAgYi5zZXRBdHRyaWJ1dGUoJ3RpdGxlJywgTEFCRUxbdF0pOwogICAgfQogIH0KICBzZXRUaGVtZShMUygnam46dGhlbWUnKSB8fCBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuZ2V0QXR0cmlidXRlKCdkYXRhLXRoZW1lJykgfHwgJ25pZ2h0Jyk7CiAgdmFyIHRiID0gJCgnI2puVGhlbWUnKTsKICBpZiAodGIpIHRiLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgZnVuY3Rpb24gKCkgewogICAgdmFyIGN1ciA9IGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5nZXRBdHRyaWJ1dGUoJ2RhdGEtdGhlbWUnKSB8fCAnbmlnaHQnOwogICAgc2V0VGhlbWUoVEhFTUVTWyhUSEVNRVMuaW5kZXhPZihjdXIpICsgMSkgJSBUSEVNRVMubGVuZ3RoXSk7CiAgfSk7CgogIC8qIC0tLS0tLS0tLS0tLS0tLS0g2K3YrNmFINin2YTYrti3IC0tLS0tLS0tLS0tLS0tLS0gKi8KICB2YXIgc3RlcHMgPSBbMTAwLCAxMTIsIDEyNV07CiAgdmFyIGN1ciA9IHBhcnNlSW50KExTKCdqbjpzY2FsZScpIHx8ICcxMDAnLCAxMCk7CiAgaWYgKHN0ZXBzLmluZGV4T2YoY3VyKSA8IDApIGN1ciA9IDEwMDsKCiAgZnVuY3Rpb24gYXBwbHlTY2FsZSgpIHsKICAgIGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5zdHlsZS5mb250U2l6ZSA9IGN1ciArICclJzsKICAgIExTKCdqbjpzY2FsZScsIFN0cmluZyhjdXIpKTsKICAgIHZhciBiID0gJCgnI2puU2NhbGUnKTsKICAgIGlmIChiKSB7CiAgICAgIGIuc2V0QXR0cmlidXRlKCdhcmlhLWxhYmVsJywgJ9it2KzZhSDYp9mE2K7YtyDigJQg2KfZhNit2KfZhNmKICcgKyBuZihjdXIpICsgJ9mqJyk7CiAgICAgIGIuc2V0QXR0cmlidXRlKCd0aXRsZScsICfYrdis2YUg2KfZhNiu2Lc6ICcgKyBuZihjdXIpICsgJ9mqJyk7CiAgICB9CiAgfQogIGFwcGx5U2NhbGUoKTsKICB2YXIgc2IgPSAkKCcjam5TY2FsZScpOwogIGlmIChzYikgc2IuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBmdW5jdGlvbiAoKSB7CiAgICBjdXIgPSBzdGVwc1soc3RlcHMuaW5kZXhPZihjdXIpICsgMSkgJSBzdGVwcy5sZW5ndGhdOwogICAgYXBwbHlTY2FsZSgpOwogIH0pOwoKICAvKiAtLS0tLS0tLS0tLS0tLS0tINin2YTYotmK2Kkg2KfZhNmF2LfZhNmI2KjYqSDZhdmGINmG2KrZitis2Kkg2KjYrdirIC0tLS0tLS0tLS0tLS0tLS0gKi8KICBmdW5jdGlvbiBmb2N1c0hhc2goKSB7CiAgICB2YXIgaCA9IHdpbmRvdy5sb2NhdGlvbi5oYXNoOwogICAgaWYgKCFoIHx8IGguaW5kZXhPZignI2EnKSAhPT0gMCkgcmV0dXJuOwogICAgdmFyIG5vZGUgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChoLnNsaWNlKDEpKTsKICAgIGlmICghbm9kZSkgcmV0dXJuOwogICAgbm9kZS5jbGFzc0xpc3QuYWRkKCdpcy1oaXQnKTsKICAgIHRyeSB7IG5vZGUuc2Nyb2xsSW50b1ZpZXcoeyBibG9jazogJ2NlbnRlcicgfSk7IH0gY2F0Y2ggKGUpIHsgbm9kZS5zY3JvbGxJbnRvVmlldygpOyB9CiAgfQogIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdoYXNoY2hhbmdlJywgZm9jdXNIYXNoKTsKICBmb2N1c0hhc2goKTsKCiAgLyogLS0tLS0tLS0tLS0tLS0tLSDYp9mE2KrZhtmC2YQg2KjZitmGINin2YTYs9mI2LEg2KjYp9mE2KPYs9mH2YUgLS0tLS0tLS0tLS0tLS0tLSAqLwogIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ2tleWRvd24nLCBmdW5jdGlvbiAoZSkgewogICAgaWYgKGUuYWx0S2V5IHx8IGUuY3RybEtleSB8fCBlLm1ldGFLZXkpIHJldHVybjsKICAgIHZhciB0YWcgPSAoZS50YXJnZXQgJiYgZS50YXJnZXQudGFnTmFtZSkgfHwgJyc7CiAgICBpZiAodGFnID09PSAnSU5QVVQnIHx8IHRhZyA9PT0gJ1RFWFRBUkVBJykgcmV0dXJuOwogICAgdmFyIHByZXYgPSAkKCdhW3JlbD0icHJldiJdJyksIG5leHQgPSAkKCdhW3JlbD0ibmV4dCJdJyk7CiAgICBpZiAoZS5rZXkgPT09ICdBcnJvd1JpZ2h0JyAmJiBwcmV2KSB7IHdpbmRvdy5sb2NhdGlvbi5ocmVmID0gcHJldi5ocmVmOyB9CiAgICBpZiAoZS5rZXkgPT09ICdBcnJvd0xlZnQnICYmIG5leHQpIHsgd2luZG93LmxvY2F0aW9uLmhyZWYgPSBuZXh0LmhyZWY7IH0KICB9KTsKfSkoKTsK
+/* ============================================================
+   جَنَّة القرءان — تفاعل صفحة السورة
+   السمة وحجم الخط + تثبيت الآية المطلوبة من البحث + التنقل بالأسهم.
+   النص مكتوب في الصفحة وقت البناء، فلا جلب بيانات هنا.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function LS(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  function nf(n) {
+    try { return new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n); }
+    catch (e) { return String(n); }
+  }
+
+  /* ---------------- السمة ---------------- */
+  var THEMES = ['night', 'light', 'dim', 'contrast'];
+  var LABEL = { night: 'الوضع الليلي', light: 'الوضع الفاتح', dim: 'وضع مريح منخفض الإضاءة', contrast: 'تباين عالٍ' };
+
+  function setTheme(t) {
+    if (THEMES.indexOf(t) < 0) t = 'night';
+    document.documentElement.setAttribute('data-theme', t);
+    LS('jn:theme', t);
+    var b = $('#jnTheme');
+    if (b) {
+      b.setAttribute('aria-label', 'تغيير المظهر — الحالي: ' + LABEL[t]);
+      b.setAttribute('title', LABEL[t]);
+    }
+  }
+  setTheme(LS('jn:theme') || document.documentElement.getAttribute('data-theme') || 'night');
+  var tb = $('#jnTheme');
+  if (tb) tb.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') || 'night';
+    setTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+  });
+
+  /* ---------------- حجم الخط ---------------- */
+  var steps = [100, 112, 125];
+  var cur = parseInt(LS('jn:scale') || '100', 10);
+  if (steps.indexOf(cur) < 0) cur = 100;
+
+  function applyScale() {
+    document.documentElement.style.fontSize = cur + '%';
+    LS('jn:scale', String(cur));
+    var b = $('#jnScale');
+    if (b) {
+      b.setAttribute('aria-label', 'حجم الخط — الحالي ' + nf(cur) + '٪');
+      b.setAttribute('title', 'حجم الخط: ' + nf(cur) + '٪');
+    }
+  }
+  applyScale();
+  var sb = $('#jnScale');
+  if (sb) sb.addEventListener('click', function () {
+    cur = steps[(steps.indexOf(cur) + 1) % steps.length];
+    applyScale();
+  });
+
+  /* ---------------- الآية المطلوبة من نتيجة بحث ---------------- */
+  function focusHash() {
+    var h = window.location.hash;
+    if (!h || h.indexOf('#a') !== 0) return;
+    var node = document.getElementById(h.slice(1));
+    if (!node) return;
+    node.classList.add('is-hit');
+    try { node.scrollIntoView({ block: 'center' }); } catch (e) { node.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  /* ---------------- التنقل بين السور بالأسهم ---------------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    var prev = $('a[rel="prev"]'), next = $('a[rel="next"]');
+    if (e.key === 'ArrowRight' && prev) { window.location.href = prev.href; }
+    if (e.key === 'ArrowLeft' && next) { window.location.href = next.href; }
+  });
+})();
