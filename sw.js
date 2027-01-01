@@ -23,7 +23,9 @@ const CORE = [
   'wird/', 'js/wirds.js', 'js/jn-share.js',
   'dashboard/', 'report/', 'js/jn-dashboard.js', 'js/jn-report.js',
   'mutashabihat/', 'tasmee3/', 'js/jn-mutash.js', 'js/jn-tasmee.js',
-  'riwayat/', 'js/jn-riwayat.js'
+  'riwayat/', 'js/jn-riwayat.js',
+  'search/tafsir/', 'js/jn-pf.js'
+
 
 
 
@@ -96,6 +98,8 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
   if (isOther(url.pathname)) return;
   if (/\.(mp3|ogg|wav|m4a|mp4|webm|m3u8|zip|apk)$/.test(url.pathname)) return;
+  /* فهرس Pagefind (٩ ميجا) ما يتخزّنش في الكاش — مش جزء من صفحات الموقع */
+  if (url.pathname.indexOf('/search/pagefind/') !== -1) return;
 
   const isDoc = req.mode === 'navigate';
   const isAsset = /\.(css|js|mjs|json|webmanifest|webp|png|jpg|jpeg|gif|svg|avif|ico|woff2?|ttf)$/.test(url.pathname);
