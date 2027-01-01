@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة حالة المواقع</title>
+<meta name="description" content="لوحة حالة المواقع كل رقم هنا يُقاس لحظة فتح الصفحة، ولا شيء مكتوب مسبقًا.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var m=localStorage.getItem('jn:mode');
+    document.documentElement.setAttribute('data-mode', m==='night'?'night':'day');
+    var t=localStorage.getItem('jn:theme');
+    if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);
+    var s=parseInt(localStorage.getItem('jn:scale')||'100',10);
+    if(s===112||s===125)document.documentElement.style.fontSize=s+'%';
+  }catch(e){}
+})();
+</script>
+<link rel="preload" href="/preview/assets/fonts/plex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/preview/assets/css/tokens.css"><link rel="stylesheet" href="/preview/assets/css/world.css"><link rel="stylesheet" href="/preview/assets/css/reading.css"><link rel="stylesheet" href="/preview/assets/css/glass.css"><link rel="stylesheet" href="/preview/assets/css/mode.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+@font-face{font-family:'PlexArabic';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/preview/design/fonts/plex-arabic-400.woff2') format('woff2');}
+@font-face{font-family:'PlexArabic';font-style:normal;font-weight:600;font-display:swap;
+  src:url('/preview/design/fonts/plex-arabic-600.woff2') format('woff2');}
+
+:root{--paper:var(--c-bg);--card:var(--c-surface);--ink:var(--c-ink);--muted:var(--c-muted);--line:var(--c-line);--brand:var(--c-accent);--brand-d:var(--c-accent)}
+*{box-sizing:border-box}
+
+html{background:var(--bg)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,40px) clamp(14px,4vw,32px) 48px}
+
+/* ===== رأس الصفحة ===== */
+header.head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:clamp(16px,3vw,26px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 220px}
+.mark{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;text-decoration:none;
+  background:linear-gradient(150deg,rgba(224,189,124,.28),rgba(224,189,124,.06));
+  border:1px solid var(--line2);color:var(--gold)}
+.mark svg{width:24px;height:24px}
+.mark:hover,.mark:focus-visible{border-color:var(--gold);background:rgba(224,189,124,.22)}
+h1{font-size:clamp(20px,5vw,28px);line-height:1.25;margin:0;font-weight:600;letter-spacing:0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:clamp(13px,3.4vw,15px);line-height:1.4}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+  background:var(--card2);color:var(--gold2);border:1px solid var(--line2);
+  border-radius:999px;padding:10px 18px;font:inherit;font-size:16px;font-weight:600;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:44px;
+}
+.btn:hover{background:rgba(224,189,124,.18)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn svg{width:18px;height:18px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.spin{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ===== بطاقات الملخّص ===== */
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,14px);margin-bottom:clamp(12px,2.5vw,18px)}
+.sum{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(10px,2.4vw,18px);text-align:center;min-width:0;
+}
+.sum .k{color:var(--muted);font-size:clamp(12px,3.2vw,14px);line-height:1.3;display:block}
+.sum .v{display:block;margin-top:4px;font-weight:600;color:var(--gold);
+  font-size:clamp(22px,7vw,34px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.todayline{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  color:var(--ink2);font-size:clamp(13px,3.4vw,15px);margin:0 0 clamp(14px,3vw,22px)}
+.todayline b{color:var(--gold2);font-variant-numeric:tabular-nums}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex:0 0 auto}
+
+/* ===== قائمة المواقع ===== */
+.list{display:flex;flex-direction:column;gap:clamp(8px,2vw,12px)}
+.row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+  gap:clamp(8px,2vw,16px);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(10px,2.4vw,16px) clamp(12px,3vw,20px);
+}
+.name{min-width:0}
+.name a{color:var(--ink);text-decoration:none;font-weight:600;font-size:clamp(16px,4.2vw,19px);
+  display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.name a:hover,.name a:focus-visible{color:var(--gold2);text-decoration:underline;text-underline-offset:4px}
+.path{display:block;margin-top:2px;color:var(--muted);font-size:16px;line-height:1.5;
+  direction:ltr;unicode-bidi:isolate;text-align:right;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace}
+.stat{
+  width:clamp(78px,19vw,104px);text-align:center;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);border-radius:14px;
+  padding:6px 8px;
+}
+.stat .k{display:block;color:var(--muted);font-size:clamp(11px,2.9vw,13px);line-height:1.3}
+.stat .v{display:block;font-weight:600;color:var(--gold2);font-size:clamp(19px,5.4vw,26px);
+  line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat.na .v{color:var(--bad)}
+.stat.off .v{color:var(--muted)}
+.tag{display:inline-block;margin-top:3px;font-size:16px;color:var(--muted);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:1px 8px;line-height:1.5}
+
+/* ===== رأس الجدول (شاشة كبيرة فقط) ===== */
+.thead{display:none}
+@media (min-width:760px){
+  .thead{
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;
+    gap:clamp(8px,2vw,16px);padding:0 clamp(12px,3vw,20px) 8px;
+    color:var(--muted);font-size:16px;
+  }
+  .thead .h{width:clamp(78px,19vw,104px);text-align:center}
+  .thead .h1{text-align:right;padding-right:2px}
+}
+
+/* ===== تذييل ===== */
+.note{margin:clamp(18px,4vw,28px) 0 0;color:var(--muted);font-size:clamp(12px,3.2vw,14px);line-height:1.7}
+.note b{color:var(--ink2);font-weight:600}
+.err{margin:14px 0 0;padding:10px 14px;border-radius:12px;border:1px solid rgba(240,167,167,.35);
+  background:rgba(240,167,167,.08);color:#ffd7d7;font-size:clamp(13px,3.4vw,15px);display:none}
+.err.on{display:block}
+
+@media (max-width:600px){
+  .summary{grid-template-columns:1fr 1fr}
+  .summary .sum:first-child{grid-column:1 / -1}
+  .row{grid-template-columns:1fr 1fr;row-gap:10px}
+  .name{grid-column:1 / -1}
+  .stat{width:auto}
+}
+@media (max-width:380px){
+  
+  .stat .k{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="jn-m3jam-fit">main .pband{background:transparent}main .pband .ptitle,main .pband h1,main .pband .lead,main .pband p,main .ptitle,main h1,main h2,main .lead,main p{color:#1E1C19}[data-mode="night"] main .pband .ptitle,[data-mode="night"] main .pband h1,[data-mode="night"] main .pband .lead,[data-mode="night"] main .pband p,[data-mode="night"] main .ptitle,[data-mode="night"] main h1,[data-mode="night"] main h2,[data-mode="night"] main .lead,[data-mode="night"] main p{color:#ECE7D8}</style>
+</head>
+<body>
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<div class="jn-glow" aria-hidden="true"></div>
+<div class="jn-day" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="/preview/index.html" aria-label="جَنَّةُ القُرآنِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرآنِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="/preview/index.html">الرئيسية</a>
+      <a href="/preview/mushaf/index.html">المصحف</a>
+      <a href="/preview/surah/index.html">فهرس السور</a>
+      <a href="/preview/soon/index.html?p=maktaba">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث في القرآن" title="بحث في القرآن">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnMode" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+        <span class="jn-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="jn-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+<main class="jn-main" id="jnMain">
+
+<div class="wrap">
+
+  
+
+  <section class="summary" aria-label="الإجماليات">
+    <div class="sum"><span class="k">المواقع</span><span class="v" id="s-sites">—</span></div>
+    <div class="sum"><span class="k">الزيارات</span><span class="v" id="s-visits">—</span></div>
+    <div class="sum"><span class="k">التحميلات</span><span class="v" id="s-dl">—</span></div>
+  </section>
+
+  <p class="todayline"><span class="dot" aria-hidden="true"></span> زيارات اليوم: <b id="s-today">—</b> <span aria-hidden="true">·</span> آخر تحديث: <b id="s-time">—</b></p>
+
+  <p class="err" id="err">تعذّر قياس بعض الأرقام الآن، وستراها شرطة «—» بدل الرقم. جرّب زر «تحديث».</p>
+
+  <div class="thead" aria-hidden="true">
+    <span class="h1">الموقع</span><span class="h">الزيارات</span><span class="h">التحميلات</span>
+  </div>
+
+  <main class="list" id="list"></main>
+
+  <p class="note">
+    <b>—</b> تعني أن القياس لم ينجح هذه المرة، وليست صفرًا.
+    الأرقام من عدّادنا الخاص وحده، وتُقرأ من غير أن تزيد العدّاد.
+  </p>
+  <noscript><p class="note">الأرقام تُقاس عند فتح الصفحة وتحتاج تفعيل الجافاسكربت في المتصفح.</p></noscript>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://sami-counters.samisaleh875.workers.dev/api/count?site=";
+
+  // key = مفتاح العدّاد. key = null: موقع مقصود ألّا يُعدّ (الشطرنج).
+  var SITES = [
+    {name:"جنة القرآن",       path:"/preview/",              keys:["quran"]},
+    {name:"القرآن والقبلة",     path:"/preview/app/",           keys:["app"]},
+    {name:"مِعراج",             path:"/preview/miraj/",         keys:["miraj","withaq"]},
+    {name:"موسوعة الشيوخ",      path:"/preview/shuyukh/",       keys:["shuyukh"]},
+    {name:"موسوعة الشطرنج",     path:"/preview/shatranj/",      keys:null, note:"لا يُحتسب"},
+    {name:"روافد",              path:"/preview/rawafed/",       keys:["rawafed","bawsala","sanad","mashro3ak","eshtaghal"]},
+    {name:"تطبيقاتي",           path:"/preview/apps/",     keys:["sami-apps"]}
+  ];
+
+  var BASE = "";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function digits(n){
+    return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+  function num(n){ return (typeof n === "number" && isFinite(n)) ? digits(n) : "—"; }
+  function stamp(){
+    try{
+      return new Intl.DateTimeFormat("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:"Africa/Cairo"}).format(new Date());
+    }catch(e){ return "—"; }
+  }
+
+  // بناء الصفوف مرة واحدة: الصفحة تظهر كاملة قبل أي قياس.
+  var rows = [];
+  (function build(){
+    var list = $("list");
+    var frag = document.createDocumentFragment();
+    SITES.forEach(function(s){
+      var row = document.createElement("div");
+      row.className = "row";
+
+      var nm = document.createElement("div");
+      nm.className = "name";
+      var a = document.createElement("a");
+      a.href = BASE + s.path;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = s.name;
+      nm.appendChild(a);
+      var p = document.createElement("span");
+      p.className = "path";
+      p.textContent = s.path;
+      nm.appendChild(p);
+      if(s.note){
+        var tg = document.createElement("span");
+        tg.className = "tag";
+        tg.textContent = s.note;
+        nm.appendChild(tg);
+      }
+      row.appendChild(nm);
+
+      function box(label, off){
+        var d = document.createElement("div");
+        d.className = "stat" + (off ? " off" : "");
+        var k = document.createElement("span"); k.className = "k"; k.textContent = label;
+        var v = document.createElement("span"); v.className = "v"; v.textContent = "—";
+        d.appendChild(k); d.appendChild(v);
+        row.appendChild(d);
+        return d;
+      }
+      var vis = box("زائر", !s.key);
+      var dl  = box("تحميل", !s.key);
+
+      frag.appendChild(row);
+      rows.push({site:s, vis:vis, dl:dl});
+    });
+    list.appendChild(frag);
+    $("s-sites").textContent = digits(SITES.length);
+  })();
+
+  function setStat(el, value){
+    var v = el.querySelector(".v");
+    if(typeof value === "number" && isFinite(value)){
+      v.textContent = digits(value);
+      el.classList.remove("na");
+      return true;
+    }
+    v.textContent = "—";
+    el.classList.add("na");
+    return false;
+  }
+
+  function measure(site){
+    var keys = site.keys || (site.key ? [site.key] : []);
+    function one(k){
+      var url = API + encodeURIComponent(k) + "&t=" + Date.now();
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+      var opts = {cache:"no-store", mode:"cors", credentials:"omit"};
+      if(ctrl) opts.signal = ctrl.signal;
+      return fetch(url, opts).then(function(r){
+        if(!r.ok) throw new Error("http");
+        return r.json();
+      }).then(function(d){
+        if(!d || d.ok === false) throw new Error("bad");
+        var visits = (typeof d.total === "number") ? d.total : (typeof d.visits === "number" ? d.visits : null);
+        var dl = (typeof d.downloads === "number") ? d.downloads : (typeof d.dlTotal === "number" ? d.dlTotal : null);
+        var today = (typeof d.today === "number") ? d.today : null;
+        clearTimeout(timer);
+        return {visits:visits, dl:dl, today:today};
+      }).catch(function(){ clearTimeout(timer); return null; });
+    }
+    return Promise.all(keys.map(one)).then(function(parts){
+      if(!parts.length) return null;
+      for(var i=0;i<parts.length;i++){ if(!parts[i] || parts[i].visits === null) return null; }
+      var v=0,d=0,t=0,tok=true;
+      parts.forEach(function(p){ v += p.visits; d += (p.dl||0); if(typeof p.today==="number") t += p.today; else tok=false; });
+      return {visits:v, dl:d, today:(tok?t:null), parts:keys.length};
+    });
+  }
+
+  var busy = false;
+  function run(){
+    if(busy) return;
+    busy = true;
+    var btn = $("refresh");
+    btn.disabled = true;
+    var ico = $("rico");
+    if(ico) ico.classList.add("spin");
+    $("err").classList.remove("on");
+
+    var jobs = rows.map(function(r){
+      if(!r.site.keys && !r.site.key){
+        r.vis.querySelector(".v").textContent = "—";
+        r.dl.querySelector(".v").textContent = "—";
+        return Promise.resolve({ok:false, skip:true});
+      }
+      return measure(r.site).then(function(res){
+        if(!res){ setStat(r.vis, null); setStat(r.dl, null); return {ok:false}; }
+        var a = setStat(r.vis, res.visits);
+        var b = setStat(r.dl, res.dl);
+        return {ok:(a && b), visits:res.visits, dl:res.dl, today:res.today};
+      });
+    });
+
+    Promise.all(jobs).then(function(out){
+      var measured = out.filter(function(o){ return !o.skip; });
+      var good = measured.filter(function(o){ return o.ok; });
+      var allGood = measured.length > 0 && good.length === measured.length;
+
+      if(allGood){
+        var v = 0, d = 0, t = 0, tOk = true;
+        good.forEach(function(o){
+          v += o.visits; d += o.dl;
+          if(typeof o.today === "number") t += o.today; else tOk = false;
+        });
+        $("s-visits").textContent = digits(v);
+        $("s-dl").textContent = digits(d);
+        $("s-today").textContent = tOk ? digits(t) : "—";
+      }else{
+        // مجموع ناقص لا يُعرض كأنه كامل.
+        $("s-visits").textContent = "—";
+        $("s-dl").textContent = "—";
+        $("s-today").textContent = "—";
+        $("err").classList.add("on");
+      }
+      $("s-time").textContent = stamp();
+    }).catch(function(){
+      $("err").classList.add("on");
+      $("s-time").textContent = stamp();
+    }).then(function(){
+      busy = false;
+      btn.disabled = false;
+      if(ico) ico.classList.remove("spin");
+    });
+  }
+
+  $("refresh").addEventListener("click", run);
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", run);
+  }else{
+    run();
+  }
+})();
+</script>
+
+
+</main>
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل"><a href="/preview/masader/index.html">المصادر والتراخيص</a>
+      <a href="/preview/surah/index.html">فهرس السور</a><a href="/preview/soon/index.html?p=sites">تطبيقاتي</a><a href="/preview/soon/index.html?p=rawabti">كل روابطي</a><a href="/preview/soon/index.html?p=privacy">سياسة الخصوصية</a><a href="/preview/soon/index.html?p=terms">الشروط والأحكام</a><a href="/preview/soon/index.html?p=contact">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+<div class="jn-wrap" style="padding:14px 12px 26px;border-top:1px solid var(--c-line-soft);margin-top:18px;font-size:.78rem;line-height:1.95;color:var(--c-muted)">
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">آخر تحديث:</strong> ١ يناير ٢٠٢٧</p>
+      <p style="margin:0"><a class="jn-report" href="mailto:samisaleh875-ai@users.noreply.github.com?subject=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20videos/" style="color:var(--c-accent)">أبلغ عن خطأ في هذه الصفحة</a></p>
+    </div>
+
+<script>window.JN_ROOT="/preview/";</script>
+<script src="/preview/assets/js/jn-normalize.js" defer></script>
+<script src="/preview/assets/js/resume.js" defer></script>
+<script src="/preview/assets/js/sw-register.js" defer></script>
+<script src="/preview/assets/js/search.js" defer></script>
+<script src="/preview/assets/js/smooth.js" defer></script>
+<script src="/preview/assets/js/daylight.js" defer></script>
+<script src="/preview/assets/js/mode.js" defer></script>
+<script src="/preview/assets/js/videos.js" defer></script>
+</body>
+</html>
