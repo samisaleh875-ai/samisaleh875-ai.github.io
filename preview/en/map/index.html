@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mushaf map: all 114 surahs | Jannat Al-Qur'an</title>
+<meta name="description" content="All 114 surahs with whether they are Meccan or Medinan and their number of verses, each with its page and its tafsir.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){try{var m=localStorage.getItem('jn:mode');document.documentElement.setAttribute('data-mode',m==='night'?'night':'day');}catch(e){}})();
+</script>
+<link rel="preload" href="/preview/assets/fonts/plex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/preview/assets/css/tokens.css"><link rel="stylesheet" href="/preview/assets/css/world.css"><link rel="stylesheet" href="/preview/assets/css/reading.css"><link rel="stylesheet" href="/preview/assets/css/glass.css"><link rel="stylesheet" href="/preview/assets/css/mode.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+@font-face{font-family:'JNaskh';src:url('/preview/assets/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--paper:var(--c-bg);--card:var(--c-surface);--ink:var(--c-ink);--muted:var(--c-muted);--line:var(--c-line);--brand:var(--c-accent);--brand-d:var(--c-accent)}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 34px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 16px;margin:0 0 14px}
+.crumb{font-size:15.5px;color:var(--muted);margin:0 0 8px}
+.crumb a{color:var(--brand);text-decoration:none}
+h1{font-size:26px;margin:6px 0 8px;color:var(--brand-d);line-height:1.4}
+h2{font-size:21px;margin:18px 0 8px;color:var(--brand-d);line-height:1.45}
+h3{font-size:18px;margin:14px 0 6px;color:#0d5f74}
+p{margin:9px 0}
+.lead{font-size:19px;color:#1c3a45}
+.crumb+.lead{margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:11px;margin:12px 0 4px}
+.gi{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#f7fbfc;text-decoration:none;color:inherit}
+.gi:hover,.gi:focus{border-color:var(--brand);background:#eef7fa}
+.gi b{display:block;color:var(--brand-d);font-size:17.5px;margin:0 0 4px;line-height:1.4}
+.gi span{display:block;font-size:15.5px;color:#2b4652;line-height:1.65}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.stat{flex:1 1 130px;background:#f7fbfc;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--brand-d);line-height:1.3}
+.stat span{font-size:14.5px;color:var(--muted)}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:'JNaskh','Amiri','Traditional Arabic',serif;font-size:21px;line-height:2}
+blockquote.ayah{margin:10px 0;padding:10px 14px;background:#f7fbff;border-inline-start:5px solid #c9a24d;border-radius:12px;direction:rtl;text-align:right;font-family:'JNaskh','Amiri','Traditional Arabic',serif;font-size:21px;line-height:2.1}
+blockquote.ayah cite{display:block;direction:ltr;text-align:left;font-style:normal;font-size:15px;color:var(--muted);margin-top:6px;font-family:"Segoe UI",Arial,sans-serif}
+.note{background:#fffaf0;border:1px solid #efdfb8;border-radius:12px;padding:10px 14px;font-size:16.5px;margin:12px 0}
+.src{font-size:15px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--line);padding-top:7px;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--brand-d);font-weight:700}
+ul.tight{margin:8px 0;padding-inline-start:22px}
+ul.tight li{margin:5px 0}
+.card a{color:var(--brand-d);text-decoration:underline;text-decoration-color:rgba(14,116,144,.35);text-underline-offset:2px}
+.card a:hover,.card a:focus{color:#0a5b73;text-decoration-color:currentColor}
+.gi,.gi:hover{text-decoration:none}
+table a{color:var(--brand-d)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 4px}
+.badge{display:inline-block;font-size:14.5px;font-weight:700;color:var(--brand-d);background:#eef7fa;border:1px solid var(--line);border-radius:999px;padding:3px 11px;margin:2px 6px 2px 0}
+@media(min-width:560px){.card{padding:18px 22px 20px}}
+@media(max-width:560px){table{font-size:15px}th,td{padding:6px 4px}h1{font-size:23px}h2{font-size:19.5px}.stat b{font-size:21px}.crumb{font-size:14.5px}}
+td a{white-space:nowrap}
+</style><style id="jn-m3jam-fit">main .pband{background:transparent}main .pband .ptitle,main .pband h1,main .pband .lead,main .pband p,main .ptitle,main h1,main h2,main .lead,main p{color:#1E1C19}[data-mode="night"] main .pband .ptitle,[data-mode="night"] main .pband h1,[data-mode="night"] main .pband .lead,[data-mode="night"] main .pband p,[data-mode="night"] main .ptitle,[data-mode="night"] main h1,[data-mode="night"] main h2,[data-mode="night"] main .lead,[data-mode="night"] main p{color:#ECE7D8}</style>
+</head>
+<body>
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<div class="jn-glow" aria-hidden="true"></div>
+<div class="jn-day" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="/preview/index.html" aria-label="جَنَّةُ القُرآنِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرآنِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="/preview/index.html">الرئيسية</a>
+      <a href="/preview/mushaf/index.html">المصحف</a>
+      <a href="/preview/surah/index.html">فهرس السور</a>
+      <a href="/preview/soon/index.html?p=maktaba">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث في القرآن" title="بحث في القرآن">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnMode" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+        <span class="jn-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="jn-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+<main class="jn-main" id="jnMain">
+<div class="wrap"><main>
+<section class="card">
+ <div class="crumb"><a href="/preview/en/">Jannat Al-Qur'an</a> &rsaquo; Mushaf map</div>
+ <h1>Mushaf map</h1>
+ <p class="lead">All 114 surahs on one page: whether each was revealed in Makkah or Madinah, how many verses it has, and the way into each surah. Choose a surah name to read it, or its tafsir beside it.</p>
+ <div class="stats">
+  <div class="stat"><b>114</b><span>surahs</span></div>
+  <div class="stat"><b>6,236</b><span>verses</span></div>
+  <div class="stat"><b>86</b><span>Meccan</span></div>
+  <div class="stat"><b>28</b><span>Medinan</span></div>
+ </div>
+</section>
+<section class="card">
+ <h2>The surahs</h2>
+ <table>
+  <thead><tr><th>No.</th><th>Surah</th><th>Revealed</th><th>Verses</th><th>Tafsir</th></tr></thead>
+  <tbody>
+<tr><td>1</td><td><a href="/preview/en/surah/1.html">Al-Fatihah</a></td><td>Meccan</td><td>7</td><td><a href="/preview/en/tafsir/1.html">Tafsir</a></td></tr>
+<tr><td>2</td><td><a href="/preview/en/surah/2.html">Al-Baqarah</a></td><td>Medinan</td><td>286</td><td><a href="/preview/en/tafsir/2.html">Tafsir</a></td></tr>
+<tr><td>3</td><td><a href="/preview/en/surah/3.html">Aal-Imran</a></td><td>Medinan</td><td>200</td><td><a href="/preview/en/tafsir/3.html">Tafsir</a></td></tr>
+<tr><td>4</td><td><a href="/preview/en/surah/4.html">An-Nisa</a></td><td>Medinan</td><td>176</td><td><a href="/preview/en/tafsir/4.html">Tafsir</a></td></tr>
+<tr><td>5</td><td><a href="/preview/en/surah/5.html">Al-Ma'idah</a></td><td>Medinan</td><td>120</td><td><a href="/preview/en/tafsir/5.html">Tafsir</a></td></tr>
+<tr><td>6</td><td><a href="/preview/en/surah/6.html">Al-An'am</a></td><td>Meccan</td><td>165</td><td><a href="/preview/en/tafsir/6.html">Tafsir</a></td></tr>
+<tr><td>7</td><td><a href="/preview/en/surah/7.html">Al-A'raf</a></td><td>Meccan</td><td>206</td><td><a href="/preview/en/tafsir/7.html">Tafsir</a></td></tr>
+<tr><td>8</td><td><a href="/preview/en/surah/8.html">Al-Anfal</a></td><td>Medinan</td><td>75</td><td><a href="/preview/en/tafsir/8.html">Tafsir</a></td></tr>
+<tr><td>9</td><td><a href="/preview/en/surah/9.html">At-Tawbah</a></td><td>Medinan</td><td>129</td><td><a href="/preview/en/tafsir/9.html">Tafsir</a></td></tr>
+<tr><td>10</td><td><a href="/preview/en/surah/10.html">Yunus</a></td><td>Meccan</td><td>109</td><td><a href="/preview/en/tafsir/10.html">Tafsir</a></td></tr>
+<tr><td>11</td><td><a href="/preview/en/surah/11.html">Hud</a></td><td>Meccan</td><td>123</td><td><a href="/preview/en/tafsir/11.html">Tafsir</a></td></tr>
+<tr><td>12</td><td><a href="/preview/en/surah/12.html">Yusuf</a></td><td>Meccan</td><td>111</td><td><a href="/preview/en/tafsir/12.html">Tafsir</a></td></tr>
+<tr><td>13</td><td><a href="/preview/en/surah/13.html">Ar-Ra'd</a></td><td>Medinan</td><td>43</td><td><a href="/preview/en/tafsir/13.html">Tafsir</a></td></tr>
+<tr><td>14</td><td><a href="/preview/en/surah/14.html">Ibrahim</a></td><td>Meccan</td><td>52</td><td><a href="/preview/en/tafsir/14.html">Tafsir</a></td></tr>
+<tr><td>15</td><td><a href="/preview/en/surah/15.html">Al-Hijr</a></td><td>Meccan</td><td>99</td><td><a href="/preview/en/tafsir/15.html">Tafsir</a></td></tr>
+<tr><td>16</td><td><a href="/preview/en/surah/16.html">An-Nahl</a></td><td>Meccan</td><td>128</td><td><a href="/preview/en/tafsir/16.html">Tafsir</a></td></tr>
+<tr><td>17</td><td><a href="/preview/en/surah/17.html">Al-Isra</a></td><td>Meccan</td><td>111</td><td><a href="/preview/en/tafsir/17.html">Tafsir</a></td></tr>
+<tr><td>18</td><td><a href="/preview/en/surah/18.html">Al-Kahf</a></td><td>Meccan</td><td>110</td><td><a href="/preview/en/tafsir/18.html">Tafsir</a></td></tr>
+<tr><td>19</td><td><a href="/preview/en/surah/19.html">Maryam</a></td><td>Meccan</td><td>98</td><td><a href="/preview/en/tafsir/19.html">Tafsir</a></td></tr>
+<tr><td>20</td><td><a href="/preview/en/surah/20.html">Ta-Ha</a></td><td>Meccan</td><td>135</td><td><a href="/preview/en/tafsir/20.html">Tafsir</a></td></tr>
+<tr><td>21</td><td><a href="/preview/en/surah/21.html">Al-Anbiya</a></td><td>Meccan</td><td>112</td><td><a href="/preview/en/tafsir/21.html">Tafsir</a></td></tr>
+<tr><td>22</td><td><a href="/preview/en/surah/22.html">Al-Hajj</a></td><td>Medinan</td><td>78</td><td><a href="/preview/en/tafsir/22.html">Tafsir</a></td></tr>
+<tr><td>23</td><td><a href="/preview/en/surah/23.html">Al-Mu'minun</a></td><td>Meccan</td><td>118</td><td><a href="/preview/en/tafsir/23.html">Tafsir</a></td></tr>
+<tr><td>24</td><td><a href="/preview/en/surah/24.html">An-Nur</a></td><td>Medinan</td><td>64</td><td><a href="/preview/en/tafsir/24.html">Tafsir</a></td></tr>
+<tr><td>25</td><td><a href="/preview/en/surah/25.html">Al-Furqan</a></td><td>Meccan</td><td>77</td><td><a href="/preview/en/tafsir/25.html">Tafsir</a></td></tr>
+<tr><td>26</td><td><a href="/preview/en/surah/26.html">Ash-Shu'ara</a></td><td>Meccan</td><td>227</td><td><a href="/preview/en/tafsir/26.html">Tafsir</a></td></tr>
+<tr><td>27</td><td><a href="/preview/en/surah/27.html">An-Naml</a></td><td>Meccan</td><td>93</td><td><a href="/preview/en/tafsir/27.html">Tafsir</a></td></tr>
+<tr><td>28</td><td><a href="/preview/en/surah/28.html">Al-Qasas</a></td><td>Meccan</td><td>88</td><td><a href="/preview/en/tafsir/28.html">Tafsir</a></td></tr>
+<tr><td>29</td><td><a href="/preview/en/surah/29.html">Al-Ankabut</a></td><td>Meccan</td><td>69</td><td><a href="/preview/en/tafsir/29.html">Tafsir</a></td></tr>
+<tr><td>30</td><td><a href="/preview/en/surah/30.html">Ar-Rum</a></td><td>Meccan</td><td>60</td><td><a href="/preview/en/tafsir/30.html">Tafsir</a></td></tr>
+<tr><td>31</td><td><a href="/preview/en/surah/31.html">Luqman</a></td><td>Meccan</td><td>34</td><td><a href="/preview/en/tafsir/31.html">Tafsir</a></td></tr>
+<tr><td>32</td><td><a href="/preview/en/surah/32.html">As-Sajdah</a></td><td>Meccan</td><td>30</td><td><a href="/preview/en/tafsir/32.html">Tafsir</a></td></tr>
+<tr><td>33</td><td><a href="/preview/en/surah/33.html">Al-Ahzab</a></td><td>Medinan</td><td>73</td><td><a href="/preview/en/tafsir/33.html">Tafsir</a></td></tr>
+<tr><td>34</td><td><a href="/preview/en/surah/34.html">Saba</a></td><td>Meccan</td><td>54</td><td><a href="/preview/en/tafsir/34.html">Tafsir</a></td></tr>
+<tr><td>35</td><td><a href="/preview/en/surah/35.html">Fatir</a></td><td>Meccan</td><td>45</td><td><a href="/preview/en/tafsir/35.html">Tafsir</a></td></tr>
+<tr><td>36</td><td><a href="/preview/en/surah/36.html">Ya-Sin</a></td><td>Meccan</td><td>83</td><td><a href="/preview/en/tafsir/36.html">Tafsir</a></td></tr>
+<tr><td>37</td><td><a href="/preview/en/surah/37.html">As-Saffat</a></td><td>Meccan</td><td>182</td><td><a href="/preview/en/tafsir/37.html">Tafsir</a></td></tr>
+<tr><td>38</td><td><a href="/preview/en/surah/38.html">Sad</a></td><td>Meccan</td><td>88</td><td><a href="/preview/en/tafsir/38.html">Tafsir</a></td></tr>
+<tr><td>39</td><td><a href="/preview/en/surah/39.html">Az-Zumar</a></td><td>Meccan</td><td>75</td><td><a href="/preview/en/tafsir/39.html">Tafsir</a></td></tr>
+<tr><td>40</td><td><a href="/preview/en/surah/40.html">Ghafir</a></td><td>Meccan</td><td>85</td><td><a href="/preview/en/tafsir/40.html">Tafsir</a></td></tr>
+<tr><td>41</td><td><a href="/preview/en/surah/41.html">Fussilat</a></td><td>Meccan</td><td>54</td><td><a href="/preview/en/tafsir/41.html">Tafsir</a></td></tr>
+<tr><td>42</td><td><a href="/preview/en/surah/42.html">Ash-Shura</a></td><td>Meccan</td><td>53</td><td><a href="/preview/en/tafsir/42.html">Tafsir</a></td></tr>
+<tr><td>43</td><td><a href="/preview/en/surah/43.html">Az-Zukhruf</a></td><td>Meccan</td><td>89</td><td><a href="/preview/en/tafsir/43.html">Tafsir</a></td></tr>
+<tr><td>44</td><td><a href="/preview/en/surah/44.html">Ad-Dukhan</a></td><td>Meccan</td><td>59</td><td><a href="/preview/en/tafsir/44.html">Tafsir</a></td></tr>
+<tr><td>45</td><td><a href="/preview/en/surah/45.html">Al-Jathiyah</a></td><td>Meccan</td><td>37</td><td><a href="/preview/en/tafsir/45.html">Tafsir</a></td></tr>
+<tr><td>46</td><td><a href="/preview/en/surah/46.html">Al-Ahqaf</a></td><td>Meccan</td><td>35</td><td><a href="/preview/en/tafsir/46.html">Tafsir</a></td></tr>
+<tr><td>47</td><td><a href="/preview/en/surah/47.html">Muhammad</a></td><td>Medinan</td><td>38</td><td><a href="/preview/en/tafsir/47.html">Tafsir</a></td></tr>
+<tr><td>48</td><td><a href="/preview/en/surah/48.html">Al-Fath</a></td><td>Medinan</td><td>29</td><td><a href="/preview/en/tafsir/48.html">Tafsir</a></td></tr>
+<tr><td>49</td><td><a href="/preview/en/surah/49.html">Al-Hujurat</a></td><td>Medinan</td><td>18</td><td><a href="/preview/en/tafsir/49.html">Tafsir</a></td></tr>
+<tr><td>50</td><td><a href="/preview/en/surah/50.html">Qaf</a></td><td>Meccan</td><td>45</td><td><a href="/preview/en/tafsir/50.html">Tafsir</a></td></tr>
+<tr><td>51</td><td><a href="/preview/en/surah/51.html">Adh-Dhariyat</a></td><td>Meccan</td><td>60</td><td><a href="/preview/en/tafsir/51.html">Tafsir</a></td></tr>
+<tr><td>52</td><td><a href="/preview/en/surah/52.html">At-Tur</a></td><td>Meccan</td><td>49</td><td><a href="/preview/en/tafsir/52.html">Tafsir</a></td></tr>
+<tr><td>53</td><td><a href="/preview/en/surah/53.html">An-Najm</a></td><td>Meccan</td><td>62</td><td><a href="/preview/en/tafsir/53.html">Tafsir</a></td></tr>
+<tr><td>54</td><td><a href="/preview/en/surah/54.html">Al-Qamar</a></td><td>Meccan</td><td>55</td><td><a href="/preview/en/tafsir/54.html">Tafsir</a></td></tr>
+<tr><td>55</td><td><a href="/preview/en/surah/55.html">Ar-Rahman</a></td><td>Medinan</td><td>78</td><td><a href="/preview/en/tafsir/55.html">Tafsir</a></td></tr>
+<tr><td>56</td><td><a href="/preview/en/surah/56.html">Al-Waqi'ah</a></td><td>Meccan</td><td>96</td><td><a href="/preview/en/tafsir/56.html">Tafsir</a></td></tr>
+<tr><td>57</td><td><a href="/preview/en/surah/57.html">Al-Hadid</a></td><td>Medinan</td><td>29</td><td><a href="/preview/en/tafsir/57.html">Tafsir</a></td></tr>
+<tr><td>58</td><td><a href="/preview/en/surah/58.html">Al-Mujadilah</a></td><td>Medinan</td><td>22</td><td><a href="/preview/en/tafsir/58.html">Tafsir</a></td></tr>
+<tr><td>59</td><td><a href="/preview/en/surah/59.html">Al-Hashr</a></td><td>Medinan</td><td>24</td><td><a href="/preview/en/tafsir/59.html">Tafsir</a></td></tr>
+<tr><td>60</td><td><a href="/preview/en/surah/60.html">Al-Mumtahanah</a></td><td>Medinan</td><td>13</td><td><a href="/preview/en/tafsir/60.html">Tafsir</a></td></tr>
+<tr><td>61</td><td><a href="/preview/en/surah/61.html">As-Saff</a></td><td>Medinan</td><td>14</td><td><a href="/preview/en/tafsir/61.html">Tafsir</a></td></tr>
+<tr><td>62</td><td><a href="/preview/en/surah/62.html">Al-Jumu'ah</a></td><td>Medinan</td><td>11</td><td><a href="/preview/en/tafsir/62.html">Tafsir</a></td></tr>
+<tr><td>63</td><td><a href="/preview/en/surah/63.html">Al-Munafiqun</a></td><td>Medinan</td><td>11</td><td><a href="/preview/en/tafsir/63.html">Tafsir</a></td></tr>
+<tr><td>64</td><td><a href="/preview/en/surah/64.html">At-Taghabun</a></td><td>Medinan</td><td>18</td><td><a href="/preview/en/tafsir/64.html">Tafsir</a></td></tr>
+<tr><td>65</td><td><a href="/preview/en/surah/65.html">At-Talaq</a></td><td>Medinan</td><td>12</td><td><a href="/preview/en/tafsir/65.html">Tafsir</a></td></tr>
+<tr><td>66</td><td><a href="/preview/en/surah/66.html">At-Tahrim</a></td><td>Medinan</td><td>12</td><td><a href="/preview/en/tafsir/66.html">Tafsir</a></td></tr>
+<tr><td>67</td><td><a href="/preview/en/surah/67.html">Al-Mulk</a></td><td>Meccan</td><td>30</td><td><a href="/preview/en/tafsir/67.html">Tafsir</a></td></tr>
+<tr><td>68</td><td><a href="/preview/en/surah/68.html">Al-Qalam</a></td><td>Meccan</td><td>52</td><td><a href="/preview/en/tafsir/68.html">Tafsir</a></td></tr>
+<tr><td>69</td><td><a href="/preview/en/surah/69.html">Al-Haqqah</a></td><td>Meccan</td><td>52</td><td><a href="/preview/en/tafsir/69.html">Tafsir</a></td></tr>
+<tr><td>70</td><td><a href="/preview/en/surah/70.html">Al-Ma'arij</a></td><td>Meccan</td><td>44</td><td><a href="/preview/en/tafsir/70.html">Tafsir</a></td></tr>
+<tr><td>71</td><td><a href="/preview/en/surah/71.html">Nuh</a></td><td>Meccan</td><td>28</td><td><a href="/preview/en/tafsir/71.html">Tafsir</a></td></tr>
+<tr><td>72</td><td><a href="/preview/en/surah/72.html">Al-Jinn</a></td><td>Meccan</td><td>28</td><td><a href="/preview/en/tafsir/72.html">Tafsir</a></td></tr>
+<tr><td>73</td><td><a href="/preview/en/surah/73.html">Al-Muzzammil</a></td><td>Meccan</td><td>20</td><td><a href="/preview/en/tafsir/73.html">Tafsir</a></td></tr>
+<tr><td>74</td><td><a href="/preview/en/surah/74.html">Al-Muddaththir</a></td><td>Meccan</td><td>56</td><td><a href="/preview/en/tafsir/74.html">Tafsir</a></td></tr>
+<tr><td>75</td><td><a href="/preview/en/surah/75.html">Al-Qiyamah</a></td><td>Meccan</td><td>40</td><td><a href="/preview/en/tafsir/75.html">Tafsir</a></td></tr>
+<tr><td>76</td><td><a href="/preview/en/surah/76.html">Al-Insan</a></td><td>Medinan</td><td>31</td><td><a href="/preview/en/tafsir/76.html">Tafsir</a></td></tr>
+<tr><td>77</td><td><a href="/preview/en/surah/77.html">Al-Mursalat</a></td><td>Meccan</td><td>50</td><td><a href="/preview/en/tafsir/77.html">Tafsir</a></td></tr>
+<tr><td>78</td><td><a href="/preview/en/surah/78.html">An-Naba</a></td><td>Meccan</td><td>40</td><td><a href="/preview/en/tafsir/78.html">Tafsir</a></td></tr>
+<tr><td>79</td><td><a href="/preview/en/surah/79.html">An-Nazi'at</a></td><td>Meccan</td><td>46</td><td><a href="/preview/en/tafsir/79.html">Tafsir</a></td></tr>
+<tr><td>80</td><td><a href="/preview/en/surah/80.html">Abasa</a></td><td>Meccan</td><td>42</td><td><a href="/preview/en/tafsir/80.html">Tafsir</a></td></tr>
+<tr><td>81</td><td><a href="/preview/en/surah/81.html">At-Takwir</a></td><td>Meccan</td><td>29</td><td><a href="/preview/en/tafsir/81.html">Tafsir</a></td></tr>
+<tr><td>82</td><td><a href="/preview/en/surah/82.html">Al-Infitar</a></td><td>Meccan</td><td>19</td><td><a href="/preview/en/tafsir/82.html">Tafsir</a></td></tr>
+<tr><td>83</td><td><a href="/preview/en/surah/83.html">Al-Mutaffifin</a></td><td>Meccan</td><td>36</td><td><a href="/preview/en/tafsir/83.html">Tafsir</a></td></tr>
+<tr><td>84</td><td><a href="/preview/en/surah/84.html">Al-Inshiqaq</a></td><td>Meccan</td><td>25</td><td><a href="/preview/en/tafsir/84.html">Tafsir</a></td></tr>
+<tr><td>85</td><td><a href="/preview/en/surah/85.html">Al-Buruj</a></td><td>Meccan</td><td>22</td><td><a href="/preview/en/tafsir/85.html">Tafsir</a></td></tr>
+<tr><td>86</td><td><a href="/preview/en/surah/86.html">At-Tariq</a></td><td>Meccan</td><td>17</td><td><a href="/preview/en/tafsir/86.html">Tafsir</a></td></tr>
+<tr><td>87</td><td><a href="/preview/en/surah/87.html">Al-A'la</a></td><td>Meccan</td><td>19</td><td><a href="/preview/en/tafsir/87.html">Tafsir</a></td></tr>
+<tr><td>88</td><td><a href="/preview/en/surah/88.html">Al-Ghashiyah</a></td><td>Meccan</td><td>26</td><td><a href="/preview/en/tafsir/88.html">Tafsir</a></td></tr>
+<tr><td>89</td><td><a href="/preview/en/surah/89.html">Al-Fajr</a></td><td>Meccan</td><td>30</td><td><a href="/preview/en/tafsir/89.html">Tafsir</a></td></tr>
+<tr><td>90</td><td><a href="/preview/en/surah/90.html">Al-Balad</a></td><td>Meccan</td><td>20</td><td><a href="/preview/en/tafsir/90.html">Tafsir</a></td></tr>
+<tr><td>91</td><td><a href="/preview/en/surah/91.html">Ash-Shams</a></td><td>Meccan</td><td>15</td><td><a href="/preview/en/tafsir/91.html">Tafsir</a></td></tr>
+<tr><td>92</td><td><a href="/preview/en/surah/92.html">Al-Layl</a></td><td>Meccan</td><td>21</td><td><a href="/preview/en/tafsir/92.html">Tafsir</a></td></tr>
+<tr><td>93</td><td><a href="/preview/en/surah/93.html">Ad-Duha</a></td><td>Meccan</td><td>11</td><td><a href="/preview/en/tafsir/93.html">Tafsir</a></td></tr>
+<tr><td>94</td><td><a href="/preview/en/surah/94.html">Ash-Sharh</a></td><td>Meccan</td><td>8</td><td><a href="/preview/en/tafsir/94.html">Tafsir</a></td></tr>
+<tr><td>95</td><td><a href="/preview/en/surah/95.html">At-Tin</a></td><td>Meccan</td><td>8</td><td><a href="/preview/en/tafsir/95.html">Tafsir</a></td></tr>
+<tr><td>96</td><td><a href="/preview/en/surah/96.html">Al-Alaq</a></td><td>Meccan</td><td>19</td><td><a href="/preview/en/tafsir/96.html">Tafsir</a></td></tr>
+<tr><td>97</td><td><a href="/preview/en/surah/97.html">Al-Qadr</a></td><td>Meccan</td><td>5</td><td><a href="/preview/en/tafsir/97.html">Tafsir</a></td></tr>
+<tr><td>98</td><td><a href="/preview/en/surah/98.html">Al-Bayyinah</a></td><td>Medinan</td><td>8</td><td><a href="/preview/en/tafsir/98.html">Tafsir</a></td></tr>
+<tr><td>99</td><td><a href="/preview/en/surah/99.html">Az-Zalzalah</a></td><td>Medinan</td><td>8</td><td><a href="/preview/en/tafsir/99.html">Tafsir</a></td></tr>
+<tr><td>100</td><td><a href="/preview/en/surah/100.html">Al-Adiyat</a></td><td>Meccan</td><td>11</td><td><a href="/preview/en/tafsir/100.html">Tafsir</a></td></tr>
+<tr><td>101</td><td><a href="/preview/en/surah/101.html">Al-Qari'ah</a></td><td>Meccan</td><td>11</td><td><a href="/preview/en/tafsir/101.html">Tafsir</a></td></tr>
+<tr><td>102</td><td><a href="/preview/en/surah/102.html">At-Takathur</a></td><td>Meccan</td><td>8</td><td><a href="/preview/en/tafsir/102.html">Tafsir</a></td></tr>
+<tr><td>103</td><td><a href="/preview/en/surah/103.html">Al-Asr</a></td><td>Meccan</td><td>3</td><td><a href="/preview/en/tafsir/103.html">Tafsir</a></td></tr>
+<tr><td>104</td><td><a href="/preview/en/surah/104.html">Al-Humazah</a></td><td>Meccan</td><td>9</td><td><a href="/preview/en/tafsir/104.html">Tafsir</a></td></tr>
+<tr><td>105</td><td><a href="/preview/en/surah/105.html">Al-Fil</a></td><td>Meccan</td><td>5</td><td><a href="/preview/en/tafsir/105.html">Tafsir</a></td></tr>
+<tr><td>106</td><td><a href="/preview/en/surah/106.html">Quraysh</a></td><td>Meccan</td><td>4</td><td><a href="/preview/en/tafsir/106.html">Tafsir</a></td></tr>
+<tr><td>107</td><td><a href="/preview/en/surah/107.html">Al-Ma'un</a></td><td>Meccan</td><td>7</td><td><a href="/preview/en/tafsir/107.html">Tafsir</a></td></tr>
+<tr><td>108</td><td><a href="/preview/en/surah/108.html">Al-Kawthar</a></td><td>Meccan</td><td>3</td><td><a href="/preview/en/tafsir/108.html">Tafsir</a></td></tr>
+<tr><td>109</td><td><a href="/preview/en/surah/109.html">Al-Kafirun</a></td><td>Meccan</td><td>6</td><td><a href="/preview/en/tafsir/109.html">Tafsir</a></td></tr>
+<tr><td>110</td><td><a href="/preview/en/surah/110.html">An-Nasr</a></td><td>Medinan</td><td>3</td><td><a href="/preview/en/tafsir/110.html">Tafsir</a></td></tr>
+<tr><td>111</td><td><a href="/preview/en/surah/111.html">Al-Masad</a></td><td>Meccan</td><td>5</td><td><a href="/preview/en/tafsir/111.html">Tafsir</a></td></tr>
+<tr><td>112</td><td><a href="/preview/en/surah/112.html">Al-Ikhlas</a></td><td>Meccan</td><td>4</td><td><a href="/preview/en/tafsir/112.html">Tafsir</a></td></tr>
+<tr><td>113</td><td><a href="/preview/en/surah/113.html">Al-Falaq</a></td><td>Meccan</td><td>5</td><td><a href="/preview/en/tafsir/113.html">Tafsir</a></td></tr>
+<tr><td>114</td><td><a href="/preview/en/surah/114.html">An-Nas</a></td><td>Meccan</td><td>6</td><td><a href="/preview/en/tafsir/114.html">Tafsir</a></td></tr>
+  </tbody>
+ </table>
+ <p class="src">The counts follow the Hafs reading, as printed in the mushaf. The Arabic map, with the opening verse of every surah, is at <a href="/preview/map/">/map/</a>.</p>
+</section>
+</main>
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div>
+</div>
+
+
+
+
+
+
+</main>
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل"><a href="/preview/masader/index.html">المصادر والتراخيص</a>
+      <a href="/preview/surah/index.html">فهرس السور</a><a href="/preview/soon/index.html?p=sites">تطبيقاتي</a><a href="/preview/soon/index.html?p=rawabti">كل روابطي</a><a href="/preview/soon/index.html?p=privacy">سياسة الخصوصية</a><a href="/preview/soon/index.html?p=terms">الشروط والأحكام</a><a href="/preview/soon/index.html?p=contact">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+<div class="jn-wrap" style="padding:14px 12px 26px;border-top:1px solid var(--c-line-soft);margin-top:18px;font-size:.78rem;line-height:1.95;color:var(--c-muted)">
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">آخر تحديث:</strong> ١ يناير ٢٠٢٧</p>
+      <p style="margin:0"><a class="jn-report" href="mailto:samisaleh875-ai@users.noreply.github.com?subject=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20videos/" style="color:var(--c-accent)">أبلغ عن خطأ في هذه الصفحة</a></p>
+    </div>
+
+<script>window.JN_ROOT="/preview/";</script>
+<script src="/preview/assets/js/jn-normalize.js" defer></script>
+<script src="/preview/assets/js/resume.js" defer></script>
+<script src="/preview/assets/js/sw-register.js" defer></script>
+<script src="/preview/assets/js/search.js" defer></script>
+<script src="/preview/assets/js/smooth.js" defer></script>
+<script src="/preview/assets/js/daylight.js" defer></script>
+<script src="/preview/assets/js/mode.js" defer></script>
+<script src="/preview/assets/js/videos.js" defer></script>
+</body>
+</html>

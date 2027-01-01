@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recitation review — spaced repetition over what you have memorised | Jannat Al-Qur'an</title>
+<meta name="description" content="Recitation review with spaced repetition over what you have memorised: it reads your recitation record and tells you what to review today.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){try{var m=localStorage.getItem('jn:mode');document.documentElement.setAttribute('data-mode',m==='night'?'night':'day');}catch(e){}})();
+</script>
+<link rel="preload" href="/preview/assets/fonts/plex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/preview/assets/css/tokens.css"><link rel="stylesheet" href="/preview/assets/css/world.css"><link rel="stylesheet" href="/preview/assets/css/reading.css"><link rel="stylesheet" href="/preview/assets/css/glass.css"><link rel="stylesheet" href="/preview/assets/css/mode.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+:root{--paper:var(--c-bg);--card:var(--c-surface);--ink:var(--c-ink);--muted:var(--c-muted);--line:var(--c-line);--brand:var(--c-accent);--brand-d:var(--c-accent)}
+
+
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+h1{font-size:34px;line-height:1.5;margin:6px 0 10px;color:var(--brand-d)}
+.lead{font-size:21px;color:#274551;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+h2{font-size:24px;color:var(--brand-d);margin:0 0 8px}
+.meta{font-size:17px;color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.ihead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.iname{font-size:22px;font-weight:800;color:var(--brand-d)}
+.ibadge{font-size:16px;font-weight:800;background:#fff3d6;border:1px solid #e6cf94;color:#6b5312;border-radius:99px;padding:2px 10px}
+.ibadge.ok{background:#e8f7ee;border-color:#9fd3c7;color:#125c46}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{font:inherit;font-size:17px;font-weight:800;padding:9px 14px;border-radius:12px;border:2px solid var(--brand);background:#fff;color:var(--brand-d);cursor:pointer}
+.btn.pri{background:var(--brand);color:#fff}
+.empty{background:#fff8e6;border:1px solid #e6cf94;border-radius:14px;padding:14px 16px;font-size:19px;color:#6b5312}
+.hint{font-size:16px;color:var(--muted)}
+footer.jfoot{margin-top:26px;padding:22px 14px 30px;text-align:center;font-size:16px;color:var(--muted);border-top:1px solid var(--line)}
+footer.jfoot a{color:var(--brand)}
+@media(max-width:420px){h1{font-size:29px}.iname{font-size:20px}}
+.statm2 ul{padding-inline-start:18px}.statm2 li{margin:6px 0}
+</style><style>.in-ar{font-size:16px;opacity:.75;white-space:nowrap}</style><style id="jn-m3jam-fit">main .pband{background:transparent}main .pband .ptitle,main .pband h1,main .pband .lead,main .pband p,main .ptitle,main h1,main h2,main .lead,main p{color:#1E1C19}[data-mode="night"] main .pband .ptitle,[data-mode="night"] main .pband h1,[data-mode="night"] main .pband .lead,[data-mode="night"] main .pband p,[data-mode="night"] main .ptitle,[data-mode="night"] main h1,[data-mode="night"] main h2,[data-mode="night"] main .lead,[data-mode="night"] main p{color:#ECE7D8}</style>
+</head>
+<body>
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<div class="jn-glow" aria-hidden="true"></div>
+<div class="jn-day" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="/preview/index.html" aria-label="جَنَّةُ القُرآنِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرآنِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="/preview/index.html">الرئيسية</a>
+      <a href="/preview/mushaf/index.html">المصحف</a>
+      <a href="/preview/surah/index.html">فهرس السور</a>
+      <a href="/preview/soon/index.html?p=maktaba">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث في القرآن" title="بحث في القرآن">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnMode" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+        <span class="jn-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="jn-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+<main class="jn-main" id="jnMain">
+<div class="wrap">
+<main>
+<h1>Recitation review</h1>
+<p class="lead">This page follows the recitation you log on the site: it shows what you have memorised, tells you what to review today, and each time you review, the next appointment moves further out.</p>
+
+<div class="card">
+  <h2>Today</h2>
+  <div class="meta" id="todayMeta">Reading today's list from your recitation record…</div>
+  <div id="due"><div class="statm2"><h2>How the review is worked out</h2><p>Every surah you log a recitation for enters a spaced-repetition schedule: the first review after one day, then after 3, then 7, then 16, then 35 days. If you choose "Needs review", it goes back to the start of the schedule and begins again. The page works out what is due today from the record saved on your device, and no data leaves the browser.</p><p>The record itself is logged from the recitation section, and the schedule shows, for each surah, the number of verses logged, the date of the last recitation and the review number. There are four grades, from reviewed well to needs review, and each one affects the next appointment.</p><h2>The schedule</h2><table><thead><tr><th>Review</th><th>After how many days</th></tr></thead><tbody><tr><td>First</td><td>One day</td></tr><tr><td>Second</td><td>3 days</td></tr><tr><td>Third</td><td>7 days</td></tr><tr><td>Fourth</td><td>16 days</td></tr><tr><td>Fifth</td><td>35 days</td></tr></tbody></table><p>The idea is that each successful review pushes the next appointment further out: what has settled in memory waits longer before it comes back, and what slipped returns sooner. The schedule works at the level of the surah, not the verse, because recitation is usually logged surah by surah.</p><p>No account and no sign-in: the schedule is kept in your browser's storage on your device, and the reset button clears the schedule alone while the recitation record stays as it is. Opening the page from another device shows an empty schedule, because each device is separate.</p><p>Want to know more about memorisation itself? <a href="/preview/en/hifz/">Memorisation tree</a> It has the state of each surah, and<a href="/preview/en/quran/">The mushaf</a> has the full text, and<a href="/preview/en/qurra/">Reciters</a> for listening.</p><h2>Sections that help you review</h2><ul><li><a href="/preview/en/hifz/">Memorisation tree</a></li><li><a href="/preview/en/quran/">The full mushaf</a></li><li><a href="/preview/en/qurra/">Reciters</a></li><li><a  href="/preview/en/tafsir/">Tafsir</a></li><li><a href="/preview/en/qiraat/">Qira'at</a></li><li><a href="/preview/en/tajweed/">Tajweed</a></li><li><a href="/preview/en/ulum/">Qur'anic sciences</a></li><li><a href="/preview/en/m3jam/">Qur'an word glossary</a></li><li><a href="/preview/en/tadabbur/">Tadabbur notebook</a></li><li><a  href="/preview/en/adhkar/">Remembrances</a></li><li><a href="/preview/en/duaa/">Supplications</a></li><li><a  href="/preview/en/hadith/">Hadith</a></li><li><a href="/preview/en/fatawa/">Fatwas</a></li><li><a href="/preview/en/kids/">Kids' corner</a></li><li><a  href="/preview/langs/">Translations</a> <span class="in-ar">(in Arabic)</span></li><li><a  href="/preview/sections/">All sections</a> <span class="in-ar">(in Arabic)</span></li></ul></div></div>
+  <div class="row"><a class="btn pri" href="/preview/app/" style="text-decoration:none;color:#0b2035 !important;display:inline-block;text-align:center">Open recitation in the app</a></div>
+</div>
+
+<div class="card">
+  <h2>Next</h2>
+  <div id="later"></div>
+</div>
+
+<div class="card">
+  <h2>How it works</h2>
+  <p class="hint" style="font-size:17px;line-height:1.9;margin:0">Every surah you log a recitation for enters a review schedule: the first time after a day, then three, then seven, then sixteen, then thirty-five days. If you press "Needs review", the schedule returns to day one. Everything is stored on your device, and nothing is uploaded anywhere.</p>
+  <div class="row"><button class="btn" id="reset" type="button">Clear the review schedule</button></div>
+</div>
+</main>
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div>
+</div>
+
+
+
+<script>
+
+(function(){
+  var TDB='jq_tdb', SRS='jq_srs_v1';
+  var STEPS=[1,3,7,16,35];
+  var U=['zero','one','two','three','four','five','six','seven','eight','nine'];
+  var TEEN=['ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var TEN=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  var HUN=['','hundred','two hundred','three hundred','four hundred','five hundred','six hundred','seven hundred','eight hundred','nine hundred'];
+  function words(n){
+    n=+n||0;
+    if(n<10) return U[n];
+    if(n<20) return TEEN[n-10];
+    if(n<100){ var t=Math.floor(n/10), u=n%10; return u? (U[u]+' and '+TEN[t]) : TEN[t]; }
+    if(n<1000){ var h=Math.floor(n/100), r=n%100; return r? (HUN[h]+' and '+words(r)) : HUN[h]; }
+    return String(n);
+  }
+  function arNum(n){ return String(n).replace(/\d/g,function(d){return '0123456789'[+d]}); }
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function fmt(k){ var p=k.split('-'); return arNum(+p[2])+' '+MONTHS[+p[1]-1]+' '+arNum(+p[0]); }
+  function dayKey(ts){ var d=new Date(ts); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function today(){ return dayKey(Date.now()); }
+  function addDays(k, n){ var p=k.split('-'); var d=new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()+n); return dayKey(d.getTime()); }
+  function read(k, def){ try{ var v=JSON.parse(localStorage.getItem(k)||'null'); return v||def; }catch(e){ return def; } }
+  function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  var dueEl=document.getElementById('due'), laterEl=document.getElementById('later'),
+      metaEl=document.getElementById('todayMeta');
+
+  function build(){
+    var recs=read(TDB, []);
+    if(!Array.isArray(recs)) recs=[];
+    var byS={};
+    recs.forEach(function(r){
+      var s=+r.s||0; if(!s) return;
+      if(!byS[s]) byS[s]={s:s, name:r.sn||('surah '+s), ayas:0, last:0};
+      byS[s].ayas++;
+      var ts=+r.ts||0;
+      if(ts>byS[s].last) byS[s].last=ts;
+    });
+    var srs=read(SRS, {});
+    var list=Object.keys(byS).map(function(k){
+      var o=byS[k], st=srs[o.s]||null;
+      var due = st? st.due : addDays(dayKey(o.last||Date.now()), 1);
+      var step = st? (st.step||0) : 0;
+      return {s:o.s, name:o.name, ayas:o.ayas, last:o.last, due:due, step:step, reps: st? (st.reps||0):0};
+    });
+    list.sort(function(a,b){ return a.due<b.due? -1 : (a.due>b.due? 1 : b.last-a.last); });
+    return {list:list, srs:srs};
+  }
+
+  function item(o, isDue){
+    var el=document.createElement('div'); el.className='item';
+    var badge = isDue? '<span class="ibadge">Due today</span>' : '<span class="ibadge ok">Due later</span>';
+    var lastTxt = o.last? ('Last recitation: '+fmt(dayKey(o.last))) : 'No recitation date';
+    el.innerHTML='<div class="ihead"><div class="iname">'+o.name+'</div>'+badge+'</div>'+
+      '<div class="meta">Verses logged: '+words(o.ayas)+' · '+lastTxt+' · review no. '+words(o.reps+1)+'</div>'+
+      '<div class="row">'+
+        '<button class="btn pri" type="button" data-act="ok" data-s="'+o.s+'">Reviewed well</button>'+
+        '<button class="btn" type="button" data-act="again" data-s="'+o.s+'">Needs review</button>'+
+      '</div>';
+    el.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){ grade(+b.dataset.s, b.dataset.act==='ok'); });
+    });
+    return el;
+  }
+
+  function grade(s, ok){
+    var st=read(SRS, {});
+    var cur=st[s]||{step:0, reps:0};
+    var step = ok? Math.min((cur.step||0)+1, STEPS.length-1) : 0;
+    var gap = ok? STEPS[step] : 1;
+    st[s]={step:step, reps:(cur.reps||0)+1, due:addDays(today(), gap), last:Date.now()};
+    save(SRS, st);
+    render();
+  }
+
+  function render(){
+    var d=build();
+    var t=today();
+    var due=d.list.filter(function(o){ return o.due<=t; });
+    var later=d.list.filter(function(o){ return o.due>t; });
+    dueEl.innerHTML=''; laterEl.innerHTML='';
+    if(!d.list.length){
+      metaEl.textContent='No recitation is logged on this device yet.';
+      dueEl.innerHTML='<div class="empty">Log your first recitation from the recitation section on the home page, and this page will then show you what to review and when.</div>';
+      laterEl.innerHTML='<div class="hint">No surah has entered the review schedule yet.</div>';
+      return;
+    }
+    metaEl.textContent='You have '+words(d.list.length)+' surahs in the review schedule, of which '+words(due.length)+' are due today.';
+    if(!due.length){
+      dueEl.innerHTML='<div class="empty">Nothing is due today. What is coming is listed below.</div>';
+    } else {
+      due.forEach(function(o){ dueEl.appendChild(item(o, true)); });
+    }
+    if(later.length){
+      later.forEach(function(o){
+        var el=item(o,false);
+        el.querySelector('.ibadge').textContent='after '+fmt(o.due);
+        laterEl.appendChild(el);
+      });
+    } else {
+      laterEl.innerHTML='<div class="hint">No surahs postponed.</div>';
+    }
+  }
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('Clear the review schedule? The recitation record itself is not cleared.')) return;
+    try{ localStorage.removeItem(SRS); }catch(e){}
+    render();
+  });
+
+  render();
+})();
+
+</script>
+
+
+
+
+</main>
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل"><a href="/preview/masader/index.html">المصادر والتراخيص</a>
+      <a href="/preview/surah/index.html">فهرس السور</a><a href="/preview/soon/index.html?p=sites">تطبيقاتي</a><a href="/preview/soon/index.html?p=rawabti">كل روابطي</a><a href="/preview/soon/index.html?p=privacy">سياسة الخصوصية</a><a href="/preview/soon/index.html?p=terms">الشروط والأحكام</a><a href="/preview/soon/index.html?p=contact">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+<div class="jn-wrap" style="padding:14px 12px 26px;border-top:1px solid var(--c-line-soft);margin-top:18px;font-size:.78rem;line-height:1.95;color:var(--c-muted)">
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">آخر تحديث:</strong> ١ يناير ٢٠٢٧</p>
+      <p style="margin:0"><a class="jn-report" href="mailto:samisaleh875-ai@users.noreply.github.com?subject=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20videos/" style="color:var(--c-accent)">أبلغ عن خطأ في هذه الصفحة</a></p>
+    </div>
+
+<script>window.JN_ROOT="/preview/";</script>
+<script src="/preview/assets/js/jn-normalize.js" defer></script>
+<script src="/preview/assets/js/resume.js" defer></script>
+<script src="/preview/assets/js/sw-register.js" defer></script>
+<script src="/preview/assets/js/search.js" defer></script>
+<script src="/preview/assets/js/smooth.js" defer></script>
+<script src="/preview/assets/js/daylight.js" defer></script>
+<script src="/preview/assets/js/mode.js" defer></script>
+<script src="/preview/assets/js/videos.js" defer></script>
+</body>
+</html>

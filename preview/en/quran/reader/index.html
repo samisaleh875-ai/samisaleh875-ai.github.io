@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Noble Qur'an — Arabic with a translation of the meanings | Jannat Al-Qur'an</title>
+<meta name="description" content="Read all 114 surahs: each verse in the Uthmani script of the printed mushaf with Pickthall's translation of the meanings beneath it, translator and licence named.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){try{var m=localStorage.getItem('jn:mode');document.documentElement.setAttribute('data-mode',m==='night'?'night':'day');}catch(e){}})();
+</script>
+<link rel="preload" href="/preview/assets/fonts/plex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/preview/assets/css/tokens.css"><link rel="stylesheet" href="/preview/assets/css/world.css"><link rel="stylesheet" href="/preview/assets/css/reading.css"><link rel="stylesheet" href="/preview/assets/css/glass.css"><link rel="stylesheet" href="/preview/assets/css/mode.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+@font-face{font-family:'JNaskh';src:url('/preview/assets/fonts/noto-naskh.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--paper:var(--c-bg);--card:var(--c-surface);--ink:var(--c-ink);--muted:var(--c-muted);--line:var(--c-line);--brand:var(--c-accent);--brand-d:var(--c-accent)}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 34px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 16px;margin:0 0 14px}
+.crumb{font-size:15.5px;color:var(--muted);margin:0 0 8px}
+.crumb a{color:var(--brand);text-decoration:none}
+h1{font-size:26px;margin:6px 0 8px;color:var(--brand-d);line-height:1.4}
+h2{font-size:20px;margin:16px 0 6px;color:var(--brand-d)}
+p{margin:9px 0}
+.lead{font-size:19px;color:#1c3a45}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.bar select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#123;min-height:44px;max-width:100%}
+.bar a,.bar button{font:inherit;font-size:16px;padding:8px 14px;border:1.5px solid var(--brand);border-radius:12px;background:#fff;color:var(--brand-d);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.bar a:hover,.bar button:hover{background:#eef7fa}
+.title{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:2px 0 4px}
+.title .ar{font-family:'JNaskh','Amiri','Traditional Arabic',serif;font-size:30px;line-height:1.6;color:#0b3b4a}
+.meta{font-size:15.5px;color:var(--muted);margin:0 0 10px}
+.trnote{background:#fffaf0;border:1px solid #efdfb8;border-radius:12px;padding:10px 14px;font-size:16px;margin:12px 0}
+.trnote b{color:#6b4d12}
+.ayah{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:0 0 12px}
+.ayah .n{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:999px;background:#eef7fa;color:var(--brand-d);font-weight:700;font-size:15px;margin:0 0 6px}
+.ayah .ar{direction:rtl;text-align:right;font-family:'JNaskh','Amiri','Traditional Arabic',serif;font-size:27px;line-height:2.15;color:#0b2036;margin:0 0 8px;unicode-bidi:isolate}
+.ayah .en{font-size:18.5px;line-height:1.75;color:#1d3a44;margin:0;padding-top:8px;border-top:1px dashed var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0;font-size:16px}
+.pager a{color:var(--brand-d);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.pager a[aria-disabled=true]{opacity:.45;pointer-events:none}
+.src{font-size:15px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--line);padding-top:8px;margin:12px 0 0}
+@media(max-width:560px){.ayah .ar{font-size:23px;line-height:2.1}.ayah .en{font-size:17.5px}h1{font-size:23px}.title .ar{font-size:25px}}
+</style><style id="jn-m3jam-fit">main .pband{background:transparent}main .pband .ptitle,main .pband h1,main .pband .lead,main .pband p,main .ptitle,main h1,main h2,main .lead,main p{color:#1E1C19}[data-mode="night"] main .pband .ptitle,[data-mode="night"] main .pband h1,[data-mode="night"] main .pband .lead,[data-mode="night"] main .pband p,[data-mode="night"] main .ptitle,[data-mode="night"] main h1,[data-mode="night"] main h2,[data-mode="night"] main .lead,[data-mode="night"] main p{color:#ECE7D8}</style>
+</head>
+<body>
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<div class="jn-glow" aria-hidden="true"></div>
+<div class="jn-day" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="/preview/index.html" aria-label="جَنَّةُ القُرآنِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرآنِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="/preview/index.html">الرئيسية</a>
+      <a href="/preview/mushaf/index.html">المصحف</a>
+      <a href="/preview/surah/index.html">فهرس السور</a>
+      <a href="/preview/soon/index.html?p=maktaba">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث في القرآن" title="بحث في القرآن">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnMode" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+        <span class="jn-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="jn-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+<main class="jn-main" id="jnMain">
+
+<div class="wrap"><main>
+<section class="card">
+ <div class="crumb"><a href="/preview/en/">Jannat Al-Qur'an</a> &rsaquo; <a href="/preview/en/quran/">The Noble Qur'an</a> &rsaquo; Reader</div>
+ <h1 id="ttl">The Noble Qur'an</h1>
+ <div class="bar">
+  <label for="sel" style="font-size:16px;color:#4a6570">Surah</label>
+  <select id="sel" aria-label="Choose a surah"><option value="1">1. Al-Fatihah</option><option value="2">2. Al-Baqarah</option><option value="3">3. Aal-Imran</option><option value="4">4. An-Nisa</option><option value="5">5. Al-Ma&#x27;idah</option><option value="6">6. Al-An&#x27;am</option><option value="7">7. Al-A&#x27;raf</option><option value="8">8. Al-Anfal</option><option value="9">9. At-Tawbah</option><option value="10">10. Yunus</option><option value="11">11. Hud</option><option value="12">12. Yusuf</option><option value="13">13. Ar-Ra&#x27;d</option><option value="14">14. Ibrahim</option><option value="15">15. Al-Hijr</option><option value="16">16. An-Nahl</option><option value="17">17. Al-Isra</option><option value="18">18. Al-Kahf</option><option value="19">19. Maryam</option><option value="20">20. Ta-Ha</option><option value="21">21. Al-Anbiya</option><option value="22">22. Al-Hajj</option><option value="23">23. Al-Mu&#x27;minun</option><option value="24">24. An-Nur</option><option value="25">25. Al-Furqan</option><option value="26">26. Ash-Shu&#x27;ara</option><option value="27">27. An-Naml</option><option value="28">28. Al-Qasas</option><option value="29">29. Al-Ankabut</option><option value="30">30. Ar-Rum</option><option value="31">31. Luqman</option><option value="32">32. As-Sajdah</option><option value="33">33. Al-Ahzab</option><option value="34">34. Saba</option><option value="35">35. Fatir</option><option value="36">36. Ya-Sin</option><option value="37">37. As-Saffat</option><option value="38">38. Sad</option><option value="39">39. Az-Zumar</option><option value="40">40. Ghafir</option><option value="41">41. Fussilat</option><option value="42">42. Ash-Shura</option><option value="43">43. Az-Zukhruf</option><option value="44">44. Ad-Dukhan</option><option value="45">45. Al-Jathiyah</option><option value="46">46. Al-Ahqaf</option><option value="47">47. Muhammad</option><option value="48">48. Al-Fath</option><option value="49">49. Al-Hujurat</option><option value="50">50. Qaf</option><option value="51">51. Adh-Dhariyat</option><option value="52">52. At-Tur</option><option value="53">53. An-Najm</option><option value="54">54. Al-Qamar</option><option value="55">55. Ar-Rahman</option><option value="56">56. Al-Waqi&#x27;ah</option><option value="57">57. Al-Hadid</option><option value="58">58. Al-Mujadilah</option><option value="59">59. Al-Hashr</option><option value="60">60. Al-Mumtahanah</option><option value="61">61. As-Saff</option><option value="62">62. Al-Jumu&#x27;ah</option><option value="63">63. Al-Munafiqun</option><option value="64">64. At-Taghabun</option><option value="65">65. At-Talaq</option><option value="66">66. At-Tahrim</option><option value="67">67. Al-Mulk</option><option value="68">68. Al-Qalam</option><option value="69">69. Al-Haqqah</option><option value="70">70. Al-Ma&#x27;arij</option><option value="71">71. Nuh</option><option value="72">72. Al-Jinn</option><option value="73">73. Al-Muzzammil</option><option value="74">74. Al-Muddaththir</option><option value="75">75. Al-Qiyamah</option><option value="76">76. Al-Insan</option><option value="77">77. Al-Mursalat</option><option value="78">78. An-Naba</option><option value="79">79. An-Nazi&#x27;at</option><option value="80">80. Abasa</option><option value="81">81. At-Takwir</option><option value="82">82. Al-Infitar</option><option value="83">83. Al-Mutaffifin</option><option value="84">84. Al-Inshiqaq</option><option value="85">85. Al-Buruj</option><option value="86">86. At-Tariq</option><option value="87">87. Al-A&#x27;la</option><option value="88">88. Al-Ghashiyah</option><option value="89">89. Al-Fajr</option><option value="90">90. Al-Balad</option><option value="91">91. Ash-Shams</option><option value="92">92. Al-Layl</option><option value="93">93. Ad-Duha</option><option value="94">94. Ash-Sharh</option><option value="95">95. At-Tin</option><option value="96">96. Al-Alaq</option><option value="97">97. Al-Qadr</option><option value="98">98. Al-Bayyinah</option><option value="99">99. Az-Zalzalah</option><option value="100">100. Al-Adiyat</option><option value="101">101. Al-Qari&#x27;ah</option><option value="102">102. At-Takathur</option><option value="103">103. Al-Asr</option><option value="104">104. Al-Humazah</option><option value="105">105. Al-Fil</option><option value="106">106. Quraysh</option><option value="107">107. Al-Ma&#x27;un</option><option value="108">108. Al-Kawthar</option><option value="109">109. Al-Kafirun</option><option value="110">110. An-Nasr</option><option value="111">111. Al-Masad</option><option value="112">112. Al-Ikhlas</option><option value="113">113. Al-Falaq</option><option value="114">114. An-Nas</option></select>
+  <a id="prev" href="#" aria-disabled="true">&larr; Previous</a>
+  <a id="next" href="#">Next &rarr;</a>
+  <a id="page" href="/preview/en/surah/1.html">Surah page</a>
+  <a href="/preview/en/tafsir/">Tafsir</a>
+ </div>
+ <div class="trnote"><b>Translation of the meanings:</b> Mohammed Marmaduke Pickthall, <i>The Meaning of the Glorious Koran</i> (1930), public domain. The Arabic line above each meaning is the Qur'an itself, in the Uthmani script of the printed mushaf and never altered; the English is a translation of its meaning, not the Qur'an.</div>
+ <div class="title"><h2 id="name" style="margin:0">Surah</h2><span class="ar" id="aname"></span></div>
+ <p class="meta" id="meta"></p>
+</section>
+<section class="card" id="ayahs" aria-live="polite">
+ <p>Loading the surah…</p>
+</section>
+<div class="pager"><a id="prev2" href="#" aria-disabled="true">&larr; Previous surah</a><a id="next2" href="#">Next surah &rarr;</a></div>
+</main></div>
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div>
+
+
+
+
+
+<script>
+(function(){
+  var SEL=document.getElementById('sel'),TTL=document.getElementById('ttl'),NAME=document.getElementById('name'),
+      ANAME=document.getElementById('aname'),META=document.getElementById('meta'),BOX=document.getElementById('ayahs'),
+      PREV=document.getElementById('prev'),NEXT=document.getElementById('next'),
+      PREV2=document.getElementById('prev2'),NEXT2=document.getElementById('next2'),PAGE=document.getElementById('page');
+  var N=114, cur=1, names=[];
+  function qs(k){var m=new RegExp('[?&]'+k+'=([^&]*)').exec(location.search);return m?parseInt(decodeURIComponent(m[1]),10):0;}
+  function setLinks(s){
+    var p=s>1?'?s='+(s-1):'',n=s<N?'?s='+(s+1):'';
+    [PREV,PREV2].forEach(function(a){a.href=p?'/preview/en/quran/reader/'+p:'#';a.setAttribute('aria-disabled',p?'false':'true');});
+    [NEXT,NEXT2].forEach(function(a){a.href=n?'/preview/en/quran/reader/'+n:'#';a.setAttribute('aria-disabled',n?'false':'true');});
+    PAGE.href='/preview/en/surah/'+s+'.html';
+  }
+  function render(d){
+    TTL.textContent='Surah '+d.name;
+    NAME.textContent=d.name;
+    ANAME.textContent=d.arabic_name||'';
+    ANAME.setAttribute('dir','rtl');
+    META.textContent=d.verses.length+' verses · '+(d.place||'')+' · Uthmani script';
+    document.title='Surah '+d.name+' — Arabic with a translation of the meanings | Jannat Al-Qur\'an';
+    var out=[];
+    for(var i=0;i<d.verses.length;i++){
+      var v=d.verses[i];
+      out.push('<div class="ayah" id="a'+v[0]+'"><span class="n">'+v[0]+'</span>'+
+        '<p class="ar" dir="rtl" lang="ar">'+esc(v[1])+'</p>'+
+        '<p class="en">'+esc(v[2])+'</p></div>');
+    }
+    BOX.innerHTML=out.join('');
+    setLinks(d.surah);
+    if(SEL.value!==String(d.surah))SEL.value=String(d.surah);
+  }
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function load(s){
+    cur=s;
+    BOX.innerHTML='<p>Loading the surah…</p>';
+    var x=new XMLHttpRequest();
+    x.open('GET','/preview/en/quran/data/'+s+'.json',true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      if(x.status!==200){BOX.innerHTML='<p>This surah could not be loaded. <a href="/preview/en/surah/'+s+'.html">Open the surah page</a>.</p>';return;}
+      try{render(JSON.parse(x.responseText));}
+      catch(e){BOX.innerHTML='<p>This surah could not be shown. <a href="/preview/en/surah/'+s+'.html">Open the surah page</a>.</p>';}
+    };
+    x.send();
+    try{history.replaceState(null,'','/preview/en/quran/reader/?s='+s);}catch(e){}
+  }
+  var s=qs('s'); if(!(s>=1&&s<=N)) s=1;
+  setLinks(s);
+  load(s);
+  SEL.addEventListener('change',function(){load(parseInt(SEL.value,10)||1);});
+})();
+</script>
+
+
+</main>
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل"><a href="/preview/masader/index.html">المصادر والتراخيص</a>
+      <a href="/preview/surah/index.html">فهرس السور</a><a href="/preview/soon/index.html?p=sites">تطبيقاتي</a><a href="/preview/soon/index.html?p=rawabti">كل روابطي</a><a href="/preview/soon/index.html?p=privacy">سياسة الخصوصية</a><a href="/preview/soon/index.html?p=terms">الشروط والأحكام</a><a href="/preview/soon/index.html?p=contact">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+<div class="jn-wrap" style="padding:14px 12px 26px;border-top:1px solid var(--c-line-soft);margin-top:18px;font-size:.78rem;line-height:1.95;color:var(--c-muted)">
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">آخر تحديث:</strong> ١ يناير ٢٠٢٧</p>
+      <p style="margin:0"><a class="jn-report" href="mailto:samisaleh875-ai@users.noreply.github.com?subject=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20videos/" style="color:var(--c-accent)">أبلغ عن خطأ في هذه الصفحة</a></p>
+    </div>
+
+<script>window.JN_ROOT="/preview/";</script>
+<script src="/preview/assets/js/jn-normalize.js" defer></script>
+<script src="/preview/assets/js/resume.js" defer></script>
+<script src="/preview/assets/js/sw-register.js" defer></script>
+<script src="/preview/assets/js/search.js" defer></script>
+<script src="/preview/assets/js/smooth.js" defer></script>
+<script src="/preview/assets/js/daylight.js" defer></script>
+<script src="/preview/assets/js/mode.js" defer></script>
+<script src="/preview/assets/js/videos.js" defer></script>
+</body>
+</html>

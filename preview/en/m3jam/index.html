@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glossary of unfamiliar Qur'anic words — search by word or root | Jannat Al-Qur'an</title>
+<meta name="description" content="Type a Qur'anic word or its root and see every verse that contains its derivatives, with the tafsir of each verse. The words and roots are kept in Arabic; the interface is English.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){try{var m=localStorage.getItem('jn:mode');document.documentElement.setAttribute('data-mode',m==='night'?'night':'day');}catch(e){}})();
+</script>
+<link rel="preload" href="/preview/assets/fonts/plex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/preview/assets/css/tokens.css"><link rel="stylesheet" href="/preview/assets/css/world.css"><link rel="stylesheet" href="/preview/assets/css/reading.css"><link rel="stylesheet" href="/preview/assets/css/glass.css"><link rel="stylesheet" href="/preview/assets/css/mode.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+:root{--paper:var(--c-bg);--card:var(--c-surface);--ink:var(--c-ink);--muted:var(--c-muted);--line:var(--c-line);--brand:var(--c-accent);--brand-d:var(--c-accent)}
+
+
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+h1{font-size:34px;line-height:1.5;margin:6px 0 10px;color:var(--brand-d)}
+.lead{font-size:21px;color:#274551;margin:0 0 14px}
+.searchbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(14,116,144,.08)}
+input[type=search]{font:inherit;font-size:20px;width:100%;box-sizing:border-box;padding:13px 15px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input[type=search]:focus{outline:none;border-color:var(--brand)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font:inherit;font-size:16px;font-weight:700;padding:7px 13px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--brand-d);cursor:pointer}
+.chip.on{border-color:var(--brand);background:#eaf7fc}
+.meta{font-size:16px;color:var(--muted);margin-top:8px}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:16px 0}
+.card2 summary{font-size:19px;font-weight:800;color:var(--brand-d);cursor:pointer;padding:4px 2px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.letter{font:inherit;font-size:17px;font-weight:800;width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--brand-d);cursor:pointer}
+.letter.on{border-color:var(--brand);background:#eaf7fc}
+.rootcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.roothead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rootword{font-size:30px;font-weight:800;color:var(--brand-d)}
+.rootmeta{font-size:16px;color:var(--muted)}
+.forms{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.form{font-size:17px;background:#eaf7fc;border:1px solid var(--line);border-radius:10px;padding:3px 10px;color:#0d4f5c}
+.ayah{background:#f3fbfd;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:23px;line-height:2.15}
+.ref{font-size:16px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.tfbtn{font:inherit;font-size:16px;font-weight:800;padding:6px 12px;border-radius:10px;border:2px solid var(--brand);background:#fff;color:var(--brand-d);cursor:pointer}
+.tf{background:#fffdf5;border:1px dashed #d9c9a0;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:19px;line-height:1.95}
+.tfsrc{font-size:16px;color:#7a6535;margin-top:6px}
+.empty{background:#fff8e6;border:1px solid #e6cf94;border-radius:14px;padding:14px 16px;font-size:19px;color:#6b5312;margin:14px 0}
+.more{font:inherit;font-size:18px;font-weight:800;padding:10px 18px;border-radius:12px;border:2px solid var(--brand);background:#fff;color:var(--brand-d);cursor:pointer;margin-top:10px}
+footer.jfoot{margin-top:26px;padding:22px 14px 30px;text-align:center;font-size:16px;color:var(--muted);border-top:1px solid var(--line)}
+footer.jfoot a{color:var(--brand)}
+@media(max-width:420px){h1{font-size:29px}.ayah{font-size:21px}.rootword{font-size:26px}.letter{width:38px;height:38px;font-size:16px}}
+.statm table{width:100%;border-collapse:collapse;font-size:16px}.statm td,.statm th{border-bottom:1px solid #dde7ea;padding:5px 7px;text-align:right}
+</style><style>.in-ar{font-size:16px;opacity:.75;white-space:nowrap}</style><style>.jn-note{font-size:0.82em;font-weight:400;color:#7b8f9a;line-height:1.55;margin:6px 0 10px;display:block}</style><style id="jn-m3jam-fit">main .pband{background:transparent}main .pband .ptitle,main .pband h1,main .pband .lead,main .pband p,main .ptitle,main h1,main h2,main .lead,main p{color:#1E1C19}[data-mode="night"] main .pband .ptitle,[data-mode="night"] main .pband h1,[data-mode="night"] main .pband .lead,[data-mode="night"] main .pband p,[data-mode="night"] main .ptitle,[data-mode="night"] main h1,[data-mode="night"] main h2,[data-mode="night"] main .lead,[data-mode="night"] main p{color:#ECE7D8}</style>
+</head>
+<body>
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<div class="jn-glow" aria-hidden="true"></div>
+<div class="jn-day" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="/preview/index.html" aria-label="جَنَّةُ القُرآنِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرآنِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="/preview/index.html">الرئيسية</a>
+      <a href="/preview/mushaf/index.html">المصحف</a>
+      <a href="/preview/surah/index.html">فهرس السور</a>
+      <a href="/preview/soon/index.html?p=maktaba">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث في القرآن" title="بحث في القرآن">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnMode" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+        <span class="jn-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="jn-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+<main class="jn-main" id="jnMain">
+<div class="wrap">
+<main>
+<h1>Glossary of unfamiliar Qur'anic words</h1><p class="jn-note">The text is given in the Arabic original, without translation.</p>
+<p class="lead">Type a word from the Qur'an or its root, and see every verse that contains its derivatives, with the tafsir of each verse.</p>
+
+<div class="searchbox">
+  <input id="q" type="search" inputmode="search" placeholder="Search…" aria-label="Type a word or a root">
+  <div class="meta" id="meta">Loading the glossary…</div>
+</div>
+<div id="out"><div class="statm"><h2>From the glossary of unfamiliar Qur'anic words</h2><p>The glossary ties every word in the mushaf to its root and shows you the verse containing the word, with the tafsir.</p><table><thead><tr><th>The word</th><th>The root</th><th>Search</th></tr></thead><tbody><tr><td lang="ar" dir="rtl">{لله</td><td lang="ar" dir="rtl">اله</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">رحم`ن</td><td lang="ar" dir="rtl">رحم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">حمد</td><td lang="ar" dir="rtl">حمد</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ع`لمين</td><td lang="ar" dir="rtl">علم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">م`لك</td><td lang="ar" dir="rtl">ملك</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يوم</td><td lang="ar" dir="rtl">ىوم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">دين</td><td lang="ar" dir="rtl">دىن</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">نعبد</td><td lang="ar" dir="rtl">عبد</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">نستعين</td><td lang="ar" dir="rtl">عون</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">{هد</td><td lang="ar" dir="rtl">هدى</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">صر`ط</td><td lang="ar" dir="rtl">صرط</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">مستقيم</td><td lang="ar" dir="rtl">قوم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">انعم</td><td lang="ar" dir="rtl">نعم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">غير</td><td lang="ar" dir="rtl">غىر</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">مغضوب</td><td lang="ar" dir="rtl">غضب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ضا^لين</td><td lang="ar" dir="rtl">ضلل</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">كت`ب</td><td lang="ar" dir="rtl">كتب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ريب</td><td lang="ar" dir="rtl">رىب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">متقين</td><td lang="ar" dir="rtl">وقى</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يامن</td><td lang="ar" dir="rtl">امن</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">غيب</td><td lang="ar" dir="rtl">غىب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">صلو`ه</td><td lang="ar" dir="rtl">صلو</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">رزق</td><td lang="ar" dir="rtl">رزق</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ينفق</td><td lang="ar" dir="rtl">نفق</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">انزل</td><td lang="ar" dir="rtl">نزل</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">قبل</td><td lang="ar" dir="rtl">قبل</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ءاخره</td><td lang="ar" dir="rtl">اخر</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يوقن</td><td lang="ar" dir="rtl">ىقن</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">مفلحون</td><td lang="ar" dir="rtl">فلح</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">كفر</td><td lang="ar" dir="rtl">كفر</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">سوا^ء</td><td lang="ar" dir="rtl">سوى</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">انذر</td><td lang="ar" dir="rtl">نذر</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ختم</td><td lang="ar" dir="rtl">ختم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">قلوب</td><td lang="ar" dir="rtl">قلب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">سمع</td><td lang="ar" dir="rtl">سمع</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ابص`ر</td><td lang="ar" dir="rtl">بصر</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">غش`وه</td><td lang="ar" dir="rtl">غشو</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">عذاب</td><td lang="ar" dir="rtl">عذب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">عظيم</td><td lang="ar" dir="rtl">عظم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ناس</td><td lang="ar" dir="rtl">نوس</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يقول</td><td lang="ar" dir="rtl">قول</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يخ`دع</td><td lang="ar" dir="rtl">خدع</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">انفس</td><td lang="ar" dir="rtl">نفس</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يشعر</td><td lang="ar" dir="rtl">شعر</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">مرض</td><td lang="ar" dir="rtl">مرض</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">زاد</td><td lang="ar" dir="rtl">زىد</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يم[</td><td lang="ar" dir="rtl">الم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">كان</td><td lang="ar" dir="rtl">كون</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يكذب</td><td lang="ar" dir="rtl">كذب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">تفسد</td><td lang="ar" dir="rtl">فسد</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ارض</td><td lang="ar" dir="rtl">ارض</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">مصلحون</td><td lang="ar" dir="rtl">صلح</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">سفها^ء</td><td lang="ar" dir="rtl">سفه</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">شي`طين</td><td lang="ar" dir="rtl">شطن</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">مستهزءون</td><td lang="ar" dir="rtl">هزا</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يمد</td><td lang="ar" dir="rtl">مدد</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">طغي`ن</td><td lang="ar" dir="rtl">طغى</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يعمه</td><td lang="ar" dir="rtl">عمه</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">{شتر</td><td lang="ar" dir="rtl">شرى</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ربحت</td><td lang="ar" dir="rtl">ربح</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">تج`رت</td><td lang="ar" dir="rtl">تجر</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">مثل</td><td lang="ar" dir="rtl">مثل</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">{ستوقد</td><td lang="ar" dir="rtl">وقد</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">نارا</td><td lang="ar" dir="rtl">نور</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">اضا^ءت</td><td lang="ar" dir="rtl">ضوا</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">حول</td><td lang="ar" dir="rtl">حول</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ذهب</td><td lang="ar" dir="rtl">ذهب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ترك</td><td lang="ar" dir="rtl">ترك</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ظلم`ت</td><td lang="ar" dir="rtl">ظلم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">صم[</td><td lang="ar" dir="rtl">صمم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">بكم</td><td lang="ar" dir="rtl">بكم</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">عمي</td><td lang="ar" dir="rtl">عمى</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يرجع</td><td lang="ar" dir="rtl">رجع</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">صيب</td><td lang="ar" dir="rtl">صوب</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">سما^ء</td><td lang="ar" dir="rtl">سمو</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">رعد</td><td lang="ar" dir="rtl">رعد</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">برق</td><td lang="ar" dir="rtl">برق</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">يجعل</td><td lang="ar" dir="rtl">جعل</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">اص`بع</td><td lang="ar" dir="rtl">صبع</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr><tr><td lang="ar" dir="rtl">ءاذان</td><td lang="ar" dir="rtl">اذن</td><td><a  href="/preview/">Search for the word</a> <span class="in-ar">(in Arabic)</span></td></tr></tbody></table></div></div>
+<div class="empty" id="empty" hidden>There is no root for that word in the glossary. Try the word's root, such as "sabr" or "waswas", or browse by letter.</div>
+
+<details class="card2" id="browse">
+  <summary>Browse by letter or by common roots</summary>
+  <div class="chips" id="chips"></div>
+  <div class="letters" id="letters"></div>
+</details>
+<p class="ref" style="margin-top:18px">The roots and verses are taken from the morphological analysis of the Qur'an (Quranic Arabic Corpus).</p>
+<div class="ar-note" role="note" lang="en" dir="ltr" style="margin:18px 0;padding:12px 14px;border:1px solid #d6e2f0;border-radius:10px;background:#f7fbff;color:#41556d;font-size:16px">Arabic text is the original; the English translation is in preparation.</div></main>
+<div class="en-note" role="note">Some sections are still being translated. A section without an English version opens in Arabic.</div>
+</div>
+
+
+
+<script>
+
+(function(){
+  var roots=null, WM=null, ayat=null, tcache={};
+  var out=document.getElementById('out'), q=document.getElementById('q'),
+      meta=document.getElementById('meta'), empty=document.getElementById('empty'),
+      chipsEl=document.getElementById('chips'), letEl=document.getElementById('letters');
+  var activeLetter=null, shown=0, curList=[];
+
+  /*orig-start*/var POP = ['وسوس','فلق','غسق','هشم','حبط','صرر','صبر','كبد','رجس','نفق','زكو','خبت','طغو','وقر','سلم','قنط','بسط','عرف','نكر','شفع'];/*orig-end*/
+
+
+  var U=['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة'];
+  var TEEN=['عشرة','حداشر','اتناشر','تلتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر'];
+  var TEN=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'];
+  var HUN=['','مية','ميتين','تلتمية','ربعمية','خمسمية','ستمية','سبعمية','تمنمية','تسعمية'];
+  function words(n){ return String(+n||0); }
+  function norm(s){
+    return (s||'').replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\uFEFF\u0671]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+  }
+  function normword(w){
+    w=norm(w);
+    var pres=['وال','بال','كال','فال','لل','ال'];
+    for(var i=0;i<pres.length;i++){ if(w.indexOf(pres[i])===0 && w.length-pres[i].length>=2){ w=w.slice(pres[i].length); break; } }
+    if(w.charAt(0)==='و' && w.length>3) w=w.slice(1);
+    return w;
+  }
+
+  POP.forEach(function(r){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=r;
+    b.addEventListener('click', function(){ q.value=r; run(); });
+    chipsEl.appendChild(b);
+  });
+
+  var LETTERS='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+  LETTERS.forEach(function(L){
+    var b=document.createElement('button'); b.type='button'; b.className='letter'; b.textContent=L;
+    b.addEventListener('click', function(){
+      activeLetter=(activeLetter===L)?null:L; q.value='';
+      Array.prototype.forEach.call(letEl.children,function(c){ c.className='letter'+(c.textContent===activeLetter?' on':''); });
+      run();
+    });
+    letEl.appendChild(b);
+  });
+
+  function ref2name(ref){
+    var p=ref.split(':');
+    return SURA[+p[0]]+' — آية '+arN(p[1]);
+  }
+  var SURA={};
+  var NAMES=['','الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+  for(var i=1;i<=114;i++) SURA[i]=NAMES[i];
+
+  function load(){
+    var p1=fetch('/preview/m3jam/words.json').then(function(r){return r.json()}).then(function(d){WM=d});
+    var p2=fetch('/preview/m3jam/roots.json').then(function(r){return r.json()}).then(function(d){roots=d});
+    var p3=fetch('/preview/m3jam/ayat.json').then(function(r){return r.json()}).then(function(d){ayat=d});
+    Promise.all([p1,p2,p3]).then(function(){
+      meta.textContent='Glossary ready: '+words(Object.keys(roots).length)+' Qur’anic roots. Type a word or pick a letter.';
+      run();
+    }).catch(function(){ meta.textContent='Could not load the glossary data. Tap to try again.'; meta.onclick=function(){ location.reload(); }; });
+  }
+
+  function tafsirFor(ref, box){
+    if(tcache[ref]){ box.innerHTML=tcache[ref]; return; }
+    var p=ref.split(':'), sura=('000'+p[0]).slice(-3);
+    box.innerHTML='<div class="tfsrc">جارٍ تحميل التفسير…</div>';
+    fetch('/preview/tafsir/s/'+sura+'.json').then(function(r){return r.json()}).then(function(d){
+      var t=d[String(+p[1])]||'';
+      var html = t ? ('<div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="tfsrc"><span class="ar" lang="ar" dir="rtl">المصدر: تفسير السعدي — سورة '+SURA[+p[0]]+'، آية '+arN(p[1])+'</span></div>')
+                   : '<div class="tfsrc"><span class="ar" lang="ar" dir="rtl">التفسير مش متاح للآية دي دلوقتي.</span></div>';
+      tcache[ref]=html; box.innerHTML=html;
+    }).catch(function(){ box.innerHTML='<div class="tfsrc"><span class="ar" lang="ar" dir="rtl">مش قادر أحمّل التفسير. جرّب تاني.</span></div>'; });
+  }
+
+  function rootCard(r){
+    var v=roots[r];
+    var el=document.createElement('div'); el.className='rootcard';
+    var head='<div class="roothead"><div class="rootword">'+r+'</div><div class="rootmeta">'+arN(v.n)+' verses with this root</div></div>';
+    var forms='';
+    if(v.f && v.f.length){ forms='<div class="forms">'+v.f.map(function(f){return '<span class="form">'+f+'</span>'}).join('')+'</div>'; }
+    el.innerHTML=head+forms+'<div class="aybox"></div>';
+    var box=el.querySelector('.aybox');
+    var list=v.a.slice(0,shown+4);
+    list.forEach(function(ref){
+      var d=document.createElement('div'); d.className='ayah';
+      d.innerHTML=(ayat&&ayat[ref]?ayat[ref]:'')+'<div class="ref"><span>'+ref2name(ref)+'</span><button class="tfbtn" type="button">تفسير السعدي</button></div><div class="tfbox"></div>';
+      d.querySelector('.tfbtn').addEventListener('click', function(){
+        var tb=d.querySelector('.tfbox'); tb.hidden=false; tb.className='tfbox tf'; tafsirFor(ref, tb);
+      });
+      box.appendChild(d);
+    });
+    if(v.n>list.length){
+      var b=document.createElement('button'); b.type='button'; b.className='more';
+      b.textContent='هات آيات أكتر';
+      b.addEventListener('click', function(){ shown+=8; render(); });
+      box.appendChild(b);
+    }
+    return el;
+  }
+
+  function run(){
+    if(!roots){ return; }
+    var term=norm(q.value);
+    var keys=Object.keys(roots);
+    var list=[];
+    if(term){
+      var seen={};
+      var rootHit = roots[term]? term : (WM && WM[normword(term)]) || (WM && WM[term]);
+      if(rootHit && roots[rootHit]){ list.push(rootHit); seen[rootHit]=1; }
+      keys.forEach(function(k){
+        if(seen[k]) return;
+        if(norm(k).indexOf(term)===0 || term.indexOf(norm(k))===0){ list.push(k); seen[k]=1; }
+      });
+      if(!list.length){
+        keys.forEach(function(k){
+          var v=roots[k];
+          if(seen[k]) return;
+          for(var i=0;i<v.f.length;i++){ if(norm(v.f[i]).indexOf(term)>=0){ list.push(k); seen[k]=1; return; } }
+        });
+      }
+      list=list.slice(0,20);
+    } else if(activeLetter){
+      keys.forEach(function(k){ if(k.charAt(0)===activeLetter) list.push(k); });
+      list.sort(function(a,b){ return roots[b].n-roots[a].n; });
+      list=list.slice(0,30);
+    } else {
+      list=POP.filter(function(r){ return roots[r]; });
+    }
+    curList=list; shown=0;
+    out.innerHTML='';
+    list.forEach(function(r){ out.appendChild(rootCard(r)); });
+    empty.hidden = list.length>0 || !(term||activeLetter);
+    if(term){ meta.textContent = list.length? ('لقيت '+words(list.length)+' جذر') : 'مفيش نتيجة'; }
+    else if(activeLetter){ meta.textContent = 'جذور تبدأ بحرف «'+activeLetter+'»: '+words(list.length); }
+    else { meta.textContent = words(Object.keys(roots).length)+' Qur’anic roots. Type a word or pick a letter.'; }
+  }
+
+  q.addEventListener('input', function(){ activeLetter=null; Array.prototype.forEach.call(letEl.children,function(c){c.className='letter'}); run(); });
+  load();
+})();
+
+</script>
+
+
+
+
+
+</main>
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل"><a href="/preview/masader/index.html">المصادر والتراخيص</a>
+      <a href="/preview/surah/index.html">فهرس السور</a><a href="/preview/soon/index.html?p=sites">تطبيقاتي</a><a href="/preview/soon/index.html?p=rawabti">كل روابطي</a><a href="/preview/soon/index.html?p=privacy">سياسة الخصوصية</a><a href="/preview/soon/index.html?p=terms">الشروط والأحكام</a><a href="/preview/soon/index.html?p=contact">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+<div class="jn-wrap" style="padding:14px 12px 26px;border-top:1px solid var(--c-line-soft);margin-top:18px;font-size:.78rem;line-height:1.95;color:var(--c-muted)">
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">آخر تحديث:</strong> ١ يناير ٢٠٢٧</p>
+      <p style="margin:0"><a class="jn-report" href="mailto:samisaleh875-ai@users.noreply.github.com?subject=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20videos/" style="color:var(--c-accent)">أبلغ عن خطأ في هذه الصفحة</a></p>
+    </div>
+
+<script>window.JN_ROOT="/preview/";</script>
+<script src="/preview/assets/js/jn-normalize.js" defer></script>
+<script src="/preview/assets/js/resume.js" defer></script>
+<script src="/preview/assets/js/sw-register.js" defer></script>
+<script src="/preview/assets/js/search.js" defer></script>
+<script src="/preview/assets/js/smooth.js" defer></script>
+<script src="/preview/assets/js/daylight.js" defer></script>
+<script src="/preview/assets/js/mode.js" defer></script>
+<script src="/preview/assets/js/videos.js" defer></script>
+</body>
+</html>
