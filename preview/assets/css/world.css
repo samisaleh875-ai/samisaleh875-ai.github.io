@@ -1221,3 +1221,7 @@ section.jn-wrap .card:hover{
 .resume-meta strong{display:block;color:#8a6a1f;font-size:1rem;line-height:1.5}
 .resume-meta span{display:block;color:#3b4658;font-size:.82rem;line-height:1.6}
 .resume-bar a.jn-btn{white-space:nowrap}
+
+/* بطاقة المواقيت: اسم المدينة وطريقة الحساب ظاهرين للزائر + تغيير المدينة */
+.console-city{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.console-city select{font:inherit;font-size:var(--fs-xs);padding:7px 10px;border-radius:var(--r-xs);border:1px solid var(--c-line-soft);background:var(--c-surface);color:var(--c-ink)}

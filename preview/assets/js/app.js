@@ -114,58 +114,76 @@
     countEl.textContent = 'باقي ' + nf(hh) + ':' + nf(pad2(mm)) + ':' + nf(pad2(ss)) + (np.tomorrow ? ' (غدًا)' : '');
   }
 
-  function loadTimes() {
-    if (statusEl) statusEl.textContent = 'جارٍ جلب المواقيت…';
-    /* المدينة: من موقع الزائر إن سمح، وإلا مدينة سامي (دسوق) — والنص يعكس أي الطريقتين استُخدمت */
-    var done = false;
-    var byCity = function (city, country, note) {
-      if (done) return; done = true;
-      var url = 'https://api.aladhan.com/v1/timingsByCity?city=' + encodeURIComponent(city) +
-        '&country=' + encodeURIComponent(country) + '&method=' + METHOD;
-      fetchTimes(url, note);
-    };
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        if (done) return;
-        done = true;
-        var u = 'https://api.aladhan.com/v1/timings/' + Math.round(Date.now() / 1000) +
-          '?latitude=' + pos.coords.latitude.toFixed(4) + '&longitude=' + pos.coords.longitude.toFixed(4) +
-          '&method=' + METHOD;
-        fetchTimes(u, 'المواقيت تُحسب على موقعك الحالي.');
-      }, function () { byCity('Desouk', 'Egypt', 'المواقيت على مدينة دسوق — اسمح بالموقع لعرض مواقيت مكانك.'); },
-      { timeout: 6000, maximumAge: 600000 });
-      setTimeout(function () { byCity('Desouk', 'Egypt', 'المواقيت على مدينة دسوق — اسمح بالموقع لعرض مواقيت مكانك.'); }, 6500);
-      return;
-    }
-    byCity('Desouk', 'Egypt', 'المواقيت على مدينة دسوق — اسمح بالموقع لعرض مواقيت مكانك.');
+  var CITIES = [
+    { ar: 'دسوق', lat: 31.1333, lon: 30.6467 },
+    { ar: 'القاهرة', lat: 30.0444, lon: 31.2357 },
+    { ar: 'الإسكندرية', lat: 31.2001, lon: 29.9187 },
+    { ar: 'طنطا', lat: 30.7865, lon: 31.0004 },
+    { ar: 'المنصورة', lat: 31.0409, lon: 31.3785 }
+  ];
+  var CITY_KEY = 'jn:city';
+
+  function readCity() {
+    try {
+      var v = localStorage.getItem(CITY_KEY);
+      if (v) { for (var i = 0; i < CITIES.length; i++) if (CITIES[i].ar === v) return CITIES[i]; }
+    } catch (e) {}
+    return CITIES[0];
+  }
+  function writeCity(name) { try { localStorage.setItem(CITY_KEY, name); } catch (e) {} }
+
+  function computeTimes(city, lat, lon) {
+    var a = window.adhan;
+    if (!a) return null;
+    var co = new a.Coordinates(lat, lon);
+    var params = a.CalculationMethod.Egyptian();
+    var pt = new a.PrayerTimes(co, new Date(), params);
+    var f = function (d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+    return { Fajr: f(pt.fajr), Sunrise: f(pt.sunrise), Dhuhr: f(pt.dhuhr), Asr: f(pt.asr), Maghrib: f(pt.maghrib), Isha: f(pt.isha) };
   }
 
-  function fetchTimes(url, note) {
-    if (statusEl && note) statusEl.textContent = note;
-    fetch(url).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function (j) {
-      if (!j || !j.data || !j.data.timings) throw new Error('bad payload');
-      timings = j.data.timings;
-      /* مشاركة المواقيت مع بقية الصفحة (يوم حي) — بلا أي طلب إضافي */
-      window.JN_TIMES = timings;
-      try { document.dispatchEvent(new CustomEvent('jn:times', { detail: timings })); } catch (e2) {}
-      /* تُحفظ لبقية الصفحات: المرحلة تتغيّر بلا أي طلب جديد */
-      try { localStorage.setItem('jn:times', JSON.stringify({ d: new Date().toDateString(), t: timings })); } catch (e3) {}
-      var np = nextPrayer();
-      if (nextNameEl && np) nextNameEl.textContent = np.name + ' · ' + (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], np.at) || '');
-      if (statusEl) {
-        statusEl.textContent = 'محدَّثة ' +
-          (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], new Date()) || '');
-      }
-      paintCountdown();
-      if (countdownTimer) window.clearInterval(countdownTimer);
-      countdownTimer = window.setInterval(paintCountdown, 1000);
-    }).catch(function () {
-      if (statusEl) statusEl.textContent = 'تعذّر جلب المواقيت الآن (انقطاع اتصال أو خدمة غير متاحة). المواقيت لا تُحسب محليًا.';
-      if (nextNameEl) nextNameEl.textContent = '—';
-      if (countEl) countEl.textContent = '';
+  function applyTimes(cityName, lat, lon) {
+    var t = computeTimes(cityName, lat, lon);
+    if (!t) {
+      if (statusEl) statusEl.textContent = 'تعذّر حساب المواقيت محليًا.';
+      return;
+    }
+    timings = t;
+    window.JN_TIMES = t;
+    try { document.dispatchEvent(new CustomEvent('jn:times', { detail: t })); } catch (e2) {}
+    try { localStorage.setItem('jn:times', JSON.stringify({ d: new Date().toDateString(), t: t })); } catch (e3) {}
+    var np = nextPrayer();
+    if (nextNameEl && np) nextNameEl.textContent = np.name + ' · ' + (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], np.at) || '');
+    if (statusEl) statusEl.textContent = cityName + ' · ' + METHOD_LABEL;
+    var sel = $('#jnCity');
+    if (sel) sel.value = cityName;
+    paintCountdown();
+    if (countdownTimer) window.clearInterval(countdownTimer);
+    countdownTimer = window.setInterval(paintCountdown, 1000);
+  }
+
+  function loadTimes() {
+    var city = readCity();
+    applyTimes(city.ar, city.lat, city.lon);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        applyTimes('موقعك الحالي', pos.coords.latitude, pos.coords.longitude);
+      }, function () {}, { timeout: 6000, maximumAge: 600000 });
+    }
+  }
+
+  var citySel = $('#jnCity');
+  if (citySel) {
+    CITIES.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.ar; o.textContent = c.ar; citySel.appendChild(o);
+    });
+    citySel.value = readCity().ar;
+    citySel.addEventListener('change', function () {
+      var c = CITIES[0];
+      for (var i = 0; i < CITIES.length; i++) if (CITIES[i].ar === citySel.value) c = CITIES[i];
+      writeCity(c.ar);
+      applyTimes(c.ar, c.lat, c.lon);
     });
   }
   if (nextNameEl) loadTimes();
