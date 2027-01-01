@@ -223,6 +223,16 @@
       }
     }
     pageEl.style.setProperty('--msh-fs-fit', Math.max(MIN_FS, fsFit).toFixed(2) + 'px');
+    /* مصحف حقيقي: تباعد ثابت = ٢× حجم الخط، والحجم من الارتفاع المتاح ÷ (عدد الأسطر × ٢)،
+       مع عدم تجاوز عرض الصفحة */
+    var nLines = pageEl.children.length || lines.length;
+    var csV = getComputedStyle(pageEl);
+    var padV = parseFloat(csV.paddingTop || 0) + parseFloat(csV.paddingBottom || 0);
+    var boxH = pageEl.clientHeight - padV;
+    var fsH = boxH > 120 ? boxH / (nLines * 2) : fs;
+    var fsFinal = Math.max(MIN_FS, Math.min(fs, fsH));
+    pageEl.style.setProperty('--msh-fs-cur', fsFinal.toFixed(2) + 'px');
+    pageEl.style.setProperty('--msh-lh', '2');
     /* السطور القصيرة (أقل من ٤٠٪ من العرض) تتوسّط زي المصحف المطبوع */
     for (var j = 0; j < lines.length; j++) {
       var w = measure(lines[j]);

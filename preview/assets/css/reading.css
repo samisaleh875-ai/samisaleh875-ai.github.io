@@ -486,7 +486,7 @@ html[data-msh="fit"] .msh-page{font-size:calc(var(--msh-fs-fit, 1.2rem) * var(--
 .msh-page{
   height:var(--msh-h)!important;
   display:flex;flex-direction:column;
-  justify-content:space-between!important;
+  justify-content:flex-start!important;
   align-content:flex-start!important;
 }
 .msh-page .msh-flow,.msh-page .msh-line{line-height:var(--msh-lh,2.1)}
@@ -569,5 +569,5 @@ html[data-mode="night"] .tj-silent,html[data-theme="dark"] .tj-silent{color:#A1A
 }
 
 /* أولوية أعلى: توزيع السطور رأسيًا داخل كارت المصحف (كان بيتغلب عليه flex-start) */
-.msh-page.msh-page{justify-content:space-between!important}
+.msh-page.msh-page{justify-content:flex-start!important}
 @media (max-width:699px){ .msh-page.msh-page{justify-content:flex-start!important} }
