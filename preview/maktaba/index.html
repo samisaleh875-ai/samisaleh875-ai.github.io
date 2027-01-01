@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head><meta name="build" content="20270101-063054-be0a0b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المكتبة | جَنَّةُ القُرْآن</title>
+<meta name="description" content="كتب ومراجع للقراءة والتحميل، مبوّبة بالموضوع والمؤلف.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var m=localStorage.getItem('jn:mode');
+    document.documentElement.setAttribute('data-mode', m==='night'?'night':'day');
+    var t=localStorage.getItem('jn:theme');
+    if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);
+    var s=parseInt(localStorage.getItem('jn:scale')||'100',10);
+    if(s===112||s===125)document.documentElement.style.fontSize=s+'%';
+  }catch(e){}
+})();
+</script>
+<link rel="preload" href="../assets/fonts/plex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/world.css"><link rel="stylesheet" href="../assets/css/quran.css"><link rel="stylesheet" href="../assets/css/reading.css"><link rel="stylesheet" href="../assets/css/legacy-embed.css"><link rel="stylesheet" href="../assets/css/glass.css"><link rel="stylesheet" href="../assets/css/mode.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+</head>
+<body data-resume='{"title":"المكتبة | جَنَّةُ القُرْآن","detail":"آخر موضع فتحته"}'>
+
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<div class="jn-glow" aria-hidden="true"></div>
+<div class="jn-day" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="../index.html" aria-label="جَنَّةُ القُرآنِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرآنِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../mushaf/index.html">المصحف</a>
+      <a href="../surah/index.html" aria-current="page">فهرس السور</a>
+      <a href="../soon/index.html?p=maktaba">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث في القرآن" title="بحث في القرآن">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnMode" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+        <span class="jn-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="jn-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+
+<main class="jn-main" id="jnMain">
+<div class="jn-wrap legacy">
+
+<div class="sheet" id="main" role="main">
+<header class="page-hero">
+<div class="kicker">القسم ٨</div>
+<h1>المكتبة</h1>
+<p class="lead">كتب ومراجع للقراءة والتحميل، مبوّبة بالموضوع والمؤلف.</p>
+<ul class="hero-stats"><li><b>٨٦</b><span>صفحة</span></li></ul>
+</header>
+<section id="mkt-books"><h2>كتب المكتبة</h2>
+<h2 id="s1">الحديث وعلومه</h2>
+<a class="card book-card" href="/preview/hadith/bukhari/" data-book="الجامع الصحيح (صحيح البخاري)"><h3>الجامع الصحيح (صحيح البخاري)</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن إسماعيل البخاري</span><span class="chip b">ت ٢٥٦هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>أصحّ كتاب بعد القرآن، جمع أحاديث النبي ﷺ في العقائد والأحكام والآداب والسير على الأبواب الفقهية. اعتمد فيه شروطًا صارمة في اتصال الإسناد وعدالة الرواة.</p>
+<p class="src">المحقق: محمد زهير بن ناصر الناصر · الناشر: دار طوق النجاة · الأجزاء: ٩</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/hadith/muslim/" data-book="الجامع الصحيح (صحيح مسلم)"><h3>الجامع الصحيح (صحيح مسلم)</h3>
+<p class="meta"><span class="chip">أبو الحسين مسلم بن الحجاج النيسابوري</span><span class="chip b">ت ٢٦١هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>ثاني الصحيحين، امتاز بجمع طرق الحديث في موضع واحد وحسن الترتيب. وهو أصل في معرفة صحيح السنة واختلاف ألفاظ الرواة.</p>
+<p class="src">المحقق: محمد فؤاد عبد الباقي · الناشر: دار إحياء التراث العربي · الأجزاء: ٥</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/hadith/abudawud.html" data-book="السنن (سنن أبي داود)"><h3>السنن (سنن أبي داود)</h3>
+<p class="meta"><span class="chip">أبو داود سليمان بن الأشعث السجستاني</span><span class="chip b">ت ٢٧٥هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>جمع أحاديث الأحكام الفقهية، وبلغت نحو خمسة آلاف حديث، وبيّن المؤلف درجة كثير منها. وهو عمدة في أحاديث الفقه عند المذاهب.</p>
+<p class="src">المحقق: محمد محيي الدين عبد الحميد · الناشر: المكتبة العصرية · الأجزاء: ٤</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الجامع-سنن-الترمذي" data-book="الجامع (سنن الترمذي)"><h3>الجامع (سنن الترمذي)</h3>
+<p class="meta"><span class="chip">أبو عيسى محمد بن عيسى الترمذي</span><span class="chip b">ت ٢٧٩هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>يجمع أحاديث الأحكام والفضائل، ويمتاز بذكر درجة الحديث بعد كل حديث ومذاهب الفقهاء فيه. وهو مرجع عملي في مصطلح الحديث.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#السنن-المجتبى-من-السنن" data-book="السنن (المجتبى من السنن)"><h3>السنن (المجتبى من السنن)</h3>
+<p class="meta"><span class="chip">أبو عبد الرحمن أحمد بن شعيب النسائي</span><span class="chip b">ت ٣٠٣هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>من أدقّ كتب السنة في نقد الرواة، انتقاه النسائي من «السنن الكبرى». وهو من الكتب الستة المعتمدة.</p>
+<p class="src">المحقق: عبد الفتاح أبو غدة · الناشر: مكتب المطبوعات الإسلامية · الأجزاء: ٨</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/hadith/ibnmajah.html" data-book="السنن (سنن ابن ماجه)"><h3>السنن (سنن ابن ماجه)</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن يزيد ابن ماجه القزويني</span><span class="chip b">ت ٢٧٣هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>سادس الكتب الستة، جمع أحاديث الأحكام والآداب والزهد والفتن. وفيه أحاديث ضعيفة كثيرة، فلا يُحتج به إلا بعد التمييز.</p>
+<p class="src">المحقق: محمد فؤاد عبد الباقي · الناشر: دار إحياء الكتب العربية · الأجزاء: ٢</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الموطأ" data-book="الموطأ"><h3>الموطأ</h3>
+<p class="meta"><span class="chip">أبو عبد الله مالك بن أنس الأصبحي</span><span class="chip b">ت ١٧٩هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>أقدم كتاب حديثي مدوّن وصل إلينا، جمع حديث أهل المدينة وأقوال الصحابة والتابعين. وهو أصل المذهب المالكي في الفقه والحديث.</p>
+<p class="src">المحقق: محمد فؤاد عبد الباقي (رواية يحيى الليثي) · الناشر: دار إحياء التراث العربي · الأجزاء: ٢</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#المسند" data-book="المسند"><h3>المسند</h3>
+<p class="meta"><span class="chip">أبو عبد الله أحمد بن محمد بن حنبل</span><span class="chip b">ت ٢٤١هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>جمع فيه الإمام أحمد حديث كل صحابي على حدة، وبلغت أحاديثه نحو سبعة وعشرين ألفًا مع المكرر. وهو أصل من أصول السنة، وفيه الصحيح والحسن والضعيف.</p>
+<p class="src">المحقق: شعيب الأرنؤوط وعبد الله التركي · الناشر: مؤسسة الرسالة · الأجزاء: ٥٠</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#مقدمة-ابن-الصلاح-علوم-الحديث" data-book="مقدمة ابن الصلاح (علوم الحديث)"><h3>مقدمة ابن الصلاح (علوم الحديث)</h3>
+<p class="meta"><span class="chip">أبو عمرو عثمان بن عبد الرحمن ابن الصلاح</span><span class="chip b">ت ٦٤٣هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>أشهر كتاب في مصطلح الحديث، جمع أنواع علوم الحديث من الصحيح والضعيف والمرسل والمنقطع وغيرها. وعليه بنى المتأخرون كتب المصطلح.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/hadith/bukhari/" data-book="فتح الباري بشرح صحيح البخاري"><h3>فتح الباري بشرح صحيح البخاري</h3>
+<p class="meta"><span class="chip">أبو الفضل أحمد بن علي بن حجر العسقلاني</span><span class="chip b">ت ٨٥٢هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>أعظم شرح لصحيح البخاري، يشرح الحديث وفقهه وتراجم رجاله وغريبه، ويحرر المسائل الفقهية والخلافات. وهو مرجع لا يستغنى عنه في دراسة الصحيح.</p>
+<p class="src">المحقق: — · الناشر: دار المعرفة · الأجزاء: ١٣</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/hadith/muslim/" data-book="شرح النووي على صحيح مسلم (المنهاج)"><h3>شرح النووي على صحيح مسلم (المنهاج)</h3>
+<p class="meta"><span class="chip">أبو زكريا يحيى بن شرف النووي</span><span class="chip b">ت ٦٧٦هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>شرح متوسط لصحيح مسلم، يبيّن معاني الألفاظ والفقه المستفاد من الحديث، ويذكر المذاهب والخلافات. وهو من أفضل شروح مسلم للمبتدئ والمتوسط.</p>
+<p class="src">المحقق: — · الناشر: دار إحياء التراث العربي · الأجزاء: ١٨</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#رياض-الصالحين-من-كلام-سيد-المرسلين" data-book="رياض الصالحين من كلام سيد المرسلين"><h3>رياض الصالحين من كلام سيد المرسلين</h3>
+<p class="meta"><span class="chip">أبو زكريا يحيى بن شرف النووي</span><span class="chip b">ت ٦٧٦هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>جمع فيه النووي أحاديث في أبواب الرقائق والآداب والأخلاق، مرتبة على الأبواب. وهو من أكثر كتب الحديث انتشارًا في المساجد والبيوت.</p>
+<p class="src">المحقق: شعيب الأرنؤوط · الناشر: مؤسسة الرسالة · الأجزاء: ١</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الأربعون-النووية" data-book="الأربعون النووية"><h3>الأربعون النووية</h3>
+<p class="meta"><span class="chip">أبو زكريا يحيى بن شرف النووي</span><span class="chip b">ت ٦٧٦هـ</span><span class="chip">الحديث وعلومه</span></p>
+<p>اثنان وأربعون حديثًا في أصول الدين وقواعده، جمعها النووي ليحفظها الطالب. وهي أحاديث جامعة تدور عليها أحكام الإسلام.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><h2 id="s2">التفسير وعلوم القرآن</h2>
+<a class="card book-card" href="/preview/books/#جامع-البيان-عن-تأويل-آي-القرآن" data-book="جامع البيان عن تأويل آي القرآن"><h3>جامع البيان عن تأويل آي القرآن</h3>
+<p class="meta"><span class="chip">أبو جعفر محمد بن جرير الطبري</span><span class="chip b">ت ٣١٠هـ</span><span class="chip">التفسير وعلوم القرآن</span></p>
+<p>أجلّ كتب التفسير بالمأثور، يسوق أقوال السلف بأسانيدها ثم يرجّح ويعلّل. وهو الأصل الذي اعتمد عليه المفسرون بعده.</p>
+<p class="src">المحقق: أحمد محمد شاكر ومحمود محمد شاكر · الناشر: مؤسسة الرسالة · الأجزاء: ٢٤</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الجامع-لأحكام-القرآن" data-book="الجامع لأحكام القرآن"><h3>الجامع لأحكام القرآن</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن أحمد القرطبي</span><span class="chip b">ت ٦٧١هـ</span><span class="chip">التفسير وعلوم القرآن</span></p>
+<p>تفسير يجمع بيان المعاني وأحكام الآيات الفقهية واللغة والقراءات. وهو من أوسع كتب أحكام القرآن.</p>
+<p class="src">المحقق: أحمد البردوني وإبراهيم أطفيش · الناشر: دار الكتب المصرية · الأجزاء: ٢٠</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#تفسير-القرآن-العظيم" data-book="تفسير القرآن العظيم"><h3>تفسير القرآن العظيم</h3>
+<p class="meta"><span class="chip">أبو الفداء إسماعيل بن عمر ابن كثير</span><span class="chip b">ت ٧٧٤هـ</span><span class="chip">التفسير وعلوم القرآن</span></p>
+<p>تفسير جامع يفسّر القرآن بالقرآن ثم بالسنة ثم بأقوال السلف، ويبيّن ضعف الأسانيد ويحذر من الإسرائيليات. وهو من أيسر التفاسير وأكثرها تحريرًا.</p>
+<p class="src">المحقق: سامي بن محمد سلامة · الناشر: دار طيبة · الأجزاء: ٨</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#مفاتيح-الغيب-التفسير-الكبير" data-book="مفاتيح الغيب (التفسير الكبير)"><h3>مفاتيح الغيب (التفسير الكبير)</h3>
+<p class="meta"><span class="chip">فخر الدين محمد بن عمر الرازي</span><span class="chip b">ت ٦٠٦هـ</span><span class="chip">التفسير وعلوم القرآن</span></p>
+<p>تفسير موسّع يعنى بالمسائل العقلية والبيانية، ويعرض أقوال الفرق ويناقشها. وهو من أهم مراجع التفسير بالرأي، وفيه مباحث تحتاج إلى تمحيص.</p>
+<p class="src">المحقق: — · الناشر: دار إحياء التراث العربي · الأجزاء: ٣٢</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الإتقان-في-علوم-القرآن" data-book="الإتقان في علوم القرآن"><h3>الإتقان في علوم القرآن</h3>
+<p class="meta"><span class="chip">جلال الدين عبد الرحمن بن أبي بكر السيوطي</span><span class="chip b">ت ٩١١هـ</span><span class="chip">التفسير وعلوم القرآن</span></p>
+<p>موسوعة في علوم القرآن تجمع ثمانين نوعًا: المكي والمدني والناسخ والمنسوخ والقراءات وأسباب النزول والإعجاز. وهو أوسع كتاب في بابه.</p>
+<p class="src">المحقق: محمد أبو الفضل إبراهيم · الناشر: المكتبة العصرية · الأجزاء: ٢</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#البرهان-في-علوم-القرآن" data-book="البرهان في علوم القرآن"><h3>البرهان في علوم القرآن</h3>
+<p class="meta"><span class="chip">أبو عبد الله بدر الدين محمد بن بهادر الزركشي</span><span class="chip b">ت ٧٩٤هـ</span><span class="chip">التفسير وعلوم القرآن</span></p>
+<p>من أوسع كتب علوم القرآن قبل الإتقان، رتّبه الزركشي على أنواع علوم القرآن. وهو أصل معتمد في بابه.</p>
+<p class="src">المحقق: محمد أبو الفضل إبراهيم · الناشر: دار إحياء الكتب العربية · الأجزاء: ٤</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#أسباب-النزول" data-book="أسباب النزول"><h3>أسباب النزول</h3>
+<p class="meta"><span class="chip">أبو الحسن علي بن أحمد الواحدي النيسابوري</span><span class="chip b">ت ٤٦٨هـ</span><span class="chip">التفسير وعلوم القرآن</span></p>
+<p>يجمع أسباب نزول الآيات المروية عن الصحابة والتابعين مرتبة على السور. وهو أصل في بابه، وفيه روايات ضعيفة ينبغي التمييز بينها.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><h2 id="s3">الفقه وأصوله</h2>
+<a class="card book-card" href="/preview/books/#الأم" data-book="الأم"><h3>الأم</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن إدريس الشافعي</span><span class="chip b">ت ٢٠٤هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>أشهر كتب الشافعي، جمع فقهه وأدلته وأقواله في المذهب الجديد. وهو أصل المذهب الشافعي.</p>
+<p class="src">المحقق: — · الناشر: دار المعرفة · الأجزاء: ٨</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الرسالة" data-book="الرسالة"><h3>الرسالة</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن إدريس الشافعي</span><span class="chip b">ت ٢٠٤هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>أول كتاب جامع في أصول الفقه، يبيّن فيه الشافعي مراتب الأدلة ومنازل السنة والقياس. وهو أصل علم الأصول.</p>
+<p class="src">المحقق: أحمد محمد شاكر · الناشر: مكتبة دار التراث · الأجزاء: ١</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#المغني" data-book="المغني"><h3>المغني</h3>
+<p class="meta"><span class="chip">أبو محمد عبد الله بن أحمد بن قدامة المقدسي</span><span class="chip b">ت ٦٢٠هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>من أوسع كتب الفقه الحنبلي، يجمع المذاهب وأدلتها ويناقش الخلاف. وهو مرجع في الفقه المقارن لا في مذهب واحد.</p>
+<p class="src">المحقق: — · الناشر: دار عالم الكتب · الأجزاء: ١٥</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#المجموع-شرح-المهذب" data-book="المجموع شرح المهذب"><h3>المجموع شرح المهذب</h3>
+<p class="meta"><span class="chip">أبو زكريا يحيى بن شرف النووي</span><span class="chip b">ت ٦٧٦هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>شرح موسّع في الفقه الشافعي، يحرر المذهب ويذكر المذاهب الأخرى وأدلتها. ولم يكمله النووي فأتمّه من بعده.</p>
+<p class="src">المحقق: — · الناشر: دار الفكر · الأجزاء: ٢٠</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#بداية-المجتهد-ونهاية-المقتصد" data-book="بداية المجتهد ونهاية المقتصد"><h3>بداية المجتهد ونهاية المقتصد</h3>
+<p class="meta"><span class="chip">أبو الوليد محمد بن أحمد بن رشد الحفيد</span><span class="chip b">ت ٥٩٥هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>كتاب في الفقه المقارن، يعرض المسألة ومذاهب الفقهاء وأدلتهم وسبب اختلافهم. وهو من أنفس كتب المقارنة بين المذاهب.</p>
+<p class="src">المحقق: — · الناشر: دار الحديث · الأجزاء: ٤</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الموافقات-في-أصول-الشريعة" data-book="الموافقات في أصول الشريعة"><h3>الموافقات في أصول الشريعة</h3>
+<p class="meta"><span class="chip">أبو إسحاق إبراهيم بن موسى الشاطبي</span><span class="chip b">ت ٧٩٠هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>أعظم كتاب في مقاصد الشريعة، يبيّن أن التكليف مبني على تحصيل المصالح ودرء المفاسد. وهو أصل الدراسات المقاصدية.</p>
+<p class="src">المحقق: مشهور بن حسن آل سلمان · الناشر: دار ابن عفان · الأجزاء: ٧</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#المستصفى-من-علم-الأصول" data-book="المستصفى من علم الأصول"><h3>المستصفى من علم الأصول</h3>
+<p class="meta"><span class="chip">أبو حامد محمد بن محمد الغزالي</span><span class="chip b">ت ٥٠٥هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>من أهم كتب أصول الفقه، يحرر فيه الغزالي مباحث الأدلة والقياس والاجتهاد بعبارة دقيقة. وهو أصل في تدريس الأصول.</p>
+<p class="src">المحقق: محمد سليمان الأشقر · الناشر: مؤسسة الرسالة · الأجزاء: ٢</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الورقات-في-أصول-الفقه" data-book="الورقات في أصول الفقه"><h3>الورقات في أصول الفقه</h3>
+<p class="meta"><span class="chip">أبو المعالي عبد الملك بن عبد الله الجويني</span><span class="chip b">ت ٤٧٨هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>متن مختصر في أصول الفقه، جمع أهم مباحث الأصول في صفحات قليلة. وهو أول ما يبدأ به الطالب في هذا الفن.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الروض-المربع-شرح-زاد-المستقنع" data-book="الروض المربع شرح زاد المستقنع"><h3>الروض المربع شرح زاد المستقنع</h3>
+<p class="meta"><span class="chip">منصور بن يونس البهوتي</span><span class="chip b">ت ١٠٥١هـ</span><span class="chip">الفقه وأصوله</span></p>
+<p>شرح على «زاد المستقنع» في الفقه الحنبلي، يوضح العبارة ويحرر المسائل. وهو عمدة الدراسة الحنبلية المعاصرة.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><h2 id="s4">العقيدة</h2>
+<a class="card book-card" href="/preview/books/#العقيدة-الطحاوية" data-book="العقيدة الطحاوية"><h3>العقيدة الطحاوية</h3>
+<p class="meta"><span class="chip">أبو جعفر أحمد بن محمد بن سلامة الطحاوي</span><span class="chip b">ت ٣٢١هـ</span><span class="chip">العقيدة</span></p>
+<p>متن مختصر في عقيدة أهل السنة، يقرر أصول التوحيد والصفات والقدر والصحابة. وهو من أشهر المتون العقدية وأكثرها شرحًا.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#شرح-العقيدة-الطحاوية" data-book="شرح العقيدة الطحاوية"><h3>شرح العقيدة الطحاوية</h3>
+<p class="meta"><span class="chip">أبو العز علي بن علي بن محمد الحنفي (ابن أبي العز)</span><span class="chip b">ت ٧٩٢هـ</span><span class="chip">العقيدة</span></p>
+<p>شرح موسّع على الطحاوية، يقرر عقيدة السلف ويناقش أقوال المخالفين. وهو من أفضل شروح الطحاوية.</p>
+<p class="src">المحقق: شعيب الأرنؤوط وعبد الله التركي · الناشر: مؤسسة الرسالة · الأجزاء: ٢</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#العقيدة-الواسطية" data-book="العقيدة الواسطية"><h3>العقيدة الواسطية</h3>
+<p class="meta"><span class="chip">أحمد بن عبد الحليم بن تيمية الحراني</span><span class="chip b">ت ٧٢٨هـ</span><span class="chip">العقيدة</span></p>
+<p>متن في عقيدة أهل السنة، يقرر الإيمان وأسماء الله وصفاته والقدر والصحابة. وهو من أكثر المتون العقدية دراسة في العصر الحديث.</p>
+<p class="src">المحقق: — · الناشر: — · الأجزاء: —</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#شرح-أصول-اعتقاد-أهل-السنة-والجماعة" data-book="شرح أصول اعتقاد أهل السنة والجماعة"><h3>شرح أصول اعتقاد أهل السنة والجماعة</h3>
+<p class="meta"><span class="chip">أبو القاسم هبة الله بن الحسن اللالكائي</span><span class="chip b">ت ٤١٨هـ</span><span class="chip">العقيدة</span></p>
+<p>جمع نصوص السلف وأقوالهم في مسائل الاعتقاد بأسانيدها. وهو أوسع كتاب في نقل عقيدة السلف بالأسانيد.</p>
+<p class="src">المحقق: — · الناشر: دار طيبة · الأجزاء: ٩</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#السنن-كتاب-السنة" data-book="السنن (كتاب السنة)"><h3>السنن (كتاب السنة)</h3>
+<p class="meta"><span class="chip">أبو عبد الله أحمد بن محمد بن حنبل</span><span class="chip b">ت ٢٤١هـ</span><span class="chip">العقيدة</span></p>
+<p>كتاب في تقرير عقيدة أهل السنة في الإيمان والقدر والصفات والصحابة. وهو من أقدم ما دوّن في عقيدة السلف.</p>
+<p class="src">المحقق: — · الناشر: دار القلم · الأجزاء: ٢</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><h2 id="s5">اللغة والنحو</h2>
+<a class="card book-card" href="/preview/books/#اللسان-لسان-العرب" data-book="اللسان (لسان العرب)"><h3>اللسان (لسان العرب)</h3>
+<p class="meta"><span class="chip">أبو الفضل محمد بن مكرم بن منظور</span><span class="chip b">ت ٧١١هـ</span><span class="chip">اللغة والنحو</span></p>
+<p>أوسع معجم عربي، جمع فيه ابن منظور أمهات المعاجم ورتّبها على أواخر الكلمات. وهو المرجع الأول في معاني مفردات العربية.</p>
+<p class="src">المحقق: — · الناشر: دار صادر · الأجزاء: ١٥</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#تاج-العروس-من-جواهر-القاموس" data-book="تاج العروس من جواهر القاموس"><h3>تاج العروس من جواهر القاموس</h3>
+<p class="meta"><span class="chip">محمد مرتضى الزبيدي الحسيني</span><span class="chip b">ت ١٢٠٥هـ</span><span class="chip">اللغة والنحو</span></p>
+<p>شرح موسّع على «القاموس المحيط» للفيروزآبادي، جمع فيه الزبيدي ما تفرق في كتب اللغة. وهو آخر المعاجم الكبرى وأجمعها.</p>
+<p class="src">المحقق: — · الناشر: دار الهداية · الأجزاء: ٤٠</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الصحاح-تاج-اللغة-وصحاح-العربية" data-book="الصحاح (تاج اللغة وصحاح العربية)"><h3>الصحاح (تاج اللغة وصحاح العربية)</h3>
+<p class="meta"><span class="chip">أبو نصر إسماعيل بن حماد الجوهري</span><span class="chip b">ت ٣٩٣هـ</span><span class="chip">اللغة والنحو</span></p>
+<p>من أشهر معاجم العربية وأدقها في الضبط، اقتصر فيه الجوهري على ما صحّ من اللغة. وهو أصل اعتمد عليه ابن منظور وغيره.</p>
+<p class="src">المحقق: أحمد عبد الغفور عطار · الناشر: دار العلم للملايين · الأجزاء: ٦</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الكتاب" data-book="الكتاب"><h3>الكتاب</h3>
+<p class="meta"><span class="chip">أبو بشر عمرو بن عثمان بن قنبر، سيبويه</span><span class="chip b">ت ١٨٠هـ</span><span class="chip">اللغة والنحو</span></p>
+<p>أول كتاب جامع في النحو العربي، وضع فيه سيبويه أصول النحو وقواعده. وهو أصل كل ما كُتب في النحو بعده.</p>
+<p class="src">المحقق: عبد السلام محمد هارون · الناشر: مكتبة الخانجي · الأجزاء: ٤</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#أوضح-المسالك-إلى-ألفية-ابن-مالك" data-book="أوضح المسالك إلى ألفية ابن مالك"><h3>أوضح المسالك إلى ألفية ابن مالك</h3>
+<p class="meta"><span class="chip">أبو محمد عبد الله بن يوسف بن هشام الأنصاري</span><span class="chip b">ت ٧٦١هـ</span><span class="chip">اللغة والنحو</span></p>
+<p>شرح تعليمي على ألفية ابن مالك، يمتاز بالوضوح وكثرة التمثيل. وهو من أفضل شروح الألفية للمبتدئين.</p>
+<p class="src">المحقق: — · الناشر: دار الفكر · الأجزاء: ٤</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#أدب-الكاتب" data-book="أدب الكاتب"><h3>أدب الكاتب</h3>
+<p class="meta"><span class="chip">أبو محمد عبد الله بن مسلم بن قتيبة الدينوري</span><span class="chip b">ت ٢٧٦هـ</span><span class="chip">اللغة والنحو</span></p>
+<p>كتاب في آداب الكتابة واللغة، يبيّن ما يلزم الكاتب من صحة اللغة وحسن العبارة. وهو من أهم كتب الأدب اللغوي.</p>
+<p class="src">المحقق: — · الناشر: دار الكتب العلمية · الأجزاء: ١</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><h2 id="s6">التاريخ والتراجم</h2>
+<a class="card book-card" href="/preview/books/#تاريخ-الأمم-والملوك-تاريخ-الطبري" data-book="تاريخ الأمم والملوك (تاريخ الطبري)"><h3>تاريخ الأمم والملوك (تاريخ الطبري)</h3>
+<p class="meta"><span class="chip">أبو جعفر محمد بن جرير الطبري</span><span class="chip b">ت ٣١٠هـ</span><span class="chip">التاريخ والتراجم</span></p>
+<p>أشهر كتب التاريخ الإسلامي، يبدأ من بدء الخلق إلى سنة ٣٠٢هـ بأسانيد الروايات. وهو أصل يعتمد عليه المؤرخون، وفيه روايات تُنقد بأسانيدها.</p>
+<p class="src">المحقق: محمد أبو الفضل إبراهيم · الناشر: دار المعارف · الأجزاء: ١١</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الكامل-في-التاريخ" data-book="الكامل في التاريخ"><h3>الكامل في التاريخ</h3>
+<p class="meta"><span class="chip">عز الدين أبو الحسن علي بن محمد ابن الأثير الجزري</span><span class="chip b">ت ٦٣٠هـ</span><span class="chip">التاريخ والتراجم</span></p>
+<p>تاريخ عام مرتب على السنين إلى سنة ٦٢٨هـ، يمتاز بحسن العرض والاختيار. وهو من أجود كتب التاريخ الإسلامي عبارةً.</p>
+<p class="src">المحقق: — · الناشر: دار الكتاب العربي · الأجزاء: ١٠</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#سير-أعلام-النبلاء" data-book="سير أعلام النبلاء"><h3>سير أعلام النبلاء</h3>
+<p class="meta"><span class="chip">شمس الدين محمد بن أحمد بن عثمان الذهبي</span><span class="chip b">ت ٧٤٨هـ</span><span class="chip">التاريخ والتراجم</span></p>
+<p>أوسع كتاب في تراجم الأعلام من الصحابة إلى عصر المؤلف، مع نقد الروايات وأحوال الرجال. وهو من أعظم كتب التراجم.</p>
+<p class="src">المحقق: شعيب الأرنؤوط · الناشر: مؤسسة الرسالة · الأجزاء: ٢٥</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الإصابة-في-تمييز-الصحابة" data-book="الإصابة في تمييز الصحابة"><h3>الإصابة في تمييز الصحابة</h3>
+<p class="meta"><span class="chip">أبو الفضل أحمد بن علي بن حجر العسقلاني</span><span class="chip b">ت ٨٥٢هـ</span><span class="chip">التاريخ والتراجم</span></p>
+<p>أوسع كتاب في تراجم الصحابة، يحرر فيه ابن حجر حال كل من ورد له ذكر في الصحبة. وهو المرجع الأول في معرفة الصحابة.</p>
+<p class="src">المحقق: — · الناشر: دار الكتب العلمية · الأجزاء: ٨</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#وفيات-الأعيان-وأنباء-أبناء-الزمان" data-book="وفيات الأعيان وأنباء أبناء الزمان"><h3>وفيات الأعيان وأنباء أبناء الزمان</h3>
+<p class="meta"><span class="chip">أبو العباس شمس الدين أحمد بن محمد بن خلكان</span><span class="chip b">ت ٦٨١هـ</span><span class="chip">التاريخ والتراجم</span></p>
+<p>تراجم للأعيان من الخلفاء والوزراء والعلماء والأدباء، يمتاز بحسن الصياغة ودقة التواريخ. وهو من أحسن كتب التراجم أدبًا.</p>
+<p class="src">المحقق: إحسان عباس · الناشر: دار صادر · الأجزاء: ٨</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الأعلام-قاموس-تراجم" data-book="الأعلام: قاموس تراجم"><h3>الأعلام: قاموس تراجم</h3>
+<p class="meta"><span class="chip">خير الدين بن محمود الزركلي</span><span class="chip b">ت ١٣٩٦هـ</span><span class="chip">التاريخ والتراجم</span></p>
+<p>قاموس تراجم للأعلام العرب والمستعربين والمستشرقين، يذكر الاسم والمولد والوفاة وأهم الأعمال. وهو مرجع سريع في التراجم.</p>
+<p class="src">المحقق: — · الناشر: دار العلم للملايين · الأجزاء: ٨</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#مقدمة-ابن-خلدون" data-book="مقدمة ابن خلدون"><h3>مقدمة ابن خلدون</h3>
+<p class="meta"><span class="chip">عبد الرحمن بن محمد بن خلدون الحضرمي</span><span class="chip b">ت ٨٠٨هـ</span><span class="chip">التاريخ والتراجم</span></p>
+<p>مقدمة في علم العمران البشري وأطوار الاجتماع، وضع فيها ابن خلدون قواعد نشوء الدول وانهيارها. وهي من أهم ما كُتب في فلسفة التاريخ.</p>
+<p class="src">المحقق: — · الناشر: دار القلم · الأجزاء: ١</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><h2 id="s7">الزهد والرقائق</h2>
+<a class="card book-card" href="/preview/books/#إحياء-علوم-الدين" data-book="إحياء علوم الدين"><h3>إحياء علوم الدين</h3>
+<p class="meta"><span class="chip">أبو حامد محمد بن محمد الغزالي</span><span class="chip b">ت ٥٠٥هـ</span><span class="chip">الزهد والرقائق</span></p>
+<p>كتاب جامع في العبادات والأخلاق والسلوك، جمع فيه الغزالي بين الفقه والرقائق. وفيه أحاديث ضعيفة كثيرة، فينبغي التمييز عند القراءة.</p>
+<p class="src">المحقق: — · الناشر: دار المعرفة · الأجزاء: ٥</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#مدارج-السالكين-بين-منازل-إياك-نعبد-وإياك-نستعين" data-book="مدارج السالكين بين منازل إياك نعبد وإياك نستعين"><h3>مدارج السالكين بين منازل إياك نعبد وإياك نستعين</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن أبي بكر ابن القيم الجوزية</span><span class="chip b">ت ٧٥١هـ</span><span class="chip">الزهد والرقائق</span></p>
+<p>شرح لكتاب «منازل السائرين»، يبيّن فيه ابن القيم منازل العبودية على منهج الكتاب والسنة. وهو من أفضل كتب السلوك تحريرًا.</p>
+<p class="src">المحقق: — · الناشر: دار الكتاب العربي · الأجزاء: ٣</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#زاد-المعاد-في-هدي-خير-العباد" data-book="زاد المعاد في هدي خير العباد"><h3>زاد المعاد في هدي خير العباد</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن أبي بكر ابن القيم الجوزية</span><span class="chip b">ت ٧٥١هـ</span><span class="chip">الزهد والرقائق</span></p>
+<p>كتاب في السيرة والهدي النبوي في العبادات والمعاملات والطب، يجمع بين الفقه والحديث. وهو من أنفع كتب السيرة العملية.</p>
+<p class="src">المحقق: شعيب الأرنؤوط وعبد القادر الأرنؤوط · الناشر: مؤسسة الرسالة · الأجزاء: ٥</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#الوابل-الصيب-من-الكلم-الطيب" data-book="الوابل الصيب من الكلم الطيب"><h3>الوابل الصيب من الكلم الطيب</h3>
+<p class="meta"><span class="chip">أبو عبد الله محمد بن أبي بكر ابن القيم الجوزية</span><span class="chip b">ت ٧٥١هـ</span><span class="chip">الزهد والرقائق</span></p>
+<p>كتاب في فضل الذكر وآثاره وأحكامه، يبيّن أن الذكر حياة القلب وسبب للطمأنينة. وهو من أنفع كتب الأذكار.</p>
+<p class="src">المحقق: — · الناشر: دار الكتب العلمية · الأجزاء: ١</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/#حلية-الأولياء-وطبقات-الأصفياء" data-book="حلية الأولياء وطبقات الأصفياء"><h3>حلية الأولياء وطبقات الأصفياء</h3>
+<p class="meta"><span class="chip">أبو نعيم أحمد بن عبد الله الأصفهاني</span><span class="chip b">ت ٤٣٠هـ</span><span class="chip">الزهد والرقائق</span></p>
+<p>تراجم للزهاد والعبّاد من الصحابة والتابعين ومن بعدهم مع أخبارهم وأقوالهم. وهو من أوسع كتب الرقائق، وفيه روايات ضعيفة.</p>
+<p class="src">المحقق: — · الناشر: دار الفكر · الأجزاء: ١٠</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a><a class="card book-card" href="/preview/books/"><h3>صفة الصفوة</h3>
+<p class="meta"><span class="chip">أبو الفرج عبد الرحمن بن علي ابن الجوزي</span><span class="chip b">ت ٥٩٧هـ</span><span class="chip">الزهد والرقائق</span></p>
+<p>اختصار لـ«حلية الأولياء» مع تنقيته من كثير من الروايات الضعيفة، مرتبًا على الطبقات. وهو أوثق من الحلية من جهة النقد الحديثي.</p>
+<p class="src">المحقق: — · الناشر: دار المعرفة · الأجزاء: ٤</p>
+<p class="src">حقوق النسخة: المتن ملك عام (مؤلفه من القرون المفضلة)؛ والطبعة المحققة قد تكون محفوظة لناشرها.</p>
+</a>
+</div>
+</section>
+<section class="block"><h2 class="blk-h">داخل القسم</h2><div class="cards"><a class="card" href="/preview/">
+<div class="card-h"><h2>رجوع</h2></div>
+<p></p>
+<span class="card-go" aria-hidden="true">›</span>
+</a><a class="card" href="/preview/contact.html">
+<div class="card-h"><h2>كلّمنا</h2></div>
+<p></p>
+<span class="card-go" aria-hidden="true">›</span>
+</a></div></section><section class="block"><h2 class="blk-h">أبرز ما فيه</h2><div class="cards"><a class="card" href="/preview/books/">
+<div class="card-h"><h2>الكتب</h2></div>
+<p>فهرس الكتب</p>
+<span class="card-go" aria-hidden="true">›</span>
+</a><a class="card" href="/preview/tafsir/">
+<div class="card-h"><h2>التفسير</h2></div>
+<p>تفاسير كاملة</p>
+<span class="card-go" aria-hidden="true">›</span>
+</a></div></section>
+</div>
+
+
+</div>
+</main>
+
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل"><a href="../masader/index.html">المصادر والتراخيص</a>
+      <a href="../surah/index.html">فهرس السور</a><a href="../soon/index.html?p=sites">تطبيقاتي</a><a href="../soon/index.html?p=rawabti">كل روابطي</a><a href="../soon/index.html?p=privacy">سياسة الخصوصية</a><a href="../soon/index.html?p=terms">الشروط والأحكام</a><a href="../soon/index.html?p=contact">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+<div class="jn-wrap" style="padding:14px 12px 26px;border-top:1px solid var(--c-line-soft);margin-top:18px;font-size:.78rem;line-height:1.95;color:var(--c-muted)">
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">آخر تحديث:</strong> ١ يناير ٢٠٢٧</p>
+      <p style="margin:0"><a class="jn-report" href="mailto:samisaleh875-ai@users.noreply.github.com?subject=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20surah/1.html" style="color:var(--c-accent)">أبلغ عن خطأ في هذه الصفحة</a></p>
+    </div>
+
+
+<div class="jn-search" id="jnSearch" hidden role="dialog" aria-modal="true" aria-label="البحث في القرآن">
+  <div class="jn-search-box">
+    <div class="jn-search-row">
+      <label class="jn-sr" for="jnSearchInput">ابحث في القرآن</label>
+      <input id="jnSearchInput" type="search" placeholder="ابحث في آيات القرآن…" autocomplete="off">
+      <button class="jn-btn jn-btn--quiet" type="button" id="jnSearchClose">إغلاق</button>
+    </div>
+    <p class="jn-search-status" id="jnSearchStatus" role="status" aria-live="polite"></p>
+    <div class="jn-search-results" id="jnSearchResults"></div>
+  </div>
+</div>
+<script>window.JN_ROOT="../";</script>
+<script src="../assets/js/jn-normalize.js" defer></script>
+<script src="../assets/js/resume.js" defer></script>
+<script src="../assets/js/sw-register.js" defer></script>
+<script src="../assets/js/search.js" defer></script>
+<script src="../assets/js/smooth.js" defer></script>
+<script src="../assets/js/daylight.js" defer></script>
+<script src="../assets/js/mode.js" defer></script>
+<script src="../assets/js/page.js" defer></script>
+</body>
+</html>
