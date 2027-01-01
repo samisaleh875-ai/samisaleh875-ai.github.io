@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""build-pages.py — يبني صفحات «أدوات الزائر» من قالب المفضلة:
+    /dashboard/  لوحة الزائر
+    /report/     مركز البلاغات
+الفكرة زي build-wird.py: الصفحة بتتولّد من قالب الموقع نفسه (هيدر/فتات/فوتر/ثيم)،
+فأي تعديل في القالب بيوصلها بإعادة التشغيل. مفيش HTML مكتوب بالإيد.
+
+    python3 tools/build-pages.py [--check]
+"""
+import io
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.join(ROOT, "favorites", "index.html")
+SITE = "https://samisaleh875-ai.github.io"
+
+CSS = """
+<style id="jnp-css">
+.dsec{background:#0c152c!important;border:1px solid rgba(251,191,36,.22)!important;border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:none!important}
+.dsec-h{margin:0 0 10px!important;font-size:18px!important;color:#fbbf24!important;background:none!important;border:0!important;padding:0!important}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dstat{display:flex;flex-direction:column;gap:4px;background:#0a1226!important;border:1px solid rgba(148,163,184,.28)!important;border-radius:12px;padding:12px;text-decoration:none!important;color:#f1f5f9!important;box-shadow:none!important}
+a.dstat:hover{border-color:#fbbf24!important}
+.dstat-l{font-size:14px;color:#94a3b8!important}
+.dstat-v{font-size:20px;color:#f1f5f9!important;line-height:1.3}
+.dstat-s{font-size:13px;color:#fbbf24!important}
+.dbar{height:10px;border-radius:99px;background:rgba(148,163,184,.22);overflow:hidden;margin-top:12px}
+.dbar-f{height:100%;background:#fbbf24;border-radius:99px}
+.dbar-l{font-size:13px;color:#94a3b8;margin-top:6px}
+.dtable{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.dtable th,.dtable td{text-align:start;padding:8px 10px;border-bottom:1px solid rgba(148,163,184,.22)}
+.dtable th{color:#fbbf24!important;font-weight:700}
+.dtable code{font-size:13px;color:#cbd5e1}
+.dnote{font-size:14px;line-height:1.8;color:#94a3b8!important;margin:10px 0 0!important;background:none!important;border:0!important;padding:0!important}
+.dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dbtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px;font-family:inherit!important;font-size:16px!important;font-weight:700!important;border-radius:12px!important;border:1.5px solid rgba(251,191,36,.55)!important;background:transparent!important;background-image:none!important;color:#f1f5f9!important;box-shadow:none!important;padding:10px 16px!important;cursor:pointer}
+.dbtn:hover{background:rgba(251,191,36,.14)!important}
+.dbtn-file{position:relative;overflow:hidden}
+.dbtn-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dbtn-danger{border-color:rgba(239,68,68,.7)!important;color:#fecaca!important}
+.rform{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#0c152c!important;border:1px solid rgba(251,191,36,.22)!important;border-radius:16px;padding:16px;box-shadow:none!important}
+.rrow{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#cbd5e1!important}
+.rrow-wide{grid-column:1/-1}
+.rrow span{color:#fbbf24!important;font-weight:700;font-size:15px}
+.rrow input,.rrow select,.rrow textarea{font-family:inherit!important;font-size:16px!important;padding:11px 12px!important;border-radius:10px!important;border:1px solid rgba(148,163,184,.45)!important;background:#0a1226!important;color:#f1f5f9!important;width:100%!important;box-sizing:border-box!important}
+.rbtns{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.rbtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px;font-family:inherit!important;font-size:16px!important;font-weight:700!important;border-radius:12px!important;border:1.5px solid rgba(251,191,36,.55)!important;background:transparent!important;background-image:none!important;color:#f1f5f9!important;box-shadow:none!important;padding:10px 16px!important;cursor:pointer}
+.rbtn-main{background:#fbbf24!important;color:#0a1226!important;border-color:#fbbf24!important}
+.rbtn-sm{min-height:38px!important;font-size:14px!important;padding:6px 12px!important}
+.rmsg{grid-column:1/-1;margin:0;font-size:15px;color:#fbbf24!important;min-height:1.2em}
+.rnote{font-size:14px;line-height:1.8;color:#94a3b8!important;margin:12px 0 0!important;background:none!important;border:0!important}
+.ritem{background:#0c152c!important;border:1px solid rgba(148,163,184,.28)!important;border-radius:12px;padding:12px;margin:0 0 10px;box-shadow:none!important}
+.ritem-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:#fbbf24!important}
+.ritem p{margin:8px 0;font-size:15px;color:#f1f5f9!important;line-height:1.8}
+.ritem-f{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#94a3b8!important}
+@media (max-width:560px){.rform{grid-template-columns:1fr}}
+</style>
+"""
+
+PAGES = [
+    dict(
+        path="dashboard/index.html",
+        title="لوحة الزائر | مفضلتك وتقدّمك وإعداداتك — جَنَّةُ القُرءَانِ",
+        desc="لوحة واحدة تجمع آخر سورة قرأتها، ومفضلتك وملاحظاتك، وتقدّمك في الورد اليومي والحفظ، وإعدادات المظهر — مع بيان كل ما يُحفظ على جهازك ونسخة احتياطية.",
+        body="""<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <a class="pback" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></a>
+   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a><span>›</span><b>لوحة الزائر</b></nav>
+   <h1 class="ptitle">لوحة الزائر</h1>
+  </div>
+ </div>
+ <div class="wrap page-body">
+  <p class="dnote" style="font-size:17px">كل اللي عملته على الموقع في مكان واحد: آخر قراءة، والمفضلة، والورد، والحفظ، وإعدادات المظهر — وكلها محفوظة على جهازك وحده.</p>
+  <div id="dashp"></div>
+  <noscript><p class="dnote">اللوحة تحتاج تشغيل الجافاسكريبت في المتصفح. المحفوظ نفسه موجود على جهازك ويظهر في المفضلة والورد والحفظ كلٌّ في صفحته.</p></noscript>
+ </div>
+</main>""",
+        scripts='<script src="/js/jn-dashboard.js?v=20270101a" defer></script>\n',
+    ),
+    dict(
+        path="report/index.html",
+        title="مركز البلاغات | أبلغ عن خطأ أو اقتراح — جَنَّةُ القُرءَانِ",
+        desc="مركز بلاغات جَنَّةُ القُرءَانِ: أبلغ عن رابط لا يعمل أو خطأ في آية أو حديث أو مصدر أو مشكلة في العرض، أو أرسل اقتراحًا. البلاغ يُرسل بالبريد من جهازك أو يُحفظ عليه.",
+        body="""<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <a class="pback" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></a>
+   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a><span>›</span><b>مركز البلاغات</b></nav>
+   <h1 class="ptitle">مركز البلاغات</h1>
+  </div>
+ </div>
+ <div class="wrap page-body">
+  <p class="dnote" style="font-size:17px">رابط لا يعمل؟ خطأ في آية أو حديث أو مصدر؟ مشكلة في العرض على جهازك؟ اكتبها هنا — كل بلاغ بيوصل ويتراجع.</p>
+  <div id="reportp"></div>
+  <noscript><p class="dnote">النموذج يحتاج جافاسكريبت. تقدر تراسلنا مباشرة على <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a>.</p></noscript>
+ </div>
+</main>""",
+        scripts='<script src="/js/jn-report.js?v=20270101a" defer></script>\n',
+    ),
+]
+
+
+def transform(src, page):
+    src = re.sub(r"<html([^>]*)>",
+                 lambda m: "<html" + m.group(1) + ("" if "data-jn-theme" in m.group(1) else ' data-jn-theme="dark"') + ">",
+                 src, count=1)
+    src = re.sub(r"<title>.*?</title>", "<title>" + page["title"] + "</title>", src, count=1, flags=re.S)
+    for pat, val in (
+        (r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="/%s">' % page["path"].rsplit("/", 1)[0] + "/"),
+        (r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="/%s">' % page["path"].rsplit("/", 1)[0] + "/"),
+        (r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + page["desc"] + '">'),
+        (r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + page["title"] + '">'),
+        (r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + page["desc"] + '">'),
+        (r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="' + page["title"] + '">'),
+        (r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="' + page["desc"] + '">'),
+    ):
+        src = re.sub(pat, val.replace("\\", "\\\\"), src, count=1)
+    new, n = re.subn(r'<main class="page-main" id="main">.*?</main>', page["body"], src, count=1, flags=re.S)
+    if n != 1:
+        sys.exit("مش لاقي بلوك <main> في القالب: " + page["path"])
+    src = new
+    if "jnp-css" not in src:
+        src = src.replace("</head>", CSS + "</head>", 1)
+    if page["scripts"].strip() not in src:
+        src = src.replace("</body>", page["scripts"] + "</body>", 1)
+    return src
+
+
+def build():
+    tpl = io.open(TPL, encoding="utf-8").read()
+    for p in PAGES:
+        out = os.path.join(ROOT, p["path"])
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        html = transform(tpl, p)
+        io.open(out, "w", encoding="utf-8").write(html)
+        print("%-24s %6d bytes" % (p["path"], len(html.encode("utf-8"))))
+
+
+def check():
+    bad = 0
+    for p in PAGES:
+        f = os.path.join(ROOT, p["path"])
+        if not os.path.exists(f):
+            print("MISSING", p["path"]); bad += 1; continue
+        s = io.open(f, encoding="utf-8").read()
+        need = ["data-jn-theme", "<header", 'href="/"', p["scripts"].split('"')[1]]
+        for t in need:
+            if t not in s:
+                print("FAIL", p["path"], "ناقص:", t); bad += 1
+        for href in set(re.findall(r'href="(/[^"#?]*)"', s)):
+            q = href.lstrip("/")
+            if not any(os.path.exists(os.path.join(ROOT, c)) for c in (q, os.path.join(q, "index.html"), q + ".html")):
+                print("404", p["path"], href); bad += 1
+        print("OK  ", p["path"], len(s), "حرف")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    if "--check" in sys.argv:
+        sys.exit(check())
+    build()

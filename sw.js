@@ -20,7 +20,9 @@ const CORE = [
   'assets/css/tokens.css', 'assets/css/layer.css',
   'assets/css/system.6d5777c1.css', 'assets/js/system.d6b45b90.js',
   'assets/js/jn-state.a10e4e15.js',
-  'wird/', 'js/wirds.js', 'js/jn-share.js'
+  'wird/', 'js/wirds.js', 'js/jn-share.js',
+  'dashboard/', 'report/', 'js/jn-dashboard.js', 'js/jn-report.js'
+
 ];
 
 function isOther(path) {
