@@ -123,6 +123,47 @@ a.dstat:hover{border-color:#fbbf24!important}
 </style>
 """
 
+QZ_CSS = """
+<style id="qz-css">
+.qz-note{font-size:15px;line-height:1.9;color:#94a3b8!important;margin:0 0 12px!important;background:none!important;border:0!important;padding:0!important}
+.qz-note-s{font-size:14px}
+.qz-err{font-size:15px;color:#fecaca!important;margin:0 0 12px!important}
+.qz-h{font-size:22px!important;color:#fbbf24!important;margin:0 0 10px!important;background:none!important;border:0!important;padding:0!important}
+.qz-big{font-size:34px!important;color:#fbbf24!important;margin:0 0 6px!important;font-weight:700}
+.qz-tracks{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 12px}
+.qz-track{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-height:66px;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(251,191,36,.45);background:#0c152c!important;color:#f1f5f9!important;font-family:inherit!important;font-size:18px;font-weight:700;cursor:pointer;text-align:start;box-shadow:none!important}
+.qz-track:hover{border-color:#fbbf24!important;background:#111e3a!important}
+.qz-track-n{font-size:19px;color:#f1f5f9}
+.qz-track-c{font-size:14px;color:#94a3b8;font-weight:400}
+.qz-track-b{font-size:13px;color:#fbbf24;font-weight:400}
+.qz-bar{display:flex;justify-content:space-between;font-size:15px;color:#94a3b8;margin:4px 0 8px}
+.qz-pbar{height:8px;border-radius:99px;background:rgba(148,163,184,.22);overflow:hidden;margin:0 0 16px}
+.qz-pfill{height:100%;background:#fbbf24;border-radius:99px;transition:width .25s}
+.qz-ask{font-size:20px;line-height:1.8;color:#f1f5f9!important;margin:0 0 10px!important;font-weight:700;background:none!important;border:0!important;padding:0!important}
+.qz-quote{margin:0 0 16px;padding:14px 16px;border-inline-start:3px solid #fbbf24;background:#0a1226!important;border-radius:10px;font-size:19px;line-height:2.05;color:#f1f5f9;font-family:"Amiri","Noto Naskh Arabic",serif}
+.qz-opts{display:grid;gap:10px;margin:0 0 14px}
+.qz-opt{display:flex;gap:10px;align-items:flex-start;min-height:54px;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(148,163,184,.4);background:#0c152c!important;color:#f1f5f9!important;font-family:inherit!important;font-size:18px;line-height:1.7;text-align:start;cursor:pointer;box-shadow:none!important}
+.qz-opt:hover:not([disabled]){border-color:#fbbf24!important}
+.qz-opt[disabled]{cursor:default;opacity:1}
+.qz-opt-n{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(251,191,36,.18);color:#fbbf24;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.qz-opt-t{flex:1}
+.qz-good{border-color:#34d399!important;background:rgba(52,211,153,.12)!important}
+.qz-bad{border-color:#f87171!important;background:rgba(248,113,113,.12)!important}
+.qz-fb{margin:0 0 14px}
+.qz-fb-h{font-size:17px;font-weight:700;margin:0 0 6px!important}
+.qz-fb-ok .qz-fb-h{color:#34d399!important}
+.qz-fb-no .qz-fb-h{color:#fecaca!important}
+.qz-fb-e{font-size:16px;line-height:1.9;color:#cbd5e1!important;margin:0 0 6px!important}
+.qz-fb-s{font-size:14px;color:#94a3b8!important;margin:0!important}
+.qz-src{color:#fbbf24!important}
+.qz-next,.qz-btn{min-height:50px;padding:12px 20px;border-radius:12px;border:1.5px solid rgba(251,191,36,.55);background:transparent!important;color:#f1f5f9!important;font-family:inherit!important;font-size:17px;font-weight:700;cursor:pointer;box-shadow:none!important}
+.qz-next{width:100%}
+.qz-btn-main{background:#fbbf24!important;color:#0a1226!important;border-color:#fbbf24!important}
+.qz-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+@media(min-width:560px){.qz-tracks{grid-template-columns:1fr 1fr}}
+</style>
+"""
+
 PAGES = [
     dict(
         path="dashboard/index.html",
@@ -246,6 +287,26 @@ PAGES = [
 </main>""",
         scripts='<script src="/js/jn-pf.js?v=20270101a" defer></script>\n',
     ),
+    dict(
+        path="quiz/index.html",
+        title="الاختبارات | اختبر معرفتك بالقرآن والسنة — جَنَّةُ القُرءَانِ",
+        desc="اختبارات من بيانات الموقع نفسه: من أنهي سورة الآية، أكمل الآية، معنى المفردة من معجم كلمات القرآن، أحداث السيرة، وكتاب الحديث. أكثر من ٥٠٠ سؤال في أربعة مسارات، ومع كل إجابة مصدرها.",
+        body="""<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <a class="pback" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></a>
+   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a><span>›</span><b>الاختبارات</b></nav>
+   <h1 class="ptitle">الاختبارات</h1>
+  </div>
+ </div>
+ <div class="wrap page-body">
+  <p class="qz-note" style="font-size:17px">أسئلة مولّدة من بيانات الموقع نفسه: الآية من نص المصحف، والحديث من كتبه، والمعنى من معجم كلمات القرآن، والحدث من تقويم السيرة. كل إجابة معاها توضيحها ومصدرها اللي تقدر تفتحه.</p>
+  <div id="qzRoot"></div>
+  <noscript><p class="qz-note">الاختبارات تحتاج تشغيل الجافاسكريبت في المتصفح.</p></noscript>
+ </div>
+</main>""",
+        scripts='<script src="/js/jn-quiz.js?v=20270101a" defer></script>\n',
+    ),
 ]
 
 
@@ -270,6 +331,8 @@ def transform(src, page):
     src = new
     if "jnp-css" not in src:
         src = src.replace("</head>", CSS + "</head>", 1)
+    if page["path"].startswith("quiz/") and "qz-css" not in src:
+        src = src.replace("</head>", QZ_CSS + "</head>", 1)
     if page["scripts"].strip() not in src:
         src = src.replace("</body>", page["scripts"] + "</body>", 1)
     return src

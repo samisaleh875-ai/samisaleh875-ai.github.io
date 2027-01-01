@@ -24,7 +24,9 @@ const CORE = [
   'dashboard/', 'report/', 'js/jn-dashboard.js', 'js/jn-report.js',
   'mutashabihat/', 'tasmee3/', 'js/jn-mutash.js', 'js/jn-tasmee.js',
   'riwayat/', 'js/jn-riwayat.js',
-  'search/tafsir/', 'js/jn-pf.js'
+  'search/tafsir/', 'js/jn-pf.js',
+  'quiz/', 'js/jn-quiz.js', 'data/quiz.json'
+
 
 
 

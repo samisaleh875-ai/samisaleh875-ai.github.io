@@ -28,7 +28,7 @@ def write(p, s):
 # ١) sitemap
 sm = "sitemap.xml"
 s = read(sm)
-adds = [u for u in (SITE + "/dashboard/", SITE + "/mutashabihat/", SITE + "/report/", SITE + "/tasmee3/", SITE + "/riwayat/", SITE + "/search/tafsir/") if u not in s]
+adds = [u for u in (SITE + "/dashboard/", SITE + "/mutashabihat/", SITE + "/report/", SITE + "/tasmee3/", SITE + "/riwayat/", SITE + "/search/tafsir/", SITE + "/quiz/") if u not in s]
 if adds:
     lines = s.split("\n")
     for url in adds:
@@ -48,7 +48,7 @@ if adds:
 # ٢) الـservice worker
 sw = "sw.js"
 s = read(sw)
-want = ["dashboard/", "report/", "mutashabihat/", "tasmee3/", "riwayat/", "search/tafsir/", "js/jn-dashboard.js", "js/jn-report.js", "js/jn-mutash.js", "js/jn-tasmee.js", "js/jn-riwayat.js", "js/jn-pf.js"]
+want = ["dashboard/", "report/", "mutashabihat/", "tasmee3/", "riwayat/", "search/tafsir/", "js/jn-dashboard.js", "js/jn-report.js", "js/jn-mutash.js", "js/jn-tasmee.js", "js/jn-riwayat.js", "js/jn-pf.js", "quiz/", "js/jn-quiz.js", "data/quiz.json"]
 add = ["'" + p + "'" for p in want if ("'" + p + "'") not in s]
 if add:
     core = s.split("const CORE")[1].split("];")[0]
@@ -57,7 +57,7 @@ if add:
     changed.append(sw)
 
 # ٣) روابط الدخول
-LINKS = '<a href="/dashboard/">لوحة الزائر</a> · <a href="/tasmee3/">التسميع</a> · <a href="/mutashabihat/">المتشابهات</a> · <a href="/report/">البلاغات</a> · '
+LINKS = '<a href="/dashboard/">لوحة الزائر</a> · <a href="/quiz/">الاختبارات</a> · <a href="/tasmee3/">التسميع</a> · <a href="/mutashabihat/">المتشابهات</a> · <a href="/report/">البلاغات</a> · '
 for page, marker in (("favorites/index.html", '<a href="/tafsir/">التفسير</a>'),
                      ("wird/index.html", '<a href="/tafsir/">التفسير</a>'),
                      ("hifz/index.html", '<a href="/hifz/quiz.html">الاختبار</a>')):
