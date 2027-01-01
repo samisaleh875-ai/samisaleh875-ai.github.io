@@ -201,12 +201,12 @@
 
     /* المسافة الأخيرة قبل الفوتر: .wrap اللي قبله كان بيسيب padding+margin (22+22 عند 390، 40+40 عند 1366) */
     try {
-      var prev = f.previousElementSibling, hops = 0;
-      while (prev && hops++ < 6 && !(prev.classList && prev.classList.contains('wrap'))) { prev = prev.previousElementSibling; }
-      if (prev && prev.classList && prev.classList.contains('wrap')) {
-        prev.style.paddingBottom = '8px';
-        prev.style.marginBottom = '0';
+      var kids = document.body.children, wrapEl = null;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        if (kids[i] === f) { continue; }
+        if (kids[i].classList && kids[i].classList.contains('wrap')) { wrapEl = kids[i]; break; }
       }
+      if (wrapEl) { wrapEl.style.paddingBottom = '8px'; wrapEl.style.marginBottom = '0'; }
     } catch (e) {}
   });
 })();
