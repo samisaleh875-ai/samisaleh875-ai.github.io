@@ -256,7 +256,7 @@ try{
 @media(max-width:559px){.gtoggle{display:block}}
 </style>
 
-<link rel="stylesheet" href="/assets/css/core-inline.css"><link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/layer.css"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="preload" href="/assets/fonts/jn-arabic-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://stream.radiojar.com https://*.radiojar.com https://l3.itworkscdn.net https://awwabradio.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="assets/v2.css">
+<link rel="stylesheet" href="/assets/css/core-inline.css"><link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/layer.css"><style id="jn-palette-fix">.zk,.bab,.card,.panel{background:var(--t-card,#FAF4E4);color:var(--t-ink,#1F2E27);border-color:var(--t-line,#E5D8BC)}.zk .zt,.zk .zr,.bab>summary,.bab>summary small{color:inherit}</style><link rel="preload" href="/assets/fonts/jn-arabic-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com https://stream.radiojar.com https://*.radiojar.com https://l3.itworkscdn.net https://awwabradio.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://verses.quran.com https://everyayah.com; connect-src 'self' https://sami-counters.samisaleh875.workers.dev https://api.quran.com https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="assets/v2.css">
 <script src="assets/i18n.js"></script>
 <script src="assets/v2.js" defer></script>
 <script src="/v3fix.js" defer></script>
@@ -683,6 +683,64 @@ try{
     var o=e.target.closest && e.target.closest('[data-close]'); if(o){ var sh=document.getElementById(o.getAttribute('data-close')); if(sh) sh.classList.remove('open'); return; }
     if(e.target.closest && e.target.closest('#c-open,#c-open-m')){ var s2=document.getElementById('c-sheet'); if(s2){ var mm=document.getElementById('m-sheet'); if(mm) mm.classList.remove('open'); s2.classList.add('open'); } }
   });
+  // real counters: عداد جَنَّة (sami-counters) — رقم واحد حيّ، ولا عدّ لسامي ولا للمساعد
+  var SVC='https://sami-counters.samisaleh875.workers.dev', SITE='jannat';
+  /* التنزيلات بتتسجل على مفتاح quran (js/counter-hit.js بيرسل type=download لـquran)،
+     والقراءة كانت من jannat التي لا تُرجع downloads خالص → العداد يفضل شرطة.
+     ٣٠ ديسمبر ٢٠٢٦: بنقرا التنزيلات من المفتاح الذي يسجّل فعلًا. */
+  var DL_SITE='quran';
+  // سامي وأنا مش بنتعدّ خالص: الصفحة تحطّ علامة على الأجهزة المعروفة وتبعت nocount=1 مع كل طلب،
+  // والـWorker كمان بيعرف الأجهزة بالبصمة، فحتى لو اتمسح المتصفح مايتعدّش.
+  var OWNER_UA=/(Windows NT 6\.1[\s\S]*Chrome\/109)|(itel[\s_ -]?A70)/i;
+  function isOwner(){
+    try{
+      if(localStorage.getItem('sami_me')==='1') return true;
+      if(/(^|;\s*)sami_me=1/.test(document.cookie)) return true;
+      if(/[?&](me=1|internal=1)\b/.test(location.search)) return true;
+      if(OWNER_UA.test(navigator.userAgent)){ try{ localStorage.setItem('sami_me','1'); }catch(e){} return true; }
+    }catch(e){}
+    return false;
+  }
+  var OWN=isOwner();
+  function fmt(n){ return (n||0).toLocaleString('en-US'); }
+  function paint(v,d){
+    var a=document.getElementById('ctr-visits'), b=document.getElementById('ctr-dl');
+    if(a && typeof v==='number') a.textContent=fmt(v);
+    if(b && typeof d==='number') b.textContent=fmt(d);
+  }
+  /* آخر رقم معروف على الجهاز: لو الخدمة وقعت أو الشبكة قطعت، بنعرضه بدل ما نسيب شرطة.
+     شرطة مكان رقم معناها عند سامي إن الموقع باظ. */
+  function lastKnown(){ try{ return JSON.parse(localStorage.getItem('jn.ctr')||'null'); }catch(e){ return null; } }
+  function remember(v,d){
+    try{
+      var o=lastKnown()||{};
+      if(typeof v==='number') o.v=v;
+      if(typeof d==='number') o.d=d;
+      localStorage.setItem('jn.ctr',JSON.stringify(o));
+    }catch(e){}
+  }
+  try{
+    var vid=localStorage.getItem('jn.vid');
+    if(!vid){ vid='j'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('jn.vid',vid); }
+    // رقم واحد من الـWorker مباشرة — لا يوجد counters.json ثابت بيتعرض
+    fetch(SVC+'/api/count?site='+SITE+(OWN?'&nocount=1':''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      var v=(d && typeof d.views==='number')?d.views:null;
+      var dl=(d && typeof d.downloads==='number')?d.downloads:null;
+      paint(v,dl); remember(v,dl);
+      if(dl!==null) return null;
+      return fetch(SVC+'/api/count?site='+DL_SITE,{cache:'no-store'}).then(function(r){return r.json()}).then(function(q){
+        var qd=(q && typeof q.downloads==='number')?q.downloads:null;
+        if(qd!==null){ paint(null,qd); remember(null,qd); }
+      });
+    }).catch(function(){
+      var c=lastKnown(); if(c) paint(c.v,c.d);
+    });
+    if(!OWN && !sessionStorage.getItem('jn.v')){
+      fetch(SVC+'/api/count?site='+SITE+'&hit=1&vid='+encodeURIComponent(vid),{cache:'no-store'}).then(function(r){return r.json()}).then(function(){
+        sessionStorage.setItem('jn.v','1');
+      }).catch(function(){});
+    }
+  }catch(e){}
 })();
 </script>
 <script src="i18n/lang.js" defer></script>
@@ -706,6 +764,11 @@ ic();new MutationObserver(ic).observe(document.documentElement,{attributes:true,
    <a href="/contact.html">التواصل</a>
   </nav>
   <p class="copy">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  <div class="counters" id="counters">
+   <span class="ctr"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-eye"/></svg><b id="ctr-visits">—</b> زائر</span>
+   <span class="ctr-sep" aria-hidden="true"></span>
+   <span class="ctr"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg><b id="ctr-dl">—</b> تحميل</span>
+  </div>
 <div class="jn-live" id="jnLive" role="status" aria-live="polite">
  <span class="dot" aria-hidden="true"></span>
  <span class="g" data-g="sections"><span class="sep"></span><span class="k">الأقسام</span><b data-live="sections">61</b></span>
