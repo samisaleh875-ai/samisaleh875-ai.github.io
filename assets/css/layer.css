@@ -573,3 +573,13 @@ html body .hdr nav.nav a[aria-current="page"]{background:rgba(233,196,111,.16)!i
    قاعدة قديمة في system.css: .hdr .nav a:not([aria-current]){display:none}
    كانت بتخفي كل روابط التنقّل في الصفحات الداخلية على الموبايل (الهيدر ينزل من ١٠٦ لـ٦٨px). */
 html body .hdr nav.nav a{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important}
+
+
+/* ===== v5.8 — الكونسول: العمودين يترتبوا فوق بعض تحت ٩٠٠px (كانوا بيتداخلوا على ٨٥٣) ===== */
+@media(max-width:900px){
+  html body .console .cw{flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+  html body .console .cwL{min-width:0!important;width:100%!important;white-space:normal!important;text-align:center!important}
+  html body .console .cwR{width:100%!important;flex:1 1 auto!important}
+}
+/* الفوتر مايتغطّاش بالشريط اللاصق السفلي */
+html body footer.jn-foot,html body .jn-foot{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
