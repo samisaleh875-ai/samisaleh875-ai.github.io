@@ -158,6 +158,7 @@
     pageEl.setAttribute('data-card-h', String(H));
     pageEl.setAttribute('data-card-h', String(cardH));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
+    if (typeof layoutPage === 'function') layoutPage();   /* المقاس النهائي من الأسطر × الارتفاع */
   }
 
   function contentHeight() {
@@ -244,7 +245,6 @@
     }
     pageEl.style.fontSize = '';
     pageEl.classList.remove('msh-measuring');
-    if (prevCur) pageEl.style.setProperty('--msh-fs-cur', prevCur);
   }
 
   function show(n, push) {
