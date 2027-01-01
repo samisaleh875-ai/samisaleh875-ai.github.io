@@ -26,3 +26,7 @@
 .legacy .bnote{margin:10px 0 0;font-size:.78rem;line-height:1.9;color:var(--c-paper-ink-2,#38465a)}
 /* عرض مقروء على الشاشات الكبيرة بدل ما النص يتمدد لعرض ١٤٤٠ */
 .legacy{max-width:960px;margin-inline:auto}
+
+/* عنوان بطاقة الكتاب: مش عنوان صفحة — ما يبقاش بحجم h2 الافتراضي */
+.legacy .bc h2{font-size:1.05rem;margin:0 0 4px;color:var(--c-paper-ink,#22303f)}
+.legacy .bw{max-width:100%}

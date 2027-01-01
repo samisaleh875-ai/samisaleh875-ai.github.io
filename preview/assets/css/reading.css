@@ -486,7 +486,8 @@ html[data-msh="fit"] .msh-page{font-size:calc(var(--msh-fs-fit, 1.2rem) * var(--
 .msh-page,.msh-frame{min-height:0!important;max-height:none!important}
 .msh-page{
   height:var(--msh-h)!important;
-  justify-content:flex-start!important;
+  display:flex;flex-direction:column;
+  justify-content:space-between!important;
   align-content:flex-start!important;
 }
 .msh-page .msh-flow,.msh-page .msh-line{line-height:var(--msh-lh,2.1)}

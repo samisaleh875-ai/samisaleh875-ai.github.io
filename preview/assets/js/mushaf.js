@@ -123,33 +123,21 @@
         + (parseFloat(c2.marginBottom) || 0));
     };
 
-    var FMIN = 15, FMAX = 46, LMIN = 1.8, LMAX = 3.2;
+    /* مقاس حرف واحد لكل الـ٦٠٤ صفحة: الحرف ثابت، المسافة بين السطور هي اللي بتتحرك */
+    var F = Math.round(Math.min(34, Math.max(19, W / 27)) * scale * 100) / 100;
+    var LMIN = 1.55, LMAX = 3.4;
+    pageEl.style.setProperty('--msh-fs-cur', F.toFixed(2) + 'px');
     var setL = function (l) { pageEl.style.setProperty('--msh-lh', l.toFixed(3)); };
-    var setF = function (f) { pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px'); };
-    var L = 2.2, best = FMIN;
-    setL(L); setF(FMAX);
-    if (contentHeight() <= H - 4) { best = FMAX; }
-    else {
-      /* بحث ثنائي: أكبر مقاس خط يلمّ الكارت من غير ما يفيض */
-      var lo = FMIN, hi = FMAX;
-      for (var i = 0; i < 7; i++) {
-        var mid = (lo + hi) / 2;
-        setF(mid);
-        if (contentHeight() <= H - 4) { best = mid; lo = mid; } else { hi = mid; }
-      }
-      setF(best);
-    }
-    /* بعدين ارتفاع السطر يقفل الفراغ الباقي */
-    for (var j = 0; j < 3; j++) {
+    var L = 1.95;
+    setL(L);
+    for (var i = 0; i < 4; i++) {
       var h = contentHeight();
+      if (!h) break;
       if (Math.abs(H - h) <= 4) break;
       var k = H / h;
-      if (h < H) { L = Math.min(LMAX, L * Math.min(1.25, k)); setL(L); }
-      else { L = Math.max(LMIN, L * Math.max(0.8, k)); setL(L); }
+      L = (h < H) ? Math.min(LMAX, L * Math.min(1.3, k)) : Math.max(LMIN, L * Math.max(0.85, k));
+      setL(L);
     }
-    /* ضمان أخير: مفيش فيض */
-    var guard = 0;
-    while (contentHeight() > H - 2 && guard < 5) { best = Math.max(FMIN, best * 0.96); setF(best); guard++; }
     pageEl.setAttribute('data-card-h', String(H));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
   }
@@ -224,24 +212,7 @@
       pageEl.innerHTML = '';
       pageEl.classList.toggle('msh-page--first', !!d.first);
       var lines = d.lines || [];
-      if (isFlow()) {
-        /* «خط كبير» على الموبايل: نص الصفحة يتدفّق كنص كتاب واحد —
-           السطور تتكسر طبيعيًا وكل سطر مرئي مبرَّر، فمفيش سطر بكلمة واحدة */
-        var flowP = null;
-        var flush = function () { if (flowP) { pageEl.appendChild(flowP); flowP = null; } };
-        lines.forEach(function (line, i) {
-          var kind = line.kind || 'text';
-          if (kind === 'text') {
-            if (!flowP) { flowP = document.createElement('p'); flowP.className = 'msh-line msh-flow'; }
-            else { flowP.appendChild(document.createTextNode(' ')); }
-            var tmp = renderLine(line, false);
-            while (tmp.firstChild) flowP.appendChild(tmp.firstChild);
-          } else {
-            flush();
-            pageEl.appendChild(renderLine(line, i === lines.length - 1));
-          }
-        });
-        flush();
+      if (false) {
       } else {
         lines.forEach(function (line, i) {
           pageEl.appendChild(renderLine(line, i === lines.length - 1));
@@ -345,6 +316,14 @@
   if (modeBtn) modeBtn.addEventListener('click', function () {
     applyMode(document.documentElement.getAttribute('data-msh') === 'fit' ? 'scroll' : 'fit', true);
   });
+
+  /* بصمة البناء: تتقرأ من build.json عشان ما تقيسش بناء قديم */
+  fetch(ROOT + 'build.json', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (b) {
+      if (!b || !b.build) return;
+      var m = document.querySelector('meta[name="build"]');
+      if (m) m.setAttribute('content', b.build);
+    }).catch(function () {});
 
   show(pageFromHash(), false);
 })();
