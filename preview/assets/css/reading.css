@@ -476,3 +476,5 @@ html[data-msh="fit"] .msh-page{font-size:calc(var(--msh-fs-fit, 1.2rem) * var(--
 .msh-flow{text-align:right!important;text-align-last:right!important;word-spacing:normal!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:break-word;line-height:2.1;margin:0 0 10px}
 .msh-flow .ayah-num{margin:0 2px}
 .msh-page{font-size:clamp(19px,4.6vw,26px)!important}
+/* وضع التدفّق: المحتوى يبدأ مباشرة تحت البسملة — مفيش توزيع رأسي ولا ارتفاع أدنى */
+.msh-page{justify-content:flex-start!important;min-height:auto!important;gap:0!important}
