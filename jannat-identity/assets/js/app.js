@@ -123,6 +123,11 @@
     }).then(function (j) {
       if (!j || !j.data || !j.data.timings) throw new Error('bad payload');
       timings = j.data.timings;
+      /* مشاركة المواقيت مع بقية الصفحة (يوم حي) — بلا أي طلب إضافي */
+      window.JN_TIMES = timings;
+      try { document.dispatchEvent(new CustomEvent('jn:times', { detail: timings })); } catch (e2) {}
+      /* تُحفظ لبقية الصفحات: المرحلة تتغيّر بلا أي طلب جديد */
+      try { localStorage.setItem('jn:times', JSON.stringify({ d: new Date().toDateString(), t: timings })); } catch (e3) {}
       var np = nextPrayer();
       if (nextNameEl && np) nextNameEl.textContent = np.name + ' · ' + (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], np.at) || '');
       if (statusEl) {
