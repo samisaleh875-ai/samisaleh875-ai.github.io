@@ -832,6 +832,16 @@ def cmd_anchors(args):
                                 "عنصر أساسي في الرئيسية اختفى من المصدر"))
     stats["عناصر مفحوصة"] = len(ANCHORS)
 
+    # الخدمة نفسها لازم تكون في الكود: لو SVC فضيت (زي اللي حصل في البناء اللي
+    # بيمسح *.workers.dev) العنصر بيفضل موجود والرقم يفضل شرطة — والفحص يعدّي.
+    m = re.search(r"var\s+SVC\s*=\s*'([^']*)'", html)
+    if m is not None:
+        stats["SVC"] = m.group(1) or "(فاضي)"
+        if not m.group(1).startswith("https://"):
+            faults.append(fault("anchors", "COUNTER_URL_EMPTY", "/", "عنوان خدمة العدّاد",
+                                m.group(1) or "(فاضي)", "https://…workers.dev",
+                                "الكود بيروح على مسار محلي مش موجود — الرقم يفضل شرطة"))
+
     if getattr(args, "live", 1):
         if not args.base:
             faults.append(fault("anchors", "COUNTER_UNMEASURED", "/", "العداد", "مفيش --base",

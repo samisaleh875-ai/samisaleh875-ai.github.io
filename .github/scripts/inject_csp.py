@@ -20,7 +20,7 @@ POLICY = (
     "https://stream.radiojar.com https://*.radiojar.com https://l3.itworkscdn.net https://awwabradio.com "
     "https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net "
     "https://verses.quran.com https://everyayah.com; "
-    "connect-src 'self' https://api.quran.com "
+    "connect-src 'self' https://sami-counters.samisaleh875.workers.dev https://api.quran.com "
     "https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com "
     "https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net "
     "https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; "
@@ -68,7 +68,13 @@ for base, _dirs, files in os.walk(ROOT):
         if "Content-Security-Policy" in src:
             if "workers.dev" in src:
                 import re as _re_wk
+                # النطاق الواسع *.workers.dev ممنوع، لكن عدّاد جَنَّة نطاق محدد ومسموح
+                # (سامي: العدّاد لازم يبان). الكوميت اللي كان بيمسح كل workers.dev كان
+                # بيفضّي var SVC='' في الرئيسية والعداد يفضل شرطة.
+                keep = "sami-counters.samisaleh875.workers.dev"
+                src = src.replace("https://" + keep, "\x00KEEPWORKER\x00")
                 cleaned = _re_wk.sub(r"\s*https://[A-Za-z0-9.-]*workers\.dev", "", src)
+                cleaned = cleaned.replace("\x00KEEPWORKER\x00", "https://" + keep)
                 if cleaned != src:
                     with open(path, "w", encoding="utf-8") as f:
                         f.write(cleaned)

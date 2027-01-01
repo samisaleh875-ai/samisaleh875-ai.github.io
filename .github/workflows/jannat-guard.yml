@@ -125,25 +125,29 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           TITLE='حماية جَنَّة — أعطال'
-          BODY="$(printf 'فحص الحماية فشل.\n\n- الحدث: %s\n- الكوميت: %s\n- الفرع: %s\n- التشغيل: %s/%s/actions/runs/%s\n\nالأسباب بالتفصيل في ملخص التشغيل (Summary) وفي الـartifact jannat-guard-report → guard-report.md.\n' "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:8}" "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
-          N=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$N" ]; then
-            gh issue comment "$N" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --body "$BODY"
+          # أسباب الفشل من تقارير الطبقات — عشان الـissue تقول إيه اللي راح، مش بس إن فيه عطل
+          WHY="$(for f in guard-out/*/guard-report.md; do [ -f "$f" ] && sed -n '1,40p' "$f"; done | head -120)"
+          BODY="$(printf 'فحص الحماية فشل.\n\n- الحدث: %s\n- الكوميت: %s\n- الفرع: %s\n- التشغيل: %s/%s/actions/runs/%s\n\n### الأسباب\n```\n%s\n```\n' "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:8}" "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "${WHY:-مفيش تقرير}")"
+          N=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "${N:-}" ]; then
+            gh issue comment "$N" --body "$BODY" && exit 0
           fi
+          gh issue create --title "$TITLE" --body "$BODY" && exit 0
+          # لو الـissues مقفولة في المستودع، مانخليش خطوة التبليغ تفشل التشغيل — بنقولها في الملخص
+          echo "::warning::مش قادر أفتح issue (يمكن Issues مقفولة في المستودع) — الأسباب في الملخص وartifact jannat-guard-report"
+          exit 0
 
       - name: القفل لما ترجع نضيفة
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           TITLE='حماية جَنَّة — أعطال'
-          N=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$N" ]; then
-            gh issue comment "$N" --body "الفحص رجع نضيف — $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-            gh issue close "$N"
+          N=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "${N:-}" ]; then
+            gh issue comment "$N" --body "الفحص رجع نضيف — $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
+            gh issue close "$N" || true
           fi
