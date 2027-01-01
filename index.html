@@ -304,6 +304,47 @@ try{
 .jn-live.is-hidden{transform:translate(-50%,150%);opacity:0;pointer-events:none}
 </style>
 
+<style id="home-v7">
+/* ===== v7 — الرئيسية: سطر ثقة · بحث أعلى الشاشة · آية اليوم · تلات مسارات ===== */
+.hero-trust{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 0;font-size:.95rem;color:#dfe8f6;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hero-trust .ico{opacity:.85;flex:none}
+.hero-trust i{font-style:normal;opacity:.6}
+.hero-search-top{position:static!important;margin:14px auto 0!important;max-width:470px!important;width:100%!important;padding:0!important;left:auto!important;right:auto!important;bottom:auto!important}
+.hero-search-top form{display:flex;align-items:center;gap:6px;background:#fff!important;border-radius:999px!important;padding:6px 6px 6px 16px!important;border:1px solid rgba(233,196,111,.55)!important;box-shadow:0 14px 30px -20px rgba(0,0,0,.9)!important}
+.hero-search-top input{flex:1 1 auto;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#16233c!important;font-size:1rem!important;padding:9px 4px!important}
+.hero-search-top input::placeholder{color:#6b7a92!important}
+.hero-search-top .go{flex:0 0 auto;width:42px;height:42px;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#f7dc90,#c9a24a)!important;color:#0d1730!important;border:0!important}
+.hs-hint{margin:7px 0 0;font-size:.86rem;color:#c3d1e4;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ayah-day{margin:14px 0 0;padding:16px 18px;border:1px solid rgba(233,196,111,.32);border-radius:18px;
+  background:linear-gradient(180deg,rgba(16,32,58,.92),rgba(9,20,38,.94));box-shadow:0 18px 38px -28px rgba(0,0,0,.95)}
+.ayah-day h2{margin:0 0 8px;font-size:1rem;color:#e9c46f;font-weight:800;letter-spacing:.2px}
+.ayah-day .ad-text{margin:0;font-family:"KFGQPC Hafs","Amiri",serif;font-size:1.28rem;line-height:2;color:#f2f6ff;text-align:center}
+.ayah-day .ad-src{margin:10px 0 0;text-align:center;font-size:.9rem;color:#b9c8dd}
+.ayah-day .ad-src a{color:#f0cf86;font-weight:700;text-decoration:none}
+.sh-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.sh-path{display:flex;flex-direction:column;gap:3px;padding:13px 14px;border-radius:16px;text-decoration:none;
+  border:1px solid rgba(233,196,111,.34);background:linear-gradient(180deg,rgba(20,40,70,.92),rgba(10,22,42,.94));color:#f2f6ff}
+.sh-path b{font-size:1.02rem;color:#ffeec0}
+.sh-path small{font-size:.85rem;color:#b9c8dd;line-height:1.5}
+.sh-path:hover,.sh-path:focus-visible{border-color:rgba(233,196,111,.7)}
+@media(max-width:700px){.sh-paths{grid-template-columns:1fr}}
+@media(max-width:559px){.hero-trust{font-size:.88rem;gap:6px}.ayah-day .ad-text{font-size:1.15rem}}
+</style>
+<style id="home-v7b">
+@media(min-width:560px) and (max-width:1099px){
+  .hero-stage{height:492px!important;min-height:492px!important}
+  .hero-emblem{height:30px!important;margin:0 auto 2px!important}
+  .hero-cta{margin-top:8px!important}
+  .hero-copy .orn{margin:4px auto!important}
+  .hero-copy .tag{max-width:min(94%,600px)!important;margin:6px auto 0!important;font-size:.95rem!important;line-height:1.75!important;
+    text-shadow:0 1px 3px rgba(0,0,0,.95),0 3px 18px rgba(0,0,0,.9)!important}
+  .hero-copy .sub{text-shadow:0 1px 3px rgba(0,0,0,.9),0 3px 16px rgba(0,0,0,.85)!important}
+  .hero-copy .title{text-shadow:0 2px 6px rgba(0,0,0,.75),0 6px 24px rgba(0,0,0,.6)!important}
+}
+@media(max-width:559px){
+  .hero-copy .tag{max-width:96%!important;margin:6px auto 0!important;font-size:.9rem!important;line-height:1.7!important}
+}
+</style>
 </head>
 <body data-page="home">
 <header class="hdr" id="hdr">
@@ -313,6 +354,12 @@ try{
    <span class="wm"><b>جَنَّةُ القُرآنِ</b><small>موسوعةٌ إسلاميةٌ شاملة</small></span>
   </a>
   <nav class="nav" aria-label="الأقسام">   <a href="/" aria-current="page">الرئيسية</a>
+   <a href="/quran/">القرآن</a>
+   <a href="/tafsir/">التفسير</a>
+   <a href="/hadith/">الحديث</a>
+   <a href="/sira/">السيرة</a>
+   <a href="/fatwa/">الفتوى</a>
+   <a href="/adhkar/">الأذكار</a>
    <a href="/#sections">الأقسام</a>
    <a href="/maktaba/">المكتبة</a></nav>
   <div class="tools"><button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button><button class="ibtn" id="c-open" type="button" aria-label="اختيار الألوان" title="اختيار الألوان"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-colors"/></svg></button><button class="ibtn lang-btn" id="l-open" type="button" aria-label="اللغة" title="اللغة"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-langs"/></svg><span class="lang-t">العربية</span></button><a class="ibtn" href="/app/jannat-alquran.apk" download target="_blank" rel="noopener" aria-label="ثبّت تطبيق جَنَّةُ القُرآن" title="ثبّت تطبيق جَنَّةُ القُرآن"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg></a><button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64" id="t-ico"><use href="#ni-sun" id="t-use"/></svg></button><button class="ibtn" id="jn-fontbtn" type="button" aria-label="الخطوط وحجمها" title="الخطوط وحجمها" aria-expanded="false"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-fonts"/></svg></button><a class="ibtn" href="/radio/" target="_blank" rel="noopener" aria-label="الإذاعة" title="الإذاعة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg></a><a class="ibtn" href="/adawat/" aria-label="الأدوات" title="الأدوات"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-tools"/></svg></a><button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-menu"/></svg></button></div>
@@ -401,19 +448,33 @@ try{
   <div class="hero-copy">
    <img class="hero-emblem" src="/assets/img/jannat-emblem.webp" alt="" aria-hidden="true">
    <h1 class="title">جَنَّةُ القُرآن</h1>
-   <p class="sub">الموسوعة الإسلامية الشاملة</p>
+   <p class="sub">ادخل جنتك… بهدوء</p>
    <div class="orn" aria-hidden="true"></div>
-   <p class="tag">قرآنٌ كريم .. علمٌ نافع .. معرفةٌ موثوقة</p>
+   <p class="tag">مكان واحد يجمع القرآن والتفسير والحديث والسيرة والفقه والأذكار، بعرض هادئ يعينك على القراءة والفهم دون عجلة</p>
    <div class="hero-cta">
     <a class="hbtn hbtn-p" href="/quran/">اقرأ المصحف</a>
     <a class="hbtn hbtn-s" href="#sections">تصفّح الأقسام</a>
    </div>
+   <div class="hero-search hero-search-top">
+    <form id="sform" role="search" action="#sections">
+      <input id="q" type="search" name="q" placeholder="ماذا تريد أن تقرأ اليوم؟" aria-label="بحث" autocomplete="off" enterkeyhint="search">
+      <button class="go" type="submit" aria-label="بحث"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button>
+     </form>
+     <p class="hs-hint">اكتب كلمة أو موضوعًا، وابدأ من أقرب باب إليه.</p>
+   </div>
+   <p class="hero-trust"><svg class="ico" aria-hidden="true" width="16" height="16"><use href="#i-eye"/></svg><span>قراءة بلا إعلانات</span><i aria-hidden="true">·</i><svg class="ico" aria-hidden="true" width="16" height="16"><use href="#i-book"/></svg><span>مساحات هادئة للقراءة</span></p>
    
   </div>
  </div>
 
 
  <div class="wrap">
+  <section class="ayah-day" id="ayahDay" aria-labelledby="ayahDayH" hidden>
+   <h2 id="ayahDayH">آية اليوم</h2>
+   <p class="ad-text" id="adText"></p>
+   <p class="ad-src"><span id="adRef"></span> · <a id="adLink" href="/quran/">اقرأ السورة</a></p>
+  </section>
+
   <div class="hero-stats">
    <div class="sbar">
     <div class="stat"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-mushaf"/></svg><b>١١٤</b><span>سورة</span></div>
@@ -428,17 +489,17 @@ try{
  </div>
 </div>
 
-<div class="hero-search">
-    <form id="sform" role="search" action="#sections">
-      <input id="q" type="search" name="q" placeholder="ابحث في الموسوعة…" aria-label="بحث" autocomplete="off" enterkeyhint="search">
-      <button class="go" type="submit" aria-label="بحث"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button>
-     </form>
-   </div>
+
 <div class="sh-strip wrap">
 <section class="start-here rv" aria-labelledby="sh-h">
  <div class="sh-head">
   <h2 id="sh-h">ابدأ من هنا</h2>
   <p class="sh-sub">هذه زيارتك الأولى؟ ابدأ بهذه الأقسام الستة، واكتشف بقية الأقسام تدريجيًا.</p>
+ </div>
+ <div class="sh-paths" role="list" aria-label="اختر مسارك">
+  <a class="sh-path" role="listitem" href="/quran/"><b>جديد على الموقع</b><small>ابدأ بالمصحف ثم التفسير الميسّر</small></a>
+  <a class="sh-path" role="listitem" href="/hadith/"><b>طالب علم</b><small>الحديث وشروحه والمكتبة</small></a>
+  <a class="sh-path" role="listitem" href="/adhkar/"><b>باحث عن سكينة</b><small>الأذكار والأدعية والرقية</small></a>
  </div>
  <div class="sh-grid">
   <a class="sh-item" href="/quran/"><svg aria-hidden="true" width="26" height="26"><use href="#s-quran"/></svg><b>المصحف</b><small>الرسم العثماني</small></a>
@@ -1063,6 +1124,28 @@ if ('serviceWorker' in navigator) {
     }).catch(function () {});
   });
 }
+</script>
+<script>
+/* آية اليوم — من ملف محلي (366 آية من 6236)، تتغيّر بتاريخ الجهاز، بلا أي API */
+(function(){
+  var el=document.getElementById('ayahDay'); if(!el) return;
+  function show(d){
+    if(!d||!d.ayat||!d.ayat.length) return;
+    var now=new Date();
+    var start=new Date(now.getFullYear(),0,0);
+    var doy=Math.floor((now-start)/86400000);
+    var i=((doy% d.ayat.length)+d.ayat.length)%d.ayat.length;
+    var a=d.ayat[i];
+    document.getElementById('adText').textContent='﴿ '+a.t+' ﴾';
+    document.getElementById('adRef').textContent='سورة رقم '+a.s+' · الآية '+a.a;
+    document.getElementById('adLink').href='/quran/'+a.s+'.html';
+    el.hidden=false;
+  }
+  try{
+    if(window.__AD) { show(window.__AD); return; }
+    fetch('/data/ayah-of-day.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){window.__AD=d;show(d)}).catch(function(){});
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
