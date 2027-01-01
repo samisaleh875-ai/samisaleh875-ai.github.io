@@ -95,10 +95,58 @@
     return p;
   }
 
+
+  /* ============================================================
+     كارت بمقاس واحد لكل الـ٦٠٤ صفحة
+     الطول من عرض الإطار (نسبة ١٫٤٢ × العرض × التكبير)،
+     والمحتوى يتوزّع جواه: ارتفاع السطر الأول، وبعد حده مقاس الخط.
+     ============================================================ */
+  function fitCard() {
+    if (!pageEl) return;
+    var frameEl = pageEl.closest('.msh-frame') || pageEl.parentElement;
+    if (!frameEl) return;
+    var cs = getComputedStyle(frameEl);
+    var W = frameEl.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    if (!W || W < 120) return;
+    var scale = parseFloat(getComputedStyle(frameEl).getPropertyValue('--msh-scale')) || 1;
+    var H = Math.round(Math.max(320, Math.min(1100, W * 1.42 * scale)));
+    pageEl.style.setProperty('--msh-h', H + 'px');
+
+    var base = Math.min(26, Math.max(19, window.innerWidth * 0.046));
+    var fs = base, lh = 2.1;
+    pageEl.style.setProperty('--msh-fs-cur', fs.toFixed(2) + 'px');
+    pageEl.style.setProperty('--msh-lh', lh.toFixed(3));
+
+    for (var i = 0; i < 9; i++) {
+      var h = pageEl.scrollHeight;
+      if (!h) break;
+      if (Math.abs(H - h) <= 6) break;
+      if (h < H) {
+        if (lh < 3.4) {
+          lh = Math.min(3.4, lh * Math.min(1.35, H / h));
+          pageEl.style.setProperty('--msh-lh', lh.toFixed(3));
+        } else if (fs < base * 1.9) {
+          fs = Math.min(base * 1.9, fs * Math.min(1.18, Math.sqrt(H / h)));
+          pageEl.style.setProperty('--msh-fs-cur', fs.toFixed(2) + 'px');
+        } else { break; }
+      } else {
+        if (fs > 13) {
+          fs = Math.max(13, fs * Math.max(0.86, Math.sqrt(H / h)));
+          pageEl.style.setProperty('--msh-fs-cur', fs.toFixed(2) + 'px');
+        } else if (lh > 1.7) {
+          lh = Math.max(1.7, lh * Math.max(0.86, H / h));
+          pageEl.style.setProperty('--msh-lh', lh.toFixed(3));
+        } else { break; }
+      }
+    }
+    pageEl.setAttribute('data-card-h', String(H));
+    pageEl.setAttribute('data-card-content', String(pageEl.scrollHeight));
+  }
+
   /* ننتظر تحميل خط المصحف نفسه قبل أي قياس — الخط البديل أعرض فيطلع مقاس أصغر */
   function readyAndLayout() {
     var ran = false;
-    var run = function () { if (ran) return; ran = true; layoutPage(); };
+    var run = function () { if (ran) return; ran = true; fitCard(); layoutPage(); };
     try {
       if (document.fonts && document.fonts.load) {
         Promise.all([
@@ -189,6 +237,7 @@
         });
       }
       pageEl.setAttribute('aria-busy', 'false');
+      fitCard();
       if (numEl) numEl.textContent = ar(n);
       if (juzEl) juzEl.textContent = 'الجزء ' + ar(d.juz || 1);
       if (input) input.value = toAr(n);
@@ -254,7 +303,7 @@
     /* تكبير فوق ١: نسمح للسطر يتكسّر حتى لا تُقصّ آخر كلمة */
     if (SCALES[i] > 1) document.documentElement.setAttribute('data-msh-zoom', 'in');
     else document.documentElement.removeAttribute('data-msh-zoom');
-    if (typeof layoutPage === 'function') setTimeout(layoutPage, 0);
+    setTimeout(function () { fitCard(); if (typeof layoutPage === 'function') layoutPage(); }, 0);
     if (save) ls('jn:msh-scale', String(SCALES[i]));
     if (zoomOut) zoomOut.disabled = i <= 0;
     if (zoomIn) zoomIn.disabled = i >= SCALES.length - 1;
@@ -272,7 +321,7 @@
   }
 
   var rsz;
-  window.addEventListener('resize', function () { clearTimeout(rsz); rsz = setTimeout(layoutPage, 150); });
+  window.addEventListener('resize', function () { clearTimeout(rsz); rsz = setTimeout(function () { fitCard(); layoutPage(); }, 150); });
   var scaleIdx = SCALES.indexOf(parseFloat(ls('jn:msh-scale') || '1'));
   if (scaleIdx < 0) scaleIdx = 2;
   applyScale(scaleIdx, false);
