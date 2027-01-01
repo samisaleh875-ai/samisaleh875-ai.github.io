@@ -1229,3 +1229,7 @@ section.jn-wrap .card:hover{
 /* فصل الخطوط: المزخرف لنص القرآن وأسماء السور فقط — كل نصوص الواجهة بخط واضح */
 .hero2-h1,.hero2-kicker,.hero2-tag,h1,h2,h3,h4,.jn-res-txt,.jn-btn,.num,.foot-nums,.scard-t,.console-lbl,.console-city,.most-lbl,.most a{font-family:var(--ff-ui)!important}
 .msh-line,.msh-surah-t,.msh-line--bismillah,.sic-t{font-family:var(--ff-q)!important}
+
+/* بطاقات الأرقام الكحلي: نص فاتح مقروء (أرقام ذهبية + تسميات فاتحة) */
+.hero2-stats li b{color:rgb(230,195,110)!important}
+.hero2-stats li span{color:rgb(214,233,247)!important}
