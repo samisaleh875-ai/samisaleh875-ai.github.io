@@ -468,3 +468,6 @@ html[data-msh="fit"] .msh-page{font-size:calc(var(--msh-fs-fit, 1.2rem) * var(--
   html[data-msh="fit"] .msh-line{white-space:nowrap;text-align:justify;text-align-last:justify;overflow-wrap:normal}
   html[data-msh="fit"] .msh-line--short{text-align:center;text-align-last:center}
 }
+
+/* بعد توحيد النص على المرجع: كل آية في سطر — بلا تمديد كلمات ولا فراغات */
+.msh-line--text,.msh-line--last,.msh-line--text.msh-line--last{text-align:right!important;text-align-last:right!important;word-spacing:normal!important}
