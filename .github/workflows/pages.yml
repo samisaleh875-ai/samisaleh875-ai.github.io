@@ -804,7 +804,8 @@ jobs:
           PREV=$(git rev-parse HEAD^ 2>/dev/null || echo "")
           : > /tmp/changed-pages.txt
           if [ -n "$PREV" ]; then
-            git diff --name-only "$PREV" HEAD -- '*.html' > /tmp/changed-pages.txt || true
+            # صفحات preview/ معاينة مش حيّة — متقيسش ومتمنعش النشر (تقرير بس)
+            git diff --name-only "$PREV" HEAD -- '*.html' | grep -v '^preview/' > /tmp/changed-pages.txt || true
           fi
           echo "صفحات اتغيّرت في الدفعة: $(wc -l < /tmp/changed-pages.txt)"
           set +e
