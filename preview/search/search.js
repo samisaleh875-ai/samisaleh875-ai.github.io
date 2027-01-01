@@ -282,13 +282,20 @@ export function createSearch(opts = {}) {
     return page.slice(0, limit);
   }
 
+  var LOCAL = { surah:1, mushaf:1, reciters:1, fahras:1, masader:1, videos:1, search:1 };
+  function insidePreview(href) {
+    if (!href) return '../soon/index.html';
+    var h = href.replace(/^\//, '');
+    var seg = h.split('/')[0];
+    return LOCAL[seg] ? '../' + h : '../soon/index.html?p=' + seg;
+  }
   function linkFor(card, id) {
     const [type, g, n] = card;
     const f = cache.facets;
-    if (type === 0) return '/surah/' + g + '.html#a' + n;
-    if (type === 1) return (f.books[g] ? f.books[g].href : '/hadith/') + n;
-    if (type === 2) return f.sections[g] ? f.sections[g].href : '/';
-    return f.books[g] ? f.books[g].href : '/maktaba/';
+    if (type === 0) return '../surah/' + g + '.html#a' + n;
+    if (type === 1) return insidePreview((f.books[g] ? f.books[g].href : '/hadith/') + n);
+    if (type === 2) return insidePreview(f.sections[g] ? f.sections[g].href : '/');
+    return insidePreview(f.books[g] ? f.books[g].href : '/maktaba/');
   }
 
   function refFor(card) {
