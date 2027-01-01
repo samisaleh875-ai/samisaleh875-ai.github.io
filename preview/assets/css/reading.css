@@ -567,3 +567,7 @@ html[data-mode="night"] .tj-silent,html[data-theme="dark"] .tj-silent{color:#A1A
   .msh-flow{display:block;text-align:justify;text-align-last:right;line-height:var(--msh-lh,2)}
   .msh-flow .ayah-num{margin:0 3px}
 }
+
+/* أولوية أعلى: توزيع السطور رأسيًا داخل كارت المصحف (كان بيتغلب عليه flex-start) */
+.msh-page.msh-page{justify-content:space-between!important}
+@media (max-width:699px){ .msh-page.msh-page{justify-content:flex-start!important} }
