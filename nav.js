@@ -315,7 +315,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
    أو فتوى معتمدة). ما لا يُوثَّق يُحذف ولا يُلطَّف.
    المصادر: https://quran.com — https://sunnah.com — https://dorar.net — https://islamqa.info */
 (function(){
- if(window.__jqMsq2)return; window.__jqMsq2=1;
+ if(window.__jqMsq2)return; window.__jqMsq2=1; if(!/^\/qaall(\/|\.html)/.test(location.pathname))return;
  var NAME_AR='أسئلة وأجوبة', NAME_EN='Questions & Answers';
  var SRC='/qa.json?v=20261208a', PAGE=100000, TESTN=10;
  var DATA=[], state={cat:'all', q:'', shown:PAGE, mode:'bank'}, loadState='loading';
@@ -958,16 +958,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     };
   }
 
-  function boot() {
-    css();
-    mkSection('age', 'hijri');
-    mkSection('khatma', 'quran');
-    navBtn('age', 'hijri', I_AGE + ' ' + T(NAME_AGE_AR, NAME_AGE_EN));
-    navBtn('khatma', 'quran', I_KH + ' ' + T(NAME_KH_AR, NAME_KH_EN));
-    chip('age', T(NAME_AGE_AR, NAME_AGE_EN));
-    chip('khatma', T(NAME_KH_AR, NAME_KH_EN));
-    renderAge(); renderKhatma(); openIfAsked();
-  }
+  function boot() {     css();     var __P = location.pathname;     var __isKids = /^\/kids(\/|\.html)/.test(__P);     var __isQuran = /^\/quran(\/|\.html)/.test(__P);     if (__isKids) { mkSection('age', 'hijri'); navBtn('age', 'hijri', I_AGE + ' ' + T(NAME_AGE_AR, NAME_AGE_EN)); chip('age', T(NAME_AGE_AR, NAME_AGE_EN)); renderAge(); }     if (__isQuran) { mkSection('khatma', 'quran'); navBtn('khatma', 'quran', I_KH + ' ' + T(NAME_KH_AR, NAME_KH_EN)); chip('khatma', T(NAME_KH_AR, NAME_KH_EN)); renderKhatma(); }     openIfAsked();   }
   function openIfAsked() {
     try {
       var h = location.hash;
