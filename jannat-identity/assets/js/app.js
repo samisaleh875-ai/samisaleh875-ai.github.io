@@ -126,7 +126,7 @@
       var np = nextPrayer();
       if (nextNameEl && np) nextNameEl.textContent = np.name + ' · ' + (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], np.at) || '');
       if (statusEl) {
-        statusEl.textContent = 'الزقازيق · طريقة الحساب: ' + METHOD_LABEL + ' (' + METHOD + ') · المصدر: Aladhan API · آخر تحديث: ' +
+        statusEl.textContent = 'الزقازيق · محدَّثة ' +
           (safeDate(['ar-EG', { hour: '2-digit', minute: '2-digit' }], new Date()) || '');
       }
       paintCountdown();
