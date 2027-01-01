@@ -140,10 +140,18 @@
       pageEl.setAttribute('data-card-content', String(contentHeight()));
       return;
     }
-    pageEl.style.setProperty('--msh-fs-cur', FIXED_FS + 'px');
+    /* الكارت يتقيّد بارتفاع الشاشة، والحرف يتحدد من الارتفاع المتاح */
+    var frameEl2 = pageEl.closest('.msh-frame') || pageEl.parentElement;
+    var cs2 = getComputedStyle(frameEl2);
+    var availW = frameEl2.clientWidth - parseFloat(cs2.paddingLeft || 0) - parseFloat(cs2.paddingRight || 0);
+    var availH = Math.max(320, window.innerHeight - 170);
+    var H = Math.min(Math.round(availW * 1.42), availH);
+    var f = Math.round(FIXED_FS * Math.sqrt(H / 1722) * 100) / 100;
+    f = Math.max(18, Math.min(FIXED_FS, f));
+    pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px');
     pageEl.style.setProperty('--msh-lh', String(FIXED_LH));
-    if (!cardH) return;                       /* لسه ما قِسناش أكثف صفحة */
-    pageEl.style.setProperty('--msh-h', cardH + 'px');
+    pageEl.style.setProperty('--msh-h', H + 'px');
+    pageEl.setAttribute('data-card-h', String(H));
     pageEl.setAttribute('data-card-h', String(cardH));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
   }
