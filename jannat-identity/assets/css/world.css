@@ -1227,3 +1227,8 @@ section.jn-wrap .card:hover{
 .scard--gold{background-color:#1b2a4a!important}
 .scard:hover,.start-card:hover{background-color:#1b2a4a!important}
 .snav-a,.snav-a--next,.surah-nav a{background-color:#16233f!important;border:1px solid rgba(233,196,111,.30)!important}
+
+
+/* ===== كروت فهرس السور (#sicGrid > a.sic) — خلفية صلبة تحت التدرّج (بوابة العرض) ===== */
+.sic,#sicGrid a,div#sicGrid>a{background-color:#16233f!important;border:1px solid rgba(233,196,111,.30)!important}
+.sic:hover,#sicGrid a:hover{background-color:#1b2a4a!important;border-color:rgba(233,196,111,.62)!important}
