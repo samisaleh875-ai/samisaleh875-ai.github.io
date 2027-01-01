@@ -3,39 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>جَنَّةُ القُرءانِ — نسخة الهوية التجريبية</title>
+<title>جَنَّةُ القُرءانِ — نسخة الهوية</title>
 <meta name="description" content="جَنَّةُ القُرءانِ — الموسوعة الإسلامية الشاملة: قرآنٌ كريم، علمٌ نافع، معرفةٌ موثوقة.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#040711">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
-<script>
-(function(){
-  try{
-    var t=localStorage.getItem('jn:theme');
-    if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);
-    var s=parseInt(localStorage.getItem('jn:scale')||'100',10);
-    if(s===112||s===125)document.documentElement.style.fontSize=s+'%';
-  }catch(e){}
-})();
-</script>
+<link rel="icon" href="assets/favicon.svg">
+<script>(function(){try{var t=localStorage.getItem('jn:theme');if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);var s=parseInt(localStorage.getItem('jn:scale')||'100',10);if(s===112||s===125)document.documentElement.style.fontSize=s+'%';}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/world.css">
+
 </head>
 <body>
-
 <a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
-<canvas id="jn-world" aria-hidden="true"></canvas>
-<div class="jn-glow" aria-hidden="true"></div>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
-  <symbol id="ni-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="3.4" stroke-linecap="round"><path d="M32 6v7"/><path d="M32 51v7"/><path d="M6 32h7"/><path d="M51 32h7"/><path d="M13.6 13.6l5 5"/><path d="M45.4 45.4l5 5"/><path d="M50.4 13.6l-5 5"/><path d="M18.6 45.4l-5 5"/></g></symbol>
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="var(--icon-ring)" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="var(--icon-dot1)"/><circle cx="40" cy="24" r="4" fill="var(--icon-dot2)"/><circle cx="34" cy="42" r="4" fill="var(--icon-dot3)"/></symbol>
+  <symbol id="ni-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="var(--icon-sun)"/><g stroke="var(--icon-sun)" stroke-width="3.4" stroke-linecap="round"><path d="M32 6v7"/><path d="M32 51v7"/><path d="M6 32h7"/><path d="M51 32h7"/><path d="M13.6 13.6l5 5"/><path d="M45.4 45.4l5 5"/><path d="M50.4 13.6l-5 5"/><path d="M18.6 45.4l-5 5"/></g></symbol>
 </svg>
 
+<canvas id="jn-world" aria-hidden="true"></canvas>
+<div class="jn-glow" aria-hidden="true"></div>
 <header class="jn-bar">
   <div class="jn-bar-in">
-    <a class="jn-brand" href="#top" aria-label="جَنَّةُ القُرءانِ">
+    <a class="jn-brand" href="index.html" aria-label="جَنَّةُ القُرءانِ">
       <span class="jn-mark" aria-hidden="true">
         <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <circle cx="24" cy="24" r="21.2" opacity=".45"/>
@@ -52,8 +42,8 @@
     </a>
 
     <nav class="jn-nav2" aria-label="الأقسام">
-      <a href="#top" aria-current="page">الرئيسية</a>
-      <a href="#sections">الأقسام</a>
+      <a href="index.html" aria-current="page">الرئيسية</a>
+      <a href="index.html#sections">الأقسام</a>
       <a href="/maktaba/">المكتبة</a>
     </nav>
 
@@ -73,10 +63,7 @@
 </header>
 
 <main class="jn-main" id="jnMain">
-  <div id="top"></div>
-
-  <!-- المشهد الافتتاحي -->
-  <section class="hero2">
+<section class="hero2">
     <div class="jn-wrap hero2-stage" id="jnHeroStage">
       <div class="hero2-tilt" id="jnHeroTilt">
       <p class="hero2-kicker">موسوعةٌ إسلاميةٌ شاملة</p>
@@ -97,19 +84,23 @@
         <input id="jnHeroSearch" type="search" placeholder="ابحث في السور والأقسام…" autocomplete="off">
       </div>
       <div class="strip">
-        <a href="/quran/">المصحف</a><a href="/prayer-times/">المواقيت</a><a href="/adhkar/">الأذكار</a>
-        <a href="/radio/">الإذاعة</a><a href="/maktaba/">المكتبة</a><a href="/atlas/">الأطلس</a><a href="/maqalat/">مقالات</a>
+        <a href="/quran/">المصحف</a>
+        <a href="/prayer-times/">المواقيت</a>
+        <a href="/adhkar/">الأذكار</a>
+        <a href="/radio/">الإذاعة</a>
+        <a href="/maktaba/">المكتبة</a>
+        <a href="/atlas/">الأطلس</a>
+        <a href="/maqalat/">مقالات</a>
       </div>
       </div>
     </div>
   </section>
 
-  <!-- آية للتدبّر: سطح ورقي معتم -->
-  <section class="jn-wrap readzone">
+<section class="jn-wrap readzone">
     <article class="jn-readcard" id="jnReadCard">
       <div class="jn-readcard-top">
         <span class="jn-readcard-lab">آية للتدبّر</span>
-        <span class="jn-readcard-src">نص عثماني · من بيانات المشروع</span>
+        <span class="jn-readcard-src">نصٌّ عُثمانيٌّ</span>
       </div>
       <p class="jn-ayah" id="jnAyahText">جارٍ تحميل نص الآية…</p>
       <p class="jn-ref" id="jnAyahRef"></p>
@@ -127,8 +118,7 @@
     </article>
   </section>
 
-  <!-- لوحة الوقت والمواقيت -->
-  <section class="jn-wrap">
+<section class="jn-wrap">
     <div class="console">
       <div class="console-time">
         <span class="console-lbl">الوقت الآن</span>
@@ -146,8 +136,7 @@
     </div>
   </section>
 
-  <!-- ابدأ من هنا -->
-  <section class="jn-wrap start-here">
+<section class="jn-wrap start-here">
     <div class="sec-head">
       <h2 class="sec-h">ابدأ من هنا</h2>
       <p class="sec-sub">هذه زيارتك الأولى؟ ابدأ بهذه الأقسام الستة، واكتشف بقية الأقسام تدريجيًا.</p>
@@ -187,11 +176,10 @@
     </div>
   </section>
 
-  <!-- الأقسام: كروت سامي بترتيبها -->
-  <div class="jn-wrap" id="sections">
+<div class="jn-wrap" id="sections">
     <div class="sec-head">
       <h2 class="sec-h">الأقسام</h2>
-      <p class="sec-sub">٦١ قسمًا في ست مجموعات — بأسمائها وترتيبها.</p>
+      
     </div>
   <section class="grp" id="g1">
     <div class="grp-head">
@@ -305,7 +293,6 @@
   </section>
   </div>
 </main>
-
 <footer class="jn-foot">
   <div class="jn-wrap jn-foot-in">
     <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>

@@ -61,7 +61,7 @@
   /* ---------------- الآيات ---------------- */
   var list = $('#ayahList');
   if (list) {
-    fetchJSON('assets/data/fatiha.json').then(function (d) {
+    fetchJSON((window.JN_ROOT||'')+'assets/data/fatiha.json').then(function (d) {
       list.innerHTML = '';
       (d.ayahs || []).forEach(function (a) {
         var card = document.createElement('article');
@@ -96,7 +96,7 @@
   /* ---------------- فهرس السور ---------------- */
   var side = $('#sideList');
   if (side) {
-    fetchJSON('assets/data/surahs.json').then(function (list2) {
+    fetchJSON((window.JN_ROOT||'')+'assets/data/surahs.json').then(function (list2) {
       side.innerHTML = '';
       (list2 || []).forEach(function (s) {
         var a = document.createElement('a');

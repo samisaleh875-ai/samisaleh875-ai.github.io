@@ -27,48 +27,28 @@
   var N = 52, ROWS = 16, COLS = 18;
   var LINK = 118;
   var small = false;
-  var lightMode = false;
+  var PALETTE = null;
 
+  /* كل ألوان العالم من التوكنز (CSS custom properties) — مفيش لون مكتوب هنا */
   function palette() {
-    lightMode = document.documentElement.getAttribute('data-theme') === 'light';
-    return lightMode ? {
-      bg: '#f3eee2',
-      haloA: 'rgba(196,164,92,0.42)',
-      haloB: 'rgba(196,164,92,0.13)',
-      blue: 'rgba(176,196,216,0.50)',
-      blueB: 'rgba(176,196,216,0.20)',
-      beam1: 'rgba(196,164,92,0.10)',
-      beam2: 'rgba(140,168,196,0.07)',
-      fadeBase: '243,238,226',
-      rowGold: '125,95,31',
-      rowPale: '110,110,100',
-      colGold: '125,95,31',
-      horizon: 'rgba(196,164,92,0.40)',
-      dot: 'rgba(125,95,31,0.70)',
-      dotWarm: 'rgba(150,110,40,0.85)',
-      dotGlow: 'rgba(125,95,31,0.10)',
-      dotGlowWarm: 'rgba(150,110,40,0.12)',
-      link: '125,95,31'
-    } : {
-      bg: '#040711',
-      haloA: 'rgba(245,196,81,0.40)',
-      haloB: 'rgba(233,196,111,0.17)',
-      blue: 'rgba(18,36,77,0.55)',
-      blueB: 'rgba(18,36,77,0.22)',
-      beam1: 'rgba(233,196,111,0.08)',
-      beam2: 'rgba(160,180,220,0.045)',
-      fadeBase: '4,7,17',
-      rowGold: '233,196,111',
-      rowPale: '198,202,198',
-      colGold: '233,196,111',
-      horizon: 'rgba(245,196,81,0.36)',
-      dot: 'rgba(233,196,111,0.82)',
-      dotWarm: 'rgba(248,229,176,0.95)',
-      dotGlow: 'rgba(233,196,111,0.12)',
-      dotGlowWarm: 'rgba(248,229,176,0.16)',
-      link: '233,196,111'
+    if (PALETTE) return PALETTE;
+    var cs = window.getComputedStyle(document.documentElement);
+    function v(n) { return (cs.getPropertyValue(n) || '').trim(); }
+    PALETTE = {
+      bg: v('--w-bg'),
+      haloA: v('--w-halo-a'), haloB: v('--w-halo-b'),
+      blue: v('--w-blue'), blueB: v('--w-blue-b'),
+      beam1: v('--w-beam-1'), beam2: v('--w-beam-2'),
+      fadeBase: v('--w-fade'),
+      rowGold: v('--w-row-gold'), rowPale: v('--w-row-pale'), colGold: v('--w-row-gold'),
+      horizon: v('--w-horizon'),
+      dot: v('--w-dot'), dotWarm: v('--w-dot-warm'),
+      dotGlow: v('--w-dot-glow'), dotGlowWarm: v('--w-dot-glow-warm'),
+      link: v('--w-link')
     };
+    return PALETTE;
   }
+  function resetPalette() { PALETTE = null; }
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -288,7 +268,7 @@
   });
 
   try {
-    var themeWatch = new MutationObserver(function () { if (reduce) frame(); });
+    var themeWatch = new MutationObserver(function () { resetPalette(); if (reduce) frame(); });
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   } catch (e3) {}
 

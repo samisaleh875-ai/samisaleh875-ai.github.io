@@ -160,7 +160,7 @@
     }
 
     if (!textEl) return;
-    fetchJSON('assets/data/ayat.json').then(function (d) {
+    fetchJSON((window.JN_ROOT||'')+'assets/data/ayat.json').then(function (d) {
       list = d || [];
       var now = new Date();
       var start = new Date(now.getFullYear(), 0, 0);
@@ -297,7 +297,7 @@
     input.addEventListener('input', function () { render(input.value); });
 
     build();
-    fetchJSON('assets/data/surahs.json').then(function (d) {
+    fetchJSON((window.JN_ROOT||'')+'assets/data/surahs.json').then(function (d) {
       surahs = (d || []).map(function (s) { return { t: s.name, tag: 'سورة', href: '/quran/' }; });
     }).catch(function () {});
   })();

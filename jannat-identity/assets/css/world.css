@@ -82,8 +82,8 @@ button{font:inherit;color:inherit}
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(900px 420px at 78% -6%, var(--c-halo), rgba(0,0,0,0) 68%),
-    radial-gradient(700px 360px at 12% 2%, var(--c-halo), rgba(0,0,0,0) 72%);
+    radial-gradient(900px 420px at 78% -6%, var(--c-halo), var(--x-clear) 68%),
+    radial-gradient(700px 360px at 12% 2%, var(--c-halo), var(--x-clear) 72%);
   opacity:.85;
 }
 html[data-theme="contrast"] .jn-glow{display:none}
@@ -102,7 +102,7 @@ html[data-theme="contrast"] .jn-glow{display:none}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
   .jn-bar{background:var(--c-bg-2)}
 }
-html[data-theme="contrast"] .jn-bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#000}
+html[data-theme="contrast"] .jn-bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--c-bg)}
 
 .jn-bar-in{
   max-width:var(--maxw);
@@ -385,7 +385,7 @@ html[data-theme="contrast"] .jn-bar{-webkit-backdrop-filter:none;backdrop-filter
   inset:-40px -8px -30px;
   z-index:-1;
   pointer-events:none;
-  background:radial-gradient(62% 74% at 50% 42%, var(--c-halo), rgba(0,0,0,0) 72%);
+  background:radial-gradient(62% 74% at 50% 42%, var(--c-halo), var(--x-clear) 72%);
 }
 
 .jn-readcard{
@@ -417,7 +417,7 @@ html[data-theme="contrast"] .jn-bar{-webkit-backdrop-filter:none;backdrop-filter
   color:var(--c-gold);
 }
 html[data-theme="night"] .jn-readcard-lab,
-html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
+html[data-theme="dim"] .jn-readcard-lab{color:var(--x-paper-gold-ink)}
 .jn-readcard-src{font-size:var(--fs-xs);color:var(--c-paper-ink-2)}
 
 .jn-ayah{
@@ -465,7 +465,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   cursor:pointer;
   transition:background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
 }
-.jn-player button:hover{background:rgba(125,95,31,.10)}
+.jn-player button:hover{background:var(--x-paper-gold-10)}
 .jn-player button:disabled{opacity:.45;cursor:not-allowed}
 .jn-player .jn-play{
   width:42px;height:42px;
@@ -487,7 +487,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
 .jn-audio-err{
   margin-top:var(--sp-2);
   font-size:var(--fs-xs);
-  color:#8a2f2f;
+  color:var(--x-danger);
 }
 
 /* شريط متابعة القراءة */
@@ -603,7 +603,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   z-index:150;
   display:none;
   padding:var(--sp-4);
-  background:rgba(4,8,16,.62);
+  background:var(--x-scrim);
 }
 .jn-search[open],.jn-search.is-open{display:block}
 .jn-search-box{
@@ -763,8 +763,8 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
 /* ================= وضع الطباعة ================= */
 @media print{
   .jn-bar,.jn-orn,.jn-glow,.jn-search,.jn-player,.jn-continue,.jn-foot{display:none!important}
-  body{background:#fff;color:#000}
-  .jn-readcard{border:1px solid #999;box-shadow:none}
+  body{background:var(--x-white);color:var(--c-bg)}
+  .jn-readcard{border:1px solid var(--x-print);box-shadow:none}
 }
 
 /* ---------------- أرقام الموسوعة ---------------- */
@@ -813,10 +813,10 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
 .jn-readcard .jn-btn--ghost{
   color:var(--c-paper-ink);
   background:transparent;
-  border-color:rgba(27,39,64,.35);
+  border-color:var(--x-paper-line-35);
 }
 .jn-readcard .jn-btn--ghost:hover{
-  background:rgba(27,39,64,.07);
+  background:var(--x-paper-hover);
   border-color:var(--c-paper-ink);
   color:var(--c-paper-ink);
 }
@@ -853,7 +853,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   line-height:1.15;
   font-weight:var(--fw-b);
   color:var(--c-gold-2);
-  text-shadow:0 0 40px rgba(233,196,111,.22);
+  text-shadow:0 0 40px var(--x-gold-22);
 }
 .hero2-sub{
   margin-top:var(--sp-2);
@@ -997,8 +997,8 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   color:var(--c-gold);
   border:1px solid var(--c-line);
   border-radius:var(--r-xs);
-  background:rgba(233,196,111,.07);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  background:var(--x-gold-07);
+  box-shadow:inset 0 1px 0 var(--x-inset-06);
 }
 .start-card b{font-size:var(--fs-sm);color:var(--c-ink)}
 .start-card span:last-child{font-size:var(--fs-xs);color:var(--c-muted)}
@@ -1057,7 +1057,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   border:1px solid var(--c-line-soft);
   border-radius:var(--r-sm);
   background:var(--c-surface);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  box-shadow:inset 0 1px 0 var(--x-inset-04);
   transition:border-color var(--dur-1) var(--ease),background var(--dur-1) var(--ease),transform var(--dur-1) var(--ease);
 }
 .scard:hover,.scard:focus-visible{
@@ -1069,7 +1069,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
 .scard-a{color:var(--c-gold);font-size:var(--fs-sm);flex:none;opacity:.8}
 .scard--gold{
   border-color:var(--c-line);
-  background:linear-gradient(150deg,rgba(233,196,111,.14),rgba(10,18,36,.9));
+  background:linear-gradient(150deg,var(--x-gold-14),var(--x-card-b-90));
 }
 .scard--gold .scard-t{color:var(--c-gold-2);font-weight:var(--fw-b)}
 .jn-more-btn{margin-top:var(--sp-3)}
@@ -1099,7 +1099,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   content:"";
   display:block;
   height:1px;
-  background:linear-gradient(90deg,rgba(233,196,111,0) 0%,rgba(233,196,111,.85) 28%,rgba(245,196,81,1) 72%,rgba(233,196,111,0) 100%);
+  background:linear-gradient(90deg,var(--x-gold-0) 0%,var(--x-hair-a) 28%,var(--x-hair-b) 72%,var(--x-gold-0) 100%);
 }
 
 /* كيكر بنقطة نابضة */
@@ -1113,20 +1113,20 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   color:var(--c-gold-2);
   border:1px solid var(--c-line);
   border-radius:var(--r-pill);
-  background:rgba(10,18,36,.55);
+  background:var(--x-kicker-bg);
 }
 .hero2-kicker::before{
   content:"";
   width:7px;height:7px;
   border-radius:50%;
   background:var(--c-gold);
-  box-shadow:0 0 0 0 rgba(233,196,111,.6);
+  box-shadow:0 0 0 0 var(--x-gold-60);
   animation:jnPulse 2.8s ease-out infinite;
 }
 @keyframes jnPulse{
-  0%{box-shadow:0 0 0 0 rgba(233,196,111,.55)}
-  70%{box-shadow:0 0 0 9px rgba(233,196,111,0)}
-  100%{box-shadow:0 0 0 0 rgba(233,196,111,0)}
+  0%{box-shadow:0 0 0 0 var(--x-gold-55)}
+  70%{box-shadow:0 0 0 9px var(--x-gold-0)}
+  100%{box-shadow:0 0 0 0 var(--x-gold-0)}
 }
 
 /* ميل ثلاثي الأبعاد للمشهد */
@@ -1141,9 +1141,9 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
 .start-card,.scard{
   position:relative;
   overflow:hidden;
-  border-color:rgba(233,196,111,.16);
-  background:linear-gradient(158deg,rgba(18,36,77,.66) 0%,rgba(10,18,36,.72) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 26px rgba(2,6,16,.45);
+  border-color:var(--x-line-16);
+  background:linear-gradient(158deg,var(--x-card-a) 0%,var(--x-card-b) 100%);
+  box-shadow:inset 0 1px 0 var(--x-inset-08),0 10px 26px var(--x-shadow-45);
 }
 .start-card::before,.scard::before{
   content:"";
@@ -1152,26 +1152,26 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   pointer-events:none;
   opacity:0;
   transition:opacity 240ms cubic-bezier(.2,.7,.3,1);
-  background:radial-gradient(240px 170px at var(--mx,50%) var(--my,0%),rgba(233,196,111,.20),rgba(233,196,111,0) 70%);
+  background:radial-gradient(240px 170px at var(--mx,50%) var(--my,0%),var(--x-spot),var(--x-gold-0) 70%);
 }
 .start-card:hover::before,.scard:hover::before,.start-card:focus-visible::before,.scard:focus-visible::before{opacity:1}
 .start-card:hover,.scard:hover{
-  border-color:rgba(233,196,111,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 36px rgba(2,6,16,.55),0 0 22px rgba(233,196,111,.12);
+  border-color:var(--x-line-50);
+  box-shadow:inset 0 1px 0 var(--x-inset-12),0 16px 36px var(--x-shadow-55),0 0 22px var(--x-glow-12);
 }
 
 /* أيقونة الكارت في مربع مضيء */
 .start-ico{
-  background:linear-gradient(160deg,rgba(233,196,111,.22),rgba(233,196,111,.05));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 18px rgba(233,196,111,.18);
-  border-color:rgba(233,196,111,.4);
+  background:linear-gradient(160deg,var(--x-gold-22),var(--x-gold-05));
+  box-shadow:inset 0 1px 0 var(--x-inset-14),0 0 18px var(--x-glow-18);
+  border-color:var(--x-line-40);
 }
 
 /* كونسول الهب */
 .console{
-  border:1px solid rgba(233,196,111,.32);
-  background:linear-gradient(160deg,rgba(18,36,77,.74) 0%,rgba(7,14,28,.88) 100%);
-  box-shadow:0 18px 48px rgba(2,6,16,.6),inset 0 1px 0 rgba(255,255,255,.08),0 0 26px rgba(233,196,111,.10);
+  border:1px solid var(--x-line-32);
+  background:linear-gradient(160deg,var(--x-console-a) 0%,var(--x-console-b) 100%);
+  box-shadow:0 18px 48px var(--x-shadow-60),inset 0 1px 0 var(--x-inset-08),0 0 26px var(--x-glow-10);
 }
 
 /* كارت الآية: قلب الصفحة */
@@ -1181,13 +1181,13 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
   inset:-70px 0 -60px;
   z-index:-1;
   pointer-events:none;
-  background:radial-gradient(58% 70% at 50% 45%,rgba(233,196,111,.22),rgba(233,196,111,0) 72%);
+  background:radial-gradient(58% 70% at 50% 45%,var(--x-gold-22),var(--x-gold-0) 72%);
 }
 .jn-readcard{
   max-width:840px;
   padding:clamp(20px,4vw,40px);
-  box-shadow:0 34px 80px rgba(2,6,16,.65),0 0 70px rgba(233,196,111,.14),inset 0 1px 0 rgba(255,255,255,.5);
-  border-color:rgba(233,196,111,.35);
+  box-shadow:0 34px 80px var(--x-shadow-65),0 0 70px var(--x-gold-14),inset 0 1px 0 var(--x-inset-50);
+  border-color:var(--x-line-35);
 }
 .jn-ayah{
   font-size:clamp(1.5rem,5.4vw,2.4rem);
@@ -1197,27 +1197,26 @@ html[data-theme="dim"] .jn-readcard-lab{color:#7a5a1c}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .hero2-kicker::before{animation:none;box-shadow:0 0 0 4px rgba(233,196,111,.2)}
+  .hero2-kicker::before{animation:none;box-shadow:0 0 0 4px var(--x-gold-20)}
   .hero2-tilt{transition:none;transform:none!important}
 }
 
+/* ═══ العناوين بخط الكوفي الهندسي — هوية جَنَّة ═══ */
+h1,h2,h3,.jn-name b,.sec-title,.hero2-title{font-family:"Reem Kufi","Amiri",serif;font-feature-settings:"kern" 1;letter-spacing:0}
 
-/* ===== أسطح الكروت — متفرّزة عن خلفية الصفحة (بوابة العرض: #16233f على #040711 ≈ ١٫٣٥:١) ===== */
+/* ═══ أسطح الكروت — متفرّزة عن خلفية الصفحة (بوابة التباين) ═══ */
 .hero2-stats li,
 .start-card,
-.scard,
-#g3 .card,
-#g4 .card,
+#g3 .card,#g4 .card,
 section.jn-wrap .card{
   background:#16233f !important;
   border:1px solid rgba(233,196,111,.30) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 10px 26px rgba(0,0,0,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.34) !important;
   border-radius:16px !important;
 }
 .hero2-stats li:hover,
 .start-card:hover,
-.scard:hover,
 section.jn-wrap .card:hover{
   border-color:rgba(233,196,111,.62) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 14px 34px rgba(0,0,0,.44), 0 0 22px -6px rgba(233,196,111,.42) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 14px 34px rgba(0,0,0,.44),0 0 22px -6px rgba(233,196,111,.42) !important;
 }

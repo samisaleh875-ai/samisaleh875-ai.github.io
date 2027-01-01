@@ -1,14 +1,15 @@
+/* ═══ الخطوط — مستضافة محليًا، مقطوعة على العربية واللاتيني فقط ═══ */
+@font-face{font-family:"Amiri";src:url("../fonts/amiri-ar.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0020;}
+@font-face{font-family:"Reem Kufi";src:url("../fonts/reemkufi-ar.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;}
+@font-face{font-family:"Plex Arabic";src:url("../fonts/plex-ar.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
 /* ============================================================
-   جَنَّة القرءان — Design Tokens (المصدر الوحيد للقيم)
-   لا يُكتب أي لون أو مقاس مباشرة في identity.css
-   السمات: night (افتراضي) · light · dim · contrast
+   tokens.css — مُولَّد آليًا من src/tokens.json
+   لا يُعدَّل باليد. أي تغيير في الألوان أو المسافات يبدأ من tokens.json
    ============================================================ */
 
 :root{
-  /* ---------- الخطوط ---------- */
-  --ff-ui:"Segoe UI","Tahoma","Noto Sans Arabic","Arial",sans-serif;
-  --ff-q:"Traditional Arabic","Simplified Arabic","Amiri","Noto Naskh Arabic","Times New Roman",serif;
-
+  --ff-ui:"Plex Arabic","Segoe UI","Tahoma","Noto Sans Arabic","Arial",sans-serif;
+  --ff-q:"Amiri","Traditional Arabic","Noto Naskh Arabic",serif;
   --fs-xs:.78rem;
   --fs-sm:.875rem;
   --fs-md:1rem;
@@ -16,17 +17,13 @@
   --fs-xl:1.375rem;
   --fs-h2:clamp(1.25rem,2.6vw,1.6rem);
   --fs-h1:clamp(1.9rem,5.4vw,3.15rem);
-  --fs-ayah:clamp(1.35rem,4.6vw,2rem);
-
+  --fs-ayah:clamp(1.5rem,5.4vw,2.4rem);
   --lh-tight:1.35;
   --lh-body:1.8;
   --lh-ayah:1.9;
-
   --fw-r:400;
   --fw-m:600;
   --fw-b:700;
-
-  /* ---------- المسافات ---------- */
   --sp-1:4px;
   --sp-2:8px;
   --sp-3:12px;
@@ -35,29 +32,26 @@
   --sp-6:30px;
   --sp-7:42px;
   --sp-8:56px;
-
-  /* ---------- الاستدارة والظل ---------- */
   --r-xs:8px;
   --r-sm:11px;
   --r-md:15px;
   --r-lg:20px;
   --r-pill:999px;
-
-  --shadow-1:0 2px 8px rgba(0,0,0,.16);
-  --shadow-2:0 14px 34px rgba(0,0,0,.28);
-
-  /* ---------- الحركة ---------- */
   --dur-1:140ms;
   --dur-2:260ms;
   --ease:cubic-bezier(.2,.7,.3,1);
-
-  /* ---------- القياس ---------- */
   --maxw:1120px;
   --readw:64ch;
   --bar-h:60px;
+  --icon-ring:#22d3ee;
+  --icon-dot1:#fbbf24;
+  --icon-dot2:#38bdf8;
+  --icon-dot3:#f43f5e;
+  --icon-sun:#fbbf24;
+  --x-print:#999999;
+  --x-clear:transparent;
+  --x-white:#ffffff;
 }
-
-/* ============ السمة الافتراضية: ليل + ذهب مطفأ ============ */
 :root,
 html[data-theme="night"]{
   --c-bg:#040711;
@@ -73,19 +67,77 @@ html[data-theme="night"]{
   --c-gold:#e9c46f;
   --c-gold-2:#f5c451;
   --c-accent:#9cc2d2;
-  --c-line:rgba(233,196,111,.24);
-  --c-line-soft:rgba(233,196,111,.12);
-  --c-orn:rgba(233,196,111,.085);
-  --c-halo:rgba(233,196,111,.18);
-  --c-glass:rgba(7,14,28,.78);
   --c-focus:#f5c451;
   --c-on-gold:#141f36;
   --c-ok:#9ec9a6;
   --c-warn:#e0b98a;
+  --c-danger:#e2a0a0;
+  --c-line:rgba(233,196,111,.24);
+  --c-line-soft:rgba(233,196,111,.12);
+  --c-glass:rgba(10,18,36,.78);
+  --c-halo:rgba(233,196,111,.18);
+  --c-orn:rgba(233,196,111,.085);
+  --x-gold-0:rgba(233,196,111,0);
+  --x-gold-05:rgba(233,196,111,.05);
+  --x-gold-07:rgba(233,196,111,.07);
+  --x-gold-14:rgba(233,196,111,.14);
+  --x-gold-20:rgba(233,196,111,.20);
+  --x-gold-22:rgba(233,196,111,.22);
+  --x-gold-55:rgba(233,196,111,.55);
+  --x-gold-60:rgba(233,196,111,.60);
+  --x-line-16:rgba(233,196,111,.16);
+  --x-line-32:rgba(233,196,111,.32);
+  --x-line-35:rgba(233,196,111,.35);
+  --x-line-40:rgba(233,196,111,.40);
+  --x-line-50:rgba(233,196,111,.50);
+  --x-glow-10:rgba(233,196,111,.10);
+  --x-glow-12:rgba(233,196,111,.12);
+  --x-glow-18:rgba(233,196,111,.18);
+  --x-spot:rgba(233,196,111,.20);
+  --x-hair-a:rgba(233,196,111,.85);
+  --x-hair-b:#f5c451;
+  --x-inset-04:rgba(255,255,255,.04);
+  --x-inset-06:rgba(255,255,255,.06);
+  --x-inset-08:rgba(255,255,255,.08);
+  --x-inset-12:rgba(255,255,255,.12);
+  --x-inset-14:rgba(255,255,255,.14);
+  --x-inset-50:rgba(255,255,255,.50);
+  --x-shadow-45:rgba(2,6,16,.45);
+  --x-shadow-55:rgba(2,6,16,.55);
+  --x-shadow-60:rgba(2,6,16,.60);
+  --x-shadow-65:rgba(2,6,16,.65);
+  --x-card-a:rgba(18,36,77,.66);
+  --x-card-b:rgba(10,18,36,.72);
+  --x-card-b-90:rgba(10,18,36,.90);
+  --x-console-a:rgba(18,36,77,.74);
+  --x-console-b:rgba(7,14,28,.88);
+  --x-kicker-bg:rgba(10,18,36,.55);
+  --x-scrim:rgba(4,8,16,.62);
+  --x-paper-gold-10:rgba(125,95,31,.10);
+  --x-paper-gold-ink:#7a5a1c;
+  --x-paper-line-35:rgba(27,39,64,.35);
+  --x-paper-hover:rgba(27,39,64,.07);
+  --x-ayah-num-ink:#7a5a1c;
+  --x-ayah-num-line:rgba(125,95,31,.45);
+  --x-ayah-num-bg:rgba(233,196,111,.18);
+  --w-bg:#040711;
+  --w-halo-a:rgba(245,196,81,0.40);
+  --w-halo-b:rgba(233,196,111,0.17);
+  --w-blue:rgba(18,36,77,0.55);
+  --w-blue-b:rgba(18,36,77,0.22);
+  --w-beam-1:rgba(233,196,111,0.08);
+  --w-beam-2:rgba(160,180,220,0.045);
+  --w-fade:4,7,17;
+  --w-row-gold:233,196,111;
+  --w-row-pale:198,202,198;
+  --w-horizon:rgba(245,196,81,0.36);
+  --w-dot:rgba(233,196,111,0.82);
+  --w-dot-warm:rgba(248,229,176,0.95);
+  --w-dot-glow:rgba(233,196,111,0.12);
+  --w-dot-glow-warm:rgba(248,229,176,0.16);
+  --w-link:233,196,111;
   color-scheme:dark;
 }
-
-/* ============ السمة الفاتحة: ورقي ============ */
 html[data-theme="light"]{
   --c-bg:#f3eee2;
   --c-bg-2:#ece6d7;
@@ -100,19 +152,77 @@ html[data-theme="light"]{
   --c-gold:#7d5f1f;
   --c-gold-2:#634a12;
   --c-accent:#1f5a70;
-  --c-line:rgba(125,95,31,.26);
-  --c-line-soft:rgba(125,95,31,.13);
-  --c-orn:rgba(125,95,31,.10);
-  --c-halo:rgba(196,164,92,.24);
-  --c-glass:rgba(255,253,247,.86);
   --c-focus:#1f5a70;
   --c-on-gold:#fffdf7;
   --c-ok:#2f6b41;
   --c-warn:#7a5216;
+  --c-danger:#8a2f2f;
+  --c-line:rgba(125,95,31,.24);
+  --c-line-soft:rgba(125,95,31,.12);
+  --c-glass:rgba(247,242,230,.78);
+  --c-halo:rgba(125,95,31,.18);
+  --c-orn:rgba(125,95,31,.085);
+  --x-gold-0:rgba(125,95,31,0);
+  --x-gold-05:rgba(125,95,31,.05);
+  --x-gold-07:rgba(125,95,31,.07);
+  --x-gold-14:rgba(125,95,31,.14);
+  --x-gold-20:rgba(125,95,31,.20);
+  --x-gold-22:rgba(125,95,31,.22);
+  --x-gold-55:rgba(125,95,31,.55);
+  --x-gold-60:rgba(125,95,31,.60);
+  --x-line-16:rgba(125,95,31,.16);
+  --x-line-32:rgba(125,95,31,.32);
+  --x-line-35:rgba(125,95,31,.35);
+  --x-line-40:rgba(125,95,31,.40);
+  --x-line-50:rgba(125,95,31,.50);
+  --x-glow-10:rgba(125,95,31,.10);
+  --x-glow-12:rgba(125,95,31,.12);
+  --x-glow-18:rgba(125,95,31,.18);
+  --x-spot:rgba(125,95,31,.20);
+  --x-hair-a:rgba(125,95,31,.85);
+  --x-hair-b:#634a12;
+  --x-inset-04:rgba(0,0,0,.04);
+  --x-inset-06:rgba(0,0,0,.06);
+  --x-inset-08:rgba(0,0,0,.08);
+  --x-inset-12:rgba(0,0,0,.12);
+  --x-inset-14:rgba(0,0,0,.14);
+  --x-inset-50:rgba(0,0,0,.50);
+  --x-shadow-45:rgba(90,80,60,.45);
+  --x-shadow-55:rgba(90,80,60,.55);
+  --x-shadow-60:rgba(90,80,60,.60);
+  --x-shadow-65:rgba(90,80,60,.65);
+  --x-card-a:rgba(255,253,247,.66);
+  --x-card-b:rgba(247,242,230,.72);
+  --x-card-b-90:rgba(247,242,230,.90);
+  --x-console-a:rgba(255,253,247,.74);
+  --x-console-b:rgba(247,242,230,.88);
+  --x-kicker-bg:rgba(247,242,230,.55);
+  --x-scrim:rgba(40,36,28,.62);
+  --x-paper-gold-10:rgba(125,95,31,.10);
+  --x-paper-gold-ink:#6b4e12;
+  --x-paper-line-35:rgba(27,39,64,.35);
+  --x-paper-hover:rgba(27,39,64,.07);
+  --x-ayah-num-ink:#6b4e12;
+  --x-ayah-num-line:rgba(125,95,31,.45);
+  --x-ayah-num-bg:rgba(125,95,31,.18);
+  --w-bg:#f3eee2;
+  --w-halo-a:rgba(196,164,92,0.42);
+  --w-halo-b:rgba(196,164,92,0.13);
+  --w-blue:rgba(176,196,216,0.50);
+  --w-blue-b:rgba(176,196,216,0.20);
+  --w-beam-1:rgba(196,164,92,0.10);
+  --w-beam-2:rgba(140,168,196,0.07);
+  --w-fade:243,238,226;
+  --w-row-gold:125,95,31;
+  --w-row-pale:110,110,100;
+  --w-horizon:rgba(196,164,92,0.40);
+  --w-dot:rgba(125,95,31,0.70);
+  --w-dot-warm:rgba(150,110,40,0.85);
+  --w-dot-glow:rgba(125,95,31,0.10);
+  --w-dot-glow-warm:rgba(150,110,40,0.12);
+  --w-link:125,95,31;
   color-scheme:light;
 }
-
-/* ============ سمة مريحة منخفضة الإضاءة ============ */
 html[data-theme="dim"]{
   --c-bg:#060c17;
   --c-bg-2:#08101f;
@@ -127,19 +237,77 @@ html[data-theme="dim"]{
   --c-gold:#c5a972;
   --c-gold-2:#dcc492;
   --c-accent:#8aa9b8;
-  --c-line:rgba(197,169,114,.18);
-  --c-line-soft:rgba(197,169,114,.09);
-  --c-orn:rgba(197,169,114,.06);
-  --c-halo:rgba(197,169,114,.11);
-  --c-glass:rgba(8,14,26,.88);
   --c-focus:#dcc492;
   --c-on-gold:#121c2e;
   --c-ok:#8fb897;
   --c-warn:#d0aa7e;
+  --c-danger:#d39a9a;
+  --c-line:rgba(197,169,114,.24);
+  --c-line-soft:rgba(197,169,114,.12);
+  --c-glass:rgba(8,16,31,.78);
+  --c-halo:rgba(197,169,114,.18);
+  --c-orn:rgba(197,169,114,.085);
+  --x-gold-0:rgba(197,169,114,0);
+  --x-gold-05:rgba(197,169,114,.05);
+  --x-gold-07:rgba(197,169,114,.07);
+  --x-gold-14:rgba(197,169,114,.14);
+  --x-gold-20:rgba(197,169,114,.20);
+  --x-gold-22:rgba(197,169,114,.22);
+  --x-gold-55:rgba(197,169,114,.55);
+  --x-gold-60:rgba(197,169,114,.60);
+  --x-line-16:rgba(197,169,114,.16);
+  --x-line-32:rgba(197,169,114,.32);
+  --x-line-35:rgba(197,169,114,.35);
+  --x-line-40:rgba(197,169,114,.40);
+  --x-line-50:rgba(197,169,114,.50);
+  --x-glow-10:rgba(197,169,114,.10);
+  --x-glow-12:rgba(197,169,114,.12);
+  --x-glow-18:rgba(197,169,114,.18);
+  --x-spot:rgba(197,169,114,.20);
+  --x-hair-a:rgba(197,169,114,.85);
+  --x-hair-b:#dcc492;
+  --x-inset-04:rgba(255,255,255,.04);
+  --x-inset-06:rgba(255,255,255,.06);
+  --x-inset-08:rgba(255,255,255,.08);
+  --x-inset-12:rgba(255,255,255,.12);
+  --x-inset-14:rgba(255,255,255,.14);
+  --x-inset-50:rgba(255,255,255,.50);
+  --x-shadow-45:rgba(2,5,12,.45);
+  --x-shadow-55:rgba(2,5,12,.55);
+  --x-shadow-60:rgba(2,5,12,.60);
+  --x-shadow-65:rgba(2,5,12,.65);
+  --x-card-a:rgba(16,28,48,.66);
+  --x-card-b:rgba(8,16,31,.72);
+  --x-card-b-90:rgba(8,16,31,.90);
+  --x-console-a:rgba(16,28,48,.74);
+  --x-console-b:rgba(6,12,23,.88);
+  --x-kicker-bg:rgba(8,16,31,.55);
+  --x-scrim:rgba(3,6,12,.62);
+  --x-paper-gold-10:rgba(111,82,25,.10);
+  --x-paper-gold-ink:#6f5219;
+  --x-paper-line-35:rgba(26,36,56,.35);
+  --x-paper-hover:rgba(26,36,56,.07);
+  --x-ayah-num-ink:#6f5219;
+  --x-ayah-num-line:rgba(111,82,25,.45);
+  --x-ayah-num-bg:rgba(197,169,114,.18);
+  --w-bg:#060c17;
+  --w-halo-a:rgba(220,196,146,0.30);
+  --w-halo-b:rgba(197,169,114,0.13);
+  --w-blue:rgba(14,28,58,0.55);
+  --w-blue-b:rgba(14,28,58,0.22);
+  --w-beam-1:rgba(197,169,114,0.06);
+  --w-beam-2:rgba(140,160,190,0.035);
+  --w-fade:6,12,23;
+  --w-row-gold:197,169,114;
+  --w-row-pale:170,172,166;
+  --w-horizon:rgba(220,196,146,0.28);
+  --w-dot:rgba(197,169,114,0.70);
+  --w-dot-warm:rgba(230,214,180,0.85);
+  --w-dot-glow:rgba(197,169,114,0.10);
+  --w-dot-glow-warm:rgba(230,214,180,0.12);
+  --w-link:197,169,114;
   color-scheme:dark;
 }
-
-/* ============ سمة عالية التباين للقراءة ============ */
 html[data-theme="contrast"]{
   --c-bg:#000000;
   --c-bg-2:#000000;
@@ -154,14 +322,74 @@ html[data-theme="contrast"]{
   --c-gold:#ffd479;
   --c-gold-2:#ffe7b3;
   --c-accent:#a8e0ff;
-  --c-line:rgba(255,212,121,.55);
-  --c-line-soft:rgba(255,212,121,.3);
-  --c-orn:rgba(255,255,255,.05);
-  --c-halo:rgba(255,212,121,.10);
-  --c-glass:#000000;
   --c-focus:#ffd479;
   --c-on-gold:#000000;
   --c-ok:#b6f0bf;
   --c-warn:#ffcf9e;
+  --c-danger:#ff9e9e;
+  --c-line:rgba(255,212,121,.24);
+  --c-line-soft:rgba(255,212,121,.12);
+  --c-glass:rgba(8,8,8,.78);
+  --c-halo:rgba(255,212,121,.18);
+  --c-orn:rgba(255,212,121,.085);
+  --x-gold-0:rgba(255,212,121,0);
+  --x-gold-05:rgba(255,212,121,.05);
+  --x-gold-07:rgba(255,212,121,.07);
+  --x-gold-14:rgba(255,212,121,.14);
+  --x-gold-20:rgba(255,212,121,.20);
+  --x-gold-22:rgba(255,212,121,.22);
+  --x-gold-55:rgba(255,212,121,.55);
+  --x-gold-60:rgba(255,212,121,.60);
+  --x-line-16:rgba(255,212,121,.16);
+  --x-line-32:rgba(255,212,121,.32);
+  --x-line-35:rgba(255,212,121,.35);
+  --x-line-40:rgba(255,212,121,.40);
+  --x-line-50:rgba(255,212,121,.50);
+  --x-glow-10:rgba(255,212,121,.10);
+  --x-glow-12:rgba(255,212,121,.12);
+  --x-glow-18:rgba(255,212,121,.18);
+  --x-spot:rgba(255,212,121,.20);
+  --x-hair-a:rgba(255,212,121,.85);
+  --x-hair-b:#ffe7b3;
+  --x-inset-04:rgba(255,255,255,.04);
+  --x-inset-06:rgba(255,255,255,.06);
+  --x-inset-08:rgba(255,255,255,.08);
+  --x-inset-12:rgba(255,255,255,.12);
+  --x-inset-14:rgba(255,255,255,.14);
+  --x-inset-50:rgba(255,255,255,.50);
+  --x-shadow-45:rgba(0,0,0,.45);
+  --x-shadow-55:rgba(0,0,0,.55);
+  --x-shadow-60:rgba(0,0,0,.60);
+  --x-shadow-65:rgba(0,0,0,.65);
+  --x-card-a:rgba(14,14,14,.66);
+  --x-card-b:rgba(8,8,8,.72);
+  --x-card-b-90:rgba(8,8,8,.90);
+  --x-console-a:rgba(14,14,14,.74);
+  --x-console-b:rgba(5,5,5,.88);
+  --x-kicker-bg:rgba(8,8,8,.55);
+  --x-scrim:rgba(0,0,0,.62);
+  --x-paper-gold-10:rgba(90,63,0,.10);
+  --x-paper-gold-ink:#5a3f00;
+  --x-paper-line-35:rgba(0,0,0,.35);
+  --x-paper-hover:rgba(0,0,0,.07);
+  --x-ayah-num-ink:#5a3f00;
+  --x-ayah-num-line:rgba(90,63,0,.45);
+  --x-ayah-num-bg:rgba(255,212,121,.18);
+  --w-bg:#000000;
+  --w-halo-a:rgba(255,212,121,0.30);
+  --w-halo-b:rgba(255,212,121,0.12);
+  --w-blue:rgba(40,40,40,0.55);
+  --w-blue-b:rgba(40,40,40,0.22);
+  --w-beam-1:rgba(255,212,121,0.06);
+  --w-beam-2:rgba(180,180,180,0.04);
+  --w-fade:0,0,0;
+  --w-row-gold:255,212,121;
+  --w-row-pale:190,190,190;
+  --w-horizon:rgba(255,212,121,0.30);
+  --w-dot:rgba(255,212,121,0.90);
+  --w-dot-warm:rgba(255,231,179,0.95);
+  --w-dot-glow:rgba(255,212,121,0.14);
+  --w-dot-glow-warm:rgba(255,231,179,0.18);
+  --w-link:255,212,121;
   color-scheme:dark;
 }

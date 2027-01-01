@@ -77,10 +77,10 @@
   flex:0 0 auto;
   font-size:var(--fs-xs);
   font-weight:var(--fw-b);
-  color:#6b4e12;
-  border:1px solid rgba(125,95,31,.45);
+  color:var(--x-ayah-num-ink);
+  border:1px solid var(--x-ayah-num-line);
   border-radius:var(--r-pill);
-  background:rgba(233,196,111,.18);
+  background:var(--x-ayah-num-bg);
 }
 .ayah-t{
   font-family:var(--ff-q);
