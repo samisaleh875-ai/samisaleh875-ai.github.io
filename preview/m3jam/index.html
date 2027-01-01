@@ -33,7 +33,7 @@
 .rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .rt-grid a{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #ddc48f;border-radius:12px;background:#fbf8f3;color:#1f2e27;text-decoration:none;font-weight:700}
 .rt-grid a span{color:#8a6d1f;font-weight:600;font-size:15px}
-</style><style id="jn-m3jam-fit">main .ptitle,main h1,main h2{color:var(--c-ink)}main .lead,main p{color:var(--c-ink)}</style>
+</style><style id="jn-m3jam-fit">main .pband .ptitle,main .pband h1,main .pband .lead,main .pband p{color:var(--c-ink)}main .pband{background:transparent}main .ptitle,main h1,main h2{color:var(--c-ink)}main .lead,main p{color:var(--c-ink)}</style>
 </head>
 <body>
 <a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
@@ -155,7 +155,7 @@
 <symbol id="ni-fonts" viewBox="0 0 64 64"><rect x="9" y="9" width="46" height="46" rx="13" fill="none" stroke="#22d3ee" stroke-width="2.8"/preview/><text x="32" y="41" fill="#fbbf24" font-size="28" font-weight="700" text-anchor="middle">ض</text></symbol>
 <symbol id="ni-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="#fbbf24"/preview/><g stroke="#fbbf24" stroke-width="3.4" stroke-linecap="round"><path d="M32 6v7"/preview/><path d="M32 51v7"/preview/><path d="M6 32h7"/preview/><path d="M51 32h7"/preview/><path d="M13.6 13.6l5 5"/preview/><path d="M45.4 45.4l5 5"/preview/><path d="M50.4 13.6l-5 5"/preview/><path d="M18.6 45.4l-5 5"/preview/></g></symbol><symbol id="ni-moon" viewBox="0 0 64 64"><path d="M46 31A14 14 0 0 1 28 49A10 10 0 0 0 46 31Z" fill="#38bdf8"/preview/><circle cx="22" cy="24" r="8" fill="#fbbf24"/preview/></symbol><symbol id="i-fs-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/preview/></symbol><symbol id="i-fs-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/preview/></symbol></defs></svg>
 
-<script>window.__HDR__=document.querySelector('header.hdr').innerHTML;</script>
+<script>window.__HDR__='';</script>
 <main class="page-main" id="main">
  <div class="pband">
   <div class="wrap">
@@ -218,13 +218,13 @@
 <script>
 (function(){
   document.querySelectorAll('main.page-main .page-body nav.crumb, main.page-main .page-body .crumb, main.page-main .page-body h1').forEach(function(e){e.remove();});
-  document.querySelectorAll('#jnav,.jnav,.jnav-bar,#jnbar,.jn-bar,#tabbar,.tabbar,.jnf,header.jnf,footer.jnf,#samiBig,.bigmode,.bigmode-btn').forEach(function(e){e.remove();});
+  document.querySelectorAll('#jnav,.jnav,.jnav-bar,#jnbar,#tabbar,.tabbar,.jnf,header.jnf,footer.jnf,#samiBig,.bigmode,.bigmode-btn').forEach(function(e){e.remove();});
   var keep={HEADER:1,MAIN:1,FOOTER:1,SCRIPT:1,STYLE:1,SVG:1,LINK:1,NOSCRIPT:1};
   function scrub(){
     Array.prototype.slice.call(document.body.children).forEach(function(el){
       var cn=' '+(el.className||'')+' ';
       if(!keep[(el.tagName||'').toUpperCase()] || cn.indexOf(' jnf ')>=0 || cn.indexOf(' jnav ')>=0){ el.remove(); return; }
-      if(el.tagName==='HEADER' && el.id!=='hdr' && !el.classList.contains('hdr')) el.remove();
+      
       if(el.tagName==='FOOTER' && cn.indexOf(' hdr ')<0 && el.querySelector('.flinks')===null && el.parentElement===document.body && el.id!=='') el.remove();
     });
     var h=document.querySelector('header.hdr');
