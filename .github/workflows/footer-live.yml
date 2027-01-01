@@ -41,7 +41,7 @@ jobs:
               ("/copyright.html","حقوق الملكية"),
               ("/contact.html",  "اتصل بنا"),
               ("https://samisaleh875-ai.github.io/rawabti/", "روابطي"),
-              ("/app/jannat-alquran.apk", "تطبيق الأندرويد"),
+              ("https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk", "تطبيق الأندرويد"),
               ("/apps/",         "تطبيق القرءان والقبلة"),
           ]
           FILES = ["quran/index.html", "hadith/index.html", "adhkar/index.html",

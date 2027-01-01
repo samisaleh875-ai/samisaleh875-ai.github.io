@@ -23,7 +23,7 @@ BASE = "https://samisaleh875-ai.github.io"
 
 SKIP_PREFIX = (
     ".git/", ".github/", "_site/", "node_modules/", "patches/", "reports/",
-    "tools/", "app/", "assets/", "brand/", "cards-img/", "data/", "downloads/",
+    "tools/", "app/", "assets/", "brand/", "data/", "downloads/",
     "fonts/", "hero/", "img/", "js/",
 )
 SKIP_FILES = {"404.html", "offline.html"}

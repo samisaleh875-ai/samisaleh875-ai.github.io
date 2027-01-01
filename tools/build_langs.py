@@ -97,7 +97,7 @@ def build_hub(code, d):
         ('/', 'footer.home'), ('/quran/', 'footer.quran'), ('/tafsir/', 'footer.tafsir'),
         ('/hadith/', 'footer.hadith'), ('/adhkar/', 'footer.adhkar'), ('/prayer-times/', 'footer.prayer'),
         ('/maktaba/', 'footer.maktaba'), ('/masader/', 'footer.masader'), ('/apps/', 'footer.apps'),
-        ('/app/jannat-alquran.apk', 'footer.app-jannat-alquranapk'), ('/rawabti/', 'footer.rawabti'),
+        ('https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk', 'footer.app-jannat-alquranapk'), ('/rawabti/', 'footer.rawabti'),
         ('/contact/', 'footer.contact'), ('/about/', 'footer.about'),
         ('/privacy/', 'footer.privacy'), ('/terms/', 'footer.terms'), ('/copyright/', 'footer.copyright'),
         ('/favorites/', 'footer.favorites'),

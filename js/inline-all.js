@@ -5636,7 +5636,7 @@ function qrInit() {
 ;
 window.SAMI_INSTALL = {
   name: "جَنَّةُ القُرءَانِ",
-  apk: "/app/jannat-alquran.apk",
+  apk: "https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk",
   web: "./",
   manifest: "manifest.webmanifest",
   sw: "sw.js"

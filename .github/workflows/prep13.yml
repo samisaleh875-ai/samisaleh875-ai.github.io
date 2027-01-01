@@ -26,7 +26,7 @@ jobs:
            "package": "com.samisaleh.jannatalquran",
            "versionCode": 4,
            "versionName": "1.2.0",
-           "apk": "/app/jannat-alquran.apk",
+           "apk": "https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk",
            "bytes": 3840115,
            "sha256": "765ce5ed95d73f0a87b52a8f6b3e97640d85f80b57e0d56b5072d6a039ab1fa5",
            "updated": "2026-12-30",

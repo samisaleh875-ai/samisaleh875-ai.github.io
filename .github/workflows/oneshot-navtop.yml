@@ -1,7 +1,7 @@
 name: oneshot-navtop
 
 # مهمة واحدة: شيل لينك «التطبيق» (href="/#top") من جوه <nav class="nav"> في كل صفحات HTML.
-# مش بيمس أيقونة التطبيق في div.tools (a.ibtn[href="/app/jannat-alquran.apk"]).
+# مش بيمس أيقونة التطبيق في div.tools (a.ibtn[href="https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk"]).
 
 on:
   # اتحوّل من push ليدوي: الناشرين دول كانوا بيشتغلوا لوحدهم على كل كوميت
@@ -31,7 +31,7 @@ jobs:
 
           NAV = re.compile(r'<nav\b[^>]*class="[^"]*\bnav\b[^"]*"[^>]*>.*?</nav>', re.S)
           LINK = re.compile(r'\s*<a\b[^>]*href="/#top"[^>]*>.*?</a>', re.S)
-          APK = 'href="/app/jannat-alquran.apk"'
+          APK = 'href="https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk"'
 
           removed = [0]
           changed = []
