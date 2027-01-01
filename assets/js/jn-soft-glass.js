@@ -1,3 +1,4 @@
+/* قاعدة ثابتة: أي تعديل على هذا الملف = ?v= جديد في ٥٦٧٧ صفحة. sw.js بيعمل cache-first لأي .css/.js. */
 /* jn-soft-glass.js — حماية الزجاج في كروم ١٠٩ + تنعيم الانتقال بين الصفحات.
    لا يلمس fresh-check.js ولا __jnLangSwitch ولا الـservice worker. */
 (function () {
