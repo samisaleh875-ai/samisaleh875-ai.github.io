@@ -70,6 +70,7 @@
 
   function drawChips() {
     var box = $('chips');
+    if (!box) { return; }
     box.innerHTML = '';
     var all = [{ c: '', n: 'العربية فقط', d: 'rtl' }].concat(LANGS);
     for (var i = 0; i < all.length; i++) {
@@ -94,6 +95,7 @@
 
   function drawSelect() {
     var sel = $('surah');
+    if (!sel) { return; }
     sel.innerHTML = '';
     for (var i = 0; i < surahMeta.length; i++) {
       var o = document.createElement('option');
@@ -123,7 +125,8 @@
   function setSurah(n) {
     if (n < 1 || n > 114) { return; }
     state.surah = n;
-    $('surah').value = String(n);
+    var sel = $('surah');
+    if (sel) { sel.value = String(n); }
     render();
   }
 
@@ -135,12 +138,14 @@
 
   function updateNav() {
     var p = $('prev'), n = $('next');
+    if (!p || !n) { return; }
     if (state.surah <= 1) { p.setAttribute('aria-disabled', 'true'); } else { p.removeAttribute('aria-disabled'); }
     if (state.surah >= 114) { n.setAttribute('aria-disabled', 'true'); } else { n.removeAttribute('aria-disabled'); }
   }
 
   function updateMeta(info) {
     var box = $('langmeta');
+    if (!box) { return; }
     box.innerHTML = '';
     if (!info) {
       box.appendChild(document.createTextNode('النص العربي وحده بالرسم العثماني، كما في المصحف. اختر لغة لعرض ترجمتها مع كل آية.'));
@@ -162,6 +167,7 @@
   function render() {
     var body = $('body');
     var status = $('status');
+    if (!body) { return; }
     updateNav();
     syncHash();
 
