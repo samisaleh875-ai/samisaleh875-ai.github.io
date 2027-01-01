@@ -1,5 +1,5 @@
 /* Service Worker مولّد — الإصدار يتغير مع كل بناء. HTML دائمًا من الشبكة، والكاش احتياطي فقط. */
-var CACHE_VERSION = '20270101-062454-be0a0b';
+var CACHE_VERSION = '20270101-063054-be0a0b';
 var CACHE_NAME = 'jannat-' + CACHE_VERSION;
 var PRECACHE = ['./', './index.html', './offline.html', './assets/data/sections-manifest.json'];
 
