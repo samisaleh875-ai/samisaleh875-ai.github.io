@@ -1,0 +1,30 @@
+/* جَنَّة — تنسيق صفحة البحث. */
+.jn-search { max-width: 760px; margin: 0 auto; }
+.jn-input {
+  width: 100%; font: inherit; font-size: 19px; padding: 12px 16px; min-height: 52px;
+  border: 1.5px solid #d9cfb6; border-radius: 14px; background: #fff; color: inherit;
+}
+.jn-input:focus { outline: 2px solid #a8842c; outline-offset: 2px; }
+.jn-status { font-size: 16px; color: #6b6459; margin: 12px 2px; line-height: 1.8; }
+.jn-results { display: flex; flex-direction: column; gap: 10px; }
+.jn-card {
+  display: block; text-decoration: none; color: inherit;
+  border: 1px solid #e3dac4; border-radius: 14px; background: #fff; padding: 12px 14px;
+}
+a.jn-card:hover { border-color: #a8842c; }
+.jn-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.jn-tag {
+  font-size: 13px; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid #d9cfb6; color: #7a6a3f; background: #fbf7ea;
+}
+.jn-tag-0 { border-color: #bcd6c4; color: #2f6b45; background: #f0f8f2; }
+.jn-tag-1 { border-color: #d9c6a6; color: #7a5a24; background: #fdf6e8; }
+.jn-sub { font-size: 13px; color: #6b6459; }
+.jn-title { font-size: 17px; font-weight: 700; line-height: 1.7; margin: 0 0 4px; }
+.jn-text { font-size: 17px; line-height: 1.95; margin: 0; color: #33302a; }
+.jn-text mark, .jn-title mark { background: #f6e6a8; color: inherit; padding: 0 2px; border-radius: 3px; }
+.jn-more {
+  font: inherit; font-size: 16px; margin: 14px auto 0; padding: 9px 22px;
+  border: 1.5px solid #a8842c; border-radius: 999px; background: #fff; color: #7a5a24; cursor: pointer;
+}
+.jn-more[hidden] { display: none; }
