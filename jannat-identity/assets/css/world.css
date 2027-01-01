@@ -1231,3 +1231,8 @@ section.jn-wrap .card:hover{
 /* ===== تنقّل السورة (السابق/التالي): خلفية صلبة وحدود ذهبية — بوابة العرض ===== */
 .snav-a,.snav-a--next,.surah-nav a{background-color:#16233f!important;border:1px solid rgba(233,196,111,.30)!important}
 .snav-a:hover,.snav-a--next:hover,.surah-nav a:hover{background-color:#1b2a4a!important;border-color:rgba(233,196,111,.62)!important}
+
+
+/* ===== الإحصاءات ٣ عناصر — شبكة ٣ أعمدة في كل المقاسات (مش ٢ ولا ٤) ===== */
+.hero2-stats{grid-template-columns:repeat(3,1fr)!important}
+@media (min-width:760px){.hero2-stats{grid-template-columns:repeat(3,1fr)!important}}
