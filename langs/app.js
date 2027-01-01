@@ -279,8 +279,9 @@
 
   function start() {
     readHash();
-    $('prev').onclick = function () { setSurah(state.surah - 1); };
-    $('next').onclick = function () { setSurah(state.surah + 1); };
+    var _p = $('prev'), _n = $('next');
+    if (_p) { _p.onclick = function () { setSurah(state.surah - 1); }; }
+    if (_n) { _n.onclick = function () { setSurah(state.surah + 1); }; }
     getJSON(DATA + 'surahs.json', function (err, list) {
       if (err || !list) {
         var s = $('status');

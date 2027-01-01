@@ -295,7 +295,9 @@ function runSources(qRaw, scope){
     document.title=q+' — بحث في القرآن والتفسير | جنة القرآن';
   }).catch(function(e){ msg('تعذّر تحميل أحد المصادر. جرّب تحديث الصفحة.'); });
 }
+var lastQuery='';
 function run(qRaw){
+  lastQuery=qRaw;
   var q=(qRaw||'').trim();
   if(!q){ clear(); return; }
   var sc=document.getElementById('scope');
@@ -374,7 +376,17 @@ function run(qRaw){
     var nodes=pre.concat([head]);
     hits.forEach(function(v){ nodes.push(linkFor(v.s,v.a)); nodes.push(verseBox(v.text)); });
     show(nodes);
-  }).catch(function(){ msg('تعذّر تحميل نص القرآن. جرّب تحديث الصفحة.'); });
+  }).catch(function(){
+    // إعادة محاولة واحدة قبل إظهار الفشل — الملف كبير والنت البطيء بيقطعه
+    msg('بيحمّل نص القرآن…');
+    loading=null;
+    setTimeout(function(){
+      load().then(function(vs2){
+        if(vs2 && vs2.length){ run(lastQuery); }
+        else { msg('تعذّر تحميل نص القرآن. جرّب تحديث الصفحة.'); }
+      }).catch(function(){ msg('تعذّر تحميل نص القرآن. جرّب تحديث الصفحة.'); });
+    }, 1500);
+  });
 }
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
