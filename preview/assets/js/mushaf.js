@@ -137,6 +137,7 @@
     var availW = Math.min(980, window.innerWidth - 24) - pad;
     var availH = Math.max(320, window.innerHeight - 170);
     var mobile = window.innerWidth < 700;
+    var LINES = 15, MIN_FS = 18, MAX_FS = 26;
     var H = Math.min(availH, Math.round(availW / 0.7));
     var W2 = Math.round(H * 0.7);
     var f, minH;
@@ -145,7 +146,6 @@
       if (frameEl2) frameEl2.style.maxWidth = '';
     } else {
       /* كارت بنسبة ٠٫٧ × ارتفاع الشاشة، وخط من الارتفاع على ١٥ سطر بحد أدنى ١٨px */
-      var LINES = 15, MIN_FS = 18, MAX_FS = 26;
       f = Math.max(MIN_FS, Math.min(MAX_FS, Math.round(H / (LINES * 2) * 100) / 100));
       minH = H + 'px';
       if (frameEl2) frameEl2.style.maxWidth = (W2 + pad) + 'px';
@@ -156,6 +156,20 @@
     pageEl.setAttribute('data-card-h', String(minH));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
     for (var q = 0; q < pageEl.children.length; q++) pageEl.children[q].style.lineHeight = '2';
+    if (!mobile && pageEl.children.length) {
+      /* ضبط تلقائي: نكبّر الخط لأقصى حد يخلي النص مالي الارتفاع (١٥ سطر تقريبًا) بلا فراغ ميت */
+      var cur = f, it, total;
+      for (it = 0; it < 4; it++) {
+        total = 0;
+        for (var ci = 0; ci < pageEl.children.length; ci++) total += pageEl.children[ci].getBoundingClientRect().height;
+        if (!total) break;
+        var nxt = Math.min(MAX_FS, Math.max(MIN_FS, cur * H / total));
+        if (Math.abs(nxt - cur) < 0.4) break;
+        cur = nxt;
+        pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
+        for (var q2 = 0; q2 < pageEl.children.length; q2++) pageEl.children[q2].style.lineHeight = '2';
+      }
+    }
   }
 
   function contentHeight() {
