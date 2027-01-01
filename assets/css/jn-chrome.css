@@ -1,0 +1,147 @@
+/* ==========================================================================
+   jn-chrome.css — الهيدر والفوتر الموحّد + فواصل الأسطح
+   آخر ملف بيتحمّل (بيتحقن من jn-chrome.js). كروم ١٠٩: مفيش oklch/color-mix/:has.
+   ========================================================================== */
+
+/* ---------- ١) الهيدر: صف واحد من ٩٠٠px ---------- */
+@media (min-width:900px){
+  header.jn-hdr{ overflow:hidden !important; border-bottom:2px solid rgba(13,46,74,.55) !important; box-shadow:0 8px 22px rgba(13,46,74,.20) !important; }
+  header.jn-hdr .jn-hdr-in{
+    display:flex !important; flex-wrap:nowrap !important; align-items:center !important;
+    gap:6px !important; height:auto !important; min-height:56px !important; padding-block:5px !important;
+    max-width:100% !important; overflow:hidden !important;
+  }
+  header.jn-hdr .brand{ flex:0 0 auto !important; min-width:0 !important; }
+  header.jn-hdr .brand .wm b{ font-size:.9rem !important; white-space:nowrap !important; }
+  header.jn-hdr .brand .wm small{ display:none !important; }
+  header.jn-hdr nav.nav{
+    flex:1 1 auto !important; min-width:0 !important; flex-wrap:nowrap !important;
+    overflow-x:auto !important; overflow-y:hidden !important; scrollbar-width:none !important;
+    justify-content:center !important; gap:2px !important;
+  }
+  header.jn-hdr nav.nav::-webkit-scrollbar{ display:none; }
+  header.jn-hdr nav.nav a{ flex:0 0 auto !important; padding:5px 9px !important; font-size:.78rem !important; white-space:nowrap !important; }
+  header.jn-hdr .tools{ flex:0 0 auto !important; gap:3px !important; flex-wrap:nowrap !important; }
+  header.jn-hdr .ibtn{ flex:0 0 auto !important; width:32px !important; height:32px !important; padding:0 !important; }
+}
+@media (min-width:900px) and (max-width:1200px){
+  header.jn-hdr nav.nav a{ padding:4px 6px !important; font-size:.71rem !important; }
+  header.jn-hdr .ibtn{ width:28px !important; height:28px !important; }
+  header.jn-hdr .brand .wm b{ font-size:.8rem !important; }
+  header.jn-hdr .brand .mark{ width:26px !important; height:26px !important; }
+}
+
+/* ---------- ٢) الفوتر: سطر الصدقة + الحقوق + الإشراف ---------- */
+.jn-sadaqa{
+  display:block; margin:14px auto 6px; text-align:center;
+  font-size:.95rem; font-weight:600; line-height:1.7;
+  color:#123A5A !important; text-decoration:none !important; border:0 !important;
+}
+.jn-rights{
+  display:block; margin:4px auto 10px; text-align:center;
+  font-size:.85rem; color:#3E5668 !important; text-decoration:none !important;
+}
+.jn-supervised{
+  display:block; margin:4px auto 8px; text-align:center;
+  font-size:.85rem; color:#3E5668 !important; letter-spacing:.01em;
+}
+
+/* ---------- ٣) لوحة اللغات ---------- */
+.jn-lang-sheet{ position:fixed !important; inset:0 !important; z-index:2147483000 !important; display:none !important; }
+.jn-lang-sheet.open{ display:block !important; }
+.jn-lang-sheet .scrim{ position:absolute !important; inset:0 !important; background:rgba(6,12,24,.55) !important; }
+.jn-lang-sheet .panel{
+  position:absolute !important; inset-inline-start:50% !important; top:50% !important; transform:translate(-50%,-50%) !important;
+  width:min(560px,92vw) !important; max-height:80vh !important; overflow:auto !important;
+  background:#fff !important; color:#0A1F33 !important; border-radius:18px !important;
+  border:1px solid rgba(13,46,74,.34) !important;
+  box-shadow:0 18px 48px rgba(3,10,22,.34) !important;
+  padding:16px 18px !important; direction:rtl; text-align:right;
+}
+.jn-lang-sheet .phead{ display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; margin-bottom:10px !important; padding-bottom:10px !important; border-bottom:1px solid rgba(13,46,74,.14) !important; }
+.jn-lang-sheet .phead h2{ margin:0 !important; font-size:1.1rem !important; color:#0A1F33 !important; }
+.jn-lang-sheet .ibtn.x{ width:34px !important; height:34px !important; border-radius:999px !important; font-size:20px !important; line-height:1 !important; background:rgba(13,46,74,.06) !important; border:1px solid rgba(13,46,74,.18) !important; color:#0A1F33 !important; cursor:pointer; }
+.jn-lang-sheet .langs{ display:grid !important; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)) !important; gap:6px !important; }
+.jn-lang-sheet .langs a{ display:block !important; padding:9px 11px !important; border-radius:10px !important; color:#123A5A !important; text-decoration:none !important; font-size:.95rem !important; }
+.jn-lang-sheet .langs a:hover{ background:rgba(201,162,78,.16) !important; color:#0A1F33 !important; }
+
+/* ---------- ٤) فواصل الأسطح: كارت مقابل أرضية (≥١٫٢) ---------- */
+.card, .tile, .panel, .box, .hx-card, .ac, .qa-item, .rq-item,
+.jn-tile, .jn-panel, .jn-rows, .jn-news, .jn-ayah,
+.sheet, .jn-sheet, .paper, .sbar, #jnTasbih, .jn-tasbih, .ayah-day,
+.sh-item, .sh-path, .tv_res, #sform, form#sform{
+  border:1px solid rgba(13,46,74,.34) !important;
+  box-shadow:0 6px 20px rgba(23,58,82,.14), 0 1px 2px rgba(23,58,82,.10), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+#jnTbBead, .jn-tb-bead{
+  border:1px solid rgba(13,46,74,.30) !important;
+  box-shadow:0 4px 14px rgba(23,58,82,.18), inset 0 2px 6px rgba(255,255,255,.9) !important;
+}
+header.jn-hdr{ border-bottom:2px solid rgba(13,46,74,.55) !important; box-shadow:0 8px 22px rgba(13,46,74,.20) !important; }
+
+/* ---------- ٥) نص زر التحميل: أبيض على التيل (≥٤٫٥) ---------- */
+html :is(#jn-scope, a.bprimary, .bprimary, .btn-primary, .jnd-btn, .download-btn, a.download, .apk-btn, .btn-dl,
+a.dl, .dl, .dlbox a, .dlbox button, .apk a, .apk button){
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  background-color:#0B5A70 !important;
+  border-color:#0B5A70 !important;
+}
+a.bprimary span, a.bprimary b, .bprimary span, .bprimary b,
+html :is(#jn-scope, .download-btn, a.download, .jnd-btn, a.dl, .dl, .dlbox a, .dlbox button) :where(span, b, strong, i, small){
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+}
+
+/* ---------- ٦) احترام تقليل الحركة ---------- */
+@media (prefers-reduced-motion:reduce){
+  .jn-lang-sheet .panel{ transition:none !important; }
+}
+
+/* ---------- ٧) مسح التباين الشامل: النصوص الثانوية على الأسطح الفاتحة ---------- */
+html :is(#jn-scope, ol.reflist, .reflist li, .du_i, .page-body, .pager, .card, .hero.small){
+  --jn-sec:#123A5A;
+}
+html :is(#jn-scope, ol.reflist, .du_i, .page-body, .pager) :where(span, small, p, div, li, em, i, time, .ra, .rt, .sh2, .sh3, .tag, .eyebrow, .lead, .chcount){
+  color:#123A5A !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+html :is(#jn-scope, .page-body) :where(h2, h3, .sh2, .sh3){ color:#0A1F33 !important; }
+html :is(#jn-scope, nav.pager) :where(a, small, span){ color:#1B4A6B !important; }
+
+/* الأزرار الممتلئة: نص أبيض على خلفية غامقة (≥٤٫٥) */
+html :is(#jn-scope, a.bbtn.solid, a.abtn.solid, .bbtn.solid, .abtn.solid, #apkBtn, .dl a){
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  background-color:#0B5A70 !important;
+  border-color:#0B5A70 !important;
+}
+/* الهيرو الصغير الكحلي: حبر فاتح */
+html :is(#jn-scope, section.hero.small) :where(h1, h2, p, span, .eyebrow, .lead, .chcount){
+  color:#E8F0F8 !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+html :is(#jn-scope, section.hero.small) :where(h1, h2){ color:#F0D79A !important; }
+
+/* ---------- ٨) سهم الكارت: كان بيقع وسط نص الوصف ---------- */
+a.card{ position:relative !important; }
+a.card > .card-go{
+  position:absolute !important;
+  inset-inline-end:12px !important;
+  inset-inline-start:auto !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  margin:0 !important;
+  padding:0 !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:24px !important;
+  line-height:1 !important;
+  display:block !important;
+  text-align:center !important;
+  pointer-events:none !important;
+}
+a.card > p, a.card > .card-h{ padding-inline-end:26px; }
+
+/* ---------- ٩) كروت الأعلام: خلفيتها كحلي، فنصها يبقى فاتح ---------- */
+.alam-grid .alam-t b, .alam-t b{ color:#F7ECD2 !important; }
+.alam-grid .alam-t span, .alam-t span,
+.alam-grid .alam-t small, .alam-t small{ color:#EDE7D4 !important; }

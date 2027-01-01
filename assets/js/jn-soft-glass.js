@@ -1,4 +1,3 @@
-/* قاعدة ثابتة: أي تعديل على هذا الملف = ?v= جديد في ٥٦٧٧ صفحة. sw.js بيعمل cache-first لأي .css/.js. */
 /* jn-soft-glass.js — حماية الزجاج في كروم ١٠٩ + تنعيم الانتقال بين الصفحات.
    لا يلمس fresh-check.js ولا __jnLangSwitch ولا الـservice worker. */
 (function () {
@@ -30,4 +29,14 @@
   } else {
     guard();
   }
+
+  /* تحميل طبقة الهيدر والفوتر الموحّد — ملف واحد، مفيش تعديل على أي صفحة */
+  try {
+    if (!document.getElementById('jn-chrome-js')) {
+      var s = document.createElement('script');
+      s.id = 'jn-chrome-js';
+      s.src = '/js/jn-chrome.js';
+      document.head.appendChild(s);
+    }
+  } catch (e) {}
 })();
