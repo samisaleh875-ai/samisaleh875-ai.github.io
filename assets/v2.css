@@ -590,3 +590,9 @@ html body button#jn-read.jn-float{top:96px!important;bottom:auto!important;inset
   html body .hero-copy .sub{background:rgba(3,7,16,.60)!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important;
     padding:4px 12px!important;border-radius:12px!important;display:inline-block!important}
 }
+
+/* ===== v6.8 — تدويب حافتي كل صورة (الداخلية والخارجية) بتدرّج واحد متماثل ===== */
+@media(min-width:560px) and (max-width:1099px){
+  .hero-art-l,.hero-art-r{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)!important;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)!important}
+}
