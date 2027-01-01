@@ -1137,7 +1137,7 @@ if ('serviceWorker' in navigator) {
     var i=((doy% d.ayat.length)+d.ayat.length)%d.ayat.length;
     var a=d.ayat[i];
     document.getElementById('adText').textContent='﴿ '+a.t+' ﴾';
-    document.getElementById('adRef').textContent='سورة رقم '+a.s+' · الآية '+a.a;
+    document.getElementById('adRef').textContent='سورة '+a.n+' · الآية '+a.a;
     document.getElementById('adLink').href='/quran/'+a.s+'.html';
     el.hidden=false;
   }
