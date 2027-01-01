@@ -194,15 +194,15 @@ try{
 /* ===== هيرو مقسوم: فن على الطرفين وكحلي صريح في النص — ٣٠ ديسمبر ٢٠٢٦ ===== */
 .hero-stage{background-color:#071b31!important;background-image:none!important;position:relative;overflow:hidden}
 .hero-photo{display:block!important;position:absolute!important;inset:0!important;background:#071b31!important;background-image:none!important}
-.hero-art{position:absolute;top:0;height:100%;width:auto;max-width:44%;object-fit:cover;z-index:1;pointer-events:none;border:0}
+.hero-art{position:absolute;top:0;height:100%;width:auto;max-width:44%;object-fit:contain;z-index:1;pointer-events:none;border:0}
 .hero-art-l{left:0;object-position:left center;-webkit-mask-image:linear-gradient(to right,#000 0%,#000 40%,transparent 100%);mask-image:linear-gradient(to right,#000 0%,#000 40%,transparent 100%)}
 .hero-art-r{right:0;object-position:right center;-webkit-mask-image:linear-gradient(to left,#000 0%,#000 40%,transparent 100%);mask-image:linear-gradient(to left,#000 0%,#000 40%,transparent 100%)}
 .hero-copy{position:relative;z-index:2}
-@media(min-width:900px){.hero-stage{height:480px!important;min-height:480px!important}}
+@media(min-width:1100px){.hero-stage{height:480px!important;min-height:480px!important}}
 @media(min-width:560px) and (max-width:899px){.hero-stage{height:400px!important;min-height:400px!important}}
 @media(max-width:559px){
  .hero-stage{height:300px!important;min-height:300px!important;aspect-ratio:auto!important;background-image:none!important}
- .hero-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(7,27,49,.42) 0%,rgba(7,27,49,.28) 40%,rgba(7,27,49,.10) 72%,rgba(7,27,49,0) 100%)}
+ .hero-stage::after{display:none!important}
  .hero-art{height:100%;width:50%;max-width:50%;object-fit:cover;top:0;bottom:auto}
  .hero-art-l{object-position:18% 50%}
  .hero-art-r{object-position:72% 50%}

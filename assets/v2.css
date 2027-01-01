@@ -206,8 +206,7 @@ body::before,body::after{display:none!important}
 
 /* ===== v4.3 — تلاشي ناعم بلا حدود + هيرو ٣٩٠ أخف ===== */
 .hero-copy::before{width:min(900px,112%)!important;height:calc(100% + 48px)!important;border-radius:44px!important;
- background:radial-gradient(58% 58% at 50% 50%, rgba(3,7,16,.35) 0%, rgba(3,7,16,.24) 44%, rgba(3,7,16,0) 76%)!important;
- filter:blur(28px)!important;top:48%!important}
+ background:none!important;filter:none!important;display:none!important}
 @media(max-width:559px){
  .hero-copy .tag{display:none!important}
  .hero-search{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;
@@ -230,7 +229,7 @@ body::before,body::after{display:none!important}
 
 /* ===== v4.5 — إزالة المساحة الميتة + إحصاءات مضغوطة + حبّات الهيدر + هيرو عمودين ===== */
 .hero-stage{overflow:hidden}
-.hero-stage::after{background:linear-gradient(to bottom,rgba(7,27,49,.12) 0%,rgba(7,27,49,.06) 45%,rgba(7,27,49,0) 80%,rgba(7,27,49,0) 100%)!important}
+.hero-stage::after{display:none!important}
 .hero-card{display:contents}
 /* الصور: نمدّها لتحت عشان الشريط الكحلي الميت (٢٢٪ من أسفل الصورة) يطلع بره الإطار */
 @media(max-width:899px){
@@ -263,7 +262,7 @@ body::before,body::after{display:none!important}
  .hdr .hdr-in nav.nav a[aria-current="page"]{background:linear-gradient(160deg,#f7dc90,#c9a24a)!important;color:#0d1730!important;border-color:transparent!important;font-weight:800}
 }
 /* الديسكتوب: عمودين — نص يمين + كارت صورة شمال */
-@media(min-width:900px){
+@media(min-width:1100px){
  .hero-stage{height:540px!important;min-height:540px!important;background:#050a18!important;background-image:none!important;display:block!important}
  .hero-photo{display:none!important}
  .hero-card{display:block!important;position:absolute!important;top:24px!important;bottom:24px!important;left:24px!important;right:auto!important;
