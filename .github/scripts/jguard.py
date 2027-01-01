@@ -686,10 +686,14 @@ def cmd_daily(args):
     layer("render", cmd_render, ns2)
 
     # ٢ب) رندر شريحة يومية — كل صفحة بتترندر مرة كل args.rotation يوم
-    ns3 = argparse.Namespace(site_dir=args.site_dir, out=os.path.join(args.out, "render-all"),
-                             slice="%d/%d" % (day % args.rotation + 1, args.rotation),
-                             limit=0, concurrency=args.concurrency, timeout_ms=30000)
-    layer("render-all", cmd_render_all, ns3)
+    # (بتتخطّى على الدفع: ٨٠٠+ صفحة في كل دفعة مش معقولة — الشريحة دي للمجدول)
+    if getattr(args, "no_render_all", False):
+        stats["render-all"] = "اتخطّى (فحص دفع سريع)"
+    else:
+        ns3 = argparse.Namespace(site_dir=args.site_dir, out=os.path.join(args.out, "render-all"),
+                                 slice="%d/%d" % (day % args.rotation + 1, args.rotation),
+                                 limit=0, concurrency=args.concurrency, timeout_ms=30000)
+        layer("render-all", cmd_render_all, ns3)
 
     # خرائط الموقع — XML سليم وفيه روابط
     import xml.etree.ElementTree as ET
@@ -725,7 +729,9 @@ def cmd_daily(args):
                                 "XML سليم", str(e)[:160]))
 
     # ٢) الحي — كل رابط
-    if args.base:
+    if getattr(args, "no_live", False):
+        stats["live"] = "اتخطّى (فحص دفع سريع)"
+    elif args.base:
         only, sel_stats = select_live_urls(args.site_dir, getattr(args, "live_sample", 0),
                                            getattr(args, "full", False))
         for k, v in sel_stats.items():
@@ -735,12 +741,145 @@ def cmd_daily(args):
                                  only=only)
         layer("live", cmd_live, ns4)
 
+    # ٦) العناصر الأساسية + الرقم المرسوم للعداد (بـ ?me=1 — الفحص نفسه ما بيتعدّش)
+    ns6 = argparse.Namespace(site_dir=args.site_dir, base=args.base,
+                             live=getattr(args, "anchors_live", 1),
+                             out=os.path.join(args.out, "anchors"))
+    layer("anchors", cmd_anchors, ns6)
+
+    # ٧) حارس الشيل: عنصر أساسي اتشال بين آخر كوميتين
+    ns7 = argparse.Namespace(site_dir=args.site_dir, root=args.root,
+                             out=os.path.join(args.out, "diffguard"))
+    layer("diffguard", cmd_diffguard, ns7)
+
     rep = write_report(args.out, "daily", faults, stats)
     if faults:
         print("::error::الفحص اليومي: %d عطل." % len(faults))
         return 1
     print("سليم — مفيش حاجة تتبعت.")
     return 0
+
+
+
+# ==================== حارس العناصر الأساسية + العدادات ====================
+# سامي (١ يناير ٢٠٢٧): «إزاي حاجة تتشال من غير ما أعرف». الكوميت c7e5274d شال
+# العدّاد من الرئيسية والثمانية أدوات كلهم عدّوا. القايمة دي إلزامية:
+# أي عنصر فيها مش موجود = فشل، والفحص بيسمّي اللي راح.
+
+ANCHORS = [
+    ("counter_csp", "نطاق العدّاد في CSP", "sami-counters.samisaleh875.workers.dev"),
+    ("ctr_visits", "عداد الزوار", 'id="ctr-visits"'),
+    ("ctr_dl", "عداد التحميلات", 'id="ctr-dl"'),
+    ("copy", "سطر الحقوق", 'class="copy"'),
+    ("sadaqa", "سطر الصدقة الجارية", 'class="sadaqa"'),
+    ("live_sections", "عدّاد الأقسام", 'data-live="sections"'),
+    ("live_pages", "عدّاد الصفحات", 'data-live="pages"'),
+    ("live_hadith", "عدّاد الأحاديث", 'data-live="hadith"'),
+    ("jn_live", "شريط الأرقام الحيّة", 'id="jnLive"'),
+    ("search", "زرار البحث", 'id="s-open"'),
+    ("theme", "مبدّل الوضع", 'data-theme'),
+    ("langs", "مبدّل اللغات", 'id="ni-langs"'),
+    ("footer_links", "روابط الفوتر", 'class="flink-big"'),
+]
+
+NUMBER_RE = re.compile(r"^[0-9][0-9,]{0,14}$")
+
+
+def _index_html(site_dir):
+    p = os.path.join(site_dir, "index.html")
+    if not os.path.isfile(p):
+        return None
+    with open(p, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+async def _read_counters(base):
+    """بيفتح الرئيسية في متصفح حقيقي ويقرا الرقم المرسوم.
+
+    بـ ?me=1 عشان الـWorker ما يعدّش الفحص نفسه زائر (قاعدة سامي: لا هو ولا المساعد بيتعدّوا).
+    """
+    from playwright.async_api import async_playwright
+    url = base.rstrip("/") + "/?me=1"
+    async with async_playwright() as pw:
+        br = await pw.chromium.launch()
+        try:
+            pg = await br.new_page()
+            await pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+            v = d = ""
+            for _ in range(40):
+                v = (await pg.inner_text("#ctr-visits")).strip() if await pg.query_selector("#ctr-visits") else ""
+                d = (await pg.inner_text("#ctr-dl")).strip() if await pg.query_selector("#ctr-dl") else ""
+                if NUMBER_RE.match(v) and NUMBER_RE.match(d):
+                    break
+                await asyncio.sleep(0.5)
+            return v, d
+        finally:
+            await br.close()
+
+
+def cmd_anchors(args):
+    """العناصر الأساسية في الرئيسية — في المصدر، والرقم المرسوم على الحي."""
+    faults, stats = [], {}
+    html = _index_html(args.site_dir)
+    if html is None:
+        faults.append(fault("anchors", "INDEX_MISSING", "/", "index.html", "مش موجود",
+                            "ملف الرئيسية", "مفيش index.html في البناءة"))
+        write_report(args.out, "anchors", faults, stats)
+        return 1
+    for _key, label, sub in ANCHORS:
+        if sub not in html:
+            faults.append(fault("anchors", "ANCHOR_MISSING", "/", label, "مش موجود", sub,
+                                "عنصر أساسي في الرئيسية اختفى من المصدر"))
+    stats["عناصر مفحوصة"] = len(ANCHORS)
+
+    if getattr(args, "live", 1):
+        if not args.base:
+            faults.append(fault("anchors", "COUNTER_UNMEASURED", "/", "العداد", "مفيش --base",
+                                "موقع حي", "مش قادر أقيس الرقم المرسوم"))
+        else:
+            try:
+                v, d = asyncio.run(_read_counters(args.base))
+                stats["الزوار المرسوم"] = v or "(فاضي)"
+                stats["التحميلات المرسوم"] = d or "(فاضي)"
+                for label, val in (("عداد الزوار", v), ("عداد التحميلات", d)):
+                    if not NUMBER_RE.match(val or ""):
+                        faults.append(fault("anchors", "COUNTER_NO_NUMBER", "/", label,
+                                            val or "(فاضي)", "رقم مرسوم",
+                                            "الصفحة فتحت والعداد مش بيعرض رقم — الخدمة أو الـCSP"))
+            except Exception as e:
+                faults.append(fault("anchors", "COUNTER_UNMEASURED", "/", "العداد", "",
+                                    "رقم مرسوم", str(e).split("\n")[0][:160]))
+    write_report(args.out, "anchors", faults, stats)
+    return 1 if faults else 0
+
+
+def cmd_diffguard(args):
+    """حارس الشيل: عنصر أساسي كان في الكوميت اللي قبله واتشال في الأخير."""
+    faults, stats = [], {}
+    cur = _index_html(args.site_dir) or ""
+    prev = ""
+    try:
+        r = subprocess.run(["git", "-C", args.root, "show", "HEAD~1:index.html"],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode == 0:
+            prev = r.stdout
+    except Exception:
+        prev = ""
+    if not prev:
+        stats["الحالة"] = "مفيش كوميت سابق — اتخطّى"
+        write_report(args.out, "diffguard", faults, stats)
+        return 0
+    gone = []
+    for _key, label, sub in ANCHORS:
+        if sub in prev and sub not in cur:
+            gone.append(label)
+            faults.append(fault("diffguard", "ANCHOR_REMOVED", "/", label, "اتشال",
+                                "يفضل موجود",
+                                "عنصر أساسي كان في الكوميت اللي قبله واتشال من غير ما حد يقول"))
+    stats["عناصر"] = len(ANCHORS)
+    stats["اتشالت"] = len(gone) or "ولا حاجة"
+    write_report(args.out, "diffguard", faults, stats)
+    return 1 if faults else 0
 
 
 # ============================ المدخل ============================
@@ -792,10 +931,29 @@ def main():
     d.add_argument("--concurrency", type=int, default=8)
     d.add_argument("--rotation", type=int, default=7)
     d.add_argument("--issue", default=None)
+    d.add_argument("--no-live", action="store_true",
+                   help="اتخطّى فحص الروابط الحيّة (بعد الدفع مباشرة — البناء لسه ما نزلش)")
+    d.add_argument("--no-render-all", action="store_true",
+                   help="اتخطّى الشريحة الدوّارة (٨٠٠+ صفحة) — للمجدول بس")
+    d.add_argument("--anchors-live", type=int, default=1,
+                   help="1 = قيس الرقم المرسوم للعداد على الموقع الحي · 0 = المصدر بس (بعد الدفع مباشرة)")
     d.add_argument("--live-sample", type=int, default=0,
                    help="عدد روابط الطبقة الحيّة في التشغيل العادي (٠ = كل الصفحات)")
     d.add_argument("--full", action="store_true", help="يفرض الفحص الكامل لكل الروابط")
     d.set_defaults(fn=cmd_daily)
+
+    a1 = sub.add_parser("anchors")
+    a1.add_argument("--site-dir", default=".")
+    a1.add_argument("--base", default=None)
+    a1.add_argument("--live", type=int, default=1)
+    a1.add_argument("--out", default="guard-out/anchors")
+    a1.set_defaults(fn=cmd_anchors)
+
+    a2 = sub.add_parser("diffguard")
+    a2.add_argument("--site-dir", default=".")
+    a2.add_argument("--root", default=".")
+    a2.add_argument("--out", default="guard-out/diffguard")
+    a2.set_defaults(fn=cmd_diffguard)
 
     args = ap.parse_args()
     return args.fn(args)

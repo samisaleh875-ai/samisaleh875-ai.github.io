@@ -1,14 +1,19 @@
 name: jannat-guard
 
-# الطبقة ٣ من منظومة حماية جَنَّة — فحص يومي واحد.
+# الطبقة ٣ من منظومة حماية جَنَّة — فحص بعد كل دفع + فحص يومي مجدول.
 # بيبلّغ بس لما فيه عطل: issue واحدة اسمها «حماية جَنَّة — أعطال» بتتفتح لما يلاقي حاجة
 # وبتتقفل لوحدها لما الدنيا ترجع نضيفة. سكوت = الموقع سليم، مفيش رسايل طمأنة يومية.
+#
+# على الدفع: فحص سريع للمصدر (عناصر الرئيسية + حارس الشيل + الرندر + المحتوى) ومفيش عيّنة روابط.
+# المجدول: الفحص الكامل + قياس الرقم المرسوم للعداد على الموقع الحي.
 #
 # بيغطي: بصمة المحتوى (المصحف/الحديث) · كل رابط حي (٢٠٠ + مش فاضي) · رندر شريحة
 # من الصفحات كل يوم (كل صفحة بتترندر مرة كل ٧ أيام) · بوابة العرض على الرئيسية.
 # المنظومة نفسها في .github/scripts/jguard.py — مفيش فحص بره منها.
 
 on:
+  push:
+    branches: [main]      # بعد كل دفع — مش مرة في اليوم بس
   schedule:
     - cron: '30 2 * * *'   # يومي ٤:٣٠ ص بتوقيت القاهرة (UTC+2) — عيّنة حيّة
     - cron: '0 3 * * 6'    # السبت ٥:٠٠ ص — الفحص الكامل الأسبوعي لكل الروابط
@@ -59,18 +64,31 @@ jobs:
           key: guard-cursor-${{ github.run_id }}
           restore-keys: guard-cursor-
 
-      - name: الفحص اليومي
+      - name: الفحص
         id: daily
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
+          # بعد الدفع: فحص سريع على المصدر (مفيش عيّنة روابط، والرقم المرسوم ما بيتقاسش
+          # لأن البناء لسه ما نزلش). المجدول: الفحص الكامل بالرقم المرسوم.
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            SAMPLE=1200
+            ANCHORS_LIVE=0
+            FAST="--no-live --no-render-all"
+          else
+            SAMPLE=${{ inputs.full == '1' && 0 || 1200 }}
+            ANCHORS_LIVE=1
+            FAST=""
+          fi
           python3 .github/scripts/jguard.py daily \
             --root . \
             --site-dir . \
             --base https://samisaleh875-ai.github.io \
             --rotation "${{ inputs.rotation || 7 }}" \
-            --live-sample "${{ inputs.full == '1' && 0 || 1200 }}" \
+            --live-sample "$SAMPLE" \
+            --anchors-live "$ANCHORS_LIVE" \
+            $FAST \
             ${{ github.event.schedule == '0 3 * * 6' && '--full' || '' }} \
             --concurrency 3 \
             --out guard-out/daily
@@ -86,3 +104,46 @@ jobs:
           name: jannat-guard-report
           path: guard-out/
           if-no-files-found: warn
+
+      - name: ملخص في صفحة التشغيل
+        if: always()
+        run: |
+          set -euo pipefail
+          {
+            echo "## حماية جَنَّة"
+            echo ""
+            for f in guard-out/*/guard-report.md; do
+              [ -f "$f" ] || continue
+              echo "### $f"
+              cat "$f"
+              echo ""
+            done
+          } >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: الفشل بيتكلم — issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE='حماية جَنَّة — أعطال'
+          BODY="$(printf 'فحص الحماية فشل.\n\n- الحدث: %s\n- الكوميت: %s\n- الفرع: %s\n- التشغيل: %s/%s/actions/runs/%s\n\nالأسباب بالتفصيل في ملخص التشغيل (Summary) وفي الـartifact jannat-guard-report → guard-report.md.\n' "$GITHUB_EVENT_NAME" "${GITHUB_SHA:0:8}" "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          N=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: القفل لما ترجع نضيفة
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TITLE='حماية جَنَّة — أعطال'
+          N=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body "الفحص رجع نضيف — $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            gh issue close "$N"
+          fi
