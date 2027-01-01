@@ -546,17 +546,17 @@ html[data-mode="night"] .tj-silent,html[data-theme="dark"] .tj-silent{color:#A1A
     border-radius:0;
     box-shadow:none;
   }
-  .ayah-t{
+  .ayahs .ayah .ayah-t{
     display:inline;
-    font-size:clamp(17.2px,4.4vw,18px);
-    line-height:1.8;
+    font-size:clamp(17.2px,4.4vw,18px)!important;
+    line-height:1.8!important;
   }
-  .ayah-n{
+  .ayahs .ayah .ayah-n{
     display:inline-flex;
-    width:28px;height:28px;
-    margin:0 3px;
-    vertical-align:middle;
-    font-size:.6rem;
+    width:28px!important;height:28px!important;
+    margin:0 3px!important;
+    vertical-align:middle!important;
+    font-size:.6rem!important;
   }
   .ayah::after{content:" ";white-space:pre}
 }
