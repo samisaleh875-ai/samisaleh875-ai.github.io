@@ -134,43 +134,38 @@
     var frameEl2 = pageEl.closest('.msh-frame') || pageEl.parentElement;
     var cs2 = getComputedStyle(frameEl2);
     var pad = parseFloat(cs2.paddingLeft || 0) + parseFloat(cs2.paddingRight || 0);
+    var padV = parseFloat(cs2.paddingTop || 0) + parseFloat(cs2.paddingBottom || 0);
     var availW = Math.min(980, window.innerWidth - 24) - pad;
     var full = document.documentElement.getAttribute('data-msh-full') === '1';
     var ftop = Math.max(0, Math.round(frameEl2.getBoundingClientRect().top + window.pageYOffset));
-    var padV = parseFloat(cs2.paddingTop || 0) + parseFloat(cs2.paddingBottom || 0);
     var availH = Math.max(320, window.innerHeight - (full ? 60 : ftop + 24) - padV);
     var mobile = window.innerWidth < 700;
-    var LINES = 15, MIN_FS = 18, MAX_FS = 56;
+    var MIN_FS = mobile ? 22 : 18, MAX_FS = mobile ? 44 : 56;
     var scale = parseFloat(getComputedStyle(frameEl2).getPropertyValue('--msh-scale')) || 1;
-    var H = Math.min(availH, Math.round(availW / 0.7));
-    var W2 = Math.round(H * 0.7);
-    var f, minH;
+    var H, W2;
     if (mobile) {
-      /* الموبايل: خط ثابت مقروء (٢٢px)، والصفحة تاخد ارتفاع الشاشة المتاح —
-         ولو النص أطول يتمرّر، الخط ما يصغرش عشان تدخل */
-      f = Math.max(19, MOBILE_FS) * scale;
-      minH = Math.max(320, window.innerHeight - ftop - padV - 16) + 'px';
+      H = Math.max(320, window.innerHeight - ftop - padV - 16);
+      W2 = 0;
       if (frameEl2) frameEl2.style.maxWidth = '';
     } else {
-      /* كارت بنسبة ٠٫٧ × ارتفاع الشاشة، وخط من الارتفاع على ١٥ سطر بحد أدنى ١٨px */
-      f = Math.max(MIN_FS, Math.min(MAX_FS, Math.round(H / (LINES * 2) * 100) / 100));
-      minH = H + 'px';
+      H = Math.min(availH, Math.round(availW / 0.7));
+      W2 = Math.round(H * 0.7);
       if (frameEl2) frameEl2.style.maxWidth = (W2 + pad) + 'px';
     }
+    var f = Math.max(MIN_FS, Math.min(MAX_FS, mobile ? MIN_FS : Math.round(H / 30 * 100) / 100));
     pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px');
     pageEl.style.setProperty('--msh-lh', '2');
-    pageEl.style.setProperty('--msh-h', minH);
-    pageEl.setAttribute('data-card-h', String(minH));
+    pageEl.style.setProperty('--msh-h', H + 'px');
+    pageEl.setAttribute('data-card-h', String(H));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
     for (var q = 0; q < pageEl.children.length; q++) pageEl.children[q].style.lineHeight = '2';
-    if (!mobile && pageEl.children.length) {
-      /* ضبط تلقائي: نكبّر الخط لأقصى حد يخلي النص مالي الارتفاع (١٥ سطر تقريبًا) بلا فراغ ميت */
+    if (pageEl.children.length) {
+      /* نكبّر الخط لأقصى حد يملأ ارتفاع الصفحة (بلا فراغ ميت) — ولا ننزل تحت الحد المقروء */
       var cur = f, it, total;
       for (it = 0; it < 10; it++) {
         total = 0;
         for (var ci = 0; ci < pageEl.children.length; ci++) total += pageEl.children[ci].getBoundingClientRect().height;
         if (!total) break;
-        /* تخميد: نقترب من الملء بدل ما نقفز (تغيير الخط بيغيّر عدد الأسطر) */
         var target = cur * (H / total);
         var nxt = Math.min(MAX_FS, Math.max(MIN_FS, cur + 0.7 * (target - cur)));
         if (Math.abs(nxt - cur) < 0.3) break;
@@ -178,7 +173,7 @@
         pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
         for (var q2 = 0; q2 < pageEl.children.length; q2++) pageEl.children[q2].style.lineHeight = '2';
       }
-      /* ضمان أخير: النص ما يعدّيش ارتفاع الصفحة (وإلا الكارت يكبر ويخرج من الشاشة) */
+      /* ضمان: النص ما يعدّيش الارتفاع (لو عدا، الصفحة تتمرّر بالخط المقروء) */
       for (var c2 = 0; c2 < 3; c2++) {
         total = 0;
         for (var cj = 0; cj < pageEl.children.length; cj++) total += pageEl.children[cj].getBoundingClientRect().height;
@@ -190,7 +185,7 @@
       cur = Math.min(MAX_FS, cur * scale);
       pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
       for (var q3 = 0; q3 < pageEl.children.length; q3++) pageEl.children[q3].style.lineHeight = '2';
-      /* تصحيح أخير: لو الإطار لسه خارج الشاشة، قصّر الارتفاع وأعد الحساب */
+      /* تصحيح: لو الإطار لسه خارج الشاشة، قصّر الارتفاع وأعد الحساب */
       for (var g = 0; g < 3; g++) {
         var over = frameEl2.getBoundingClientRect().bottom - window.innerHeight;
         if (over <= 0) break;
