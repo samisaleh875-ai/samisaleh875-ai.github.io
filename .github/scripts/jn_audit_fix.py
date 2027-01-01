@@ -36,9 +36,9 @@ OG_RE = re.compile(r'<meta[^>]+property=["\']og:title["\']', re.I)
 STUB_RE = re.compile(r'http-equiv=["\']?refresh|location\.(?:replace|href)\s*=', re.I)
 AYAH_RE = re.compile(r'سورة\s+([^\s<—–\-]{2,25})\s*[—–\-]\s*الآية\s*([٠-٩0-9]+)')
 
-SUFFIXES = [r'\s*[|—–]\s*جنة القرءان\s*$', r'\s*[|—–]\s*جَنَّةُ القُرءَانِ\s*$',
+SUFFIXES = [r'\s*[|—–]\s*جنة القرآن\s*$', r'\s*[|—–]\s*جَنَّةُ القُرءَانِ\s*$',
             r"\s*[|—–]\s*Jannat Al-Qur'an\s*$", r'\s*[|—–]\s*Jannat Al-Quran\s*$']
-GENERIC = {'', 'جاري التحويل…', 'جاري التحويل...', 'الانتقال', 'جنة القرءان'}
+GENERIC = {'', 'جاري التحويل…', 'جاري التحويل...', 'الانتقال', 'جنة القرآن'}
 
 # ---------------------------------------------------------------- الصفحات الناقصة
 STUB = '''<!doctype html>
@@ -64,20 +64,20 @@ STUB = '''<!doctype html>
 
 STUBS = {
     'ad3iya/d/index.html': dict(
-        title='أدعية الأنبياء — كل الأدعية | جنة القرءان',
-        desc='صفحة الانتقال إلى فهرس أدعية الأنبياء الـ٦٥ في قسم الأدعية بجنة القرءان.',
+        title='أدعية الأنبياء — كل الأدعية | جنة القرآن',
+        desc='صفحة الانتقال إلى فهرس أدعية الأنبياء الـ٦٥ في قسم الأدعية بجنة القرآن.',
         target='/ad3iya/',
         line='فهرس أدعية الأنبياء الـ٦٥ في قسم الأدعية.',
         label='الانتقال إلى أدعية الأنبياء'),
     'khaled/b/index.html': dict(
-        title='رجال حول الرسول — كل الأعمال | جنة القرءان',
-        desc='صفحة الانتقال إلى فهرس أعمال خالد محمد خالد في قسم رجال حول الرسول بجنة القرءان.',
+        title='رجال حول الرسول — كل الأعمال | جنة القرآن',
+        desc='صفحة الانتقال إلى فهرس أعمال خالد محمد خالد في قسم رجال حول الرسول بجنة القرآن.',
         target='/khaled/',
         line='فهرس الأعمال الثلاثين في قسم رجال حول الرسول.',
         label='الانتقال إلى رجال حول الرسول'),
     'lugha/z/index.html': dict(
-        title='لطائف لغوية — البطاقات | جنة القرءان',
-        desc='صفحة الانتقال إلى فهرس البطاقات الثماني في قسم لطائف لغوية بجنة القرءان.',
+        title='لطائف لغوية — البطاقات | جنة القرآن',
+        desc='صفحة الانتقال إلى فهرس البطاقات الثماني في قسم لطائف لغوية بجنة القرآن.',
         target='/lugha/',
         line='فهرس البطاقات الثماني في قسم لطائف لغوية.',
         label='الانتقال إلى لطائف لغوية'),
@@ -89,19 +89,19 @@ def build_compare():
     s = open(src, encoding='utf-8').read()
     reps = [
         ('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"'),
-        ('<title>مقارنة التفاسير — الميسر والسعدي | جنة القرءان</title>',
+        ('<title>مقارنة التفاسير — الميسر والسعدي | جنة القرآن</title>',
          '<title>Compare the tafsirs — al-Muyassar and al-Sa\'di, verse by verse | Jannat Al-Qur\'an</title>'),
-        ('<meta name="description" content="مقارنة تفسير الميسر وتفسير السعدي للآية الواحدة في جنة القرءان.">',
+        ('<meta name="description" content="مقارنة تفسير الميسر وتفسير السعدي للآية الواحدة في جنة القرآن.">',
          '<meta name="description" content="Compare Tafsir al-Muyassar and Tafsir al-Sa\'di for the same verse, side by side, each column credited to its edition and source.">'),
         ('<link rel="canonical" href="https://samisaleh875-ai.github.io/tafsir/compare">',
          '<link rel="canonical" href="https://samisaleh875-ai.github.io/en/tafsir/compare">'),
-        ('<meta property="og:title" content="مقارنة التفاسير — الميسر والسعدي | جنة القرءان">',
+        ('<meta property="og:title" content="مقارنة التفاسير — الميسر والسعدي | جنة القرآن">',
          '<meta property="og:title" content="Compare the tafsirs — al-Muyassar and al-Sa\'di, verse by verse | Jannat Al-Qur\'an">'),
         ('<meta property="og:url" content="https://samisaleh875-ai.github.io/tafsir/compare"><meta property="og:locale" content="ar_AR">',
          '<meta property="og:url" content="https://samisaleh875-ai.github.io/en/tafsir/compare"><meta property="og:locale" content="en_GB">'),
         ('<a class="skiplink" href="#main">تجاوز إلى المحتوى</a>',
          '<a class="skiplink" href="#main">Skip to the content</a>'),
-        ('<nav><a href="/">جنة القرءان</a> › <a href="/tafsir/">التفسير</a> › المقارنة</nav>',
+        ('<nav><a href="/">جنة القرآن</a> › <a href="/tafsir/">التفسير</a> › المقارنة</nav>',
          '<nav><a href="/en/">Jannat Al-Qur\'an</a> › <a href="/en/tafsir/">Tafsir</a> › Comparison</nav>'),
         ('<h1>مقارنة التفاسير</h1>', '<h1>Compare the tafsirs</h1>'),
         ('<p class="meta">تفسيران موثّقان جانبًا، كل عمود باسم تفسيره وطبقته.</p>',
@@ -226,16 +226,16 @@ def phase_meta(rep):
             m = re.search(r'url=/?tafsir/(\d+)', s) or re.search(r'location\.replace\("/tafsir/(\d+)"\)', s)
             n = int(m.group(1)) if m else None
             if n and n in names:
-                new_title = 'تفسير السعدي — سورة %s | جنة القرءان' % names[n]
+                new_title = 'تفسير السعدي — سورة %s | جنة القرآن' % names[n]
         elif titles[title] > 1 and re.match(r'duaa/d/[^/]+-\d+\.html$', rel):
             m = AYAH_RE.search(text_of(s))
             if m:
-                new_title = '%s — سورة %s، الآية %s | جنة القرءان' % (core, m.group(1), m.group(2))
+                new_title = '%s — سورة %s، الآية %s | جنة القرآن' % (core, m.group(1), m.group(2))
             else:
                 fm = re.match(r'duaa/d/(.+)-(\d+)\.html$', rel)
                 idx = int(fm.group(2))
                 total = sum(1 for f in files if re.match(r'duaa/d/%s-\d+\.html$' % re.escape(fm.group(1)), f))
-                new_title = '%s — الدعاء %d من %d | جنة القرءان' % (core, idx, total)
+                new_title = '%s — الدعاء %d من %d | جنة القرآن' % (core, idx, total)
 
         if new_title != title:
             s = TITLE_RE.sub(lambda mm: '<title>' + H.escape(new_title, quote=True) + '</title>', s, count=1)
@@ -252,7 +252,7 @@ def phase_meta(rep):
             elif para:
                 desc = clip('%s: %s' % (core, para))
             else:
-                desc = clip('%s — من موقع جنة القرءان' % core)
+                desc = clip('%s — من موقع جنة القرآن' % core)
             block = '<meta name="description" content="%s">' % H.escape(desc, quote=True)
             s = s.replace('</title>', '</title>\n' + block, 1) if '</title>' in s else s.replace('</head>', block + '\n</head>', 1)
             stats['وصف أُضيف'] += 1

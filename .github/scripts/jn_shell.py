@@ -201,7 +201,7 @@ def build(root):
             if sec:
                 img, title = sec
                 banner = ('<div class="sec-hero"><img src="/cards/d/%s%%20(3).webp" alt="%s" width="208" height="140" loading="lazy" decoding="async">'
-                          '<div class="tx"><h1>%s</h1><p>جنة القرءان — الموسوعة الإسلامية الشاملة</p></div></div>') % (img, title, title)
+                          '<div class="tx"><h1>%s</h1><p>جنة القرآن — الموسوعة الإسلامية الشاملة</p></div></div>') % (img, title, title)
                 m2 = re.search(r'<nav class="bar".*?</nav>', s, re.S)
                 if m2:
                     s = s[:m2.end()] + banner + s[m2.end():]
