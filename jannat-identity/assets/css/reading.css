@@ -98,6 +98,7 @@
 }
 .side-h{
   padding:var(--sp-3) var(--sp-4);
+  font-family:var(--ff-ui);
   font-size:var(--fs-sm);
   font-weight:var(--fw-b);
   color:var(--c-ink);
@@ -291,8 +292,8 @@
   pointer-events:none;
   min-height:2.6em;
 }
-.sky-readout b{font-family:var(--ff-ui);font-size:var(--fs-sm);line-height:1.6;color:var(--c-gold-2);font-weight:600;display:block}
-.sky-readout span{color:var(--c-muted);line-height:1.55}
+.sky-readout b{font-family:var(--ff-ui);font-size:var(--fs-md);color:var(--c-gold-2);font-weight:var(--fw-b)}
+.sky-readout span{color:var(--c-muted)}
 .sky-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sky-note{padding:var(--sp-3) 0 var(--sp-6);font-size:var(--fs-sm);color:var(--c-muted)}
 .sky-note a{color:var(--c-accent)}
