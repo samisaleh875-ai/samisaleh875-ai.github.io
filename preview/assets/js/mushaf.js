@@ -187,6 +187,21 @@
       cur = Math.min(MAX_FS, cur * scale);
       pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
       for (var q3 = 0; q3 < pageEl.children.length; q3++) pageEl.children[q3].style.lineHeight = '2';
+      /* تصحيح أخير: لو الإطار لسه خارج الشاشة، قصّر الارتفاع وأعد الحساب */
+      for (var g = 0; g < 3; g++) {
+        var over = frameEl2.getBoundingClientRect().bottom - window.innerHeight;
+        if (over <= 2) break;
+        H = Math.max(320, H - Math.round(over) - 6);
+        pageEl.style.setProperty('--msh-h', H + 'px');
+        for (var gi = 0; gi < 4; gi++) {
+          total = 0;
+          for (var gj = 0; gj < pageEl.children.length; gj++) total += pageEl.children[gj].getBoundingClientRect().height;
+          if (!total || total <= H) break;
+          cur = Math.max(MIN_FS, cur * (H / total) * 0.995);
+          pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
+          for (var gk = 0; gk < pageEl.children.length; gk++) pageEl.children[gk].style.lineHeight = '2';
+        }
+      }
     }
   }
 
