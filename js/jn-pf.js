@@ -43,20 +43,31 @@
     el('pfClear').onclick = function () { el('pfQ').value = ''; el('pfRes').innerHTML = ''; el('pfMsg').textContent = ''; el('pfMore').hidden = true; el('pfQ').focus(); };
     el('pfMore').onclick = function () { if (more) next(); };
 
-    import('/search/pagefind/pagefind.js')
-      .then(function (m) {
+    el('pfMsg').textContent = T('اكتب كلمة — الفهرس بيتحمّل أول ما تكتب.', 'Type a word — the index loads on first search.');
+  }
+
+  function boot() {
+    if (pf) return Promise.resolve(pf);
+    if (!boot.p) {
+      boot.p = import('/search/pagefind/pagefind.js').then(function (m) {
         pf = m;
         return pf.options({ basePath: '/search/pagefind/', baseUrl: '/' });
-      })
-      .then(function () { el('pfMsg').textContent = T('الفهرس جاهز — اكتب كلمة.', 'Index ready.'); })
-      .catch(function () { el('pfMsg').textContent = T('تعذّر تحميل فهرس البحث.', 'Could not load the search index.'); });
+      }).then(function () { return pf; });
+    }
+    return boot.p;
   }
 
   function search(q) {
-    if (!pf || busy) { setTimeout(function () { search(q); }, 300); return; }
+    if (busy) { setTimeout(function () { search(q); }, 300); return; }
     busy = true;
-    el('pfMsg').textContent = T('بنحمّل الفهرس أول مرة ونبحث…', 'Loading the index and searching…');
-    pf.search(q).then(function (r) {
+    var t0 = Date.now();
+    el('pfMsg').textContent = T('بنحمّل جزء الفهرس الخاص بكلمتك…', 'Loading the index part for your word…');
+    boot().then(function () {
+      return pf.preload ? pf.preload(q) : null;
+    }).then(function () {
+      el('pfMsg').textContent = T('بنبحث…', 'Searching…');
+      return pf.search(q);
+    }).then(function (r) {
       shown = 0;
       el('pfRes').innerHTML = '';
       el('pfMore').hidden = true;
@@ -64,7 +75,7 @@
         el('pfMsg').textContent = T('مفيش نتائج لـ «' + q + '» — جرّب كلمة أقصر.', 'No results.');
         busy = false; return;
       }
-      el('pfMsg').textContent = T(num(r.results.length) + ' نتيجة لـ «' + q + '»', r.results.length + ' results');
+      el('pfMsg').textContent = T(num(r.results.length) + ' نتيجة لـ «' + q + '» · ' + num(((Date.now() - t0) / 1000).toFixed(1)) + ' ثانية', r.results.length + ' results · ' + ((Date.now() - t0) / 1000).toFixed(1) + 's');
       more = r;
       render(r, 8);
       busy = false;
