@@ -842,6 +842,17 @@ jobs:
             regression.json
           if-no-files-found: warn
 
+      # ===== منظومة البحث والبيانات (مضافة): بتتولّد في البناء، مش ملفات بإيد =====
+      # الفهرس القديم كان مغطي ٣٩٥ صفحة من ٥٦٧٨ — يعني البحث كان بيدوّر في جزء من الموقع.
+      # الخطوة دي بتبني الفهرس من صفحات البناء كلها، وبتوقف لو الفهرس طلع ناقص.
+      - name: فهرس البحث — Pagefind (منظومة جاهزة)
+        run: node .github/scripts/build-search-index.mjs --site _site --min-pages 1000
+
+      # مصدر واحد موثوق للنص: تَنْزيل (CC BY 3.0) + quran-api (Unlicense).
+      # بيتنزّل ويتحقّق (١١٤ سورة · ٦٢٣٦ آية · بصمة sha256) ويقارن بمرجع الموقع.
+      - name: بيانات القرآن — تنزيل وتحقّق
+        run: node .github/scripts/fetch-quran-data.mjs --site _site
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
