@@ -277,18 +277,16 @@ html[data-sys] body .page-body .card a{color:#8A6D1F!important}
 
 /* ===== قرار التصميم: حبر داكن على الورق الكريمي + ذهبي في الحدود والخطوط ===== */
 html[data-sys] body .page-body ul.sgrid>li>a,
-html[data-sys] body .page-body ul.sgrid>li>a:visited,
-html[data-sys] body .page-body ul.sgrid>li>a *{
+html[data-sys] body .page-body ul.sgrid>li>a:visited{
   color:#1E1C19!important;background:#FBF8F3!important;background-image:none!important;
   border:1px solid rgba(201,162,77,.6)!important;text-decoration:none!important;
-  box-shadow:inset 0 -3px 0 rgba(201,162,77,.9)!important}
+  box-shadow:inset 0 -3px 0 rgba(201,162,77,.9)!important}html[data-sys] body .page-body ul.sgrid>li>a *{color:#1E1C19!important}
 html[data-sys] body .page-body ul.sgrid>li>a:hover{background:#FFFDF8!important}
 
 /* نفس القواعد بدون بوابة data-sys — بعض الصفحات مش عليها */
 body .page-body ul.sgrid>li>a,
-body .page-body ul.sgrid>li>a:visited,
-body .page-body ul.sgrid>li>a *{color:#1E1C19!important;background:#FBF8F3!important;background-image:none!important;
-  border:1px solid rgba(201,162,77,.6)!important;text-decoration:none!important;box-shadow:inset 0 -3px 0 rgba(201,162,77,.9)!important}
+body .page-body ul.sgrid>li>a:visited{color:#1E1C19!important;background:#FBF8F3!important;background-image:none!important;
+  border:1px solid rgba(201,162,77,.6)!important;text-decoration:none!important;box-shadow:inset 0 -3px 0 rgba(201,162,77,.9)!important}body .page-body ul.sgrid>li>a *{color:#1E1C19!important}
 body .page-body .card{background:#FBF8F3!important;background-image:none!important;color:#1E1C19!important}
 body .page-body .card :is(p,span,b,strong,small,li,div,dd,dt){color:#1E1C19!important}
 body .page-body .card :is(h1,h2,h3,h4){color:#0D2745!important}
