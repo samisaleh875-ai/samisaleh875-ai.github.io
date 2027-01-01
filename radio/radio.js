@@ -27,7 +27,11 @@
   function setPlaying(on) {
     playBtn.textContent = on ? '❚❚' : '▶';
     playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    playBtn.setAttribute('aria-label', on ? 'إيقاف مؤقت' : 'تشغيل');
+    playBtn.setAttribute('aria-label', on ? 'إيقاف' : 'تشغيل');
+    /* الأزرار الكبيرة: تشغيل مفعّل وهو واقف، وإيقاف مفعّل وهو شغال */
+    var bPlay = document.getElementById('rdBtnPlay'), bStop = document.getElementById('rdBtnPause');
+    if (bPlay) { bPlay.textContent = on ? '■ إيقاف' : '▶ تشغيل'; bPlay.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (bStop) { bStop.disabled = !on; }
   }
   function clearRetry() { if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; } }
   function hideAlts() { altsEl.hidden = true; while (altsEl.children.length > 1) { altsEl.removeChild(altsEl.lastChild); } }
@@ -120,6 +124,7 @@
   function stopAll() {
     clearRetry();
     userStopped = true;
+    if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; }
     try { audio.pause(); } catch (e) {}
     try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
     setPlaying(false);
@@ -197,13 +202,13 @@
 
   playBtn.addEventListener('click', function () {
     if (!cur) { setMsg(TT('pickFirst','اختر محطة أو قارئًا أولًا.'), 'warn'); return; }
+    /* شغال؟ يبقى الزرار ده إيقاف حقيقي — البث المباشر مش بيتعمل له إيقاف مؤقت */
+    if (!audio.paused) { stopAll(); setMsg(TT('stoppedMsg','أوقف التشغيل.')); return; }
     userStopped = false;
-    if (audio.paused) {
-      if (!audio.getAttribute('src')) { audio.src = cur.src; audio.load(); }
-      tries = 0; attempt();
-    } else {
-      audio.pause();
-    }
+    tries = 0;
+    if (/\.m3u8(\?|$)/.test(cur.src) && (window.MediaSource || window.ManagedMediaSource)) { playHls(cur.src); return; }
+    if (!audio.getAttribute('src')) { audio.src = cur.src; audio.load(); }
+    attempt();
   });
   stopBtn.addEventListener('click', function () { stopAll(); setMsg(TT('stoppedMsg','أوقف التشغيل.')); });
 
