@@ -718,6 +718,22 @@ jobs:
       # بوابة النشر: بتفحص النسخة المبنية (_site) قبل ما تترفع.
       # GATE_ENFORCE=1 يخليها تمنع النشر. سايبينها 0 لحد ما نتأكد إنها مش بتفشل
       # على حاجات مش أعطال — بعد كذا تشغيل نضيف، غيّر الرقم لـ1 وخلاص.
+      # بوابة robots/noindex: الموقع مايخرجش من نتايج البحث تاني (طلب سامي).
+      - name: بوابة robots و noindex
+        run: |
+          set -euo pipefail
+          test -f _site/robots.txt || { echo "::error::robots.txt مش موجود في _site"; exit 1; }
+          if grep -qE '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$' _site/robots.txt; then
+            echo "::error::robots.txt فيه Disallow: / — الموقع كله بيخرج من البحث"; exit 1
+          fi
+          grep -qE '^[[:space:]]*Allow:[[:space:]]*/[[:space:]]*$' _site/robots.txt || { echo "::error::robots.txt مفيهوش Allow: /"; exit 1; }
+          grep -qE '^[[:space:]]*Sitemap:' _site/robots.txt || { echo "::error::robots.txt مفيهوش سطر Sitemap:"; exit 1; }
+          BAD=$(grep -rIl 'name="robots"[^>]*noindex' _site --include='*.html' 2>/dev/null | grep -vE '^_site/(jannat-identity|shuyukh-preview)/' || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::صفحات حية فيها noindex:"; echo "$BAD" | head -20; exit 1
+          fi
+          echo "بوابة robots/noindex: عدّت — Allow: / · Sitemap موجود · صفر noindex على صفحة حية."
+
       - name: بوابة النشر — فحص النسخة المبنية قبل الرفع
         id: publishgate
         env:
