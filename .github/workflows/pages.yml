@@ -32,10 +32,6 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-${{ github.sha }}
-  cancel-in-progress: false
-
-concurrency:
   group: pages
   cancel-in-progress: false
 
