@@ -55,8 +55,8 @@
   }
 
   function isFlow() {
-    return document.documentElement.getAttribute('data-msh') !== 'fit' &&
-      window.matchMedia('(max-width:560px)').matches;
+    /* نص متصل بيتدفّق طبيعي على كل المقاسات: لا تصغير خط آلي، لا تمديد فراغات */
+    return true;
   }
 
   /* {{12}} ← دائرة رقم الآية؛ وأنواع السطور: نص · اسم سورة · بسملة */
@@ -115,6 +115,7 @@
 
   /* تخطيط الصفحة: مقاس الخط الآلي لوضع «صفحة كاملة» + توسيط السطور القصيرة */
   function layoutPage() {
+    if (isFlow()) return;   /* وضع التدفّق لا يحتاج قياسًا ولا تصغيرًا */
     var all = pageEl.querySelectorAll('.msh-line');
     var lines = [];
     for (var i = 0; i < all.length; i++) {
