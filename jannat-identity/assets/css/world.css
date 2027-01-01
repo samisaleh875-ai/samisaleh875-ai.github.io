@@ -1234,6 +1234,21 @@ section.jn-wrap .card:hover{
 .hero2-stats b{font-size:clamp(20px,4.6vw,26px);line-height:1.15;font-weight:600}
 .hero2-stats span{font-family:var(--ff-ui);letter-spacing:0}
 
+/* ═══ زخرفة إسلامية هندسية — خلفية خفيفة ورا كل حاجة ═══ */
+.jn-glow::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("../img/pattern.svg") repeat;
+  background-size:190px 190px;
+  opacity:.07;
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+html[data-theme="contrast"] .jn-glow::after{opacity:.12}
+@media print{.jn-glow::after{display:none}}
+@media (prefers-reduced-motion:reduce){.jn-glow::after{opacity:.055}}
+
 
 /* ===== أسطح الكروت: خلفية صلبة تحت التدرّج — بوابة العرض لازم تلاقي خلفية للكارت ===== */
 .scard,.start-card,.hero2-stats li,section.jn-wrap .card{background-color:#16233f!important}
