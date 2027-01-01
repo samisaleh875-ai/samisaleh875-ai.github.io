@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head><meta name="build" content="20270101-072846-be0a0b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأذكار — جَنَّةُ القُرآنِ</title>
+<meta name="description" content="فيديوهات قناة جَنَّة على يوتيوب: قصص الصحابة والسيرة، تُشاهد داخل الموقع.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#040711">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040711'/%3E%3Cpath d='M16 5.5l2.5 6.1 6.1 2.5-6.1 2.5L16 22.7l-2.5-6.1-6.1-2.5 6.1-2.5z' fill='%23e9c46f'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var m=localStorage.getItem('jn:mode');
+    document.documentElement.setAttribute('data-mode', m==='night'?'night':'day');
+    var t=localStorage.getItem('jn:theme');
+    if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);
+    var s=parseInt(localStorage.getItem('jn:scale')||'100',10);
+    if(s===112||s===125)document.documentElement.style.fontSize=s+'%';
+  }catch(e){}
+})();
+</script>
+<link rel="preload" href="../assets/fonts/plex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/world.css"><link rel="stylesheet" href="../assets/css/reading.css"><link rel="stylesheet" href="../assets/css/glass.css"><link rel="stylesheet" href="../assets/css/mode.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+</head>
+<body>
+
+<a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ni-colors" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="23" cy="25" r="4" fill="#fbbf24"/><circle cx="40" cy="24" r="4" fill="#38bdf8"/><circle cx="34" cy="42" r="4" fill="#f43f5e"/></symbol>
+</svg>
+<div class="jn-glow" aria-hidden="true"></div>
+<div class="jn-day" aria-hidden="true"></div>
+
+<header class="jn-bar">
+  <div class="jn-bar-in">
+    <a class="jn-brand" href="../index.html" aria-label="جَنَّةُ القُرآنِ — الرئيسية">
+      <span class="jn-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" focusable="false">
+          <defs>
+            <linearGradient id="jnGold2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c451"/>
+              <stop offset="1" stop-color="#c9a24d"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="rgba(10,18,36,.75)" stroke="url(#jnGold2)" stroke-width="1.2"/>
+          <path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="url(#jnGold2)"/>
+        </svg>
+      </span>
+      <span class="jn-name">
+        <b>جَنَّةُ القُرآنِ</b>
+        <span>المصحف</span>
+      </span>
+    </a>
+
+    <nav class="jn-nav2" aria-label="الأقسام">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../mushaf/index.html">المصحف</a>
+      <a href="../surah/index.html">فهرس السور</a>
+      <a href="../soon/index.html?p=maktaba">المكتبة</a>
+    </nav>
+
+    <div class="jn-actions">
+      <button class="jn-icon-btn" type="button" id="jnSearchBtn" aria-label="بحث في القرآن" title="بحث في القرآن">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnTheme" aria-label="اختيار الألوان" title="اختيار الألوان">
+        <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 8.4l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnMode" aria-label="الوضع الليلي" title="الوضع الليلي" aria-pressed="false">
+        <span class="jn-sun" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="jn-moon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      </button>
+      <button class="jn-icon-btn" type="button" id="jnScale" aria-label="حجم الخط" title="حجم الخط">أ</button>
+    </div>
+  </div>
+</header>
+
+<main id="jnMain" class="jn-wrap" style="padding:16px 12px 40px;color:#1E1C19">
+<h1 style="font-size:clamp(1.4rem,4vw,2rem);margin:8px 0 6px;color:#1E1C19">الأذكار</h1>
+<p style="margin:0 0 16px;color:#4A453C">٢٧ ذكرًا بمراجعها الأصلية، و٣ برامج (بعد الصلاة · الصباح · المساء).</p>
+<section style="margin:0 0 18px;border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px">
+<h2 style="font-size:1.05rem;margin:0 0 6px;color:#1E1C19">After fard salah</h2>
+<p style="margin:0;color:#4A453C;font-size:.85rem;line-height:1.9">Step by step, not just the 33s. Every step carries its narration.</p>
+<p style="margin:6px 0 0;color:#7A1F1F;font-size:.8rem">برنامج غير مكتمل المصدر</p>
+</section>
+<section style="margin:0 0 18px;border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px">
+<h2 style="font-size:1.05rem;margin:0 0 6px;color:#1E1C19">Morning adhkar</h2>
+<p style="margin:0;color:#4A453C;font-size:.85rem;line-height:1.9">The morning set from the guide, in order, each step with its narration and its count. Usually after Fajr.</p>
+<p style="margin:6px 0 0;color:#7A1F1F;font-size:.8rem">برنامج غير مكتمل المصدر</p>
+</section>
+<section style="margin:0 0 18px;border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px">
+<h2 style="font-size:1.05rem;margin:0 0 6px;color:#1E1C19">Evening adhkar</h2>
+<p style="margin:0;color:#4A453C;font-size:.85rem;line-height:1.9">The evening set from the guide, in order, each step with its narration and its count. Usually after Asr.</p>
+<p style="margin:6px 0 0;color:#7A1F1F;font-size:.8rem">برنامج غير مكتمل المصدر</p>
+</section>
+<h2 style="font-size:1.1rem;margin:18px 0 10px;color:#1E1C19">الأذكار</h2>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">سُبْحَانَ اللَّهِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 33 · المصدر: Sahih Muslim 597a</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">الْحَمْدُ لِلَّهِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 33 · المصدر: Sahih Muslim 597a</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُ أَكْبَرُ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 33 · المصدر: Sahih Muslim 597a</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">33 in the Abu Hurayrah narration (Muslim 597a). The 34 form is a different narration, from Ka&#x27;b ibn &#x27;Ujrah (Muslim 596a).</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Sahih al-Bukhari 844</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Said once to complete the hundred. As a daily dhikr it is 100 (Bukhari 6403, Muslim 2691).</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Sahih Muslim 591</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Said once after the salam. Most apps skip this entirely.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">أَسْتَغْفِرُ اللَّهَ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 3 · المصدر: Sahih Muslim 591</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">3 times after the salam (Muslim 591). Separately, 100 a day (Muslim 2702) and &quot;more than 70&quot; (Bukhari 6307) are two different narrations with different wordings, not one hadith.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 100 · المصدر: Sahih al-Bukhari 6307</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 100 · المصدر: Sahih al-Bukhari 6405</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">&quot;Whoever says it 100 times a day, his sins are wiped away even if they were like the foam of the sea.&quot;</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Sahih al-Bukhari 6682</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">The hadith gives no count. 100 is common practice, not a narrated number.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Sahih al-Bukhari 6384</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">No count is narrated. The same hadith says &quot;be easy on yourselves, you are not calling on one who is deaf or absent&quot;.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">لاَ إِلَهَ إِلاَّ اللَّهُ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Jami&#x27; at-Tirmidhi 3383 · الدرجة: Tirmidhi: hasan gharib. Al-Albani: hasan. Al-Hakim: sahih, and al-Dhahabi agreed.</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">No count narrated. 100 is common practice.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Sahih al-Bukhari 3370</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">No count narrated. All Durood Ibrahim is Durood Shareef; not all Durood Shareef is Durood Ibrahim.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Sahih Muslim 408</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">&quot;Whoever sends one salah upon me, Allah sends ten upon him.&quot; The hadith states the reward, not a daily count.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">ٱلَّذِينَ قَالَ لَهُمُ ٱلنَّاسُ إِنَّ ٱلنَّاسَ قَدْ جَمَعُوا۟ لَكُمْ فَٱخْشَوْهُمْ فَزَادَهُمْ إِيمَٰنًا وَقَالُوا۟ حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Qur&#x27;an 3:173 · Sahih al-Bukhari 4563</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">No number narrated. Not to be confused with the 7-times morning and evening version, which is disputed.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 3 · المصدر: Sahih Muslim 2726a</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Only 3, and the hadith says it outweighs a whole morning of dhikr.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Jami&#x27; at-Tirmidhi 3513</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Taught to A&#x27;ishah when she asked what to say if she found Laylatul Qadr. No count is narrated. The extra word كَرِيمٌ (kareem) appears on most posters and apps and is not established: IslamQA 260806, quoting Ibn &#x27;Uthaymin, records that dozens of hadith books transmit it without the word and that al-Albani corrected his own earlier print.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">المصدر: Sahih al-Bukhari 1549</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Recited continuously from the miqat until tawaf (Umrah) or Jamrat al-Aqabah (Hajj). No fixed count.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Qur&#x27;an 2:255</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Said once. The narration placing it after every fard prayer sits in al-Nasa&#x27;i&#x27;s Amal al-Yawm wa&#x27;l-Layla, outside the six collections this site links to, so no hadith number is claimed for it here.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Qur&#x27;an 112</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">One of the three recited after every prayer. Sunan Abi Dawud 1523, sahih per al-Albani, and Sunan an-Nasa&#x27;i 1336, hasan.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Qur&#x27;an 113</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">One of the three recited after every prayer. Sunan Abi Dawud 1523, sahih per al-Albani, and Sunan an-Nasa&#x27;i 1336, hasan.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Qur&#x27;an 114</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">One of the three recited after every prayer. Sunan Abi Dawud 1523, sahih per al-Albani, and Sunan an-Nasa&#x27;i 1336, hasan.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 3 · المصدر: Sunan Abi Dawud 5088 · الدرجة: Sahih per al-Albani. Tirmidhi: hasan sahih gharib.</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Three times in the evening and three in the morning, as the hadith itself says. Also Jami&#x27; at-Tirmidhi 3388.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Sahih al-Bukhari 6306</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Once. The hadith names saying it by day and by night, with certainty in it.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Sunan Abi Dawud 5068 · الدرجة: Sahih per al-Albani.</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">The morning form, once. Jami&#x27; at-Tirmidhi 3391 has the same words ending وَإِلَيْكَ الْمَصِيرُ, &quot;and to You is the return&quot;.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Sunan Abi Dawud 5068 · الدرجة: Sahih per al-Albani.</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">The evening form, once, as Abu Dawud gives it. Jami&#x27; at-Tirmidhi 3391 adds وَبِكَ أَصْبَحْنَا, &quot;and by You we enter the morning&quot;, after the first words.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَاىَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَىَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 1 · المصدر: Sunan Abi Dawud 5074 · الدرجة: Sahih per al-Albani.</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">Once. Ibn &#x27;Umar reports that these words were never left, evening or morning.</p>
+</article>
+<article style="border:1px solid #DDC48F;border-radius:12px;background:#FFFDF8;padding:12px 14px;margin:0 0 10px">
+<p style="font-family:var(--ff-q);font-size:1.05rem;line-height:2;margin:0 0 8px;color:#1E1C19">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</p>
+<p style="margin:0;color:#4A453C;font-size:.8rem;line-height:1.9">التكرار: 3 · المصدر: Sahih Muslim 2709a</p>
+<p style="margin:6px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">In the evening. Muslim 2709 names the evening but gives no count; three times is in Jami&#x27; at-Tirmidhi 3604b, which Tirmidhi grades hasan.</p>
+</article>
+<p style="margin:16px 0 0;color:#4A453C;font-size:.78rem;line-height:1.9">مصدر البيانات: <a href="https://tasbih.info/dataset" rel="nofollow noopener" target="_blank" style="color:#0F5E54">Tasbih.info open dhikr dataset</a> (الإصدار 1.1.0) — ترخيص CC BY 4.0. النصوص القرآنية من نص تنزيل المرجعي.</p>
+</main>
+
+<footer class="jn-foot">
+  <div class="jn-wrap jn-foot-in">
+    <p class="foot-tag">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم.</p>
+    <nav class="foot-links" aria-label="روابط التذييل">
+      <a href="../surah/index.html">فهرس السور</a><a href="../soon/index.html?p=sites">تطبيقاتي</a><a href="../soon/index.html?p=rawabti">كل روابطي</a><a href="../soon/index.html?p=privacy">سياسة الخصوصية</a><a href="../soon/index.html?p=terms">الشروط والأحكام</a><a href="../soon/index.html?p=contact">التواصل</a>
+    </nav>
+    <p class="foot-legal">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+<div class="jn-wrap" style="padding:14px 12px 26px;border-top:1px solid var(--c-line-soft);margin-top:18px;font-size:.78rem;line-height:1.95;color:var(--c-muted)">
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">المصدر والترخيص:</strong> نص القرآن — Tanzil (CC BY 3.0) · فهارس التجويد — cpfair/quran-tajweed (CC BY 4.0) · ميتاداتا الصفحات — Tanzil (CC BY) · الأذكار — islamic-data-assets (MIT) · المواقيت — adhan-js (MIT). <a href="../masader/index.html" style="color:var(--c-accent)">كل المصادر والتراخيص ←</a></p>
+      <p style="margin:0 0 6px"><strong style="color:var(--c-ink)">آخر تحديث:</strong> ١ يناير ٢٠٢٧</p>
+      <p style="margin:0"><a class="jn-report" href="mailto:samisaleh875-ai@users.noreply.github.com?subject=%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20videos/" style="color:var(--c-accent)">أبلغ عن خطأ في هذه الصفحة</a></p>
+    </div>
+
+<script>window.JN_ROOT="../";</script>
+<script src="../assets/js/jn-normalize.js" defer></script>
+<script src="../assets/js/resume.js" defer></script>
+<script src="../assets/js/sw-register.js" defer></script>
+<script src="../assets/js/search.js" defer></script>
+<script src="../assets/js/smooth.js" defer></script>
+<script src="../assets/js/daylight.js" defer></script>
+<script src="../assets/js/mode.js" defer></script>
+<script src="../assets/js/videos.js" defer></script>
+</body>
+</html>
