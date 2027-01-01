@@ -1,0 +1,250 @@
+{
+ "version": "2027-01-02",
+ "default": "ar",
+ "rtl": [
+  "ar",
+  "fa",
+  "ur",
+  "he",
+  "ps",
+  "ug",
+  "ku",
+  "sd",
+  "ckb",
+  "dv",
+  "yi"
+ ],
+ "languages": [
+  {
+   "code": "ar",
+   "native": "العربية",
+   "ar": "العربية",
+   "en": "Arabic",
+   "dir": "rtl",
+   "file": null,
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/"
+  },
+  {
+   "code": "en",
+   "native": "English",
+   "ar": "الإنجليزية",
+   "en": "English",
+   "dir": "ltr",
+   "file": "ui.en.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/en/"
+  },
+  {
+   "code": "fr",
+   "native": "Français",
+   "ar": "الفرنسية",
+   "en": "French",
+   "dir": "ltr",
+   "file": "ui.fr.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/fr/"
+  },
+  {
+   "code": "de",
+   "native": "Deutsch",
+   "ar": "الألمانية",
+   "en": "German",
+   "dir": "ltr",
+   "file": "ui.de.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/de/"
+  },
+  {
+   "code": "es",
+   "native": "Español",
+   "ar": "الإسبانية",
+   "en": "Spanish",
+   "dir": "ltr",
+   "file": "ui.es.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/es/"
+  },
+  {
+   "code": "ru",
+   "native": "Русский",
+   "ar": "الروسية",
+   "en": "Russian",
+   "dir": "ltr",
+   "file": "ui.ru.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/ru/"
+  },
+  {
+   "code": "tr",
+   "native": "Türkçe",
+   "ar": "التركية",
+   "en": "Turkish",
+   "dir": "ltr",
+   "file": "ui.tr.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/tr/"
+  },
+  {
+   "code": "ur",
+   "native": "اردو",
+   "ar": "الأردية",
+   "en": "Urdu",
+   "dir": "rtl",
+   "file": "ui.ur.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/ur/"
+  },
+  {
+   "code": "id",
+   "native": "Bahasa Indonesia",
+   "ar": "الإندونيسية",
+   "en": "Indonesian",
+   "dir": "ltr",
+   "file": "ui.id.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/id/"
+  },
+  {
+   "code": "fa",
+   "native": "فارسی",
+   "ar": "الفارسية",
+   "en": "Persian",
+   "dir": "rtl",
+   "file": "ui.fa.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/fa/"
+  },
+  {
+   "code": "zh",
+   "native": "中文",
+   "ar": "الصينية",
+   "en": "Chinese",
+   "dir": "ltr",
+   "file": "ui.zh.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/zh/"
+  },
+  {
+   "code": "pt",
+   "native": "Português",
+   "ar": "البرتغالية",
+   "en": "Portuguese",
+   "dir": "ltr",
+   "file": "ui.pt.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/pt/"
+  },
+  {
+   "code": "bn",
+   "native": "বাংলা",
+   "ar": "البنغالية",
+   "en": "Bengali",
+   "dir": "ltr",
+   "file": "ui.bn.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/bn/"
+  },
+  {
+   "code": "hi",
+   "native": "हिन्दी",
+   "ar": "الهندية",
+   "en": "Hindi",
+   "dir": "ltr",
+   "file": "ui.hi.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/hi/"
+  },
+  {
+   "code": "it",
+   "native": "Italiano",
+   "ar": "الإيطالية",
+   "en": "Italian",
+   "dir": "ltr",
+   "file": "ui.it.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/it/"
+  },
+  {
+   "code": "ja",
+   "native": "日本語",
+   "ar": "اليابانية",
+   "en": "Japanese",
+   "dir": "ltr",
+   "file": "ui.ja.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/ja/"
+  },
+  {
+   "code": "ko",
+   "native": "한국어",
+   "ar": "الكورية",
+   "en": "Korean",
+   "dir": "ltr",
+   "file": "ui.ko.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/ko/"
+  },
+  {
+   "code": "nl",
+   "native": "Nederlands",
+   "ar": "الهولندية",
+   "en": "Dutch",
+   "dir": "ltr",
+   "file": "ui.nl.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/nl/"
+  },
+  {
+   "code": "sv",
+   "native": "Svenska",
+   "ar": "السويدية",
+   "en": "Swedish",
+   "dir": "ltr",
+   "file": "ui.sv.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/sv/"
+  },
+  {
+   "code": "sw",
+   "native": "Kiswahili",
+   "ar": "السواحيلية",
+   "en": "Swahili",
+   "dir": "ltr",
+   "file": "ui.sw.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/sw/"
+  },
+  {
+   "code": "ms",
+   "native": "Bahasa Melayu",
+   "ar": "الملايوية",
+   "en": "Malay",
+   "dir": "ltr",
+   "file": "ui.ms.json",
+   "keys": 421,
+   "coverage": 100,
+   "pages": "/ms/"
+  }
+ ]
+}
