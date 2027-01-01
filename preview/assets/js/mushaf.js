@@ -112,44 +112,33 @@
     var H = Math.round(Math.max(320, Math.min(1100, W * 1.42 * scale)));
     pageEl.style.setProperty('--msh-h', H + 'px');
 
-    var base = Math.min(26, Math.max(19, window.innerWidth * 0.046));
-    var fs = base, lh = 2.1;
-    pageEl.style.setProperty('--msh-fs-cur', fs.toFixed(2) + 'px');
-    pageEl.style.setProperty('--msh-lh', lh.toFixed(3));
-
-    /* ارتفاع المحتوى الحقيقي: آخر عنصر داخل الكارت (scrollHeight بيرجّع ارتفاع
-       الصندوق الثابت نفسه لما المحتوى أصغر، فمش صالح للقياس هنا) */
-    var contentHeight = function () {
-      var kids = pageEl.children;
-      if (!kids.length) return 0;
-      var last = kids[kids.length - 1];
-      var cs2 = getComputedStyle(last);
-      return Math.round(last.getBoundingClientRect().bottom - pageEl.getBoundingClientRect().top
-        + (parseFloat(cs2.marginBottom) || 0));
-    };
-
-    for (var i = 0; i < 9; i++) {
-      var h = contentHeight();
-      if (!h) break;
-      if (Math.abs(H - h) <= 6) break;
-      if (h < H) {
-        if (lh < 3.4) {
-          lh = Math.min(3.4, lh * Math.min(1.35, H / h));
-          pageEl.style.setProperty('--msh-lh', lh.toFixed(3));
-        } else if (fs < base * 1.9) {
-          fs = Math.min(base * 1.9, fs * Math.min(1.18, Math.sqrt(H / h)));
-          pageEl.style.setProperty('--msh-fs-cur', fs.toFixed(2) + 'px');
-        } else { break; }
-      } else {
-        if (fs > 13) {
-          fs = Math.max(13, fs * Math.max(0.86, Math.sqrt(H / h)));
-          pageEl.style.setProperty('--msh-fs-cur', fs.toFixed(2) + 'px');
-        } else if (lh > 1.7) {
-          lh = Math.max(1.7, lh * Math.max(0.86, H / h));
-          pageEl.style.setProperty('--msh-lh', lh.toFixed(3));
-        } else { break; }
+    var FMIN = 15, FMAX = 46, LMIN = 1.8, LMAX = 3.2;
+    var setL = function (l) { pageEl.style.setProperty('--msh-lh', l.toFixed(3)); };
+    var setF = function (f) { pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px'); };
+    var L = 2.2, best = FMIN;
+    setL(L); setF(FMAX);
+    if (contentHeight() <= H - 4) { best = FMAX; }
+    else {
+      /* بحث ثنائي: أكبر مقاس خط يلمّ الكارت من غير ما يفيض */
+      var lo = FMIN, hi = FMAX;
+      for (var i = 0; i < 7; i++) {
+        var mid = (lo + hi) / 2;
+        setF(mid);
+        if (contentHeight() <= H - 4) { best = mid; lo = mid; } else { hi = mid; }
       }
+      setF(best);
     }
+    /* بعدين ارتفاع السطر يقفل الفراغ الباقي */
+    for (var j = 0; j < 3; j++) {
+      var h = contentHeight();
+      if (Math.abs(H - h) <= 4) break;
+      var k = H / h;
+      if (h < H) { L = Math.min(LMAX, L * Math.min(1.25, k)); setL(L); }
+      else { L = Math.max(LMIN, L * Math.max(0.8, k)); setL(L); }
+    }
+    /* ضمان أخير: مفيش فيض */
+    var guard = 0;
+    while (contentHeight() > H - 2 && guard < 5) { best = Math.max(FMIN, best * 0.96); setF(best); guard++; }
     pageEl.setAttribute('data-card-h', String(H));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
   }
