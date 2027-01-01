@@ -17,3 +17,12 @@
 .legacy .hnav{display:flex;gap:10px;margin:16px 0 0;flex-wrap:wrap}
 .legacy .hnav a{padding:8px 12px;border:1px solid var(--c-line,#ddd0b0);border-radius:var(--r-sm,8px);color:var(--c-paper-ink,#22303f);text-decoration:none}
 .legacy a{color:var(--c-paper-ink-2,#38465a)}
+
+/* بطاقات الكتب: وسوم الحقوق وأزرار القراءة */
+.legacy .btag{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px solid var(--c-line,#ddd0b0);border-radius:999px;font-size:.75rem;color:var(--c-paper-ink,#22303f);background:var(--c-paper,#fffdf8)}
+.legacy .btag.blic{font-weight:700}
+.legacy .bmeta{margin:6px 0 0;font-size:.85rem;color:var(--c-paper-ink-2,#38465a)}
+.legacy .bbtn{display:inline-block;margin:10px 6px 0 0;padding:8px 14px;border:1px solid var(--c-line,#ddd0b0);border-radius:var(--r-sm,8px);text-decoration:none;color:var(--c-paper-ink,#22303f)}
+.legacy .bnote{margin:10px 0 0;font-size:.78rem;line-height:1.9;color:var(--c-paper-ink-2,#38465a)}
+/* عرض مقروء على الشاشات الكبيرة بدل ما النص يتمدد لعرض ١٤٤٠ */
+.legacy{max-width:960px;margin-inline:auto}
