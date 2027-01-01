@@ -591,3 +591,14 @@ html[data-msh-full="1"] nav.jn-nav2,
 html[data-msh-full="1"] nav.read-crumb,
 html[data-msh-full="1"] .msh-head{display:none!important}
 html[data-msh-full="1"] .jn-main{margin-top:0!important;padding-top:8px!important}
+
+/* ===== تقليص المساحات الفاضية في صفحة المصحف فقط (بلا حذف أي عنصر) ===== */
+html[data-msh] .jn-main{padding-top:0!important}
+html[data-msh] .jn-wrap{padding-top:0!important}
+html[data-msh] nav.read-crumb{margin-top:4px!important;margin-bottom:0!important}
+html[data-msh] .msh-head{padding-top:2px!important;padding-bottom:2px!important;margin:0!important}
+html[data-msh] .msh-head h1{margin:0!important}
+html[data-msh] .msh-head p{margin:2px 0 0!important}
+html[data-msh] .msh-bar{margin-top:4px!important;margin-bottom:4px!important}
+html[data-msh] .msh-meta{margin:2px 0!important;padding:0!important}
+html[data-msh] .msh-frame{margin-top:4px!important;padding-top:8px!important;padding-bottom:8px!important}
