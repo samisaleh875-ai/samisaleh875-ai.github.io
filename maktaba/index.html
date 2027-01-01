@@ -189,7 +189,7 @@
 <div class="kicker">القسم ٨</div>
 <h1>المكتبة</h1>
 <p class="lead">كتب ومراجع للقراءة والتحميل، مبوّبة بالموضوع والمؤلف.</p>
-<ul class="hero-stats"><li><b>٨٦</b><span>صفحة</span></li></ul>
+<ul class="hero-stats"><li><b id="jnCardCount">٥٧</b><span>صفحة</span></li></ul>
 </header>
 <section id="mkt-books"><h2>كتب المكتبة</h2>
 <h2 id="s1">الحديث وعلومه</h2>
@@ -497,5 +497,5 @@
  </div>
 </footer>
 <script src="/assets/js/v3-motion.js" defer></script>
-</body>
+<script>(function(){var b=document.getElementById("jnCardCount");if(!b)return;var n=document.querySelectorAll("a.card").length;if(n)b.textContent=String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});})();</script></body>
 </html>
