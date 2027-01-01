@@ -193,8 +193,8 @@
       /* تصحيح أخير: لو الإطار لسه خارج الشاشة، قصّر الارتفاع وأعد الحساب */
       for (var g = 0; g < 3; g++) {
         var over = frameEl2.getBoundingClientRect().bottom - window.innerHeight;
-        if (over <= 2) break;
-        H = Math.max(320, H - Math.round(over) - 6);
+        if (over <= 0) break;
+        H = Math.max(320, H - Math.ceil(over) - 4);
         pageEl.style.setProperty('--msh-h', H + 'px');
         for (var gi = 0; gi < 4; gi++) {
           total = 0;
