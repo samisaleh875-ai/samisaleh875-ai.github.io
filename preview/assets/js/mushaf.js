@@ -117,8 +117,19 @@
     pageEl.style.setProperty('--msh-fs-cur', fs.toFixed(2) + 'px');
     pageEl.style.setProperty('--msh-lh', lh.toFixed(3));
 
+    /* ارتفاع المحتوى الحقيقي: آخر عنصر داخل الكارت (scrollHeight بيرجّع ارتفاع
+       الصندوق الثابت نفسه لما المحتوى أصغر، فمش صالح للقياس هنا) */
+    var contentHeight = function () {
+      var kids = pageEl.children;
+      if (!kids.length) return 0;
+      var last = kids[kids.length - 1];
+      var cs2 = getComputedStyle(last);
+      return Math.round(last.getBoundingClientRect().bottom - pageEl.getBoundingClientRect().top
+        + (parseFloat(cs2.marginBottom) || 0));
+    };
+
     for (var i = 0; i < 9; i++) {
-      var h = pageEl.scrollHeight;
+      var h = contentHeight();
       if (!h) break;
       if (Math.abs(H - h) <= 6) break;
       if (h < H) {
@@ -140,7 +151,7 @@
       }
     }
     pageEl.setAttribute('data-card-h', String(H));
-    pageEl.setAttribute('data-card-content', String(pageEl.scrollHeight));
+    pageEl.setAttribute('data-card-content', String(contentHeight()));
   }
 
   /* ننتظر تحميل خط المصحف نفسه قبل أي قياس — الخط البديل أعرض فيطلع مقاس أصغر */
