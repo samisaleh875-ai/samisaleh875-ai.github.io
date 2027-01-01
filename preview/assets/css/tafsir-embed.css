@@ -28,7 +28,7 @@ main#jnMain .tfbox{
 }
 main#jnMain .ed{
   margin:0 0 6px;font-size:var(--fs-sm,.9rem);font-weight:700;
-  color:var(--c-ink-2,#38465a);
+  color:var(--c-paper-ink-2,#38465a);
 }
 main#jnMain .tf{
   margin:0;font-size:1rem;line-height:2.05;color:var(--c-paper-ink,#22303f);
@@ -36,6 +36,6 @@ main#jnMain .tf{
 main#jnMain .src{
   margin:8px 0 0;font-size:var(--fs-xs,.78rem);line-height:1.9;color:var(--c-muted,#5c6573);
 }
-main#jnMain .src a{color:var(--c-ink-2,#38465a);text-decoration:underline}
+main#jnMain .src a{color:var(--c-paper-ink-2,#38465a);text-decoration:underline}
 main#jnMain .lnk{margin-inline-start:10px}
 main#jnMain .state{margin:0 0 12px;color:var(--c-muted,#5c6573)}
