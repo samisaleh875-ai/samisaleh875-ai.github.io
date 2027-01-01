@@ -143,7 +143,8 @@
     /* الكارت يتقيّد بارتفاع الشاشة، والحرف يتحدد من الارتفاع المتاح */
     var frameEl2 = pageEl.closest('.msh-frame') || pageEl.parentElement;
     var cs2 = getComputedStyle(frameEl2);
-    var availW = frameEl2.clientWidth - parseFloat(cs2.paddingLeft || 0) - parseFloat(cs2.paddingRight || 0);
+    var pad = parseFloat(cs2.paddingLeft || 0) + parseFloat(cs2.paddingRight || 0);
+    var availW = Math.min(980, window.innerWidth - 24) - pad;   /* من عرض الشاشة، مش من الإطار بعد تصغيره */
     var availH = Math.max(320, window.innerHeight - 170);
     /* نسبة صفحة مصحف حقيقية: العرض ≈ ٠٫٧ × الطول، والطول مقيّد بالشاشة */
     var H = Math.min(availH, Math.round(availW / 0.7));
