@@ -146,7 +146,10 @@
     var W2 = Math.round(H * 0.7);
     var f, minH;
     if (mobile) {
-      f = MOBILE_FS * scale; minH = 'auto';
+      /* الموبايل: خط ثابت مقروء (٢٢px)، والصفحة تاخد ارتفاع الشاشة المتاح —
+         ولو النص أطول يتمرّر، الخط ما يصغرش عشان تدخل */
+      f = Math.max(19, MOBILE_FS) * scale;
+      minH = Math.max(320, window.innerHeight - ftop - 16) + 'px';
       if (frameEl2) frameEl2.style.maxWidth = '';
     } else {
       /* كارت بنسبة ٠٫٧ × ارتفاع الشاشة، وخط من الارتفاع على ١٥ سطر بحد أدنى ١٨px */
