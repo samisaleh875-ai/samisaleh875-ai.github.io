@@ -94,33 +94,81 @@ a.chip{text-decoration:none}
 <script src="../fresh-check.js" defer></script><script src="/assets/js/v3-motion.js" defer></script>
 <script>
 (function(){
-var ED=document.body.getAttribute('data-ed'), DIR=document.body.getAttribute('data-dir')||'ltr', NAME=document.body.getAttribute('data-name');
-var sel=document.getElementById('surah'), out=document.getElementById('out'), st=document.getElementById('st'); var STATIC=out.innerHTML;
+var ED=document.body.getAttribute('data-ed')||'', DIR=document.body.getAttribute('data-dir')||'ltr', NAME=document.body.getAttribute('data-name');
+var LC=String(ED).split('.')[0];
+var QTEXT='/qtext/', DATA='/langs/data/';
+var sel=document.getElementById('surah'), out=document.getElementById('out'), st=document.getElementById('st');
+var STATIC=out.innerHTML, SURAHS=null, ARCACHE={};
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
-function fillSurahs(list){sel.innerHTML='';list.forEach(function(s){var o=document.createElement('option');o.value=s.number;o.textContent=ar(s.number)+' — '+s.name;sel.appendChild(o);});}
-function render(arData,trData){
- var arS=arData.data.ayahs, trS=trData.data.ayahs; out.innerHTML='';
- for(var i=0;i<arS.length;i++){
-  var d=document.createElement('div');d.className='ayah';
-  var n=document.createElement('div');n.className='num';n.textContent='آية '+ar(arS[i].numberInSurah);
-  var a=document.createElement('p');a.className='arn';a.textContent=arS[i].text;
-  var t=document.createElement('p');t.className='tr';t.setAttribute('dir',DIR);t.textContent=(trS[i]?trS[i].text:'');
-  d.appendChild(n);d.appendChild(a);d.appendChild(t);out.appendChild(d);
+function getText(u){return fetch(u).then(function(r){if(!r.ok){throw new Error('HTTP '+r.status);}return r.text();});}
+function getJSON(u){return fetch(u).then(function(r){if(!r.ok){throw new Error('HTTP '+r.status);}return r.json();});}
+function parseQ(txt){
+ var o=[], lines=String(txt).replace(/^\ufeff/,'').split(/\r?\n/);
+ for(var i=0;i<lines.length;i++){
+  var ln=lines[i];
+  if(!ln||ln.charAt(0)==='#'){continue;}
+  var p1=ln.indexOf('|'); if(p1<0){continue;}
+  var p2=ln.indexOf('|',p1+1); if(p2<0){continue;}
+  var t=ln.slice(p2+1); if(!t){continue;}
+  o.push({n:parseInt(ln.slice(p1+1,p2),10),t:t});
  }
- st.textContent='سورة '+arData.data.name+' — '+ar(arS.length)+' آية · ترجمة '+NAME;
+ return o;
+}
+function fillSurahs(list){
+ sel.innerHTML='';
+ for(var i=0;i<list.length;i++){
+  var o=document.createElement('option');
+  o.value=String(list[i].n);
+  o.textContent=ar(list[i].n)+' — '+list[i].name;
+  sel.appendChild(o);
+ }
+}
+function surahName(n){
+ if(SURAHS){for(var i=0;i<SURAHS.length;i++){if(SURAHS[i].n===n){return SURAHS[i].name;}}}
+ return '';
+}
+function render(ayahs,tr,n){
+ out.innerHTML='';
+ for(var i=0;i<ayahs.length;i++){
+  var d=document.createElement('div');d.className='ayah';
+  var q=document.createElement('div');q.className='num';q.textContent='آية '+ar(ayahs[i].n);
+  var a=document.createElement('p');a.className='arn';a.textContent=ayahs[i].t;
+  var t=document.createElement('p');t.className='tr';t.setAttribute('dir',DIR);t.textContent=(tr[i]||'');
+  d.appendChild(q);d.appendChild(a);d.appendChild(t);out.appendChild(d);
+ }
+ st.textContent='سورة '+surahName(n)+' — '+ar(ayahs.length)+' آية · ترجمة '+NAME;
+}
+function trLocal(j,n){
+ if(!j||!j.surahs){return null;}
+ var a=j.surahs[n-1];
+ return (a&&a.length)?a:null;
+}
+function trApi(j){
+ if(!j||!j.data||!j.data.ayahs){return [];}
+ return j.data.ayahs.map(function(a){return a.text;});
 }
 function load(n){
- st.textContent='جارٍ التحميل…'; out.innerHTML='';
- Promise.all([
-  fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani').then(function(r){return r.json();}),
-  fetch('https://api.alquran.cloud/v1/surah/'+n+'/'+ED).then(function(r){return r.json();})
- ]).then(function(res){
-   if(!res[0].data||!res[1].data){throw new Error('لا بيانات');}
-   render(res[0],res[1]);
- }).catch(function(e){out.innerHTML=STATIC;st.className='lerr';st.textContent='تعذّر تحميل الترجمة الآن. تحقّق من الاتصال ثم أعد المحاولة.';});
+ n=+n||1;
+ st.textContent='جارٍ التحميل…';
+ var arP=ARCACHE[n]?Promise.resolve(ARCACHE[n]):getText(QTEXT+'s'+n+'.txt').then(function(t){ARCACHE[n]=parseQ(t);return ARCACHE[n];});
+ var trP=LC?getJSON(DATA+LC+'.json').then(function(j){return trLocal(j,n);}).catch(function(){return null;}):Promise.resolve(null);
+ Promise.all([arP,trP]).then(function(res){
+   var ayahs=res[0], tr=res[1];
+   if(!ayahs||!ayahs.length){throw new Error('لا نص');}
+   if(tr&&tr.length){render(ayahs,tr,n);return;}
+   return getJSON('https://api.alquran.cloud/v1/surah/'+n+'/'+ED).then(function(j){
+     var t=trApi(j);
+     if(!t.length){throw new Error('لا ترجمة');}
+     render(ayahs,t,n);
+   });
+ }).catch(function(){
+   out.innerHTML=STATIC;
+   st.className='lerr';
+   st.textContent='تعذّر تحميل الترجمة الآن. تحقّق من الاتصال ثم أعد المحاولة.';
+ });
 }
-fetch('https://api.alquran.cloud/v1/surah').then(function(r){return r.json();}).then(function(d){fillSurahs(d.data);sel.value='1';load(1);})
- .catch(function(){var o=document.createElement('option');o.value='1';o.textContent='الفاتحة';sel.appendChild(o);load(1);});
+getJSON(DATA+'surahs.json').then(function(list){SURAHS=list;fillSurahs(list);sel.value='1';load(1);})
+ .catch(function(){load(1);});
 sel.addEventListener('change',function(){load(sel.value);});
 document.getElementById('next').addEventListener('click',function(){var v=+sel.value;if(v<114){sel.value=v+1;load(v+1);}});
 document.getElementById('prev').addEventListener('click',function(){var v=+sel.value;if(v>1){sel.value=v-1;load(v-1);}});
