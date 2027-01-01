@@ -624,7 +624,7 @@ jobs:
           cp fresh-check.js _site/fresh-check.js
           # /app/ و أي قسم تحته: نسخة build.json في نفس المجلد عشان المسار النسبي يشتغل
           for d in $(find _site -mindepth 1 -maxdepth 2 -type d | grep -v '/\.' ); do
-            case "$d" in _site/shuyukh|_site/shuyukh/*) continue;; esac
+            case "$d" in _site/shuyukh|_site/shuyukh/*|_site/preview|_site/preview/*) continue;; esac
             [ -f "$d/index.html" ] && cp _site/build.json "$d/build.json" && cp _site/fresh-check.js "$d/fresh-check.js"
           done
           python3 - "$BID" <<'PYEOF'
@@ -632,7 +632,7 @@ jobs:
           bid = sys.argv[1]
           n = 0
           for f in glob.glob('_site/**/*.html', recursive=True):
-              if f.startswith('_site/shuyukh/') or f.startswith('_site/jannat-identity/'):
+              if f.startswith('_site/shuyukh/') or f.startswith('_site/jannat-identity/') or f.startswith('_site/preview/'):
                   continue
               s = open(f, encoding='utf-8').read()
               o = s
