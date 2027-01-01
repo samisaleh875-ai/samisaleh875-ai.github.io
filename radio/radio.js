@@ -77,10 +77,28 @@
     nowName.textContent = cur.name;
     nowSub.textContent = cur.sub || '';
     if (cur.official) { srcLink.href = cur.official; srcLink.hidden = false; } else { srcLink.hidden = true; }
+    paintCards();
+  }
+
+  /* كل كارت محطة بيحمل حالته: ▶ تشغيل · ■ إيقاف + «يعمل الآن» للمحطة الشغالة بس */
+  function paintCards() {
     var cards = document.querySelectorAll('.rd-station, .rd-ritem');
+    var playing = !!(cur && ENG && ENG.playing);
     for (var i = 0; i < cards.length; i++) {
-      var on = cards[i].getAttribute('data-id') === cur.id && cards[i].getAttribute('data-kind') === cur.kind;
-      if (on) { cards[i].classList.add('is-on'); } else { cards[i].classList.remove('is-on'); }
+      var same = !!(cur && cards[i].getAttribute('data-id') === cur.id && cards[i].getAttribute('data-kind') === cur.kind);
+      var live = cards[i].getAttribute('data-kind') === 'live';
+      if (same) { cards[i].classList.add('is-on'); } else { cards[i].classList.remove('is-on'); }
+      if (live && same && playing) { cards[i].classList.add('is-playing'); } else { cards[i].classList.remove('is-playing'); }
+      var icon = cards[i].querySelector('.rd-st-play');
+      if (icon) { icon.textContent = (live && same && playing) ? '■' : (live ? '▶' : icon.textContent); }
+      var badge = cards[i].querySelector('.rd-st-state');
+      if (badge) { badge.hidden = !(live && same && playing); }
+      var btn = cards[i].querySelector('.rd-station-main');
+      if (btn && live) {
+        var nm = cards[i].getAttribute('data-name') || '';
+        btn.setAttribute('aria-label', (same && playing ? 'إيقاف ' : 'تشغيل ') + nm);
+        btn.setAttribute('aria-pressed', (same && playing) ? 'true' : 'false');
+      }
     }
   }
 
@@ -112,6 +130,7 @@
     },
     onFailover: function () {},
     onState: function (s, x) {
+      paintCards();
       if (s === 'connecting') {
         setState('connecting', x && x.tries ? TT('retrying', 'إعادة المحاولة') + ' (' + x.tries + ' / ' + (x.max || 4) + ')' : TT('connecting', 'جارٍ الاتصال…'));
         setMsg(x && x.buffering ? TT('loading', 'جارٍ التحميل…') : TT('connectingMsg', 'جارٍ الاتصال بالمصدر…'));
@@ -251,7 +270,10 @@
   for (var s = 0; s < liveCards.length; s++) {
     (function (card) {
       card.querySelector('.rd-station-main').addEventListener('click', function () {
-        choose({ kind: 'live', id: card.getAttribute('data-id'), name: card.getAttribute('data-name'),
+        var id = card.getAttribute('data-id');
+        /* نفس المحطة وهي شغالة → إيقاف من نفس السطر */
+        if (cur && cur.id === id && ENG.playing) { ENG.stop('user'); return; }
+        choose({ kind: 'live', id: id, name: card.getAttribute('data-name'),
                  sub: card.getAttribute('data-entity') || '', src: card.getAttribute('data-src'),
                  official: card.getAttribute('data-official') || '' });
       });

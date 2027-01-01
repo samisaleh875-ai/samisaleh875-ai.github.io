@@ -66,7 +66,8 @@ def station_html(s):
         inner = ('<button type="button" class="rd-station-main" data-id="%s">'
                  '<span class="rd-st-play" aria-hidden="true">▶</span>'
                  '<span class="rd-st-tx"><span class="rd-st-name">%s</span>'
-                 '<span class="rd-st-sub">%s</span></span></button>') % (
+                 '<span class="rd-st-sub">%s</span>'
+                 '<span class="rd-st-state" hidden>يعمل الآن</span></span></button>') % (
             s["id"], s["name"], s.get("entity", ""))
     else:
         inner = ('<a class="rd-station-main" href="%s" target="_blank" rel="noopener" style="text-decoration:none">'
