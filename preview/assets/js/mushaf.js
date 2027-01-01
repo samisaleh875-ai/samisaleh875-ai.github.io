@@ -175,6 +175,15 @@
         pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
         for (var q2 = 0; q2 < pageEl.children.length; q2++) pageEl.children[q2].style.lineHeight = '2';
       }
+      /* ضمان أخير: النص ما يعدّيش ارتفاع الصفحة (وإلا الكارت يكبر ويخرج من الشاشة) */
+      for (var c2 = 0; c2 < 3; c2++) {
+        total = 0;
+        for (var cj = 0; cj < pageEl.children.length; cj++) total += pageEl.children[cj].getBoundingClientRect().height;
+        if (!total || total <= H) break;
+        cur = Math.max(MIN_FS, cur * (H / total) * 0.995);
+        pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
+        for (var q4 = 0; q4 < pageEl.children.length; q4++) pageEl.children[q4].style.lineHeight = '2';
+      }
       cur = Math.min(MAX_FS, cur * scale);
       pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
       for (var q3 = 0; q3 < pageEl.children.length; q3++) pageEl.children[q3].style.lineHeight = '2';

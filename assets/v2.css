@@ -1,9 +1,9 @@
 /* جَنَّةُ القُرْآن — نظام التصميم v2 (الباب ٢ + الباب ٦) */
-@font-face{font-family:'Cairo';src:url('/jannat-v3/assets/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Cairo';src:url('/jannat-v3/assets/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Tajawal';src:url('/jannat-v3/assets/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Amiri';src:url('/jannat-v3/assets/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Scheherazade New';src:url('/jannat-v3/assets/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/assets/fonts/cairo-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('/assets/fonts/tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/assets/fonts/amiri-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Scheherazade New';src:url('/assets/fonts/scheherazade-400.woff2') format('woff2');font-weight:400;font-display:swap}
 
 
 :root{

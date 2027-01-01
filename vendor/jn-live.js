@@ -30,7 +30,7 @@ function paintLive(data) {
   }
 }
 function loadLive() {
-  var url = document.documentElement.getAttribute('data-counts-url') || '/jannat-v3/counts.json';
+  var url = document.documentElement.getAttribute('data-counts-url') || '/counts.json';
   fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(paintLive).catch(function () { });
 }
 loadLive();
