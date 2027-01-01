@@ -14,13 +14,13 @@ POLICY = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; "
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-    "img-src 'self' data: blob: https://i.ytimg.com https://sami-counters.samisaleh875.workers.dev; "
+    "img-src 'self' data: blob: https://i.ytimg.com; "
     "font-src 'self' https://fonts.gstatic.com; "
     "media-src 'self' https://stream.zeno.fm https://*.zeno.fm https://*.surfernetwork.com "
     "https://stream.radiojar.com https://*.radiojar.com https://l3.itworkscdn.net https://awwabradio.com "
     "https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net "
     "https://verses.quran.com https://everyayah.com; "
-    "connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://sami-counters.samisaleh875.workers.dev https://api.quran.com "
+    "connect-src 'self' https://api.quran.com "
     "https://verses.quran.com https://api.alquran.cloud https://api.aladhan.com "
     "https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://www.mp3quran.net "
     "https://cdn.mp3quran.net https://backup.qurango.net https://quranenc.com https://text.quran.ws https://*.quran.ws; "
@@ -66,6 +66,13 @@ for base, _dirs, files in os.walk(ROOT):
             continue
         tags = ""
         if "Content-Security-Policy" in src:
+            if "workers.dev" in src:
+                import re as _re_wk
+                cleaned = _re_wk.sub(r"\s*https://[A-Za-z0-9.-]*workers\.dev", "", src)
+                if cleaned != src:
+                    with open(path, "w", encoding="utf-8") as f:
+                        f.write(cleaned)
+                    src = cleaned
             skipped += 1
         else:
             tags += TAG
