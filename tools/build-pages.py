@@ -92,6 +92,17 @@ a.dstat:hover{border-color:#fbbf24!important}
 .ts-sub{background:rgba(251,191,36,.35);border-radius:6px;padding:0 3px}
 .ts-note{font-size:14px;line-height:1.8;color:#94a3b8!important;margin:8px 0 0!important;background:none!important;border:0!important}
 #tsProg{width:100%;height:14px;margin:6px 0 10px}
+.rw-pick{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.rw-pick label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#fbbf24!important;flex:1 1 200px}
+#rwSel,#rwSura{font-family:inherit!important;font-size:16px!important;padding:11px 12px!important;border-radius:10px!important;border:1px solid rgba(148,163,184,.45)!important;background:#0a1226!important;color:#f1f5f9!important;min-height:48px;width:100%;-webkit-appearance:none;appearance:none}
+.rw-meta{font-size:14px;color:#94a3b8!important;margin:0 0 10px!important;background:none!important;border:0!important}
+.rw-sura{font-size:20px!important;color:#fbbf24!important;margin:14px 0 10px!important;background:none!important;border:0!important;padding:0!important}
+.rw-a{font-size:21px;line-height:2.3;color:#f1f5f9!important;margin:0 0 12px!important;background:none!important;border:0!important;padding:0!important}
+.rw-n{color:#fbbf24!important;font-size:17px}
+.rw-p{font-size:12px;color:#94a3b8!important;vertical-align:super}
+.rw-note{font-size:14px;line-height:1.8;color:#94a3b8!important;margin:10px 0!important;background:none!important;border:0!important}
+.rw-src{font-size:14px;color:#94a3b8!important;margin:18px 0 0!important;border-top:1px solid rgba(148,163,184,.22);padding-top:12px}
+.rw-src a{color:#fbbf24!important}
 @media (max-width:560px){.rform{grid-template-columns:1fr}}
 </style>
 """
@@ -178,6 +189,26 @@ PAGES = [
  </div>
 </main>""",
         scripts='<script src="/js/surah-names.js?v=20270101a" defer></script>\n<script src="/app/js/tasme.js?v=20261221digits1" defer></script>\n<script src="/js/jn-tasmee.js?v=20270101a" defer></script>\n',
+    ),
+    dict(
+        path="riwayat/index.html",
+        title="مصاحف الروايات | ورش · قالون · شعبة · السوسي · الدوري · البزي · قنبل — جَنَّةُ القُرءَانِ",
+        desc="مصاحف القرآن بالروايات المتواترة: ورش وقالون وشعبة والسوسي والدوري والبزي وقنبل وحفص، مع تبديل الرواية والسورة من نفس الصفحة. نص حفص في المصحف الرئيسي لا يتغيّر.",
+        body="""<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <a class="pback" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></a>
+   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a><span>›</span><b>مصاحف الروايات</b></nav>
+   <h1 class="ptitle">مصاحف الروايات</h1>
+  </div>
+ </div>
+ <div class="wrap page-body">
+  <p class="rw-note" style="font-size:17px">نص المصحف بالروايات المتواترة: حفص · ورش · قالون · شعبة · السوسي · الدوري · البزي · قنبل — اختار الرواية والسورة وتقرأ. اختلاف عدد الآيات بين الروايات طبيعي لأن عدّ الآي يختلف بالرواية. مصحف الموقع الأساسي يبقى حفصًا كما هو.</p>
+  <div id="rwRoot"></div>
+  <noscript><p class="rw-note">الصفحة تحتاج جافاسكريبت.</p></noscript>
+ </div>
+</main>""",
+        scripts='<script src="/js/jn-riwayat.js?v=20270101a" defer></script>\n',
     ),
 ]
 

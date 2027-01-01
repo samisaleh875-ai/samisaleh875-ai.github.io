@@ -22,7 +22,9 @@ const CORE = [
   'assets/js/jn-state.a10e4e15.js',
   'wird/', 'js/wirds.js', 'js/jn-share.js',
   'dashboard/', 'report/', 'js/jn-dashboard.js', 'js/jn-report.js',
-  'mutashabihat/', 'tasmee3/', 'js/jn-mutash.js', 'js/jn-tasmee.js'
+  'mutashabihat/', 'tasmee3/', 'js/jn-mutash.js', 'js/jn-tasmee.js',
+  'riwayat/', 'js/jn-riwayat.js'
+
 
 
 ];

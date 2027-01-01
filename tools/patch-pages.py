@@ -28,7 +28,7 @@ def write(p, s):
 # ١) sitemap
 sm = "sitemap.xml"
 s = read(sm)
-adds = [u for u in (SITE + "/dashboard/", SITE + "/mutashabihat/", SITE + "/report/", SITE + "/tasmee3/") if u not in s]
+adds = [u for u in (SITE + "/dashboard/", SITE + "/mutashabihat/", SITE + "/report/", SITE + "/tasmee3/", SITE + "/riwayat/") if u not in s]
 if adds:
     lines = s.split("\n")
     for url in adds:
@@ -48,7 +48,7 @@ if adds:
 # ٢) الـservice worker
 sw = "sw.js"
 s = read(sw)
-want = ["dashboard/", "report/", "mutashabihat/", "tasmee3/", "js/jn-dashboard.js", "js/jn-report.js", "js/jn-mutash.js", "js/jn-tasmee.js"]
+want = ["dashboard/", "report/", "mutashabihat/", "tasmee3/", "riwayat/", "js/jn-dashboard.js", "js/jn-report.js", "js/jn-mutash.js", "js/jn-tasmee.js", "js/jn-riwayat.js"]
 add = ["'" + p + "'" for p in want if ("'" + p + "'") not in s]
 if add:
     core = s.split("const CORE")[1].split("];")[0]
