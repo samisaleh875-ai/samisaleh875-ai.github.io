@@ -57,7 +57,55 @@
     return boot.p;
   }
 
+  /* ── فهرس الترجمة الإنجليزية (بند ١٨) — بيتحمّل أول ما الزائر يكتب كلمة لاتينية ── */
+  var TR = { man: null, parts: {}, loading: false, ready: false };
+  var LAT = /[A-Za-z]/;
+
+  function trLoad() {
+    if (TR.ready) return Promise.resolve();
+    if (TR.loading) return TR.p;
+    TR.loading = true;
+    TR.p = fetch('/search/trans/index.json').then(function (r) { return r.json(); }).then(function (man) {
+      TR.man = man;
+      return Promise.all(man.parts.map(function (x) {
+        return fetch(x.file).then(function (r) { return r.json(); }).then(function (d) { TR.parts[x.file] = d.items; });
+      }));
+    }).then(function () { TR.ready = true; TR.loading = false; })
+      .catch(function () { TR.loading = false; });
+    return TR.p;
+  }
+
+  function trSearch(q) {
+    var t0 = Date.now(), lq = q.toLowerCase(), hits = [];
+    el('pfMsg').textContent = T('بنحمّل فهرس الترجمة…', 'Loading translation index…');
+    trLoad().then(function () {
+      var man = TR.man || { parts: [] };
+      man.parts.forEach(function (x) {
+        (TR.parts[x.file] || []).forEach(function (it) {
+          var txt = it[2];
+          if (txt && txt.toLowerCase().indexOf(lq) !== -1) {
+            hits.push({ s: it[0], a: it[1], t: txt });
+          }
+        });
+      });
+      el('pfRes').innerHTML = '';
+      el('pfMore').hidden = true;
+      if (!hits.length) {
+        el('pfMsg').textContent = T('مفيش نتائج لـ «' + q + '» في الترجمة.', 'No results.');
+        return;
+      }
+      el('pfMsg').textContent = T(num(hits.length) + ' نتيجة في الترجمة لـ «' + q + '» · ' + num(((Date.now() - t0) / 1000).toFixed(1)) + ' ثانية',
+        hits.length + ' results · ' + ((Date.now() - t0) / 1000).toFixed(1) + 's');
+      el('pfRes').innerHTML = hits.slice(0, 20).map(function (h) {
+        return '<article class="pf-item"><a class="pf-t" href="/quran/' + h.s + '.html#a' + h.a + '">Quran ' + h.s + ':' + h.a + '</a>' +
+          '<p class="pf-x">' + esc(h.t) + '</p></article>';
+      }).join('');
+      if (hits.length > 20) el('pfMsg').textContent += T(' · بنعرض أول ' + num(20), '');
+    });
+  }
+
   function search(q) {
+    if (LAT.test(q)) { trSearch(q); return; }
     if (busy) { setTimeout(function () { search(q); }, 300); return; }
     busy = true;
     var t0 = Date.now();

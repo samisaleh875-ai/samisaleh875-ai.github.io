@@ -183,150 +183,15 @@ body.m-image .shell{padding:0 0 18px}
 
 <header class="hdr" id="hdr">
  <div class="wrap hdr-in">
-  <a class="brand" href="/" aria-label="جَنَّةُ القُرآنِ">
-   <span class="mark mark-sm"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.2" opacity=".55"/><path d="M15.5 34.5V23.4a8.5 8.5 0 0 1 17 0v11.1"/><path d="M11.6 34.5h24.8"/><path d="M24 12.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="24" cy="24.4" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M15.5 38.2h17" opacity=".5"/></svg></span>
-   <span class="wm"><b>جَنَّةُ القُرآنِ</b><small>موسوعةٌ إسلاميةٌ شاملة</small></span>
-  </a>
-  <nav class="nav" aria-label="الأقسام">   <a href="/" aria-current="page">الرئيسية</a>
-   <a href="/#sections">الأقسام</a>
-   <a href="/maktaba/">المكتبة</a></nav>
-  <div class="tools"><button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button><button class="ibtn" id="c-open" type="button" aria-label="اختيار الألوان" title="اختيار الألوان"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-colors"/></svg></button><button class="ibtn lang-btn" id="l-open" type="button" aria-label="اللغة" title="اللغة"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-langs"/></svg><span class="lang-t">العربية</span></button><a class="ibtn" href="/app/jannat-alquran.apk" download target="_blank" rel="noopener" aria-label="ثبّت تطبيق جَنَّةُ القُرآن" title="ثبّت تطبيق جَنَّةُ القُرآن"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg></a><button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64" id="t-ico"><use href="#ni-sun" id="t-use"/></svg></button><button class="ibtn" id="jn-fontbtn" type="button" aria-label="الخطوط وحجمها" title="الخطوط وحجمها" aria-expanded="false"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-fonts"/></svg></button><a class="ibtn" href="/radio/" target="_blank" rel="noopener" aria-label="الإذاعة" title="الإذاعة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg></a><a class="ibtn" href="/adawat/" aria-label="الأدوات" title="الأدوات"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-tools"/></svg></a><button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-menu"/></svg></button></div>
- </div>
-</header>
-
-<div class="tools" id="tools" hidden>
-  <div class="thead"><b id="suraTitle">سورة الفاتحة</b><small id="suraMeta">—</small></div>
-  <div class="tgrid">
-    <div class="trow"><label for="modeSel">النمط</label>
-      <select id="modeSel" aria-label="نمط القراءة">
-        <option value="mushaf">المصحف بصفحة</option>
-        <option value="continuous">النص المتصل</option>
-        <option value="ayah">آية بآية</option>
-        <option value="spread">صفحتان متقابلتان</option>
-        <option value="memorize">وضع الحفظ</option>
-        <option value="tafsir">القراءة والتفسير</option>
-        <option value="translation">القراءة والترجمة</option>
-        <option value="audio">القراءة والاستماع</option>
-        <option value="image">المصحف بالصورة</option>
-      </select></div>
-    <div class="trow"><label for="suraSel">السورة</label>
-      <div class="ctrl">
-        <select id="suraSel" aria-label="اختيار السورة"></select>
-        <button class="btn" type="button" id="prevS">السابقة</button>
-        <button class="btn" type="button" id="nextS">التالية</button>
-      </div></div>
-    <div class="trow only-image"><label for="pageIn">الصفحة</label>
-      <div class="ctrl">
-        <input id="pageIn" type="text" inputmode="numeric" autocomplete="off" value="١" aria-label="رقم الصفحة">
-        <button class="btn" type="button" id="goPage">انتقال</button>
-      </div></div>
-    <div class="trow only-text"><label for="fs">حجم الخط</label>
-      <select id="fs"><option value="22">صغير</option><option value="26" selected>متوسط</option><option value="30">كبير</option><option value="34">كبير جدًا</option></select></div>
-    <div class="trow only-text"><label for="lh">تباعد السطور</label>
-      <select id="lh"><option value="1.8">متقارب</option><option value="2.15" selected>مريح</option><option value="2.5">واسع</option></select></div>
-    <div class="trow full"><button class="btn gold" type="button" id="mark">☆ حفظ موضع القراءة</button>
-      <button class="btn" type="button" id="printBtn">طباعة</button></div>
-  </div>
-</div>
-
-<div class="shell">
-  <div class="panel">
-    <div class="stage">
-      <div class="view on" id="v-mushaf"><div class="page"><h2 id="mTitle">سورة الفاتحة</h2><div class="qtext center" id="mText"></div></div></div>
-      <div class="view" id="v-continuous"><div class="cont"><div class="qtext" id="cText"></div></div></div>
-      <div class="view" id="v-ayah"><div class="cards" id="aCards"></div></div>
-      <div class="view" id="v-spread">
-        <div class="spread">
-          <article class="half"><h3>النصف الأول</h3><div class="qtext" id="sp1"></div></article>
-          <article class="half"><h3>النصف الثاني</h3><div class="qtext" id="sp2"></div></article>
-        </div>
-        <div class="note">هذا تقسيم للنص على عمودين، وليس مطابقة لصفحات مصحف مطبوع ولا لتوزيع آياته على صفحاته.</div>
-      </div>
-      <div class="view" id="v-memorize">
-        <div class="cards">
-          <div class="card">
-            <h3 style="margin:0 0 8px;color:#0b1b2c;font-size:18px">تدريب الحفظ والاسترجاع</h3>
-            <div class="hidden-verse" id="hiddenVerse">—</div>
-            <div class="acts">
-              <button class="btn dark" type="button" id="reveal">إظهار الآية</button>
-              <button class="btn" type="button" id="hideBtn">إخفاء الآية</button>
-              <button class="btn" type="button" id="prevA">الآية السابقة</button>
-              <button class="btn" type="button" id="nextA">الآية التالية</button>
-            </div>
-            <p class="src" id="memMeta">—</p>
-          </div>
-        </div>
-      </div>
-      <div class="view" id="v-tafsir">
-        <div class="tafsir">
-          <article class="pane"><h3>نص الآية</h3><div class="qtext" id="tAyah" style="font-size:24px"></div><p class="src" id="tRef">—</p>
-            <div class="acts"><button class="btn gold" type="button" id="tPlay">▶ استمع للآية</button><button class="btn" type="button" id="tPrev">السابقة</button><button class="btn" type="button" id="tNext">التالية</button></div></article>
-          <article class="pane"><h3>التفسير — الميسر</h3><p id="tBody">…</p>
-            <p class="src">المصدر: «الميسر في تفسير القرآن الكريم»، بإذن مركز تفسير للدراسات القرآنية (QuranEnc).</p></article>
-        </div>
-      </div>
-      <div class="view" id="v-translation">
-        <div class="trans">
-          <div class="ar" id="trAyah"></div>
-          <div class="en" id="trEn"></div>
-          <div class="acts"><button class="btn" type="button" id="trPrev">السابقة</button><button class="btn" type="button" id="trNext">التالية</button></div>
-          <p class="src">الترجمة: Mohammed Marmaduke Pickthall, The Meaning of the Glorious Koran (1930) — ترجمة معاني، لا نص قرآني.</p>
-        </div>
-      </div>
-      <div class="view" id="v-image">
-        <div class="mushaf">
-          <div class="bookwrap">
-            <div class="jn-book" id="imBook">
-              <div class="jn-leaf l" id="imLeafL"><img id="imImgL" alt="صفحة من مصحف المدينة النبوية"></div>
-              <div class="jn-leaf r" id="imLeafR"><img id="imImgR" alt="صفحة من مصحف المدينة النبوية"></div>
-              <div class="jn-turner" id="imTurner" aria-hidden="true">
-                <div class="jn-face f"><img id="imFaceF" alt=""></div>
-                <div class="jn-face b"><img id="imFaceB" alt=""></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pgbar">
-          <button class="navb" type="button" id="imPrev" aria-label="الصفحة السابقة">› السابقة</button>
-          <span class="pgnum" id="imNum">—</span>
-          <button class="navb" type="button" id="imNext" aria-label="الصفحة التالية">التالية ‹</button>
-        </div>
-        <p class="src" style="max-width:920px;margin:8px auto 0;padding:0 14px">صفحات مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص عن عاصم. الصورة للعرض، والنص للقراءة والبحث والتظليل.</p>
-      </div>
-      <div class="view" id="v-audio">
-        <div class="trans">
-          <div class="audio-head"><div class="audio-ico">♫</div><div><h3 style="margin:0;color:#0b1b2c">القراءة مع الاستماع</h3>
-            <p class="src" style="margin:2px 0 0">تُشغّل الآيات متتابعة من ملفات everyayah.com، ولا تشغيل تلقائي. الكلمة التي تُتلى تُضاء مع الصوت.</p></div></div>
-          <div class="row" style="margin-bottom:12px">
-            <label for="reciter">القارئ</label>
-            <select id="reciter">
-              <option value="Husary_128kbps" data-wt="1">محمود خليل الحصري — تظليل الكلمات</option>
-              <option value="Minshawy_Murattal_128kbps" data-wt="1">محمد صديق المنشاوي (مرتل) — تظليل الكلمات</option>
-              <option value="Abdul_Basit_Murattal_192kbps" data-wt="1">عبد الباسط عبد الصمد (مرتل) — تظليل الكلمات</option>
-              <option value="MaherAlMuaiqly128kbps" data-wt="1">ماهر المعيقلي — تظليل الكلمات</option>
-              <option value="Alafasy_128kbps">مشاري العفاسي — بلا تظليل</option>
-            </select>
-            <button class="btn dark" type="button" id="play">▶ تشغيل</button>
-            <button class="btn" type="button" id="stop">إيقاف</button>
-          </div>
-          <div class="row"><div class="prog"><i id="prog"></i></div><span class="status" id="aStat">الآية ٠ من ٠</span></div>
-          <div class="qtext" id="auAyah" style="font-size:24px;margin-top:12px"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section class="explain">
-    <h1>أنماط القراءة</h1>
-    <p class="lead">تسع طرق لقراءة المصحف: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع، والمصحف بالصورة.
-    النص من مصحف الموقع نفسه، والتفسير من «الميسر»، والترجمة لبيكثال، والاختيار يُحفظ على جهازك.</p>
-    <span class="status" id="status">النمط: المصحف بصفحة</span>
-    <span class="status" id="srcNote">النص: مصحف الموقع (الرسم العثماني)</span>
-    <div class="foot">
-      <a href="/quran/">المصحف</a> · <a href="/tafsir/">التفسير</a> · <a href="/ulum/">علوم القرآن</a> · <a href="/">الرئيسية</a>
-    </div>
-  </section>
-</div>
+ <a class="brand" href="/" aria-label="جَنَّةُ القُرآنِ">
+ <span class="mark mark-sm"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.2" opacity=".55"/><path d="M15.5 34.5V23.4a8.5 8.5 0 0 1 17 0v11.1"/><path d="M11.6 34.5h24.8"/><path d="M24 12.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor" stroke="none" opacity=".9"/><circle cx="24" cy="24.4" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M15.5 38.2h17" opacity=".5"/></svg></span>
+ <span class="wm"><b>جَنَّةُ القُرآنِ</b><small>موسوعةٌ إسلاميةٌ شاملة</small></span>
+ </a>
+ <nav class="nav" aria-label="الأقسام"> <a href="/" aria-current="page">الرئيسية</a>
+ <a href="/#sections">الأقسام</a>
+ <a href="/maktaba/">المكتبة</a></nav>
+ <div class="tools"><button class="ibtn" id="s-open" type="button" aria-label="بحث" title="بحث"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-search"/></svg></button><button class="ibtn" id="c-open" type="button" aria-label="اختيار الألوان" title="اختيار الألوان"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-colors"/></svg></button><button class="ibtn lang-btn" id="l-open" type="button" aria-label="اللغة" title="اللغة"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-langs"/></svg><span class="lang-t">العربية</span></button><a class="ibtn" href="/app/jannat-alquran.apk" download target="_blank" rel="noopener" aria-label="ثبّت تطبيق جَنَّةُ القُرآن" title="ثبّت تطبيق جَنَّةُ القُرآن"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M6 10.5l6 6 6-6"/><path d="M4.5 21h15"/></svg></a><button class="ibtn" id="t-btn" type="button" aria-label="الوضع الليلي والنهاري" title="الوضع الليلي والنهاري"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64" id="t-ico"><use href="#ni-sun" id="t-use"/></svg></button><button class="ibtn" id="jn-fontbtn" type="button" aria-label="الخطوط وحجمها" title="الخطوط وحجمها" aria-expanded="false"><svg class="ni" aria-hidden="true" width="26" height="26" viewBox="0 0 64 64"><use href="#ni-fonts"/></svg></button><a class="ibtn" href="/radio/" target="_blank" rel="noopener" aria-label="الإذاعة" title="الإذاعة"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></svg></a><a class="ibtn" href="/adawat/" aria-label="الأدوات" title="الأدوات"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-tools"/></svg></a><button class="ibtn only-m" id="m-open" type="button" aria-label="القائمة" title="القائمة"><svg class="ico" aria-hidden="true" width="20" height="20"><use href="#i-menu"/></svg></button></div></div></header><div class="tools" id="tools" hidden><div class="thead"><b id="suraTitle">سورة الفاتحة</b><small id="suraMeta">—</small></div><div class="tgrid"><div class="trow"><label for="modeSel">النمط</label><select id="modeSel" aria-label="نمط القراءة"><option value="mushaf">المصحف بصفحة</option><option value="continuous">النص المتصل</option><option value="ayah">آية بآية</option><option value="spread">صفحتان متقابلتان</option><option value="memorize">وضع الحفظ</option><option value="tafsir">القراءة والتفسير</option><option value="translation">القراءة والترجمة</option><option value="audio">القراءة والاستماع</option><option value="image">المصحف بالصورة</option></select></div><div class="trow"><label for="suraSel">السورة</label><div class="ctrl"><select id="suraSel" aria-label="اختيار السورة"></select><button class="btn" type="button" id="prevS">السابقة</button><button class="btn" type="button" id="nextS">التالية</button></div></div><div class="trow only-image"><label for="pageIn">الصفحة</label><div class="ctrl"><input id="pageIn" type="text" inputmode="numeric" autocomplete="off" value="١" aria-label="رقم الصفحة"><button class="btn" type="button" id="goPage">انتقال</button></div></div><div class="trow only-text"><label for="fs">حجم الخط</label><select id="fs"><option value="22">صغير</option><option value="26" selected>متوسط</option><option value="30">كبير</option><option value="34">كبير جدًا</option></select></div><div class="trow only-text"><label for="lh">تباعد السطور</label><select id="lh"><option value="1.8">متقارب</option><option value="2.15" selected>مريح</option><option value="2.5">واسع</option></select></div><div class="trow full"><button class="btn gold" type="button" id="mark"><svg class="jn-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9L3.5 9.8l5.9-.8z"/></svg> حفظ موضع القراءة</button><button class="btn" type="button" id="printBtn">طباعة</button></div></div></div><div class="shell"><div class="panel"><div class="stage"><div class="view on" id="v-mushaf"><div class="page"><h2 id="mTitle">سورة الفاتحة</h2><div class="qtext center" id="mText"></div></div></div><div class="view" id="v-continuous"><div class="cont"><div class="qtext" id="cText"></div></div></div><div class="view" id="v-ayah"><div class="cards" id="aCards"></div></div><div class="view" id="v-spread"><div class="spread"><article class="half"><h3>النصف الأول</h3><div class="qtext" id="sp1"></div></article><article class="half"><h3>النصف الثاني</h3><div class="qtext" id="sp2"></div></article></div><div class="note">هذا تقسيم للنص على عمودين، وليس مطابقة لصفحات مصحف مطبوع ولا لتوزيع آياته على صفحاته.</div></div><div class="view" id="v-memorize"><div class="cards"><div class="card"><h3 style="margin:0 0 8px;color:#0b1b2c;font-size:18px">تدريب الحفظ والاسترجاع</h3><div class="hidden-verse" id="hiddenVerse">—</div><div class="acts"><button class="btn dark" type="button" id="reveal">إظهار الآية</button><button class="btn" type="button" id="hideBtn">إخفاء الآية</button><button class="btn" type="button" id="prevA">الآية السابقة</button><button class="btn" type="button" id="nextA">الآية التالية</button></div><p class="src" id="memMeta">—</p></div></div></div><div class="view" id="v-tafsir"><div class="tafsir"><article class="pane"><h3>نص الآية</h3><div class="qtext" id="tAyah" style="font-size:24px"></div><p class="src" id="tRef">—</p><div class="acts"><button class="btn gold" type="button" id="tPlay"><svg class="jn-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg> استمع للآية</button><button class="btn" type="button" id="tPrev">السابقة</button><button class="btn" type="button" id="tNext">التالية</button></div></article><article class="pane"><h3>التفسير — الميسر</h3><p id="tBody">…</p><p class="src">المصدر: «الميسر في تفسير القرآن الكريم»، بإذن مركز تفسير للدراسات القرآنية (QuranEnc).</p></article></div></div><div class="view" id="v-translation"><div class="trans"><div class="ar" id="trAyah"></div><div class="en" id="trEn"></div><div class="acts"><button class="btn" type="button" id="trPrev">السابقة</button><button class="btn" type="button" id="trNext">التالية</button></div><p class="src">الترجمة: Mohammed Marmaduke Pickthall, The Meaning of the Glorious Koran (1930) — ترجمة معاني، لا نص قرآني.</p></div></div><div class="view" id="v-image"><div class="mushaf"><div class="bookwrap"><div class="jn-book" id="imBook"><div class="jn-leaf l" id="imLeafL"><img id="imImgL" alt="صفحة من مصحف المدينة النبوية"></div><div class="jn-leaf r" id="imLeafR"><img id="imImgR" alt="صفحة من مصحف المدينة النبوية"></div><div class="jn-turner" id="imTurner" aria-hidden="true"><div class="jn-face f"><img id="imFaceF" alt=""></div><div class="jn-face b"><img id="imFaceB" alt=""></div></div></div></div></div><div class="pgbar"><button class="navb" type="button" id="imPrev" aria-label="الصفحة السابقة">› السابقة</button><span class="pgnum" id="imNum">—</span><button class="navb" type="button" id="imNext" aria-label="الصفحة التالية">التالية ‹</button></div><p class="src" style="max-width:920px;margin:8px auto 0;padding:0 14px">صفحات مصحف المدينة النبوية — مجمع الملك فهد لطباعة المصحف الشريف، رواية حفص عن عاصم. الصورة للعرض، والنص للقراءة والبحث والتظليل.</p></div><div class="view" id="v-audio"><div class="trans"><div class="audio-head"><div class="audio-ico">♫</div><div><h3 style="margin:0;color:#0b1b2c">القراءة مع الاستماع</h3><p class="src" style="margin:2px 0 0">تُشغّل الآيات متتابعة من ملفات everyayah.com، ولا تشغيل تلقائي. الكلمة التي تُتلى تُضاء مع الصوت.</p></div></div><div class="row" style="margin-bottom:12px"><label for="reciter">القارئ</label><select id="reciter"><option value="Husary_128kbps" data-wt="1">محمود خليل الحصري — تظليل الكلمات</option><option value="Minshawy_Murattal_128kbps" data-wt="1">محمد صديق المنشاوي (مرتل) — تظليل الكلمات</option><option value="Abdul_Basit_Murattal_192kbps" data-wt="1">عبد الباسط عبد الصمد (مرتل) — تظليل الكلمات</option><option value="MaherAlMuaiqly128kbps" data-wt="1">ماهر المعيقلي — تظليل الكلمات</option><option value="Alafasy_128kbps">مشاري العفاسي — بلا تظليل</option></select><button class="btn dark" type="button" id="play"><svg class="jn-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg> تشغيل</button><button class="btn" type="button" id="stop">إيقاف</button></div><div class="row"><div class="prog"><i id="prog"></i></div><span class="status" id="aStat">الآية ٠ من ٠</span></div><div class="qtext" id="auAyah" style="font-size:24px;margin-top:12px"></div></div></div></div></div><section class="explain"><h1>أنماط القراءة</h1><p class="lead">تسع طرق لقراءة المصحف: صفحة، ونص متصل، وآية بآية، وصفحتان، ووضع للحفظ، ومع التفسير، ومع الترجمة، ومع الاستماع، والمصحف بالصورة.
+ النص من مصحف الموقع نفسه، والتفسير من «الميسر»، والترجمة لبيكثال، والاختيار يُحفظ على جهازك.</p><span class="status" id="status">النمط: المصحف بصفحة</span><span class="status" id="srcNote">النص: مصحف الموقع (الرسم العثماني)</span><div class="foot"><a href="/quran/">المصحف</a> · <a href="/tafsir/">التفسير</a> · <a href="/ulum/">علوم القرآن</a> · <a href="/">الرئيسية</a></div></section></div>
 
 
 <script src="/js/jn-wordtime.js"></script>

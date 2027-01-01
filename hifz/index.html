@@ -12,7 +12,19 @@
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-</head>
+<style id="jn-hm-css">
+.jn-hm{background:#ffffff;border:1px solid #cfe3ec;border-radius:16px;padding:14px;margin:18px 0}
+.jn-hm-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.jn-hm-cnt{margin:0;font-size:16px;font-weight:700;color:#1a2438}
+.jn-hm-sel{min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid #b9d4e2;background:#fff;color:#1a2438;font-family:inherit;font-size:16px}
+.jn-hm-grid{display:grid;gap:8px;max-height:520px;overflow:auto}
+.jn-hm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid #e2eef6;border-radius:12px;background:#fbfdff}
+.jn-hm-n{font-size:16px;color:#1a2438;font-weight:700}
+.jn-hm-btns{display:flex;gap:6px}
+.jn-hm-b{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid #cfe3ec;background:#fff;color:#1a2438;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.jn-hm-b.on{border-color:#c99a1e;background:#fdf6e3;color:#6b4d12}
+.jn-hm-b.on[aria-pressed="true"]:first-child{background:#fff}
+</style></head>
 <body>
 <main class="hz">
   <h1>الحفظ</h1>
@@ -35,10 +47,11 @@
     <p class="sub" style="color:#4a6076">ثمان شارات بتتفتح من شغلك.</p>
   </div>
 <p class="wird-entry" style="margin:14px 0 0;font-size:16px;line-height:1.9"><a href="/wird/"><b>الورد اليومي</b></a> — سبعة أوراد (صلاة · قرآن · ذكر · استغفار · صلاة على النبي · تدبر · دعاء) تُعلَّم وتُحفظ على جهازك.</p>
+<section class="jn-hm-sec"><h2 class="jn-hm-h">علّم حفظك</h2><p class="jn-hm-p">اختار السورة وحدّد حالتها: لم أبدأ · حفظت · أراجع. التعليم بيتحفظ على جهازك، وبيظهر في لوحة الزائر وخريطة المحفوظ والمراجعة.</p><div data-jn-hifz-mark></div></section>
 </main>
 <script src="/hifz/names.js?v=20261231b"></script>
 <script src="/hifz/store.js?v=20261231b"></script>
 <script src="/assets/js/v3-motion.js?v=20270101a" defer></script>
 <script id="jn-sadaqa-line-js">(function(){var S="صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم";var tries=0;function add(){try{if(tries>=3||!document.body)return;if(document.querySelector(".jn-sadaqa-line"))return;tries++;var p=document.createElement("p");p.className="jn-sadaqa-line";p.setAttribute("style","text-align:center;font-size:16px;font-weight:700;line-height:1.9;padding:14px 16px 18px;margin:0;direction:rtl;color:inherit");p.textContent=S;document.body.appendChild(p);}catch(e){}}function boot(){add();try{new MutationObserver(function(){if(tries<3)add();}).observe(document.body,{childList:true});}catch(e){}setTimeout(add,400);setTimeout(add,1500);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();window.addEventListener("load",boot);})();</script>
-</body>
+<script src="/js/jn-hifz-mark.js?v=20270102a" defer></script></body>
 </html>

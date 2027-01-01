@@ -123,11 +123,21 @@
       if (hz && typeof hz === 'object') {
         if (Array.isArray(hz.mem)) hzCount = hz.mem.length;
         else if (hz.mem && typeof hz.mem === 'object') hzCount = Object.keys(hz.mem).filter(function (k) { return hz.mem[k]; }).length;
-        hzStreak = hz.streak || 0;
+        /* السلسلة محفوظة في stats.days (زي hifz/store.js) — مش في hz.streak */
+        var days = (hz.stats && hz.stats.days) || [];
+        if (days.length) {
+          var d0 = new Date(), n0 = 0;
+          function dk(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+          for (var i0 = 0; i0 < 400; i0++) {
+            if (days.indexOf(dk(d0)) >= 0) { n0++; } else if (i0 > 0) { break; }
+            d0 = new Date(d0.getTime() - 864e5);
+          }
+          hzStreak = n0;
+        }
       }
     } catch (e) {}
     out.push('<section class="dsec"><h2 class="dsec-h">' + T('الحفظ', 'Memorisation') + '</h2><div class="dgrid">');
-    out.push(stat(T('المحفوظ', 'Memorised'), hzCount ? num(hzCount) : T('لم يبدأ', 'Not started'), hzStreak ? T('سلسلة ' + num(hzStreak) + ' يوم', 'streak ' + hzStreak) : '', '/hifz/'));
+    out.push(stat(T('سور محفوظة', 'Surahs memorised'), hzCount ? num(hzCount) : T('لم يبدأ', 'Not started'), hzStreak ? T('سلسلة ' + num(hzStreak) + ' يوم', 'streak ' + hzStreak) : '', '/hifz/'));
     out.push(stat(T('الاختبار', 'Quiz'), T('افتح', 'Open'), '', '/hifz/quiz.html'));
     out.push('</div></section>');
 

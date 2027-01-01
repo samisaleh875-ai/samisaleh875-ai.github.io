@@ -24,12 +24,21 @@ footer{margin:18px 0 8px;font-size:16px;color:#4a6572;text-align:center}
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-</head><body class="jn-paper-body"><div class="wrap">
+<style id="jn-sura-tools-css">
+.jn-sura-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.jn-sura-tools .jn-tool{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:12px;border:1.5px solid #cfe3ec;background:#ffffff;color:#12243a;font-family:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.jn-sura-tools .jn-tool:hover{border-color:#8a5f10;background:#f5fbfe}
+.jn-sura-tools .jn-fs{min-width:52px;font-size:19px}
+.jn-sura-tools .jn-tool-main{background:#fbbf24;color:#0a1226;border-color:#fbbf24}
+.jn-sura-tools .jn-tool-note{font-size:14px;font-weight:400;color:#4a6572;align-self:center}
+@media (max-width:480px){main p.a{font-size:20px!important;line-height:1.9!important}}
+</style></head><body class="jn-paper-body"><div class="wrap">
 <nav><a href="/">جنة القرآن</a> › <a href="/quran/">القرآن الكريم</a> › سورة الهمزة</nav>
 <h1>سورة الهمزة</h1>
 <p class="meta">٩ آية · مكية · الرسم العثماني</p>
 
 <main>
+<div class="jn-sura-tools" data-jn-sura-tools><a class="jn-tool jn-tool-main" href="/tafsir/104.html">تفسير السورة</a><button type="button" class="jn-tool" data-jn-copy>نسخ السورة</button><button type="button" class="jn-tool" data-jn-print>طباعة</button><button type="button" class="jn-tool jn-fs" data-jn-fs="-1" aria-label="تصغير خط المصحف">أ−</button><button type="button" class="jn-tool jn-fs" data-jn-fs="1" aria-label="تكبير خط المصحف">أ+</button><span class="jn-tool-note" role="status" aria-live="polite"></span></div>
 <p class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p><p class="a" id="a1">وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ <b>١</b></p><p class="a" id="a2">ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ <b>٢</b></p><p class="a" id="a3">يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ <b>٣</b></p><p class="a" id="a4">كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ <b>٤</b></p><p class="a" id="a5">وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ <b>٥</b></p><p class="a" id="a6">نَارُ ٱللَّهِ ٱلْمُوقَدَةُ <b>٦</b></p><p class="a" id="a7">ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ <b>٧</b></p><p class="a" id="a8">إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ <b>٨</b></p><p class="a" id="a9">فِى عَمَدٍ مُّمَدَّدَةٍۭ <b>٩</b></p>
 </main>
 <div class="nav2"><a href="/quran/reader/?s=104">أنماط القراءة</a><a href="/surah/103.html">← سورة العصر</a><a href="/surah/105.html">سورة الفيل →</a></div>
@@ -61,8 +70,61 @@ go.onclick=function(){var el=document.getElementById('a'+startA);bar.remove();if
 cl.onclick=function(){bar.remove()};
 }
 if(ay.length){var t=null;window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;if(jumping)return;var y=140,best=1;for(var i=0;i<ay.length;i++){var r=ay[i].getBoundingClientRect();if(r.bottom>y){best=i+1;break}}save(best)},500)},{passive:true})}
-})();</script><script src="/js/en-surah.js?v=1" defer></script><script src="/js/site-nav.js?v=20270101a" defer></script><script src="/js/jn-bar.js?v=20270101a" defer></script>
-<link rel="stylesheet" href="/janna-theme.css?v=f75595cc"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرآن" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=h2" data-site="jannat" data-name="جنة القرآن" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="/js/build-check.js?v=2" defer></script>
+})();</script><script src="/js/en-surah.js?v=1" defer></script><link rel="stylesheet" href="/janna-theme.css?v=f75595cc"><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرآن" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/js/build-check.js?v=2" defer></script>
 <script src="/js/jn-player.js?v=20261231a"></script>
 <script src="/js/jn-wordtime.js" defer></script><script src="/js/jn-surah-read.js" defer></script><script src="/assets/js/v3-motion.js?v=20270101a" defer></script>
-<script src="/js/read-mode.js" defer></script></body></html>
+<script src="/js/read-mode.js" defer></script><script id="jn-sura-tools-js">
+(function(){
+  var box=document.querySelector('[data-jn-sura-tools]'); if(!box) return;
+  var note=box.querySelector('.jn-tool-note');
+  function say(t){ if(note){ note.textContent=t; } }
+  function text(){
+    var name=(document.querySelector('h1')||{}).textContent||'';
+    var out=[name];
+    var ps=document.querySelectorAll('main p.a');
+    for(var i=0;i<ps.length;i++){ out.push(ps[i].textContent.replace(/\s+/g,' ').trim()); }
+    return out.join('\n');
+  }
+  var copy=box.querySelector('[data-jn-copy]');
+  if(copy) copy.addEventListener('click',function(){
+    var t=text();
+    function ok(){ say('اتنسخ نص السورة ('+t.length+' حرف).'); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
+      ta.select(); var done=false;
+      try{ done=document.execCommand('copy'); }catch(e){ done=false; }
+      document.body.removeChild(ta);
+      say(done?'اتنسخ نص السورة.':'مش قادر أنسخ — اختار النص بيدك.');
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(ok,fallback);
+    } else { fallback(); }
+  });
+  var pr=box.querySelector('[data-jn-print]');
+  if(pr) pr.addEventListener('click',function(){ window.print(); });
+
+  /* حجم خط المصحف — تحكّم محلي (المقاس الأساسي ٢٣px زي /quran/) */
+  var FS=1, STEP=0.1, MIN=0.7, MAX=1.6, KEY='jn.surafs';
+  try{ var v=parseFloat(localStorage.getItem(KEY)); if(v>=MIN&&v<=MAX) FS=v; }catch(e){}
+  function applyFs(){
+    var ps=document.querySelectorAll('main p.a');
+    for(var i=0;i<ps.length;i++){
+      ps[i].style.setProperty('font-size',(23*FS).toFixed(1)+'px','important');
+      ps[i].style.setProperty('line-height','2.1','important');
+    }
+  }
+  function setFs(d){
+    FS=Math.min(MAX,Math.max(MIN,Math.round((FS+d*STEP)*100)/100));
+    try{ localStorage.setItem(KEY,String(FS)); }catch(e){}
+    applyFs();
+    say('حجم الخط '+Math.round(FS*100)+'٪ من المقاس الأساسي.');
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('[data-jn-fs]'),function(b2){
+    b2.addEventListener('click',function(){ setFs(parseInt(b2.getAttribute('data-jn-fs'),10)); });
+  });
+  applyFs();
+  window.addEventListener('load',applyFs);
+  setTimeout(applyFs,350);
+})();
+</script></body></html>
