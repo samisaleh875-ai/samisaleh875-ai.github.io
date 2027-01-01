@@ -92,7 +92,7 @@ var AR='٠١٢٣٤٥٦٧٨٩';
 function num(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
 function norm(s){return (s||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}
 var items=[].slice.call(document.querySelectorAll('.du'));
-var q=document.getElementById('q'), cnt=document.getElementById('cnt');
+var q=document.getElementById('q'), cnt=document.getElementById('cnt');if(!q||!cnt||!document.getElementById('clr'))return;
 for(var i=0;i<items.length;i++){ items[i].dataset.s=norm(items[i].textContent); }
 function run(){
   var v=norm(q.value).trim(), shown=0;

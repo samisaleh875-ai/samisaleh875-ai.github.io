@@ -111,7 +111,7 @@ html.bm .wrap{padding:0 10px 34px}
 <script>
 (function(){
 var items=[].slice.call(document.querySelectorAll('#list .nm'));
-var q=document.getElementById('q'), cnt=document.getElementById('cnt');
+var q=document.getElementById('q'), cnt=document.getElementById('cnt');if(!q||!cnt||!document.getElementById('clr'))return;
 var AR='٠١٢٣٤٥٦٧٨٩';
 function num(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
 function norm(s){return (s||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}

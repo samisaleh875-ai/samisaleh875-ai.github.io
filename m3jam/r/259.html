@@ -198,9 +198,9 @@ footer.jfoot a{color:var(--brand)}
     list.forEach(function(ref){
       var d=document.createElement('div'); d.className='ayah';
       d.innerHTML=(ayat&&ayat[ref]?ayat[ref]:'')+'<div class="ref"><span>'+ref2name(ref)+'</span><button class="tfbtn" type="button">تفسير الميسر</button></div><div class="tfbox"></div>';
-      d.querySelector('.tfbtn').addEventListener('click', function(){
+      (function(){var _tb=d.querySelector('.tfbtn');if(!_tb)return;_tb.addEventListener('click', function(){
         var tb=d.querySelector('.tfbox'); tb.hidden=false; tb.className='tfbox tf'; tafsirFor(ref, tb);
-      });
+      });})();
       box.appendChild(d);
     });
     if(v.n>list.length){
