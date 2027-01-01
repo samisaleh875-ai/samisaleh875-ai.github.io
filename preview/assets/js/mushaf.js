@@ -125,12 +125,12 @@
 
     /* مقاس حرف واحد لكل الـ٦٠٤ صفحة: الحرف ثابت، المسافة بين السطور هي اللي بتتحرك */
     var F = Math.round(Math.min(34, Math.max(19, W / 27)) * scale * 100) / 100;
-    var LMIN = 1.55, LMAX = 3.4;
+    var LMIN = 1.35, LMAX = 3.4;
     pageEl.style.setProperty('--msh-fs-cur', F.toFixed(2) + 'px');
     var setL = function (l) { pageEl.style.setProperty('--msh-lh', l.toFixed(3)); };
     var L = 1.95;
     setL(L);
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 6; i++) {
       var h = contentHeight();
       if (!h) break;
       if (Math.abs(H - h) <= 4) break;
@@ -138,6 +138,9 @@
       L = (h < H) ? Math.min(LMAX, L * Math.min(1.3, k)) : Math.max(LMIN, L * Math.max(0.85, k));
       setL(L);
     }
+    /* ضمان: الصفحة الأكثف ما تفيضش — نقلّل المسافة مش الحرف */
+    var guard2 = 0;
+    while (contentHeight() > H - 2 && L > 1.35 && guard2 < 12) { L -= 0.04; setL(L); guard2++; }
     pageEl.setAttribute('data-card-h', String(H));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
   }
