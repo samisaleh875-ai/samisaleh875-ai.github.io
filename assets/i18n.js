@@ -11,6 +11,9 @@ window.I18N = (function () {
   ];
   var cur = "ar", dict = {}, cbs = [];
   try { cur = localStorage.getItem("jn.v2.lang") || "ar"; } catch (e) {}
+  /* لغة الصفحة المعلنة في <html lang> هي المرجع — اللغة بقت في المسار (/fr/ · /en/) */
+  var docLang = (document.documentElement.getAttribute("lang") || "").toLowerCase().slice(0, 2);
+  if (docLang && LANGS.some(function (l) { return l[0] === docLang; })) { cur = docLang; }
   if (!LANGS.some(function (l) { return l[0] === cur; })) { cur = "ar"; }
   function meta(l) { return LANGS.filter(function (x) { return x[0] === l; })[0] || LANGS[0]; }
   function dirOf(l) { return meta(l)[2]; }
