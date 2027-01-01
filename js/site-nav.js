@@ -190,12 +190,16 @@
 
     var rights = document.createElement('p');
     rights.className = 'jnf-rights';
-    rights.innerHTML = '© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة · صدقة جارية عن سامي صالح ووالديه وإخوته.';
+    rights.innerHTML = '© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة';
+    var sadaqa = document.createElement('p');
+    sadaqa.className = 'jnf-sadaqa';
+    sadaqa.textContent = 'صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم';
 
     var fl = document.querySelector('.flinks-wrap');
     f.appendChild(inst);
     if (!fl) f.appendChild(ul);
     f.appendChild(rights);
+    f.appendChild(sadaqa);
     f.appendChild(net);
     if (fl && fl.parentNode) { fl.parentNode.insertBefore(f, fl); } else { document.body.appendChild(f); }
 
@@ -292,6 +296,4 @@
   } catch (e) { }
 })();
 
-/*sami-year-inline*/
-/* سنة الحقوق من تاريخ الجهاز — ١ يناير ٢٠٢٧ */
-(function(){var A="٠١٢٣٤٥٦٧٨٩",y=String(new Date().getFullYear()).replace(/[0-9]/g,function(c){return A[+c]}),re=/(٢٠\d{2}|20\d{2})/;function go(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n;while(n=w.nextNode()){var p=n.parentNode;if(!p||!p.textContent)continue;if(p.textContent.indexOf("\u00a9")<0&&p.textContent.indexOf("الحقوق محفوظة")<0)continue;if(re.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(re,y)}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",function(){go();setTimeout(go,1500)})})();
+/* v4.6 — سنة الحقوق ثابتة ٢٠٢٦: اتشال الحساب من تاريخ الجهاز */

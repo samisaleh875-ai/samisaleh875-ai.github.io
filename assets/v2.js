@@ -142,7 +142,7 @@
       '<div><h3>الموقع</h3><ul><li><a href="/about/" data-i18n="footer.about">عن الموقع</a></li><li><a href="' + HOME + 'sources.html" data-i18n="footer.masader">مصادرنا وتراخيصنا</a></li><li><a href="' + HOME + 'articles/" data-i18n="sections.articles">المقالات</a></li><li><a href="/privacy/" data-i18n="footer.privacy">سياسة الخصوصية</a></li><li><a href="/contact/" data-i18n="footer.contact">تواصل</a></li></ul></div>' +
       '<div><h3>الفتوى</h3><ul><li>الموقع لا يُصدر فتوى ولا ينقلها.</li><li>للأسئلة: جهات الفتوى الرسمية في بلدك.</li></ul></div>' +
       "</div>" +
-      '<div class="copy"><span>© sami saleh — جميع الحقوق محفوظة</span><span class="sadaqa">صدقة جارية · بلا إعلانات · بلا تبرعات</span>' +
+      '<div class="copy"><span>© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</span><span class="sadaqa">صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم</span><span class="sadaqa-note">بلا إعلانات · بلا تبرعات</span>' +
       '<span>نص القرآن: <a href="https://tanzil.net" rel="noopener" target="_blank">Tanzil</a> — CC BY 3.0</span></div></div>';
     document.body.appendChild(f);
   }
