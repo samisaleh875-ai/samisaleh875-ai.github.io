@@ -531,3 +531,32 @@ html[data-mode="night"] .tj-madd_muttasil,html[data-theme="dark"] .tj-madd_mutta
 html[data-mode="night"] .tj-qalqalah,html[data-theme="dark"] .tj-qalqalah{color:#FB923C}
 html[data-mode="night"] .tj-silent,html[data-theme="dark"] .tj-silent{color:#A1A1AA}
 .tj-ghunnah{font-weight:600}
+
+/* ============================================================
+   قراءة السورة على الموبايل: تدفّق واحد متصل بدل كروت متباعدة
+   (سامي بيقرأ على موبايل itel A70) — رقم الآية يفضل ظاهر وقابل للضغط
+   ============================================================ */
+@media (max-width:560px){
+  .ayahs{display:block;gap:0;margin-top:var(--sp-3)}
+  .ayah{
+    display:inline;
+    padding:0;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .ayah-t{
+    display:inline;
+    font-size:calc(var(--fs-ayah) * .92);
+    line-height:2.05;
+  }
+  .ayah-n{
+    display:inline-flex;
+    width:30px;height:30px;
+    margin:0 4px;
+    vertical-align:middle;
+    font-size:.62rem;
+  }
+  .ayah::after{content:" ";white-space:pre}
+}

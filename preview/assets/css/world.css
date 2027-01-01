@@ -735,7 +735,7 @@ html[data-theme="dim"] .jn-readcard-lab{color:var(--x-paper-gold-ink)}
   .jn-tab{font-size:var(--fs-xs);padding:9px 4px}
   .jn-readcard{padding:var(--sp-4)}
   .jn-ayah{max-width:100%}
-  .jn-icon-btn{width:34px;height:34px}
+  .jn-icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
 }
 
 /* ================= تقليل الحركة: صفر حركة ================= */
