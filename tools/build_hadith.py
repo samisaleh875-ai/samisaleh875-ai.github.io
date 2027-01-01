@@ -37,7 +37,9 @@ def build(rel):
     en_title=('Book %s: %s — %s'%(num,book_name,book_en)) if book_name else ('Book %s — %s'%(num,book_en))
 
     # html lang/dir + head
-    s=re.sub(r'<html lang="ar"([^>]*)>',lambda m:'<html lang="en" dir="ltr"'+m.group(1)+'>',s,count=1)
+    # نشيل أي dir قديم قبل ما نحط الجديد — وإلا تطلع سمة dir مرتين
+    s=re.sub(r'<html lang="ar"([^>]*)>',
+             lambda m:'<html lang="en" dir="ltr"'+re.sub(r'\s*dir="[^"]*"','',m.group(1))+'>',s,count=1)
     s=re.sub(r'<title>.*?</title>','<title>%s | Jannat Al-Qur\'an</title>'%en_title.replace("'",'&#39;'),s,count=1,flags=re.S)
     desc='Book %s of %s. %s'%(num,book_en,NOTE)
     s=re.sub(r'(<meta name="description" content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),s,count=1)
