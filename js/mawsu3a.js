@@ -5,8 +5,8 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
 /* ===== نص السورة الكامل fallback من quran-uthmani.txt ===== */
 window.__jqT3P = null;
 window.__jqT3Fallback = function (n) {
-  if (!window.__jqT3P) window.__jqT3P = fetch('/quran-uthmani.txt', {
-    cache: 'force-cache'
+  if (!window.__jqT3P) window.__jqT3P = fetch('/quran-uthmani.txt?v=20270102a', {
+    cache:'no-cache'
   }).then(function (r) {
     if (!r.ok) throw 0;
     return r.text();
@@ -235,7 +235,7 @@ function mkBack() {
           return;
         }
         t.tload[a] = n ? [n] : [], fetch("tasmi3/s" + a + ".json", {
-          cache: "force-cache"
+          cache:'no-cache'
         }).then(function (i) {
           return i.json();
         }).then(function (i) {
@@ -693,7 +693,7 @@ function mkBack() {
             var e = x("t3stat");
             e && (e.textContent = ""), v(""), q(""), M(null), W(null);
           }), bt(), fetch("tasmi3.json", {
-            cache: "force-cache"
+            cache:'no-cache'
           }).then(function (e) {
             return e.json();
           }).then(function (e) {

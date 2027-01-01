@@ -19,7 +19,7 @@
   function el(id) { return document.getElementById(id); }
 
   function loadIndex() {
-    return fetch('/qiraat-data/index.json', { credentials: 'omit' })
+    return fetch('/qiraat-data/index.json?v=20270102a', { credentials: 'omit' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function loadRiwaya(id) {

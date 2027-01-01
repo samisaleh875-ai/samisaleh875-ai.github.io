@@ -167,9 +167,9 @@ footer.jfoot a{color:var(--brand)}
   for(var i=1;i<=114;i++) SURA[i]=NAMES[i];
 
   function load(){
-    var p1=fetch('/m3jam/words.json').then(function(r){return r.json()}).then(function(d){WM=d});
-    var p2=fetch('/m3jam/roots.json').then(function(r){return r.json()}).then(function(d){roots=d});
-    var p3=fetch('/m3jam/ayat.json').then(function(r){return r.json()}).then(function(d){ayat=d});
+    var p1=fetch('/m3jam/words.json?v=20270102a').then(function(r){return r.json()}).then(function(d){WM=d});
+    var p2=fetch('/m3jam/roots.json?v=20270102a').then(function(r){return r.json()}).then(function(d){roots=d});
+    var p3=fetch('/m3jam/ayat.json?v=20270102a').then(function(r){return r.json()}).then(function(d){ayat=d});
     Promise.all([p1,p2,p3]).then(function(){
       meta.textContent='المعجم جاهز: '+words(Object.keys(roots).length)+' جذر قرآني. اكتب كلمة أو اختار حرف.';
       run();

@@ -180,7 +180,7 @@
   function chunk(k, from) {
     var key = k + '|' + S + '|' + from;
     if (!CHUNKS[key]) {
-      CHUNKS[key] = fetch('/tafsir-data/' + k + '/' + S + '-' + from + '.json?v=20261229c', { cache: 'force-cache' })
+      CHUNKS[key] = fetch('/tafsir-data/' + k + '/' + S + '-' + from + '.json?v=20261229c', { cache:'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
         .catch(function (e) { CHUNKS[key] = null; throw e; });
     }

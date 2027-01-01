@@ -110,7 +110,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   var s=curS||surahNo();
   if(cache[s]){paint();return}
   tx.textContent='…';
-  fetch('/tafsir/'+(ed==='s'?'s':'m')+'/'+pad3(s)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){cache[s]=d;paint()}).catch(function(){tx.textContent=en()?'Could not load the tafsir':'تعذر تحميل التفسير';more.style.display='none'})
+  fetch('/tafsir/'+(ed==='s'?'s':'m')+'/'+pad3(s)+'.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){cache[s]=d;paint()}).catch(function(){tx.textContent=en()?'Could not load the tafsir':'تعذر تحميل التفسير';more.style.display='none'})
  }
  function open(a){
   var s=surahNo();
@@ -2034,7 +2034,7 @@ window.__secDefV331 = 1;
     if (loading) return;
     loading = true;
     showMsg(T('جارٍ تحميل السورة…', 'Loading the surah\u2026'));
-    fetch('/kids.json?v=1', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    fetch('/kids.json?v=1', { cache:'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       for (var k in j) { if (j.hasOwnProperty(k) && (!D[k] || !D[k].ayahs)) D[k] = j[k]; }
       loading = false; clearMsg(); paint();
       try { kidUrls(st.s, function () {}); } catch (e) {}

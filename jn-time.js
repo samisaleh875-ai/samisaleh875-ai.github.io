@@ -341,7 +341,7 @@
   function arabicName(name, lat, lng, cb) {
     if (!name || AR_RE.test(name)) return cb(name);
     try {
-      fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=ar&name=' + encodeURIComponent(name), { cache: 'force-cache' })
+      fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=ar&name=' + encodeURIComponent(name), { cache:'no-cache' })
         .then(function (r) { return r.json(); }).then(function (j) {
           var r = (j && j.results) || [], i, best = null, bd = 1e9, d;
           for (i = 0; i < r.length; i++) {

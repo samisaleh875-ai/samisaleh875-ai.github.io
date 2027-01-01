@@ -30,7 +30,7 @@
   var AYMAP = null, AYP = null;
   function loadAyat() {
     if (AYP) return AYP;
-    AYP = fetch('/quran-uthmani.txt').then(function (r) { return r.text(); }).then(function (t) {
+    AYP = fetch('/quran-uthmani.txt?v=20270102a').then(function (r) { return r.text(); }).then(function (t) {
       var m = {};
       t.split('\n').forEach(function (line) {
         var p = line.split('|');

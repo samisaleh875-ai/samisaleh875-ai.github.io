@@ -197,7 +197,7 @@
     setTimeout(function () {
       man.tracks.forEach(function (t) {
         (t.files || [t.file]).forEach(function (f) {
-          fetch(f, { cache: "force-cache" }).catch(function () {});
+          fetch(f, { cache:'no-cache' }).catch(function () {});
         });
       });
     }, 2500);

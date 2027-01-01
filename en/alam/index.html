@@ -163,8 +163,8 @@ footer.jfoot a{color:var(--brand)}
   }
 
   Promise.all([
-    fetch('/alam/data.json').then(function(r){return r.json()}).then(function(d){D=d}),
-    fetch('/alam/ayat.json').then(function(r){return r.json()}).then(function(d){AY=d})
+    fetch('/alam/data.json?v=20270102a').then(function(r){return r.json()}).then(function(d){D=d}),
+    fetch('/alam/ayat.json?v=20270102a').then(function(r){return r.json()}).then(function(d){AY=d})
   ]).then(render).catch(function(){ meta.textContent='The data could not be loaded. Tap to try again.'; meta.onclick=function(){location.reload()}; });
 
   q.addEventListener('input', render);

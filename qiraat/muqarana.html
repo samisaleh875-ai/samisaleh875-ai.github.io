@@ -78,7 +78,11 @@ table.t td .hash{display:block;direction:ltr;text-align:left;line-height:1.5;fon
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --></head>
+<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --><style id="jn-sel-fix">
+select{color-scheme:light}
+select option,select optgroup{background:#ffffff!important;color:#0d1b2e!important}
+input[type="text"],input[type="search"],input[type="number"],input[type="email"],textarea{color-scheme:light}
+</style></head>
 <body>
 <header class="hdr" id="hdr">
  <div class="wrap hdr-in">
@@ -121,7 +125,7 @@ table.t td .hash{display:block;direction:ltr;text-align:left;line-height:1.5;fon
   var sel=el("sur");
   for(var i=1;i<=114;i++){var o=document.createElement("option");o.value=i;o.textContent=ar(i)+". سورة "+(NAMES[i-1]||"");sel.appendChild(o)}
   el("eb").value="warsh";
-  function get(e,n){return fetch("https://text.quran.ws/download?edition="+e+"&format=json&surah="+n,{cache:"force-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function get(e,n){return fetch("https://text.quran.ws/download?edition="+e+"&format=json&surah="+n,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
   function norm(t){return String(t||"").replace(/\s+/g," ").trim()}
   function dx(k,t){return (k==="warsh"||k==="qalun")?String(t||"").replace(/[ࡰ-ࡹࢇ࢈ࣉ]/g,"ا"):String(t||"")}
   function run(){

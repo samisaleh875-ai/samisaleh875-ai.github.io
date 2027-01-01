@@ -116,7 +116,7 @@
     var suraSel = document.getElementById('jsura');
     var edSel = document.getElementById('sed');
     var NAMES = {}, MAN = null;
-    fetch('/tafsir-data/v2/manifest.json', { cache: 'force-cache' })
+    fetch('/tafsir-data/v2/manifest.json?v=20270102a', { cache:'no-cache' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (m) {
         MAN = m;
@@ -211,7 +211,7 @@
         if (token !== runToken) return;
         if (i >= list.length) { draw(eds, q, false); return; }
         var item = list[i++];
-        fetch(abs(item.path), { cache: 'force-cache' })
+        fetch(abs(item.path), { cache:'no-cache' })
           .then(function (r) { if (!r.ok) throw 0; return r.json(); })
           .then(function (d) {
             if (token !== runToken) return;
@@ -251,7 +251,7 @@
       var eds = MAN2.editions || [];
       outEl.innerHTML = '<p class="state">جارٍ التحميل…</p>';
       Promise.all(eds.slice(0, 3).map(function (e) {
-        return fetch(abs(e.data.replace(/\/$/, '') + '/' + pad(s) + '.json'), { cache: 'force-cache' })
+        return fetch(abs(e.data.replace(/\/$/, '') + '/' + pad(s) + '.json'), { cache:'no-cache' })
           .then(function (r) { if (!r.ok) throw 0; return r.json(); })
           .then(function (d) { return { e: e, txt: (d.ayat && d.ayat[String(a)]) || '' }; });
       })).then(function (cols) {
@@ -267,7 +267,7 @@
         if (b) b.addEventListener('click', render);
       });
     }
-    fetch('/tafsir-data/v2/manifest.json', { cache: 'force-cache' })
+    fetch('/tafsir-data/v2/manifest.json?v=20270102a', { cache:'no-cache' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (m) {
         MAN2 = m;

@@ -69,7 +69,7 @@
     if (TR.loading) return TR.p;
     TR.loading = true;
     TR.missing = false;
-    TR.p = fetch('/search/trans/index.json').then(function (r) { return r.json(); }).then(function (man) {
+    TR.p = fetch('/search/trans/index.json?v=20270102a').then(function (r) { return r.json(); }).then(function (man) {
       TR.man = man;
       /* لازم الأربع أجزاء كلهم قبل ما نعدّ — أي جزء ناقص = عدّ ناقص */
       return Promise.all(man.parts.map(function (x) {

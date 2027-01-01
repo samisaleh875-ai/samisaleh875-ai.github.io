@@ -103,7 +103,11 @@ html[data-jn-dark="1"] h1,html[data-jn-theme="dark"] h1,html[data-jn-dark="1"] h
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --></head>
+<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --><style id="jn-sel-fix">
+select{color-scheme:light}
+select option,select optgroup{background:#ffffff!important;color:#0d1b2e!important}
+input[type="text"],input[type="search"],input[type="number"],input[type="email"],textarea{color-scheme:light}
+</style></head>
 <body>
 <div class="wrap">
 <nav class="usra-nav" aria-label="تنقل قسم الأسرة والمجتمع">
@@ -161,7 +165,7 @@ html[data-jn-dark="1"] h1,html[data-jn-theme="dark"] h1,html[data-jn-dark="1"] h
    return '<li><a href="'+d.u+'">'+esc(d.t)+'</a><p>'+esc(d.s)+'</p><p>'+esc(d.ct)+' · '+esc(d.c)+' · آخر مراجعة '+esc(d.d)+'</p></li>';
   }).join('');
  }
- fetch('/usra/data/index.json').then(function(r){return r.json();}).then(function(j){ data=j; run(); })
+ fetch('/usra/data/index.json?v=20270102a').then(function(r){return r.json();}).then(function(j){ data=j; run(); })
   .catch(function(){ rc.textContent='تعذر تحميل فهرس البحث. أعد المحاولة، أو تصفّح المكتبة.'; });
  q.addEventListener('input',run); topic.addEventListener('change',run); ctype.addEventListener('change',run);
 })();

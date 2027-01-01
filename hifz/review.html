@@ -31,7 +31,7 @@
   function save(a){try{localStorage.setItem('jn_hifz_wrong',JSON.stringify(a));}catch(e){}}
   function due(it){var d=(STEPS[Math.min(it.level||0,STEPS.length-1)]||1)*DAY; return (Date.now()-(it.ts||0))>=d;}
   function ayah(it){
-    return fetch('/qtext/s'+it.s+'.txt',{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();})
+    return fetch('/qtext/s'+it.s+'.txt',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();})
       .then(function(t){var line=t.split('\n').filter(Boolean).map(function(l){return l.split('|');}).filter(function(p){return +p[1]===it.a;})[0];
         return line?line[2]:'';}).catch(function(){return '';});
   }

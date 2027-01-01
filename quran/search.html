@@ -26,7 +26,11 @@ footer{margin:18px 0 8px;font-size:16px;color:#4a6572;text-align:center}
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --></head><body class="jn-search-page"><div class="wrap">
+<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --><style id="jn-sel-fix">
+select{color-scheme:light}
+select option,select optgroup{background:#ffffff!important;color:#0d1b2e!important}
+input[type="text"],input[type="search"],input[type="number"],input[type="email"],textarea{color-scheme:light}
+</style></head><body class="jn-search-page"><div class="wrap">
 <nav><a href="/">جنة القرآن</a> › <a href="/quran/">القرآن الكريم</a> › البحث</nav>
 <h1>البحث في القرآن الكريم</h1>
 <p class="meta">بالمرجع أو باسم السورة أو بكلمة من النص</p>
@@ -119,7 +123,7 @@ function skel(t){
 function loadPos(){
   if(pos) return Promise.resolve(pos);
   if(posLoading) return posLoading;
-  posLoading=fetch('/data/quran-positions.json',{credentials:'omit'}).then(function(r){
+  posLoading=fetch('/data/quran-positions.json?v=20270102a',{credentials:'omit'}).then(function(r){
     if(!r.ok) throw new Error('pos');
     return r.json();
   }).then(function(j){ pos=j; return j; });
@@ -173,7 +177,7 @@ function normEn(t){
 function loadTaf(){
   if(TAF) return Promise.resolve(TAF);
   if(tafL) return tafL;
-  tafL=fetch('/data/tafsir-maysir.json',{credentials:'omit'}).then(function(r){
+  tafL=fetch('/data/tafsir-maysir.json?v=20270102a',{credentials:'omit'}).then(function(r){
     if(!r.ok) throw new Error('tafsir '+r.status); return r.json();
   }).then(function(j){
     TAF=(j.items||[]).map(function(it){ var n=norm(it[2]); return {s:it[0],a:it[1],text:it[2],n:n,w:n}; });
@@ -184,7 +188,7 @@ function loadTaf(){
 function loadEn(){
   if(EN) return Promise.resolve(EN);
   if(enL) return enL;
-  enL=fetch('/quran-english-pickthall-1930.json',{credentials:'omit'}).then(function(r){
+  enL=fetch('/quran-english-pickthall-1930.json?v=20270102a',{credentials:'omit'}).then(function(r){
     if(!r.ok) throw new Error('en '+r.status); return r.json();
   }).then(function(j){
     EN=(j.verses||[]).map(function(v){ var n=normEn(v.translation); return {s:v.surah,a:v.ayah,text:v.translation,n:n,w:n}; });

@@ -58,7 +58,7 @@
     more=mk('button','qa-more','المزيد'); more.id='qa-more'; more.type='button'; host.appendChild(more);
     srch.addEventListener('input',function(){Q=srch.value.trim().toLowerCase();apply();});
     more.addEventListener('click',paint);
-    fetch('/qa.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    fetch('/qa.json?v=20270102a',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
       ALL=Array.isArray(d)?d:(d.items||[]);
       if(!ALL.length){count.textContent='تعذّر تحميل الأسئلة.';return;}
       chips(); apply();

@@ -53,7 +53,11 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-hreflang --><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/qiraat/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/qiraat/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/qiraat/"><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --><script src="/en/assets/en-ui.js?v=20270102a" defer></script></head>
+<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-hreflang --><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/qiraat/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/en/qiraat/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/qiraat/"><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --><script src="/en/assets/en-ui.js?v=20270102a" defer></script><style id="jn-sel-fix">
+select{color-scheme:light}
+select option,select optgroup{background:#ffffff!important;color:#0d1b2e!important}
+input[type="text"],input[type="search"],input[type="number"],input[type="email"],textarea{color-scheme:light}
+</style></head>
 <body>
 <header class="hdr" id="hdr">
  <div class="wrap hdr-in">
@@ -115,7 +119,7 @@ select{width:100%;min-height:50px;font:inherit;font-size:18px;padding:8px 10px;b
     var st=document.createElement("span");st.className="state";st.textContent="Loading…";box.appendChild(st);
     el("meta").textContent="";
     var url="https://text.quran.ws/download?edition="+encodeURIComponent(cur)+"&format=json&surah="+encodeURIComponent(sur);
-    fetch(url,{cache:"force-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
       var m=d.meta||{},ed=m.edition||{},sc=m.source||{};
       el("meta").textContent=(ed.name_ar||"")+" — "+(ed.qiraah_en||"")+" · Verses in the mushaf of this narration: "+ar(ed.ayah_count||0);
       box.textContent="";

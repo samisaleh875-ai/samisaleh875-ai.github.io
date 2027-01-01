@@ -52,7 +52,7 @@
   function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
   function load(s){
     if(CACHE[s]) return CACHE[s];
-    return fetch('/qtext/s'+s+'.txt',{cache:'force-cache'}).then(function(r){
+    return fetch('/qtext/s'+s+'.txt',{cache:'no-cache'}).then(function(r){
       if(!r.ok) throw 0;
       return r.text();
     }).then(function(t){

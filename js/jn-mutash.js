@@ -91,7 +91,7 @@
     var host = document.getElementById('mutp');
     if (!host) return;
     host.innerHTML = '<p class="mt-note">' + T('جارٍ تحميل فهرس المتشابهات…', 'Loading…') + '</p>';
-    fetch('/data/mutashabihat.json', { credentials: 'omit' })
+    fetch('/data/mutashabihat.json?v=20270102a', { credentials: 'omit' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         all = (d && d.groups) || [];
