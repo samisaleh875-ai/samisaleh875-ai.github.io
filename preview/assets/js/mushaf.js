@@ -163,12 +163,14 @@
     if (!mobile && pageEl.children.length) {
       /* ضبط تلقائي: نكبّر الخط لأقصى حد يخلي النص مالي الارتفاع (١٥ سطر تقريبًا) بلا فراغ ميت */
       var cur = f, it, total;
-      for (it = 0; it < 4; it++) {
+      for (it = 0; it < 10; it++) {
         total = 0;
         for (var ci = 0; ci < pageEl.children.length; ci++) total += pageEl.children[ci].getBoundingClientRect().height;
         if (!total) break;
-        var nxt = Math.min(MAX_FS, Math.max(MIN_FS, cur * H / total));
-        if (Math.abs(nxt - cur) < 0.4) break;
+        /* تخميد: نقترب من الملء بدل ما نقفز (تغيير الخط بيغيّر عدد الأسطر) */
+        var target = cur * (H / total);
+        var nxt = Math.min(MAX_FS, Math.max(MIN_FS, cur + 0.7 * (target - cur)));
+        if (Math.abs(nxt - cur) < 0.3) break;
         cur = nxt;
         pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
         for (var q2 = 0; q2 < pageEl.children.length; q2++) pageEl.children[q2].style.lineHeight = '2';
