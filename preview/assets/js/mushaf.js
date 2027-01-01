@@ -112,6 +112,17 @@
     var H = Math.round(Math.max(320, Math.min(1100, W * 1.42 * scale)));
     pageEl.style.setProperty('--msh-h', H + 'px');
 
+    /* ارتفاع المحتوى الحقيقي: آخر عنصر داخل الكارت (scrollHeight بيرجّع ارتفاع
+       الصندوق الثابت نفسه لما المحتوى أصغر، فمش صالح للقياس هنا) */
+    var contentHeight = function () {
+      var kids = pageEl.children;
+      if (!kids.length) return 0;
+      var last = kids[kids.length - 1];
+      var c2 = getComputedStyle(last);
+      return Math.round(last.getBoundingClientRect().bottom - pageEl.getBoundingClientRect().top
+        + (parseFloat(c2.marginBottom) || 0));
+    };
+
     var FMIN = 15, FMAX = 46, LMIN = 1.8, LMAX = 3.2;
     var setL = function (l) { pageEl.style.setProperty('--msh-lh', l.toFixed(3)); };
     var setF = function (f) { pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px'); };
