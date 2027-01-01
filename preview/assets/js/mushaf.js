@@ -137,7 +137,8 @@
     var availW = Math.min(980, window.innerWidth - 24) - pad;
     var full = document.documentElement.getAttribute('data-msh-full') === '1';
     var ftop = Math.max(0, Math.round(frameEl2.getBoundingClientRect().top + window.pageYOffset));
-    var availH = Math.max(320, window.innerHeight - (full ? 60 : ftop + 24));
+    var padV = parseFloat(cs2.paddingTop || 0) + parseFloat(cs2.paddingBottom || 0);
+    var availH = Math.max(320, window.innerHeight - (full ? 60 : ftop + 24) - padV);
     var mobile = window.innerWidth < 700;
     var LINES = 15, MIN_FS = 18, MAX_FS = 56;
     var scale = parseFloat(getComputedStyle(frameEl2).getPropertyValue('--msh-scale')) || 1;
