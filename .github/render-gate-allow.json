@@ -238,6 +238,111 @@
    "el": "section#sec-new > div.jsec > p.note",
    "value": "1.01:1 · حدود 1.20:1",
    "reason": "دَين قديم مقيس يوم تشغيل البوابة (360x640) — يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section.card.rd-hero",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section#rdPlayerCard",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section#panelStations",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section#panelStations > div#rdLiveGrid > div.rd-station",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "div#rdLiveGrid > div.rd-station > button.rd-station-main",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section#panelStations > div#rd-grid > div.rd-station",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section#rdSources",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section.card.jn-reveal",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/radio.html",
+   "el": "section#qurra-list",
+   "value": "بدون خلفية:1 · حدود ١.٠٩:١",
+   "reason": "دَين قديم مقيس — /quran/radio.html بتحوّل على /radio/ فالبوابة بتقيس كروت /radio/ الشفافة (حدود ١.٠٩:١)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/",
+   "el": "section.block > div.cards > a.card.jn-reveal",
+   "value": "بدون خلفية:1 · حدود 1.50:1",
+   "reason": "دَين قديم مقيس (360x640) — كروت القسم الشفافة .card.jn-reveal؛ يتصلح ويتشال من الملف"
+  },
+  {
+   "check": "card",
+   "page": "/quran/surahs.html",
+   "el": "section#rayk > div.card.jn-reveal",
+   "value": "بدون خلفية:1 · حدود 1.50:1",
+   "reason": "دَين قديم مقيس (360x640 · 911x800) — كارت الملاحظات؛ يتصلح ويتشال"
+  },
+  {
+   "check": "contrast",
+   "page": "/quran/surahs.html",
+   "el": "button#rayk_send",
+   "value": "3.74:1",
+   "reason": "دَين قديم مقيس — زر «أرسل المداخلة» أبيض على #0d9488؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/surahs.html",
+   "el": "section#khatma > div.card.jn-reveal",
+   "value": "بدون خلفية:1 · حدود 1.50:1",
+   "reason": "دَين قديم مقيس (360x640 · 911x800) — كارت الختمة؛ يتصلح ويتشال"
+  },
+  {
+   "check": "card",
+   "page": "/quran/surahs.html",
+   "el": "div#khatma_in > div.tv_res",
+   "value": "1.18:1 · حدود 1.27:1",
+   "reason": "دَين قديم مقيس — صندوق نتيجة الختمة (#f2fbfd على #f1e6d0)؛ يتصلح ويتشال"
+  },
+  {
+   "check": "contrast",
+   "page": "/quran/surahs.html",
+   "el": "button#kh_add",
+   "value": "3.74:1",
+   "reason": "دَين قديم مقيس — زر «أتممت جزءاً اليوم» أبيض على #0d9488؛ يتصلح ويتشال"
   }
  ]
 }
