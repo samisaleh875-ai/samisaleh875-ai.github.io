@@ -577,3 +577,11 @@ html[data-msh] .msh-page{height:auto!important;max-height:none!important;min-hei
 html[data-msh] .msh-page .msh-line{white-space:normal!important;text-align:justify!important;text-align-last:justify!important;overflow-wrap:break-word!important;word-spacing:normal!important}
 html[data-msh] .msh-page .msh-line--surah,html[data-msh] .msh-page .msh-line--bismillah{text-align:center!important;text-align-last:center!important}
 html[data-msh] .msh-page .msh-line--short{text-align:justify!important;text-align-last:justify!important}
+
+/* وضع «صفحة كاملة»: الصفحة تاخد الشاشة، والهيدر والأدوات يختفوا */
+html[data-msh-full="1"] header.jn-bar,
+html[data-msh-full="1"] nav.jn-nav2,
+html[data-msh-full="1"] nav.read-crumb,
+html[data-msh-full="1"] .msh-head,
+html[data-msh-full="1"] .msh-bar{display:none!important}
+html[data-msh-full="1"] .jn-main{margin-top:0!important;padding-top:8px!important}

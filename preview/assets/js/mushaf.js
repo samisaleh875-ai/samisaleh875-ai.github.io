@@ -135,14 +135,16 @@
     var cs2 = getComputedStyle(frameEl2);
     var pad = parseFloat(cs2.paddingLeft || 0) + parseFloat(cs2.paddingRight || 0);
     var availW = Math.min(980, window.innerWidth - 24) - pad;
-    var availH = Math.max(320, window.innerHeight - 170);
+    var full = document.documentElement.getAttribute('data-msh-full') === '1';
+    var availH = Math.max(320, window.innerHeight - (full ? 24 : 170));
     var mobile = window.innerWidth < 700;
-    var LINES = 15, MIN_FS = 18, MAX_FS = 26;
+    var LINES = 15, MIN_FS = 18, MAX_FS = 56;
+    var scale = parseFloat(getComputedStyle(frameEl2).getPropertyValue('--msh-scale')) || 1;
     var H = Math.min(availH, Math.round(availW / 0.7));
     var W2 = Math.round(H * 0.7);
     var f, minH;
     if (mobile) {
-      f = MOBILE_FS; minH = 'auto';
+      f = MOBILE_FS * scale; minH = 'auto';
       if (frameEl2) frameEl2.style.maxWidth = '';
     } else {
       /* كارت بنسبة ٠٫٧ × ارتفاع الشاشة، وخط من الارتفاع على ١٥ سطر بحد أدنى ١٨px */
@@ -169,6 +171,9 @@
         pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
         for (var q2 = 0; q2 < pageEl.children.length; q2++) pageEl.children[q2].style.lineHeight = '2';
       }
+      cur = Math.min(MAX_FS, cur * scale);
+      pageEl.style.setProperty('--msh-fs-cur', cur.toFixed(2) + 'px');
+      for (var q3 = 0; q3 < pageEl.children.length; q3++) pageEl.children[q3].style.lineHeight = '2';
     }
   }
 
@@ -362,6 +367,8 @@
   }
   function applyMode(mode, save) {
     document.documentElement.setAttribute('data-msh', mode);
+    if (mode === 'fit') document.documentElement.setAttribute('data-msh-full', '1');
+    else document.documentElement.removeAttribute('data-msh-full');
     setTimeout(function () { show(current, false); }, 0);   /* إعادة رسم بالبنية المناسبة للوضع */
     if (save) ls('jn:msh-mode', mode);
     if (modeBtn) {
