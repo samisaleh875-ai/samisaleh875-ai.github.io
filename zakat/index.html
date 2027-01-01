@@ -145,25 +145,101 @@ try{
 <p>جهات موثوقة للصدقة والوقف، مع ما يلزم التحقق منه قبل التحويل: <a href="/charity/">الجمعيات الخيرية — جهات موثوقة للصدقة والوقف</a>.</p>
 <p>الزكاة ركن من أركان الإسلام، وهي حق معلوم في المال. الصفحة دي بتشرح الشروط والنصاب باختصار، وفي آخرها حاسبة تحسب زكاتك على جهازك من غير ما تدخل أي بيانات في أي مكان.</p>
 <ul class="sgrid"><li><a href="#shart">شروط الوجوب</a></li><li><a href="#nisab">النصاب</a></li><li><a href="#qadr">المقدار</a></li><li><a href="#hisab">احسبها</a></li></ul>
-<h2 class="sh2">شروط وجوب الزكاة</h2>
+<h2 class="sh2" id="shart">شروط وجوب الزكاة</h2>
 <ul class="slist"><li>أن يكون المال مملوكًا لك ملكًا تامًّا.</li><li>أن يبلغ <b>النصاب</b>.</li><li>أن يحول عليه <b>الحول</b>، أي سنة هجرية كاملة، في المال الذي تجب فيه الزكاة بمرور الحول.</li><li>أن يكون المال ناميًا أو قابلًا للنماء، والمال الزكوي في زماننا: النقود والمدخرات، وعروض التجارة، والذهب والفضة، والأسهم.</li></ul>
 <p>قال تعالى: ﴿وَآتُوا الزَّكَاةَ﴾ [البقرة: ٤٣]، وقال في مصارفها: ﴿إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ﴾ [التوبة: ٦٠].</p>
-<h2 class="sh2">النصاب</h2>
+<h2 class="sh2" id="nisab">النصاب</h2>
 <p>النصاب هو الحد الأدنى اللي لو قلّ عنه المال ما تجبش فيه الزكاة. والحاسبة على الموقع بتستخدم:</p>
 <ul class="slist"><li><b>الذهب: ٨٥ جرامًا.</b></li><li><b>الفضة: ٥٩٥ جرامًا.</b></li></ul>
 <p>النصاب بيتحسب بسعر الجرام يوم ما يحول الحول. ونصاب الفضة أقل من نصاب الذهب، فلو مالك نقدي، الأحوط للفقراء إنك تحسب على أساس الفضة، لأنها بتدخّل فلوس أكتر في الزكاة.</p>
 <p>النصاب متعلق بحديث: «ليس فيما دون خمس أوراق من الورق صدقة» و«ليس فيما دون خمسة أوسق صدقة» في الزروع، وتقدير النصاب بالذهب والفضة مذكور في كتب الفقه. الحاسبة استرشادية وليست فتوى.</p>
-<h2 class="sh2">المقدار الواجب</h2>
+<h2 class="sh2" id="qadr">المقدار الواجب</h2>
 <p>مقدار الزكاة في النقود والذهب والفضة وعروض التجارة: <b>ربع العشر</b>، أي <b>٢٫٥٪</b> من المال الذي بلغ النصاب وحال عليه الحول.</p>
 <p>يعني لو عندك ١٠٠٬٠٠٠ جنيه وحال عليها الحول، الزكاة ٢٬٥٠٠ جنيه.</p>
 <p>وديونك المستحقة عليك تُخصم قبل الحساب، وكذلك المال اللي لك عند الناس إذا كان مرجوًّا.</p>
-<h2 class="sh2">احسب زكاتك</h2>
+<h2 class="sh2" id="hisab">احسب زكاتك</h2>
 <p>الحاسبة على الموقع بتدخل فيها: النقد والمدخرات، وقيمة الذهب والفضة، والأسهم، والأموال اللي لك عند الناس، وتخصم الديون المستحقة. وكل الحساب بيجري في جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</p>
-<p>افتح حاسبة الزكاة</p>
-<div class="sstats"><div class="sstat"><b>الرئيسية</b><span>المال الزكوي</span></div><div class="sstat"><b>٠</b><span>قيمة النصاب</span></div><div class="sstat"><b>٠</b></div></div>
-<p>الزكاة الواجبة (٢٫٥٪)</p>
-<p>٠</p>
-<p>لسه مفيش أرقام. ابدأ من فوق.</p>
+<style>
+.zkalc{background:#FFFCF5;border:1px solid #E2DCCB;border-radius:14px;padding:14px;margin:14px 0}
+.zk-f{display:block;margin:0 0 12px}
+.zk-f span{display:block;font-size:16px;font-weight:700;color:#3d4b45;margin:0 0 6px}
+.zk-f input,.zk-f select{font:inherit;font-size:17px;padding:9px 12px;min-height:48px;width:100%;border:1.5px solid #cfc6ae;border-radius:12px;background:#fff;color:inherit}
+.zk-f input:focus,.zk-f select:focus{outline:2px solid #174638;outline-offset:2px}
+.zk-note{font-size:15px;line-height:1.9;color:#5a5548;margin:0 0 12px}
+.zk-note a{color:#174638;font-weight:700}
+.zk-out{margin:12px 0 0;font-size:18px;line-height:1.9}
+.zk-out b{color:#174638}
+.zk-err{color:#8a1c1c;font-weight:700}
+</style>
+<div class="zkalc">
+  <label class="zk-f"><span>النقد والمدخرات</span><input type="number" id="zk-cash" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></label>
+  <label class="zk-f"><span>قيمة الذهب اللي عندك</span><input type="number" id="zk-gold" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></label>
+  <label class="zk-f"><span>قيمة الفضة اللي عندك</span><input type="number" id="zk-silver" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></label>
+  <label class="zk-f"><span>الأسهم والاستثمارات</span><input type="number" id="zk-stocks" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></label>
+  <label class="zk-f"><span>أموال لك عند الناس (مرجوّة السداد)</span><input type="number" id="zk-owed" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></label>
+  <label class="zk-f"><span>ديون مستحقة عليك (تُخصم)</span><input type="number" id="zk-debt" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></label>
+  <label class="zk-f"><span>أساس النصاب</span>
+    <select id="zk-basis">
+      <option value="silver">الفضة — ٥٩٥ جرامًا</option>
+      <option value="gold">الذهب — ٨٥ جرامًا</option>
+    </select>
+  </label>
+  <label class="zk-f"><span id="zk-price-lbl">سعر جرام الفضة اليوم</span><input type="number" id="zk-price" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></label>
+  <p class="zk-note">النصاب <b>٨٥ جرامًا من الذهب</b> أو <b>٥٩٥ جرامًا من الفضة</b>، ويُحسب بسعر الجرام يوم ما يحول الحول (التفصيل في <a href="#nisab">النصاب</a> فوق). سعر الجرام مش في الموقع — اكتبه من مصدرك. الحساب كله في جهازك.</p>
+  <div class="sstats">
+    <div class="sstat"><b id="zk-total">٠</b><span>المال الزكوي</span></div>
+    <div class="sstat"><b id="zk-nisab">٠</b><span>قيمة النصاب</span></div>
+    <div class="sstat"><b id="zk-due">٠</b><span>الزكاة الواجبة (٢٫٥٪)</span></div>
+  </div>
+  <p class="zk-out" id="zk-out" role="status" aria-live="polite">اكتب مالك وسعر جرام أساس النصاب، والنتيجة تظهر هنا.</p>
+</div>
+<script>
+(function(){
+  var ids=['zk-cash','zk-gold','zk-silver','zk-stocks','zk-owed','zk-debt','zk-price'];
+  var el={}; ids.forEach(function(k){el[k]=document.getElementById(k);});
+  var basis=document.getElementById('zk-basis'), lbl=document.getElementById('zk-price-lbl');
+  var outT=document.getElementById('zk-total'), outN=document.getElementById('zk-nisab'), outD=document.getElementById('zk-due'), out=document.getElementById('zk-out');
+  var GRAM={silver:595, gold:85};
+  function ar(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function num(k){var v=parseFloat(String(el[k].value).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}));return isFinite(v)&&v>0?v:0;}
+  function money(v){
+    var n=Math.round(v*100)/100;
+    var parts=n.toFixed(2).split('.');
+    var whole=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'٬');
+    return ar(whole+(parts[1]==='00'?'':'.'+parts[1]));
+  }
+  function calc(){
+    var g=basis.value;
+    lbl.textContent = g==='gold' ? 'سعر جرام الذهب اليوم' : 'سعر جرام الفضة اليوم';
+    var total=num('zk-cash')+num('zk-gold')+num('zk-silver')+num('zk-stocks')+num('zk-owed')-num('zk-debt');
+    if(total<0) total=0;
+    var price=num('zk-price');
+    var nisab=price?price*GRAM[g]:0;
+    var due=0;
+    outT.textContent=money(total);
+    outN.textContent=nisab?money(nisab):'—';
+    if(!price){
+      outD.textContent='—';
+      out.className='zk-out';
+      out.textContent='اكتب سعر جرام '+(g==='gold'?'الذهب':'الفضة')+' عشان نعرف النصاب.';
+      return;
+    }
+    if(total>=nisab){
+      due=total*0.025;
+      outD.textContent=money(due);
+      out.className='zk-out';
+      out.textContent='مالك بلغ النصاب — الزكاة الواجبة '+money(due)+'، وهي ٢٫٥٪ من '+money(total)+'.';
+    } else {
+      outD.textContent='٠';
+      out.className='zk-out';
+      out.textContent='مالك '+money(total)+' وما بلغش النصاب ('+money(nisab)+')، فمفيش زكاة عليه.';
+    }
+  }
+  ids.forEach(function(k){el[k].addEventListener('input',calc);});
+  basis.addEventListener('change',calc);
+  calc();
+})();
+</script>
 <p>الصفحة دي شرح مبسّط، والحاسبة تقدير حسابي وليست فتوى. لحالتك الخاصة، خصوصًا في الزروع والأنعام والديون، استشر عالمًا موثوقًا أو دار الإفتاء.</p>
 <h2 class="sh2">زكاة الفطر</h2>
 <p>صاع من غالب طعام البلد عن كل فرد، والصاع أربعة أمداد. تُخرج قبل صلاة العيد، ويجوز إخراجها نقدًا بقيمة الصاع عند من يرى ذلك.</p>
