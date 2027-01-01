@@ -1493,7 +1493,9 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
       }
       var d = document.createElement('div');
       d.id = 'jq_rayk_svc'; d.className = 'rayk_note';
-      d.textContent = 'الاسم ووسيلة التواصل اختياريان، والمداخلة بتوصل لصاحب الموقع عن طريق خدمة نموذج خارجية.';
+      d.textContent = ((document.documentElement.lang||'').toLowerCase().indexOf('en')===0)
+          ? 'Name and contact details are optional; your message reaches the site owner through an external form service.'
+          : 'الاسم ووسيلة التواصل اختياريان، والمداخلة بتوصل لصاحب الموقع عن طريق خدمة نموذج خارجية.';
       b.parentNode.insertBefore(d, b);
     } catch (e) {}
   }

@@ -26,14 +26,17 @@
 /* ط١٠ — زر «اقرأ لي»: يقرأ نص الصفحة بصوت المتصفح (بلا ملفات صوت) */
 (function(){
   if(!('speechSynthesis' in window)) return;
+  var EN = (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
+  var L_READ = EN ? 'Read to me' : 'اقرأ لي';
+  var L_STOP = EN ? 'Stop' : 'إيقاف';
   function ready(){
     var txt=(document.body.innerText||'').trim();
     if(txt.length<250) return;
     if(document.getElementById('jn-read')) return;
     var b=document.createElement('button');
     b.id='jn-read'; b.type='button';
-    b.setAttribute('aria-label','اقرأ لي');
-    b.textContent='🔊 اقرأ لي';
+    b.setAttribute('aria-label',L_READ);
+    b.textContent='🔊 '+L_READ;
     var sheet=null, cands=document.querySelectorAll('div.sheet');
     for(var ci=0;ci<cands.length;ci++){var rr=cands[ci].getBoundingClientRect(); if(rr.width>200&&rr.height>100){sheet=cands[ci];break;}}
     if(!document.getElementById('jn-read-style')){
@@ -44,14 +47,14 @@
       document.head.appendChild(st);
     }
     if(sheet){ b.className='jn-inline'; sheet.insertBefore(b, sheet.firstChild); }
-    else { b.className='jn-float'; b.textContent='🔊'; b.title='اقرأ لي'; document.body.appendChild(b); }
+    else { b.className='jn-float'; b.textContent='🔊'; b.title=L_READ; document.body.appendChild(b); }
     var speaking=false;
     b.onclick=function(){
-      if(speaking){ speechSynthesis.cancel(); speaking=false; b.textContent=b.className==='jn-float'?'🔊':'🔊 اقرأ لي'; return; }
+      if(speaking){ speechSynthesis.cancel(); speaking=false; b.textContent=b.className==='jn-float'?'🔊':'🔊 '+L_READ; return; }
       var u=new SpeechSynthesisUtterance(txt.slice(0,4000));
-      u.lang='ar-SA'; u.rate=0.95;
-      u.onend=function(){ speaking=false; b.textContent=b.className==='jn-float'?'🔊':'🔊 اقرأ لي'; };
-      speaking=true; b.textContent=b.className==='jn-float'?'⏹':'⏹ إيقاف';
+      u.lang=EN?'en':'ar-SA'; u.rate=0.95;
+      u.onend=function(){ speaking=false; b.textContent=b.className==='jn-float'?'🔊':'🔊 '+L_READ; };
+      speaking=true; b.textContent=b.className==='jn-float'?'⏹':'⏹ '+L_STOP;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     };
   }
