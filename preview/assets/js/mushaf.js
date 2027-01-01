@@ -136,7 +136,7 @@
     var pad = parseFloat(cs2.paddingLeft || 0) + parseFloat(cs2.paddingRight || 0);
     var availW = Math.min(980, window.innerWidth - 24) - pad;
     var full = document.documentElement.getAttribute('data-msh-full') === '1';
-    var availH = Math.max(320, window.innerHeight - (full ? 24 : 170));
+    var availH = Math.max(320, window.innerHeight - (full ? 60 : 190));
     var mobile = window.innerWidth < 700;
     var LINES = 15, MIN_FS = 18, MAX_FS = 56;
     var scale = parseFloat(getComputedStyle(frameEl2).getPropertyValue('--msh-scale')) || 1;
@@ -389,11 +389,13 @@
   if (scaleIdx < 0) scaleIdx = 2;
   applyScale(scaleIdx, false);
   var isMobile = window.matchMedia('(max-width:560px)').matches;
-  var mode = ls('jn:msh-mode') || (isMobile ? 'scroll' : 'fit');
+  var mode = ls('jn:msh-mode') || 'scroll';   /* الافتراضي: الوضع العادي بالأدوات ظاهرة */
   applyMode(mode, false);
 
   if (zoomIn) zoomIn.addEventListener('click', function () { scaleIdx = applyScale(scaleIdx + 1, true); });
   if (zoomOut) zoomOut.addEventListener('click', function () { scaleIdx = applyScale(scaleIdx - 1, true); });
+  var exitFull = document.getElementById('mshExitFull');
+  if (exitFull) exitFull.addEventListener('click', function () { applyMode('scroll', true); });
   if (modeBtn) modeBtn.addEventListener('click', function () {
     applyMode(document.documentElement.getAttribute('data-msh') === 'fit' ? 'scroll' : 'fit', true);
   });
