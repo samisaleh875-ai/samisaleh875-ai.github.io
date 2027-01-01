@@ -206,7 +206,7 @@ body::before,body::after{display:none!important}
 
 /* ===== v4.3 — تلاشي ناعم بلا حدود + هيرو ٣٩٠ أخف ===== */
 .hero-copy::before{width:min(900px,112%)!important;height:calc(100% + 48px)!important;border-radius:44px!important;
- background:radial-gradient(58% 58% at 50% 50%, rgba(3,7,16,.82) 0%, rgba(3,7,16,.56) 44%, rgba(3,7,16,0) 76%)!important;
+ background:radial-gradient(58% 58% at 50% 50%, rgba(3,7,16,.35) 0%, rgba(3,7,16,.24) 44%, rgba(3,7,16,0) 76%)!important;
  filter:blur(28px)!important;top:48%!important}
 @media(max-width:559px){
  .hero-copy .tag{display:none!important}
@@ -230,7 +230,7 @@ body::before,body::after{display:none!important}
 
 /* ===== v4.5 — إزالة المساحة الميتة + إحصاءات مضغوطة + حبّات الهيدر + هيرو عمودين ===== */
 .hero-stage{overflow:hidden}
-.hero-stage::after{background:linear-gradient(to bottom,rgba(7,27,49,.30) 0%,rgba(7,27,49,.16) 45%,rgba(7,27,49,.02) 80%,rgba(7,27,49,0) 100%)!important}
+.hero-stage::after{background:linear-gradient(to bottom,rgba(7,27,49,.12) 0%,rgba(7,27,49,.06) 45%,rgba(7,27,49,0) 80%,rgba(7,27,49,0) 100%)!important}
 .hero-card{display:contents}
 /* الصور: نمدّها لتحت عشان الشريط الكحلي الميت (٢٢٪ من أسفل الصورة) يطلع بره الإطار */
 @media(max-width:899px){
