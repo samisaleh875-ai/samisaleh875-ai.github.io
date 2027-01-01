@@ -21,19 +21,7 @@
       setTimeout(function(){ targets.forEach(function(t){t.classList.add('jn-in');}); },1600);
     } else { targets.forEach(function(t){t.classList.add('jn-in');}); }
 
-    /* عدّاد الأرقام */
-    if(!reduce){
-      document.querySelectorAll('.stat b,.hero-stats b,[data-count]').forEach(function(b){
-        var raw=b.textContent.trim(), digits=raw.replace(/[^0-9٠-٩]/g,'');
-        if(digits.length<2)return;
-        var latin=digits.replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));});
-        var end=parseInt(latin,10); if(!end||end<10)return;
-        var t0=null, dur=900, ar=true; /* الموقع عربي: الأرقام عربية دائمًا */
-        function fmt(n){ var s=String(Math.round(n)); if(ar)s=s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); return s; }
-        function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/dur); var v=end*(1-Math.pow(1-p,3)); b.textContent=fmt(v); if(p<1)requestAnimationFrame(step); else b.textContent=fmt(end); }
-        requestAnimationFrame(step);
-      });
-    }
+    /* الأرقام ثابتة: شيلنا أنيميشن العدّ — الرقم النهائي من أول رسم */
 
     /* زجاج الهيدر */
     function onScroll(){ document.body.classList.toggle('jn-scrolled', window.scrollY>8); }
