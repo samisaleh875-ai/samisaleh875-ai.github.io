@@ -131,34 +131,31 @@
 
   function fitCard() {
     if (!pageEl) return;
-    if (isFlow()) {
-      /* موبايل: ارتفاع طبيعي، حرف ٢٢px، بلا كارت ثابت */
-      pageEl.style.setProperty('--msh-fs-cur', MOBILE_FS + 'px');
-      pageEl.style.setProperty('--msh-lh', String(MOBILE_LH));
-      pageEl.style.setProperty('--msh-h', 'auto');
-      pageEl.setAttribute('data-card-h', 'auto');
-      pageEl.setAttribute('data-card-content', String(contentHeight()));
-      return;
-    }
-    /* كارت بنسبة ٠٫٧ من ارتفاع الشاشة، وخط من الارتفاع على ١٥ سطر (بحد أدنى ١٨px مقروء) */
     var frameEl2 = pageEl.closest('.msh-frame') || pageEl.parentElement;
     var cs2 = getComputedStyle(frameEl2);
     var pad = parseFloat(cs2.paddingLeft || 0) + parseFloat(cs2.paddingRight || 0);
     var availW = Math.min(980, window.innerWidth - 24) - pad;
     var availH = Math.max(320, window.innerHeight - 170);
+    var mobile = window.innerWidth < 700;
     var H = Math.min(availH, Math.round(availW / 0.7));
     var W2 = Math.round(H * 0.7);
-    if (frameEl2) frameEl2.style.maxWidth = (W2 + pad) + 'px';
-    var LINES = 15, MIN_FS = 18, MAX_FS = 26;
-    var f = Math.max(MIN_FS, Math.min(MAX_FS, Math.round(H / (LINES * 2) * 100) / 100));
+    var f, minH;
+    if (mobile) {
+      f = MOBILE_FS; minH = 'auto';
+      if (frameEl2) frameEl2.style.maxWidth = '';
+    } else {
+      /* كارت بنسبة ٠٫٧ × ارتفاع الشاشة، وخط من الارتفاع على ١٥ سطر بحد أدنى ١٨px */
+      var LINES = 15, MIN_FS = 18, MAX_FS = 26;
+      f = Math.max(MIN_FS, Math.min(MAX_FS, Math.round(H / (LINES * 2) * 100) / 100));
+      minH = H + 'px';
+      if (frameEl2) frameEl2.style.maxWidth = (W2 + pad) + 'px';
+    }
     pageEl.style.setProperty('--msh-fs-cur', f.toFixed(2) + 'px');
     pageEl.style.setProperty('--msh-lh', '2');
-    pageEl.style.setProperty('--msh-h', H + 'px');
-    for (var q = 0; q < pageEl.children.length; q++) pageEl.children[q].style.lineHeight = '2';
-    pageEl.setAttribute('data-card-h', String(H));
-    pageEl.setAttribute('data-card-h', String(cardH));
+    pageEl.style.setProperty('--msh-h', minH);
+    pageEl.setAttribute('data-card-h', String(minH));
     pageEl.setAttribute('data-card-content', String(contentHeight()));
-    if (typeof layoutPage === 'function') layoutPage();   /* المقاس النهائي من الأسطر × الارتفاع */
+    for (var q = 0; q < pageEl.children.length; q++) pageEl.children[q].style.lineHeight = '2';
   }
 
   function contentHeight() {
