@@ -137,9 +137,39 @@
     remember();
     setState('connecting', TT('connecting','جارٍ الاتصال…'));
     setMsg(TT('connectingMsg','جارٍ الاتصال بالمصدر…'));
+    /* HLS (m3u8) مش بيتشغل في كروم الديسكتوب — hls.js بيتحمّل مرة واحدة عند أول تشغيل */
+    if (/\.m3u8(\?|$)/.test(item.src) && !audio.canPlayType('application/vnd.apple.mpegurl')) {
+      playHls(item.src);
+      return;
+    }
     audio.src = item.src;
     audio.load();
     attempt();
+  }
+
+  /* ---- HLS: تحميل hls.js عند الحاجة فقط (مش في كل صفحة) ---- */
+  var hlsLib = null, hlsInst = null;
+  function playHls(src) {
+    function start() {
+      try {
+        if (hlsInst) { hlsInst.destroy(); }
+        hlsInst = new window.Hls({ enableWorker: true });
+        hlsInst.loadSource(src);
+        hlsInst.attachMedia(audio);
+        hlsInst.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () {}); });
+        hlsInst.on(window.Hls.Events.ERROR, function (ev, d) {
+          if (d && d.fatal) setState('error', TT('error', 'متعذّر التشغيل'));
+        });
+        attempt();
+      } catch (e) { setState('error', TT('error', 'متعذّر التشغيل')); }
+    }
+    if (window.Hls) { start(); return; }
+    if (hlsLib) { hlsLib.addEventListener('load', start); return; }
+    hlsLib = document.createElement('script');
+    hlsLib.src = '/js/hls.light.min.js';
+    hlsLib.addEventListener('load', start);
+    hlsLib.addEventListener('error', function () { setState('error', TT('error', 'متعذّر التشغيل')); });
+    document.head.appendChild(hlsLib);
   }
 
   /* ---- أحداث عنصر الصوت ---- */
