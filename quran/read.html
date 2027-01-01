@@ -20,6 +20,7 @@
 <script src="/nav.js?v=20270101a" defer></script>
 <script src="/v3fix.js" defer></script>
 <link rel="stylesheet" href="/assets/css/v3-design.css">
+<link rel="stylesheet" href="/quran/wbw.css">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
 </head>
 <body>
@@ -185,6 +186,7 @@
 <button id="prev" type="button">‹ السابقة</button>
 <button id="next" type="button">التالية ›</button>
 <span id="rd-count" class="rd-count"></span>
+<button id="wbw-btn" class="rd-wbw" type="button" aria-pressed="false">كلمة بكلمة</button>
 </div>
 <article class="mushaf" id="mushaf" aria-live="polite"><p class="rd-empty">اختر سورة لعرضها.</p></article>
 <div class="rd-nav"><a href="/quran/surahs.html">كل السور</a><a href="/quran/read.html?s=1">من البداية</a></div>
@@ -224,5 +226,5 @@ render(cur);
  </div>
 </footer>
 <script src="/assets/js/v3-motion.js?v=20270101a" defer></script>
-<script src="/js/read-mode.js" defer></script></body>
+<script src="/js/read-mode.js" defer></script><script src="/quran/wbw.js?v=20270102a" defer></script></body>
 </html>

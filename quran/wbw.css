@@ -1,0 +1,92 @@
+/* ==========================================================================
+   wbw.css — كلمة بكلمة لقارئ المصحف · جَنَّةُ القُرءَان
+   لوحة فاتحة على صفحة مصحف فاتحة. بلا :has() وبلا oklch وبلا color-mix
+   وبلا CSS nesting — تعمل على Chrome 109 وويندوز 7.
+   ========================================================================== */
+
+.rd-wbw{
+  font:inherit;font-size:.95rem;font-weight:700;line-height:1;
+  padding:9px 14px;min-height:40px;cursor:pointer;
+  color:#0d2b33;
+  background:#f6fbfc;
+  border:1px solid #b9d9de;
+  border-radius:10px;
+}
+.rd-wbw:hover{border-color:#0c7f8a}
+.rd-wbw-on{color:#fff;background:#0c7f8a;border-color:#0c7f8a}
+
+/* الكلمات */
+.mushaf .jnw{
+  display:inline;border-radius:6px;padding:0 1px;
+  -webkit-tap-highlight-color:rgba(176,137,45,.18);
+}
+.mushaf .jnw[role="button"]{cursor:pointer}
+.mushaf .jnw[role="button"]:hover{background:rgba(12,127,138,.10)}
+.mushaf .jnw-on{background:rgba(176,137,45,.18);box-shadow:0 0 0 1px rgba(176,137,45,.55) inset}
+.mushaf .jnw-mark{padding:0}
+
+/* اللوحة */
+.jnw-sheet{
+  position:fixed;left:0;right:0;top:0;bottom:0;z-index:9998;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(9,20,34,.34);
+}
+.jnw-sheet[hidden]{display:none}
+
+.jnw-card{
+  position:fixed;left:0;right:0;bottom:0;
+  direction:rtl;text-align:right;
+  width:100%;max-width:600px;max-height:72vh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background:#fffdf6;
+  color:#14213d;
+  border:1px solid rgba(176,137,45,.55);
+  border-radius:16px 16px 0 0;
+  padding:16px 16px 22px;
+  box-shadow:0 -8px 26px rgba(20,33,61,.18);
+  font-family:var(--font,"JSalawat","Cairo","Segoe UI",Tahoma,sans-serif);
+}
+
+/* على الشاشات الواسعة: اللوحة على جنب الكلمة، والآية تفضل باينة */
+.jnw-card-side{
+  left:auto;right:auto;bottom:auto;
+  max-width:400px;max-height:66vh;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(20,33,61,.22);
+}
+
+.jnw-x{
+  position:absolute;top:8px;left:10px;
+  width:34px;height:34px;border-radius:50%;cursor:pointer;
+  font-size:20px;line-height:1;
+  color:#5a6b80;background:#f2f6f8;border:1px solid #d6e2e6;
+}
+.jnw-x:hover{color:#14213d;border-color:#b0c4ca}
+
+.jnw-word{
+  font-size:1.75rem;font-weight:800;line-height:1.6;
+  color:#8a6516;padding-left:42px;
+}
+.jnw-ref{font-size:.82rem;color:#6b7a90;margin-top:2px}
+.jnw-part{margin-top:12px}
+.jnw-lab{font-size:.78rem;font-weight:700;color:#6b7a90;letter-spacing:0}
+.jnw-val{font-size:1.02rem;line-height:1.9;margin-top:3px;color:#14213d}
+.jnw-en-txt{text-align:left;color:#1d2b4f;font-size:.98rem;line-height:1.65}
+.jnw-chip{
+  display:inline-block;margin-top:8px;
+  font-size:.85rem;font-weight:700;
+  padding:4px 10px;border-radius:999px;
+  color:#0b6b74;background:#e9f6f8;border:1px solid #bfe2e7;
+}
+.jnw-taf-in .jnw-val{font-size:.98rem;line-height:1.95;color:#243154}
+.jnw-taf{border-top:1px solid rgba(176,137,45,.28);margin-top:14px;padding-top:2px}
+
+@media (min-width:860px){
+  .jnw-sheet{background:transparent;pointer-events:none}
+  .jnw-card{pointer-events:auto}
+}
+
+@media (max-width:520px){
+  .jnw-card{max-height:68vh;padding:14px 14px 20px}
+  .jnw-word{font-size:1.45rem}
+}
