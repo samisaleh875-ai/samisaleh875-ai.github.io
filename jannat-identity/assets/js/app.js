@@ -154,7 +154,10 @@
       if (textEl) textEl.textContent = a.text;
       if (refEl) refEl.textContent = a.surahName + ' · الآية ' + nf(a.ayah);
       if (metaEl) metaEl.textContent = 'تلاوة: مشاري العفاسي';
-      if (audio) { audio.src = a.audio; audio.load(); }
+      if (audio) {
+        if (a.audio) { audio.src = a.audio; audio.load(); }
+        else { audio.removeAttribute('src'); if (playBtn) { playBtn.disabled = true; playBtn.setAttribute('aria-label', 'لا تلاوة مرفقة'); } }
+      }
       if (errEl) errEl.textContent = '';
       if (playBtn) playBtn.setAttribute('aria-label', 'تشغيل التلاوة');
     }
@@ -210,6 +213,8 @@
     var box = $('#jnSearch'), input = $('#jnSearchInput'), results = $('#jnSearchResults');
     var openBtn = $('#jnSearchBtn'), closeBtn = $('#jnSearchClose'), heroInput = $('#jnHeroSearch');
     if (!box || !input || !results) return;
+    /* البحث صار في search.js (آيات + سور + أقسام) — لا نسجّل بحثًا ثانيًا */
+    if (window.JN_QURAN_SEARCH) return;
 
     var index = [], lastFocus = null, surahs = [];
 
@@ -298,7 +303,7 @@
 
     build();
     fetchJSON((window.JN_ROOT||'')+'assets/data/surahs.json').then(function (d) {
-      surahs = (d || []).map(function (s) { return { t: s.name, tag: 'سورة', href: '/quran/' }; });
+      surahs = (d || []).map(function (s) { return { t: s.name, tag: 'سورة', href: (window.JN_ROOT || '') + 'surah/' + s.n + '.html' }; });
     }).catch(function () {});
   })();
 })();

@@ -1,0 +1,61 @@
+/* ============================================================
+   جَنَّة القرءان — طبقة الزخرفة ووصفة الزجاج
+   الزخرفة: SVG مولّد وقت البناء من محرّك evoluteur/islamic-patterns (MIT)
+   — تبليط 4.8.8 بزاوية ٦٧٫٥°، خطوط ذهبية على شفاف، بلا أي JS.
+   القيم من tokens.json: --glass-*.
+   ============================================================ */
+
+/* الزخرفة: طبقة ثابتة تحت المحتوى وفوق العالم المتحرك، بلا التقاط لمس */
+.jn-pat{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("../img/pattern.svg");
+  background-repeat:repeat;
+  background-size:112px 112px;
+  background-position:center top;
+  opacity:.07;
+}
+html[data-theme="contrast"] .jn-pat{opacity:.04}
+@media print{.jn-pat{display:none!important}}
+
+/* الزجاج: تمويه + تشبّع + خط علوي داخلي، على البطاقات والهيدر فقط */
+.jn-bar{
+  box-shadow:var(--glass-inset);
+}
+.scard,
+.start-card,
+.surah-head,
+.sic,
+.side,
+.read-note,
+.sidx-filter input{
+  position:relative;
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:var(--glass-inset);
+}
+
+/* حدّ متدرّج رقيق: طبقة ::after بقناع، بلا تغيير في الألوان */
+.scard::after,
+.start-card::after,
+.surah-head::after,
+.sic::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(180deg,var(--glass-line-a),var(--glass-line-b));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  pointer-events:none;
+}
+
+/* من يطلب تقليل الحركة: لا تمويه ولا انتقالات ثقيلة */
+@media (prefers-reduced-motion:reduce){
+  .jn-pat{opacity:.05}
+}
