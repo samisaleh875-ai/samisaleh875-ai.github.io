@@ -37,9 +37,17 @@
   function render(list) {
     var frag = document.createDocumentFragment();
     list.forEach(function (rec) {
-      var d = document.createElement('div'); d.className = 't'; d.id = 'a' + rec.a;
-      var nn = document.createElement('p'); nn.className = 'n'; nn.textContent = 'الآية ' + ar(rec.a); d.appendChild(nn);
-      var ay = document.createElement('p'); ay.className = 'ay'; ay.textContent = esc(rec.t); d.appendChild(ay);
+      /* الآيات موجودة في HTML من أول لحظة — نضيف التفسير جواها بدل ما نعيد بناءها */
+      var d = document.getElementById('a' + rec.a);
+      if (!d) {
+        d = document.createElement('div'); d.className = 't'; d.id = 'a' + rec.a;
+        var nn = document.createElement('p'); nn.className = 'n'; nn.textContent = 'الآية ' + ar(rec.a); d.appendChild(nn);
+        var ay = document.createElement('p'); ay.className = 'ay'; ay.textContent = esc(rec.t); d.appendChild(ay);
+        frag.appendChild(d);
+      } else {
+        var oldBoxes = d.querySelectorAll('.tfbox');
+        for (var ob = 0; ob < oldBoxes.length; ob++) oldBoxes[ob].parentNode.removeChild(oldBoxes[ob]);
+      }
       NAMES.forEach(function (pair) {
         var key = pair[0];
         var txt = rec.x && rec.x[key];
@@ -64,7 +72,6 @@
         }
         b.appendChild(tf); d.appendChild(b);
       });
-      frag.appendChild(d);
     });
     box.appendChild(frag);
   }
@@ -84,8 +91,18 @@
     }).catch(function () {
       clearTimeout(watchdog);
       if (status) {
-        status.textContent = 'محتاج نت لتحميل التفسير — نص القرآن شغال.';
+        status.textContent = 'التفسير مش متاح دلوقتي. ';
         status.style.color = '#7A1F1F';
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.textContent = 'حاول تاني';
+        btn.style.cssText = 'margin-inline-start:8px;padding:6px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer';
+        btn.addEventListener('click', function () {
+          btn.parentNode.removeChild(btn);
+          status.textContent = 'التفسير بيتحمّل…';
+          status.style.color = '';
+          i = 1; step();
+        });
+        status.appendChild(btn);
       }
     });
   }

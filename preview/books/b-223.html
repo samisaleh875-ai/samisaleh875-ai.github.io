@@ -15,9 +15,9 @@
     var m=localStorage.getItem('jn:mode');
     document.documentElement.setAttribute('data-mode', m==='night'?'night':'day');
     var t=localStorage.getItem('jn:theme');
-    if(t&&['night','light','dim','contrast'].indexOf(t)>=٠)document.documentElement.setAttribute('data-theme',t);
-    var s=parseInt(localStorage.getItem('jn:scale')||'١٠٠',١٠);
-    if(s===١١٢||s===١٢٥)document.documentElement.style.fontSize=s+'%';
+    if(t&&['night','light','dim','contrast'].indexOf(t)>=0)document.documentElement.setAttribute('data-theme',t);
+    var s=parseInt(localStorage.getItem('jn:scale')||'100',10);
+    if(s===112||s===125)document.documentElement.style.fontSize=s+'%';
   }catch(e){}
 })();
 </script>
