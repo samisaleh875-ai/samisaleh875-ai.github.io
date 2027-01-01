@@ -132,5 +132,64 @@ def run():
     return 0 if not miss else 1
 
 
+# ── صفحات المصحف /quran/N.html: تحكّم حجم الخط (لوحة الموقع مش بتتبني هناك) ──
+QMARK = "data-jn-qfont"
+QCSS = """<style id="jn-qfont-css">
+.jn-qf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 16px}
+.jn-qf button{min-width:52px;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #cfe3ec;background:#ffffff;color:#12243a;font-family:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.jn-qf button:hover{border-color:#8a5f10}
+.jn-qf span{font-size:15px;color:#4a5568}
+</style>"""
+QJS = """<script id="jn-qfont-js">
+(function(){
+  var box=document.querySelector('[data-jn-qfont]'); if(!box) return;
+  var FS=1, MIN=0.7, MAX=1.6, KEY='jn.quranfs', note=box.querySelector('span');
+  try{ var v=parseFloat(localStorage.getItem(KEY)); if(v>=MIN&&v<=MAX) FS=v; }catch(e){}
+  function base(){ var b=parseFloat(getComputedStyle(document.body).fontSize)||20; return b; }
+  function apply(){
+    var ps=document.querySelectorAll('p.a'), b=base();
+    for(var i=0;i<ps.length;i++){ ps[i].style.setProperty('font-size',(b*FS).toFixed(1)+'px','important'); }
+    if(note) note.textContent='حجم الخط '+Math.round(FS*100)+'٪';
+  }
+  function set(d){ FS=Math.min(MAX,Math.max(MIN,Math.round((FS+d*0.1)*100)/100)); try{localStorage.setItem(KEY,String(FS));}catch(e){} apply(); }
+  [].forEach.call(box.querySelectorAll('[data-qfs]'),function(b){
+    b.addEventListener('click',function(){ set(parseInt(b.getAttribute('data-qfs'),10)); });
+  });
+  apply(); window.addEventListener('load',apply); setTimeout(apply,350);
+})();
+</script>"""
+
+
+def run_quran():
+    done = skip = 0
+    for n in range(1, 115):
+        p = os.path.join(ROOT, "quran", "%d.html" % n)
+        if not os.path.exists(p):
+            continue
+        s = io.open(p, encoding="utf-8").read()
+        if QMARK in s:
+            s = re.sub(r'<div class="jn-qf" data-jn-qfont>.*?</div>', lambda m: QBAR, s, count=1, flags=re.S)
+            if 'id="jn-qfont-js"' in s:
+                s = re.sub(r'<script id="jn-qfont-js">.*?</script>', lambda m: QJS, s, count=1, flags=re.S)
+            skip += 1
+        else:
+            if '<p class="a"' not in s:
+                continue
+            s = s.replace('<p class="a"', QBAR + '\n<p class="a"', 1)
+            s = s.replace("</head>", QCSS + "</head>", 1)
+            s = s.replace("</body>", QJS + "</body>", 1)
+            done += 1
+        io.open(p, "w", encoding="utf-8").write(s)
+    print("تحكّم خط المصحف: %d صفحة اتظبطت · %d محدّثة" % (done, skip))
+
+
+QBAR = ('<div class="jn-qf" data-jn-qfont>'
+        '<button type="button" data-qfs="-1" aria-label="تصغير خط المصحف">أ−</button>'
+        '<button type="button" data-qfs="1" aria-label="تكبير خط المصحف">أ+</button>'
+        '<span>حجم الخط ١٠٠٪</span></div>')
+
+
 if __name__ == "__main__":
-    sys.exit(run())
+    rc = run()
+    run_quran()
+    sys.exit(rc)

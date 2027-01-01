@@ -51,17 +51,21 @@
       var wrap = document.createElement("div"); wrap.className = "jn-hm-row";
       wrap.appendChild((function () { var s = document.createElement("span"); s.className = "jn-hm-n"; s.textContent = ar(n) + " · " + nm; return s; })());
       var btns = document.createElement("div"); btns.className = "jn-hm-btns";
+      btns.setAttribute("data-surah", String(n));
       LEVELS.forEach(function (lv) {
         var b = document.createElement("button"); b.type = "button";
-        b.className = "jn-hm-b" + (cur === lv.v ? " on" : "");
+        /* المستوى ٠ («لم أبدأ») هو الحالة الافتراضية — مش علامة مختارة */
+        b.className = "jn-hm-b" + (lv.v && cur === lv.v ? " on" : "");
         b.textContent = lv.n;
-        b.setAttribute("aria-pressed", cur === lv.v ? "true" : "false");
+        b.setAttribute("data-surah", String(n));
+        b.setAttribute("data-level", String(lv.v));
+        b.setAttribute("aria-pressed", (lv.v && cur === lv.v) ? "true" : "false");
         b.addEventListener("click", function () {
           var now = (state()[n] || 0) === lv.v ? 0 : lv.v;
           setMem(n, now);
           draw();
           Array.prototype.forEach.call(btns.children, function (x, i) {
-            var on = LEVELS[i].v === now;
+            var on = LEVELS[i].v !== 0 && LEVELS[i].v === now;
             x.className = "jn-hm-b" + (on ? " on" : "");
             x.setAttribute("aria-pressed", on ? "true" : "false");
           });

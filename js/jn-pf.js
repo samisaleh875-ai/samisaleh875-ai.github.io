@@ -96,12 +96,29 @@
       }
       el('pfMsg').textContent = T(num(hits.length) + ' نتيجة في الترجمة لـ «' + q + '» · ' + num(((Date.now() - t0) / 1000).toFixed(1)) + ' ثانية',
         hits.length + ' results · ' + ((Date.now() - t0) / 1000).toFixed(1) + 's');
-      el('pfRes').innerHTML = hits.slice(0, 20).map(function (h) {
+      TR.hits = hits; TR.shown = 0;
+      renderTr();
+      el('pfMore').hidden = hits.length <= TR.shown;
+      el('pfMore').onclick = function () { renderTr(); el('pfMore').hidden = TR.shown >= TR.hits.length; };
+      if (false) el('pfRes').innerHTML = hits.slice(0, 20).map(function (h) {
         return '<article class="pf-item"><a class="pf-t" href="/quran/' + h.s + '.html#a' + h.a + '">Quran ' + h.s + ':' + h.a + '</a>' +
           '<p class="pf-x">' + esc(h.t) + '</p></article>';
       }).join('');
-      if (hits.length > 20) el('pfMsg').textContent += T(' · بنعرض أول ' + num(20), '');
+
     });
+  }
+
+  function renderTr() {
+    var hits = TR.hits || [], from = TR.shown || 0, slice = hits.slice(from, from + 20);
+    el('pfRes').insertAdjacentHTML('beforeend', slice.map(function (h) {
+      return '<article class="pf-item"><a class="pf-t" href="/quran/' + h.s + '.html#a' + h.a + '">Quran ' + h.s + ':' + h.a + '</a>' +
+        '<p class="pf-x">' + esc(h.t) + '</p></article>';
+    }).join(''));
+    TR.shown = from + slice.length;
+    if (el('pfMsg') && TR.hits) {
+      el('pfMsg').textContent = T('إجمالي ' + num(TR.hits.length) + ' نتيجة في الترجمة · معروض ' + num(TR.shown),
+        'Total ' + TR.hits.length + ' · showing ' + TR.shown);
+    }
   }
 
   function search(q) {
