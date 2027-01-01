@@ -28,7 +28,7 @@ def write(p, s):
 # ١) sitemap
 sm = "sitemap.xml"
 s = read(sm)
-adds = [u for u in (SITE + "/dashboard/", SITE + "/report/") if u not in s]
+adds = [u for u in (SITE + "/dashboard/", SITE + "/mutashabihat/", SITE + "/report/", SITE + "/tasmee3/") if u not in s]
 if adds:
     lines = s.split("\n")
     for url in adds:
@@ -48,7 +48,7 @@ if adds:
 # ٢) الـservice worker
 sw = "sw.js"
 s = read(sw)
-want = ["dashboard/", "report/", "js/jn-dashboard.js", "js/jn-report.js"]
+want = ["dashboard/", "report/", "mutashabihat/", "tasmee3/", "js/jn-dashboard.js", "js/jn-report.js", "js/jn-mutash.js", "js/jn-tasmee.js"]
 add = ["'" + p + "'" for p in want if ("'" + p + "'") not in s]
 if add:
     core = s.split("const CORE")[1].split("];")[0]
@@ -57,16 +57,18 @@ if add:
     changed.append(sw)
 
 # ٣) روابط الدخول
+LINKS = '<a href="/dashboard/">لوحة الزائر</a> · <a href="/tasmee3/">التسميع</a> · <a href="/mutashabihat/">المتشابهات</a> · <a href="/report/">البلاغات</a> · '
 for page, marker in (("favorites/index.html", '<a href="/tafsir/">التفسير</a>'),
-                     ("wird/index.html", '<a href="/tafsir/">التفسير</a>')):
+                     ("wird/index.html", '<a href="/tafsir/">التفسير</a>'),
+                     ("hifz/index.html", '<a href="/hifz/quiz.html">الاختبار</a>')):
     p = os.path.join(ROOT, page)
     if not os.path.exists(p):
         continue
     s = read(page)
-    if 'href="/dashboard/"' in s:
+    if 'href="/tasmee3/"' in s:
         continue
     if marker in s:
-        s = s.replace(marker, '<a href="/dashboard/">لوحة الزائر</a> · <a href="/report/">البلاغات</a> · ' + marker, 1)
+        s = s.replace(marker, LINKS + marker, 1)
         write(page, s)
         changed.append(page)
 

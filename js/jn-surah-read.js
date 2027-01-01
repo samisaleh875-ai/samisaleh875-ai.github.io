@@ -68,6 +68,7 @@
     '<button class="jns-b" type="button" id="jnsCopy" title="انسخ الآية وتفسيرها">نسخ</button>' +
     '<button class="jns-b" type="button" id="jnsPrint" title="اطبع الآية وتفسيرها">طباعة</button>' +
     '<button class="jns-b gold" type="button" id="jnsImg" title="اعمل صورة للآية وشاركها">صورة</button>' +
+    '<a class="jns-b" id="jnsTasmee" href="#" title="سمّع الآية بصوتك">تسميع</a>' +
     '<span class="jns-note" id="jnsNote" role="status" aria-live="polite"></span></div>';
   /* صفحات السور عندها سكربت بيشيل أي عنصر مباشر في body غير معروف،
      فبنعلّق الورقة جوه main عشان ما تتشالش. */
@@ -160,6 +161,8 @@
       tEl.className = 'jns-t';
       tEl.textContent = t || 'لا يوجد نص تفسير لهذه الآية في ملف الميسر.';
     });
+    var ts = sheet.querySelector('#jnsTasmee');
+    if (ts) ts.href = '/tasmee3/?s=' + S + '&a=' + a;
     back.hidden = false; sheet.hidden = false;
     requestAnimationFrame(function () { back.classList.add('on'); sheet.classList.add('on'); });
     document.documentElement.style.overflow = 'hidden';

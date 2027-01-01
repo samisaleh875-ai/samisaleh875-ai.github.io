@@ -21,7 +21,9 @@ const CORE = [
   'assets/css/system.6d5777c1.css', 'assets/js/system.d6b45b90.js',
   'assets/js/jn-state.a10e4e15.js',
   'wird/', 'js/wirds.js', 'js/jn-share.js',
-  'dashboard/', 'report/', 'js/jn-dashboard.js', 'js/jn-report.js'
+  'dashboard/', 'report/', 'js/jn-dashboard.js', 'js/jn-report.js',
+  'mutashabihat/', 'tasmee3/', 'js/jn-mutash.js', 'js/jn-tasmee.js'
+
 
 ];
 

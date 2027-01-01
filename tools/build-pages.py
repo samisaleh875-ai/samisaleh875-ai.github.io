@@ -56,6 +56,42 @@ a.dstat:hover{border-color:#fbbf24!important}
 .ritem-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:#fbbf24!important}
 .ritem p{margin:8px 0;font-size:15px;color:#f1f5f9!important;line-height:1.8}
 .ritem-f{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#94a3b8!important}
+.mt-note{font-size:15px;line-height:1.8;color:#94a3b8!important;margin:10px 0 14px!important;background:none!important;border:0!important}
+.mt-g{background:#0c152c!important;border:1px solid rgba(251,191,36,.22)!important;border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:none!important}
+.mt-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:#94a3b8!important;margin-bottom:8px}
+.mt-score{color:#fbbf24!important;font-weight:700}
+.mt-v{padding:10px 0;border-top:1px solid rgba(148,163,184,.18)}
+.mt-v:first-of-type{border-top:0}
+.mt-ref{font-size:14px;color:#fbbf24!important;text-decoration:none;display:inline-block;margin-bottom:6px}
+.mt-t{margin:0;font-size:19px;line-height:2.1;color:#f1f5f9!important}
+.mt-diff{background:#fbbf24;color:#0a1226;border-radius:6px;padding:0 3px;font-weight:700}
+#mtSura{-webkit-appearance:none;appearance:none;background-image:none!important;background:#0a1226!important;color:#f1f5f9!important;border:1px solid rgba(148,163,184,.45)!important;border-radius:10px!important;padding:11px 12px!important;font-size:16px!important;min-height:48px;width:100%;max-width:340px;font-family:inherit!important}
+.mt-more{display:block;width:100%;min-height:50px;font-family:inherit!important;font-size:16px!important;font-weight:700!important;border-radius:12px!important;border:1.5px solid rgba(251,191,36,.55)!important;background:transparent!important;color:#f1f5f9!important;padding:12px!important;cursor:pointer;margin:6px 0 0}
+.mt-more:hover{background:rgba(251,191,36,.14)!important}
+.mt-sel{font-family:inherit!important;font-size:16px!important;padding:11px 12px!important;border-radius:10px!important;border:1px solid rgba(148,163,184,.45)!important;background:#0a1226!important;color:#f1f5f9!important;min-height:48px;width:100%;max-width:340px}
+.ts-pick{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.ts-pick label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:#fbbf24!important;flex:1 1 160px}
+#tsS,#tsA{font-family:inherit!important;font-size:16px!important;padding:11px 12px!important;border-radius:10px!important;border:1px solid rgba(148,163,184,.45)!important;background:#0a1226!important;color:#f1f5f9!important;min-height:48px;width:100%;-webkit-appearance:none;appearance:none}
+.ts-box{background:#0c152c!important;border:1px solid rgba(251,191,36,.22)!important;border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:none!important}
+.ts-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:#fbbf24!important;margin-bottom:8px}
+.ts-head a{color:#fbbf24!important}
+.ts-ayah{margin:0;font-size:21px;line-height:2.2;color:#f1f5f9!important}
+.ts-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.ts-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:50px;font-family:inherit!important;font-size:17px!important;font-weight:700!important;border-radius:12px!important;border:1.5px solid #fbbf24!important;background:#fbbf24!important;color:#0a1226!important;padding:10px 20px!important;cursor:pointer;box-shadow:none!important}
+#tsGo{background:#fbbf24!important;color:#0a1226!important;border:1.5px solid #fbbf24!important}
+#tsStop{background:transparent!important;color:#f1f5f9!important;border:1.5px solid rgba(251,191,36,.55)!important}
+#tsStop[hidden],#tsProg[hidden],#tsRes[hidden]{display:none!important}
+#tsGo[disabled]{opacity:.55;cursor:default}
+.ts-btn-quiet{background:transparent!important;color:#f1f5f9!important}
+.ts-msg{font-size:15px;color:#fbbf24!important;min-height:1.2em;margin:10px 0 0!important;background:none!important;border:0!important}
+.ts-score{display:flex;align-items:baseline;gap:10px;background:#0c152c!important;border:1px solid rgba(251,191,36,.35)!important;border-radius:14px;padding:12px 16px;margin:8px 0 12px}
+.ts-score b{font-size:34px;color:#fbbf24!important}
+.ts-score span{font-size:15px;color:#94a3b8!important}
+.ts-words{font-size:21px;line-height:2.2;color:#f1f5f9!important;margin:0 0 10px!important;background:none!important;border:0!important}
+.ts-miss{background:rgba(239,68,68,.28);border-radius:6px;padding:0 3px;text-decoration:line-through}
+.ts-sub{background:rgba(251,191,36,.35);border-radius:6px;padding:0 3px}
+.ts-note{font-size:14px;line-height:1.8;color:#94a3b8!important;margin:8px 0 0!important;background:none!important;border:0!important}
+#tsProg{width:100%;height:14px;margin:6px 0 10px}
 @media (max-width:560px){.rform{grid-template-columns:1fr}}
 </style>
 """
@@ -100,6 +136,48 @@ PAGES = [
  </div>
 </main>""",
         scripts='<script src="/js/jn-report.js?v=20270101a" defer></script>\n',
+    ),
+    dict(
+        path="mutashabihat/index.html",
+        title="المتشابهات | الآيات التي تتشابه فتلخبط الحافظ — جَنَّةُ القُرءَانِ",
+        desc="فهرس الآيات المتشابهات في القرآن: آيات تتشابه في كلامها فتلتبس على الحافظ، معروضة جنب بعض والجزء المشترك مضوّي، من نص المصحف نفسه.",
+        body="""<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <a class="pback" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></a>
+   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a><span>›</span><b>المتشابهات</b></nav>
+   <h1 class="ptitle">المتشابهات</h1>
+  </div>
+ </div>
+ <div class="wrap page-body">
+  <p class="mt-note">آيات بتتشابه في كلامها فتلتبس على الحافظ. كل مجموعة معروضة جنب بعض، والكلام المشترك بينها مضوّي بالذهبي عشان الفرق يبان من نظرة. الفهرس مبني من نص المصحف اللي على الموقع نفسه.</p>
+  <p><label for="mtSura" style="display:block;margin-bottom:8px;font-size:15px;color:#fbbf24">اختار سورة</label>
+  <select id="mtSura" class="mt-sel" aria-label="اختار سورة"><option value="">كل السور</option></select></p>
+  <div id="mutp"></div>
+  <noscript><p class="mt-note">الفهرس يحتاج تشغيل الجافاسكريبت.</p></noscript>
+ </div>
+</main>""",
+        scripts='<script src="/js/surah-names.js?v=20270101a" defer></script>\n<script src="/js/jn-mutash.js?v=20270101a" defer></script>\n',
+    ),
+    dict(
+        path="tasmee3/index.html",
+        title="التسميع الصوتي | سمّع آيتك واعرف نسبة مطابقتك — جَنَّةُ القُرءَانِ",
+        desc="سمّع الآية بصوتك ويُحوَّل كلامك إلى نص على جهازك، ويُقارَن بكلمات الآية كلمة بكلمة مع نسبة المطابقة والكلمات الناقصة. الصوت لا يُرسل إلى أي خادم.",
+        body="""<main class="page-main" id="main">
+ <div class="pband">
+  <div class="wrap">
+   <a class="pback" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></a>
+   <nav class="pcrumb" aria-label="مسار"><a href="/">الرئيسية</a><span>›</span><b>التسميع الصوتي</b></nav>
+   <h1 class="ptitle">التسميع الصوتي</h1>
+  </div>
+ </div>
+ <div class="wrap page-body">
+  <p class="ts-note" style="font-size:17px">اختار الآية، دوس «ابدأ التسميع»، واتلُ بصوتك. بنحوّل كلامك لنص على جهازك ونقارنه بكلمات الآية كلمة بكلمة، ونوريك النسبة والكلمات الناقصة أو المستبدلة.</p>
+  <div id="tsmRoot"></div>
+  <noscript><p class="ts-note">التسميع يحتاج جافاسكريبت وميكروفون.</p></noscript>
+ </div>
+</main>""",
+        scripts='<script src="/js/surah-names.js?v=20270101a" defer></script>\n<script src="/app/js/tasme.js?v=20261221digits1" defer></script>\n<script src="/js/jn-tasmee.js?v=20270101a" defer></script>\n',
     ),
 ]
 
