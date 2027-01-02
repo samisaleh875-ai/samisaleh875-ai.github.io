@@ -442,6 +442,8 @@ jobs:
           cp -f shuyukh/data.js _site/shuyukh/data.js
           # صفحة الشيخ العفاسي ممسوحة بقصد
           rm -rf _site/shuyukh/sheikh/afasy
+          # تنضيف كامل: مسارات وصور وسجلات فيها العفاسي (السلاسل + sheikhs-data.js)
+          python3 .github/scripts/shuyukh_no_afasy.py _site/shuyukh
           echo 'shuyukh: clean copy from repo + afasy page removed'
           test -s _site/shuyukh/index.html
           test -s _site/shuyukh/sitemap.xml
