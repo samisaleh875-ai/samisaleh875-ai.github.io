@@ -1,4 +1,4 @@
-/* جَنَّة — service worker v20 (2 يناير 2027) — أيقونات jannat-v2
+/* جَنَّة — service worker v21 (2 يناير 2027) — أيقونات jannat-v2
    HTML: شبكة أولًا دايمًا، والكاش للأوفلاين بس لما الشبكة تفشل.
    CSS/JS/JSON: شبكة أولًا (الكاش للأوفلاين بس) — عشان أي نشر جديد يوصل فورًا.
    الصور والخطوط: stale-while-revalidate (البصمة بتبقى في اسم الملف/الاستعلام).
@@ -28,6 +28,9 @@ const CORE = [
   'fiqh/', 'fatawa/', 'fatwa/', 'qasas/', 'ruqya/', 'tasbih/', 'tajweed/', 'qiraat/', 'qurra/',
   'rights/', 'privacy.html', 'terms.html', 'contact.html', 'offline.html',
   'assets/css/tokens.css', 'assets/css/layer.css',
+  'qibla/', 'mushaf/', 'search/', 'books/', 'articles/', 'kids/', 'radio/',
+  'assets/css/soft-glass.css', 'assets/css/jn-chrome.css',
+  'fonts/KFGQPC-Hafs-V30.woff2', 'fonts/almarai-400.woff2', 'fonts/almarai-700.woff2', 'fonts/amiri-400.woff2',
   'assets/css/system.6d5777c1.css', 'assets/js/system.d6b45b90.js',
   'assets/js/jn-state.a10e4e15.js',
   'wird/', 'js/wirds.js', 'js/jn-share.js',
