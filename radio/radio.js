@@ -189,6 +189,10 @@
   });
 
   function choose(item) {
+    return chooseImpl(item);
+  }
+  window.JannatRadioPickStation = function (it) { return choose(it); };
+  function chooseImpl(item) {
     setMsg('');
     ENG.play(item);
   }
