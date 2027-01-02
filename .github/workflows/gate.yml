@@ -1,0 +1,36 @@
+name: gate
+# بوابة جَنَّة الواحدة — ملف منفصل عن pages.yml عشان مفيش تعارض على نفس السطور.
+# خطوة واحدة: tools/jannat-check.mjs. الدين القديم مجمّد في reports/jannat-ratchet.json،
+# والجديد بس هو اللي بيوقف. نفس الأحداث اللي pages.yml بيشتغل عليها.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: بوابة جَنَّة — فحص واحد (ثابت + عرض)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          set -euo pipefail
+          (cd tools/preflight && npm ci --no-audit --no-fund)
+          node tools/jannat-check.mjs --dir . \
+            --baseline reports/jannat-ratchet.json \
+            --pages "/,/quran/,/hadith/,/adhkar/,/search/" \
+            --widths 390,911,1440
