@@ -63,3 +63,124 @@ p.a,.sura-body p,.ayah-text{
 p.a>.jn-audio{margin-inline-start:10px;vertical-align:middle}
 .jn-audio-wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
 .jn-audio-native{width:100%;max-width:320px;margin:8px auto 0;display:block}
+
+/* ============================================================
+   (٨) خلفية الصفحة: كحلي غامق متدرّج + ملمس ناعم جدًا
+   متوافق مع Chrome 109 (ويندوز ٧) — مفيش color-mix ولا :has
+   ============================================================ */
+:root,html:root,html{
+  background-color:#071427!important;
+  background-image:
+    radial-gradient(1200px 720px at 50% -12%, rgba(31,68,112,.60), rgba(7,20,39,0) 62%),
+    radial-gradient(900px 620px at 88% 18%, rgba(233,196,111,.07), rgba(7,20,39,0) 58%),
+    linear-gradient(180deg,#0a1c31 0%,#071427 58%,#050f1d 100%)!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+}
+:root::before,html:root::before,html::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:.055;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+}
+body{background:transparent!important;color:#e8f0f8!important}
+
+/* (٩) الكروت زجاجية — كحلي شفاف + blur + حد ذهبي رفيع + ظل خفيف */
+.card,.ayah-day,.hero-stats>div,.zk,.bab,.panel,.pcard,.sura-meta,.ay-card,
+.tile,.stile,.box,.dl-card,.sec-card,.info-card{
+  background-color:rgba(18,39,66,.62)!important;
+  background-image:none!important;
+  border:1px solid rgba(233,196,111,.30)!important;
+  box-shadow:0 20px 44px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(118%);
+  backdrop-filter:blur(14px) saturate(118%);
+  color:#eaf1f9!important;
+}
+/* fallback لو backdrop-filter مش مدعوم */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.ayah-day,.hero-stats>div,.zk,.bab,.panel,.pcard,.sura-meta,.ay-card,
+  .tile,.stile,.box,.dl-card,.sec-card,.info-card{
+    background-color:rgba(16,34,58,.93)!important;
+  }
+}
+/* النص جوّه الكارت الزجاجي ياخد لون الكارت، والأكسنت الذهبي يفضل ذهبي */
+.card h1,.card h2,.card h3,.card h4,.card p,.card li,.card span,.card small,.card b,.card strong,.card div,.card a,
+.ayah-day h2,.ayah-day p,.ayah-day span,.ayah-day a,
+.hero-stats>div *,.zk .zt,.zk .zr,.bab>summary,.bab>summary small,.panel *,.pcard *,.tile *,.stile *,.dl-card *{
+  color:inherit;
+}
+.card .chip,.dl-card .chip,.tile .chip{color:#f0e2bd!important;border-color:rgba(233,196,111,.38)!important;background:rgba(233,196,111,.10)!important}
+.ayah-day .ad-src a,.card a{color:#f3d99a!important}
+
+/* (١٠) الحاويات الفاتحة تتشال — الخلفية الكحلي تبان */
+#top.hero,.hero,.sbar,.sh-strip,.start-here,.sh-paths,.jn-tasbih,.jn-foot,footer.jn-foot,
+main,main.page-main,.wrap,.page-body,section,div.sh-strip{
+  background-color:transparent!important;
+  background-image:none!important;
+}
+/* (١١) النص على الخلفية الغامقة */
+body,main,footer,.hero,.sh-strip,.start-here,.jn-foot{
+  color:#e8f0f8!important;
+}
+main h1,main h2,main h3,main h4,.sh-h,.sh-t,.card h3,.tile b,.stile b,footer h2,footer h3{
+  color:#f3d99a!important;
+}
+main p,main li,main span,main small,main div,main a,main b,main strong,
+footer p,footer span,footer a,footer li,.hero p,.hero span{
+  color:inherit;
+}
+main a:hover,footer a:hover{color:#ffe9b8!important}
+/* ويدجت التسبيح والفوتر زجاج برضه */
+.jn-tasbih,footer.jn-foot{
+  background-color:rgba(18,39,66,.62)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(118%);
+  backdrop-filter:blur(14px) saturate(118%);
+  border:1px solid rgba(233,196,111,.22)!important;
+}
+
+/* (١٢) شبكة أمان: كل الحاويات الفاتحة تبقى شفافة، والكروت الزجاجية تُعاد بعدها */
+body>*,body>*>*,main,main>*,main section,main div[class],main ul,main ol,
+#top.hero,#top.hero>*,footer.jn-foot,footer.jn-foot>*,.sh-strip,.sh-strip>*{
+  background-color:transparent!important;
+  background-image:none!important;
+}
+body>*.card,main .card,main .ayah-day,main .hero-stats>div,main .zk,main .bab,
+main .panel,main .pcard,main .sura-meta,main .ay-card,main .tile,main .stile,
+main .box,main .dl-card,main .sec-card,main .info-card,.jn-tasbih,.sh-strip .sh-paths{
+  background-color:rgba(18,39,66,.62)!important;
+  border:1px solid rgba(233,196,111,.30)!important;
+  box-shadow:0 20px 44px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(118%);
+  backdrop-filter:blur(14px) saturate(118%);
+  color:#eaf1f9!important;
+}
+/* الأزرار والشرائح والبحث تفضل سطح واضح */
+main button,main .btn,.card .chip,.dl-card .chip,.tile .chip,.sbar,.sbar *,
+input,select,textarea,.hs-form,.hero-search{
+  background-color:rgba(255,255,255,.10)!important;
+  color:#eef4fb!important;
+  border-color:rgba(233,196,111,.35)!important;
+}
+main .btn-gold,main .gold,.cta,.hero-search button{
+  background-color:#c9a24a!important;color:#0d2b4e!important;
+}
+
+/* (١٣) نصوص البلاطات والأزرار ما تبقاش غامقة على الغامق */
+main .tile b,main .tile strong,main .tile span,main .tile p,main .tile div,
+main .stile b,main .stile strong,main .stile span,main .stile p,main .stile div,
+main .card b,main .card strong,main .card h3,main .card p,
+.chip,.chip.b,.dl-card .chip{
+  color:#eef4fb!important;
+  -webkit-text-fill-color:#eef4fb!important;
+}
+main .tile svg,main .stile svg{color:#e9c46f!important;fill:currentColor!important}
+
+/* (١٤) أزرار الهيرو: الذهبي نصّه غامق، الغامق نصّه فاتح */
+.hbtn-p,.hbtn-p *,.hero-stage .hbtn-p{color:#12243d!important;-webkit-text-fill-color:#12243d!important}
+.hbtn:not(.hbtn-p),.hbtn:not(.hbtn-p) *{color:#f7ecd2!important;-webkit-text-fill-color:#f7ecd2!important}
+/* بلاطات الأقسام */
+.sh-item,.sh-path,.sh-item b,.sh-item small,.sh-path b,.sh-path small,
+.sh-item span,.sh-path span,.sura-stats small,.sura-stats b{
+  color:#eef4fb!important;-webkit-text-fill-color:#eef4fb!important;
+}
+.sh-item svg,.sh-path svg{color:#e9c46f!important;fill:currentColor!important}

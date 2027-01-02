@@ -149,6 +149,19 @@
 
   /* ---------- (١) دهان الهيرو والهيدر — inline عشان يغلب أي !important أقدم ---------- */
   function paint(){
+    var GRAD='radial-gradient(1200px 720px at 50% -12%, rgba(31,68,112,.60), rgba(7,20,39,0) 62%),radial-gradient(900px 620px at 88% 18%, rgba(233,196,111,.07), rgba(7,20,39,0) 58%),linear-gradient(180deg,#0a1c31 0%,#071427 58%,#050f1d 100%)';
+    var de=document.documentElement, bd=document.body;
+    if(de){
+      de.style.setProperty('background-color','#071427','important');
+      de.style.setProperty('background-image',GRAD,'important');
+      de.style.setProperty('background-attachment','fixed','important');
+      de.style.setProperty('background-repeat','no-repeat','important');
+    }
+    if(bd){
+      bd.style.setProperty('background','transparent','important');
+      bd.style.setProperty('background-image','none','important');
+      bd.style.setProperty('color','#e8f0f8','important');
+    }
     var sky='#e6f2fb', ink='#0d2b4e', ink2='#123a5a';
     var hero=document.querySelector('.hero-stage');
     if(hero){
@@ -213,11 +226,70 @@
     });
   }
 
+
+  /* ---------- (٨/٩) الخلفية الكحلي + الكروت الزجاجية ---------- */
+  var CARDISH = /(^|\s)(card|ayah-day|hero-stats|zk|bab|panel|pcard|sura-meta|ay-card|tile|stile|box|dl-card|sec-card|info-card|jn-tasbih|sh-paths|start-here)(\s|$)/;
+  function parseRGB(c){
+    var m=(c||'').match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+    if(!m)return null;
+    return {r:+m[1],g:+m[2],b:+m[3],a:m[4]===undefined?1:+m[4]};
+  }
+  function glassify(){
+    var all=document.querySelectorAll('body *');
+    for(var i=0;i<all.length;i++){
+      var e=all[i];
+      if(e.hasAttribute('data-jng'))continue;
+      if(e.closest('#jn-reader'))continue;
+      var tag=e.tagName;
+      if(tag==='SVG'||tag==='PATH'||tag==='IMG'||tag==='CANVAS'||tag==='VIDEO'||tag==='INPUT'||tag==='AUDIO')continue;
+      var r=e.getBoundingClientRect();
+      if(r.width*r.height<1200)continue;
+      var cs=getComputedStyle(e);
+      var bg=parseRGB(cs.backgroundColor);
+      var isCard=CARDISH.test(' '+(e.className||'')+' ');
+      if(bg && bg.a>0.5 && (bg.r+bg.g+bg.b)/3>150){
+        e.setAttribute('data-jng','1');
+        if(isCard){
+          e.style.setProperty('background-color','rgba(18,39,66,.62)','important');
+          e.style.setProperty('background-image','none','important');
+          e.style.setProperty('border','1px solid rgba(233,196,111,.30)','important');
+          e.style.setProperty('box-shadow','0 20px 44px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)','important');
+          e.style.setProperty('-webkit-backdrop-filter','blur(14px) saturate(118%)','important');
+          e.style.setProperty('backdrop-filter','blur(14px) saturate(118%)','important');
+          e.style.setProperty('color','#eaf1f9','important');
+        }else{
+          e.style.setProperty('background-color','transparent','important');
+          e.style.setProperty('background-image','none','important');
+        }
+      }
+      /* نص غامق على الأزرار الذهبية */
+      if(bg && bg.a>0.4 && bg.r>140 && bg.g>100 && bg.b<140 && (bg.r-bg.b)>50){
+        e.setAttribute('data-jng','1');
+        e.style.setProperty('color','#12243d','important');
+        e.style.setProperty('-webkit-text-fill-color','#12243d','important');
+        var kids=e.querySelectorAll('*');
+        for(var k=0;k<kids.length;k++){
+          if(kids[k].tagName==='SVG'||kids[k].tagName==='PATH'||kids[k].tagName==='USE')continue;
+          kids[k].style.setProperty('color','#12243d','important');
+          kids[k].style.setProperty('-webkit-text-fill-color','#12243d','important');
+        }
+      }
+      /* لون النص الغامق على الخلفية الغامقة */
+      var fg=parseRGB(cs.color);
+      if(fg && fg.a>0.5 && (fg.r+fg.g+fg.b)/3<110 && e.children.length===0 && (e.textContent||'').trim()){
+        e.setAttribute('data-jng','1');
+        var isHead=/^(H1|H2|H3|H4|H5)$/.test(tag)||/sh-h|card-h|title/.test(e.className||'');
+        e.style.setProperty('color',isHead?'#f3d99a':'#e8f0f8','important');
+        e.style.setProperty('-webkit-text-fill-color',isHead?'#f3d99a':'#e8f0f8','important');
+      }
+    }
+  }
+
   function boot(){
-    ensureSprite(); paint(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
+    ensureSprite(); paint(); glassify(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
     window.addEventListener('resize',function(){paint();});
     [400,1200,2500,4000].forEach(function(t){setTimeout(function(){
-      paint(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
+      paint(); glassify(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
     },t);});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
