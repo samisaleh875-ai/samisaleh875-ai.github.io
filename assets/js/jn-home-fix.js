@@ -162,7 +162,7 @@
       function setIcon(id){ icon.setAttribute('href',id); }
       function paintTime(){
         var d=audio.duration, c=audio.currentTime;
-        timeEl.textContent=fmt(c)+(d&&isFinite(d)?(' / '+fmt(d)):' / ٠:٠٠');
+        timeEl.textContent=(d&&isFinite(d)&&d>0)?(fmt(c)+' / '+fmt(d)):fmt(c);
       }
       play.addEventListener('click',function(){
         if(audio.paused){ var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){}); }

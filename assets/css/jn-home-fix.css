@@ -203,7 +203,7 @@ html body #top .hero-stage .hero-copy .hero-hint{
 .jn-ap .jn-ap-vol svg{fill:none;stroke:currentColor;stroke-width:1.7}
 .jn-ap-time{
   flex:0 0 auto;min-width:86px;text-align:center;
-  font-size:.92rem;font-weight:600;letter-spacing:.04em;
+  font-size:1.02rem;font-weight:700;letter-spacing:.10em;
   color:var(--jn-ink);font-variant-numeric:tabular-nums;
 }
 .jn-ap-seek{
@@ -235,7 +235,7 @@ html body #top .hero-stage .hero-copy .hero-hint{
 @media(max-width:559px){
   .jn-ap{gap:8px;padding:7px 10px}
   .jn-ap .jn-ap-play{width:40px;height:40px}
-  .jn-ap-time{min-width:78px;font-size:.86rem}
+  .jn-ap-time{min-width:74px;font-size:.98rem}
 }
 html[data-theme="dark"] .jn-ap{
   background-color:rgba(255,255,255,.075);
