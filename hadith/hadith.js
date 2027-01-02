@@ -17,7 +17,10 @@
     for (var i = 0; i < 10; i++) s = s.split(AR.charAt(i)).join(String(i));
     s = s.replace(/[\u060C\u061B\u061F\u066A-\u066D\u06D4\uFD3E\uFD3F]/g, ' ');
     s = s.replace(/[^\w\u0600-\u06FF]+/g, ' ');
-    return s.replace(/\s+/g, ' ').trim();
+    s = s.replace(/\s+/g, ' ').trim();
+    /* توحيد أدوات الاسم: أبو / أبي / أبا صيغة واحدة، عشان البحث باسم الراوي يلاقي كل صيغه */
+    s = s.split(' ').map(function (t) { return (t === 'ابو' || t === 'ابي' || t === 'ابا') ? 'ابو' : t; }).join(' ');
+    return s;
   }
   function el(id) { return document.getElementById(id); }
   function txt(n) { return String(n).replace(/\d/g, function (d) { return AR.charAt(+d); }); }
@@ -47,6 +50,8 @@
     var tokens = nq.split(' ').filter(function (t) { return t.length >= 2 || /^[0-9]+$/.test(t); });
     if (!tokens.length) { state.rows = []; state.q = q; state.mode = 'قصيرة'; state.ms = 0; render(); return; }
     var isNum = /^[0-9]+$/.test(nq);
+    /* استعلام فيه أداة اسم (أبو/ابن) = بحث باسم راوٍ: مطابقة بالعبارة بس، مش كلمات متفرقة */
+    var isName = /(^| )(ابو|ابن)( |$)/.test(nq);
     var scope = state.coll ? [state.coll] : COLLS;
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
     var exact = 0;
@@ -60,7 +65,7 @@
           if (String(n).indexOf(nq) === 0) { hit = true; kind = 2; }
         } else {
           if (t.indexOf(nq) >= 0) { hit = true; kind = 2; exact++; }
-          else {
+          else if (!isName) {
             var all = true;
             for (var k = 0; k < tokens.length; k++) { if (t.indexOf(tokens[k]) < 0) { all = false; break; } }
             if (all) { hit = true; kind = 1; }
