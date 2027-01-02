@@ -231,7 +231,19 @@
       }
     }catch(err){}
   }
+  function isHome() {
+    var p = location.pathname;
+    return p === '/' || p === '/index.html';
+  }
+  function stripHomeOnlyLines() {
+    var kill = document.querySelectorAll('.jn-rights, .jn-sadaqa, .jn-supervised');
+    for (var k = 0; k < kill.length; k++) {
+      if (kill[k].parentNode) kill[k].parentNode.removeChild(kill[k]);
+    }
+  }
   function ensureFooter() {
+    /* قاعدة سامي (٢٢ ديسمبر): جملة الصدقة وسطر الحقوق على الرئيسية بس */
+    if (!isHome()) { stripHomeOnlyLines(); return; }
     var foot = document.querySelector('footer, .jn-foot, .jn-net, .fgrid');
     if (!foot) return;
     var host = foot;
