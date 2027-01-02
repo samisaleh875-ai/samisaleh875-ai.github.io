@@ -878,3 +878,41 @@ html[data-theme="dark"] :is(.lang-btn, .lang-t):not(#a1):not(#a2):not(#a3):not(#
   background: #12233c !important;
   color: var(--jn-dk-ink) !important;
 }
+
+/* ===== ٨) جداول الوضع الغامق: خلايا المواقيت كانت نصًّا فاتحًا على خلفية فاتحة ===== */
+html[data-theme="dark"] th:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  background: var(--jn-dk-surface-2) !important;
+  color: var(--jn-dk-ink-strong) !important;
+  border-color: var(--jn-dk-line) !important;
+}
+html[data-theme="dark"] td:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  background: transparent !important;
+  color: var(--jn-dk-ink) !important;
+  border-color: var(--jn-dk-line) !important;
+}
+html[data-theme="dark"] :is(table, thead, tbody, tr):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  border-color: var(--jn-dk-line) !important;
+}
+html[data-theme="dark"] tr:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] tr:nth-child(2n):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  background-color: rgba(255, 255, 255, .04) !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] :is(table, thead, tbody, tr, td, th):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  background-image: none !important;
+}
+
+/* ===== ٩) /prayer-times/: كروت الأوقات وزر القبلة ===== */
+html:not([data-theme="dark"]) :is(.jnd-t):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  border: 1px solid rgba(255, 255, 255, .45) !important;
+  background: rgba(255, 255, 255, .06) !important;
+}
+html[data-theme="dark"] :is(.jnd-t):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  border: 1px solid rgba(255, 255, 255, .30) !important;
+}
+html :is(p.qb-link a, .qb-link a):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  color: #e8f0f8 !important;
+}
