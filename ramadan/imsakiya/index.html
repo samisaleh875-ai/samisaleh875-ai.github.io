@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-pal="gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إمساكية رمضان ١٤٤٨ — جَنَّةُ القُرآنِ</title>
+<meta name="description" content="إمساكية رمضان ١٤٤٨ (فبراير–مارس ٢٠٢٧): الإمساك والإفطار لكل يوم، محسوبة لمدينتك بمحرك مواقيت الموقع نفسه.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/ramadan/imsakiya/">
+<link rel="stylesheet" href="/assets/css/soft-glass.css">
+<script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
+<script src="/assets/js/jn-soft-glass.js" defer></script>
+<script src="/js/jn-chrome.js" defer></script>
+<script src="/i18n/boot.js" defer></script>
+<script src="/fresh-check.js" defer></script>
+<style>
+  .ims-wrap{max-width:760px;margin:0 auto;padding:14px}
+  .ims-card{background:#fffdf8;border:1px solid #e6dcc4;border-radius:16px;padding:16px;margin:14px 0}
+  .ims-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .ims-bar select{min-height:44px;border:1px solid #e2dccb;border-radius:12px;background:#fffcf5;color:#174638;padding:0 12px;font:inherit;max-width:100%}
+  .ims-btn{min-height:44px;border:1px solid #c9a24e;border-radius:12px;background:#0b1a2b;color:#f3e8d0;padding:0 14px;font:inherit;cursor:pointer}
+  table.ims{width:100%;border-collapse:collapse;font-size:15px}
+  table.ims th,table.ims td{padding:9px 4px;border-bottom:1px solid #efe7d5;text-align:center}
+  table.ims thead th{background:#f6efe0;font-size:13px;color:#5b4a2a}
+  table.ims td.day{font-weight:700;color:#174638}
+  table.ims td.time{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.ims td.imsak{color:#8a5a12;font-weight:700;line-height:1.35}
+  table.ims td.imsak small{display:block;font-weight:400;font-size:11px;color:#7b8f9a}
+  .ims-note{font-size:13px;line-height:1.9;color:#5b6b7c;margin:8px 0 0}
+  .ims-city{font-weight:700;color:#174638}
+  @media (max-width:420px){ table.ims{font-size:14px} table.ims th,table.ims td{padding:8px 3px} table.ims thead th{font-size:12px} }
+</style>
+</head>
+<body>
+<main class="page-main" id="main">
+<div class="ims-wrap">
+  <h1 class="ptitle" style="font-size:26px;margin:10px 0 6px">إمساكية رمضان ١٤٤٨</h1>
+  <p class="lead" style="margin:0 0 10px">ثلاثون يومًا: الإمساك والإفطار، محسوبة لمدينتك بمحرك مواقيت الموقع نفسه.</p>
+
+  <section class="ims-card">
+    <div class="ims-bar">
+      <label for="imsCity" style="font-size:14px">مدينتك</label>
+      <select id="imsCity" aria-label="اختر مدينتك"></select>
+      <button type="button" class="ims-btn" id="imsGeo">موقعي</button>
+    </div>
+    <p class="ims-note">المواقيت محسوبة لـ<span class="ims-city" id="imsCityName">القاهرة</span> · بتوقيت جهازك · طريقة الحساب: زاوية الفجر ١٩٫٥° والعشاء ١٧٫٥°.</p>
+  </section>
+
+  <section class="ims-card">
+    <table class="ims" id="imsTable">
+      <thead><tr><th>رمضان</th><th>التاريخ</th><th>الإمساك</th><th>المغرب</th></tr></thead>
+      <tbody><tr><td colspan="4">جارٍ الحساب…</td></tr></tbody>
+    </table>
+    <p class="ims-note" id="imsTop">عمود «الإمساك» محسوب احتياطًا <b>قبل الفجر بعشر دقايق</b>، وتحته وقت الفجر نفسه.</p>
+    <p class="ims-note" id="imsFoot">أول رمضان ١٤٤٨ = ٨ فبراير ٢٠٢٧ (تقويم أم القرى)، والثلاثون يومًا تنتهي ٩ مارس ٢٠٢٧. بداية الشهر تعتمد على رؤية الهلال في بلدك، فاختلاف يوم وارد.</p>
+  </section>
+</div>
+</main>
+<script src="/cities.f613b9f3.js"></script>
+<script src="/app/js/prayer.js"></script>
+<script>
+(function () {
+  'use strict';
+  var START = new Date(2027, 1, 8);      /* ١ رمضان ١٤٤٨ = ٨ فبراير ٢٠٢٧ */
+  var DAYS = 30;
+  var sel = document.getElementById('imsCity');
+  var nameEl = document.getElementById('imsCityName');
+  var tbody = document.querySelector('#imsTable tbody');
+  var CITY_KEY = 'jn.city';
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function hhmm(h) {
+    if (!isFinite(h)) return '—';
+    var m = Math.round(h * 60) % (24 * 60); if (m < 0) m += 24 * 60;
+    var H = Math.floor(m / 60), M = m % 60;
+    return ar((H < 10 ? '0' : '') + H) + ':' + ar((M < 10 ? '0' : '') + M);
+  }
+  function cityByName(n) {
+    if (!window.CITIES) return null;
+    for (var i = 0; i < window.CITIES.length; i++) if (window.CITIES[i][0] === n || window.CITIES[i][1] === n) return window.CITIES[i];
+    return null;
+  }
+  function tzOffset(d) { return -d.getTimezoneOffset() / 60; }
+
+  function render(c) {
+    if (!c) return;
+    nameEl.textContent = c[0];
+    var lat = c[2], lon = c[3], rows = '';
+    for (var i = 0; i < DAYS; i++) {
+      var d = new Date(START.getFullYear(), START.getMonth(), START.getDate() + i);
+      var t = window.QPRAY.times({ date: d, tz: tzOffset(d), lat: lat, lon: lon, fajr: 19.5, isha: 17.5 });
+      var g = ar(d.getDate()) + '/' + ar(d.getMonth() + 1);
+      rows += '<tr><td class="day">' + ar(i + 1) + '</td><td>' + g + '</td>' +
+        '<td class="time imsak">' + hhmm(t.fajr - 10 / 60) + '<small>الفجر ' + hhmm(t.fajr) + '</small></td>' +
+        '<td class="time">' + hhmm(t.maghrib) + '</td></tr>';
+    }
+    tbody.innerHTML = rows;
+  }
+
+  /* قائمة المدن */
+  try {
+    if (window.CITIES) {
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < window.CITIES.length; i++) {
+        var o = document.createElement('option');
+        o.value = window.CITIES[i][0]; o.textContent = window.CITIES[i][0];
+        frag.appendChild(o);
+      }
+      sel.appendChild(frag);
+    }
+  } catch (e) {}
+
+  var saved = null;
+  try { saved = localStorage.getItem(CITY_KEY); } catch (e) {}
+  var initial = cityByName(saved) || cityByName('القاهرة') || (window.CITIES && window.CITIES[0]);
+  if (initial) { sel.value = initial[0]; render(initial); }
+
+  sel.addEventListener('change', function () {
+    var c = cityByName(this.value);
+    try { localStorage.setItem(CITY_KEY, this.value); } catch (e) {}
+    render(c);
+  });
+
+  document.getElementById('imsGeo').addEventListener('click', function () {
+    var btn = this;
+    if (!navigator.geolocation) { btn.textContent = 'المتصفح مش بيدعم الموقع'; return; }
+    btn.textContent = 'بنحدد…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      btn.textContent = 'موقعي';
+      render([ 'موقعك', 'Here', pos.coords.latitude, pos.coords.longitude, '', '' ]);
+      sel.value = '';
+    }, function () { btn.textContent = 'تعذّر تحديد الموقع'; setTimeout(function () { btn.textContent = 'موقعي'; }, 2500); }, { timeout: 8000 });
+  });
+})();
+</script>
+</body>
+</html>
