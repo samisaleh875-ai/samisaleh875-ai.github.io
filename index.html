@@ -32,6 +32,14 @@
 (function(){
   try{ if(!window.__AD_NAMES && window.HF_NAMES) window.__AD_NAMES = window.HF_NAMES; }catch(e){}window.__jnLangSwitch=1;var d=document.documentElement;d.className+=' js';
 try{
+ /* ترحيل مرة واحدة: أي قيمة jn.theme قديمة (من فترة الثيم الغامق) تتشال،
+    فكل زائر يبدأ فاتح. اختياره هو بعد كده بيتحفظ عادي. */
+ if(!localStorage.getItem('jn.theme.v3')){
+   try{localStorage.removeItem('jn.theme');}catch(e){}
+   try{localStorage.setItem('jn.theme.v3','1');}catch(e){}
+ }
+}catch(e){}
+try{
  var t=localStorage.getItem('jn.theme');
  if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}
  var l=localStorage.getItem('jannat.lang');
