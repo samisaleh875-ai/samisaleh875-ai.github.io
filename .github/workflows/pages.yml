@@ -637,17 +637,30 @@ jobs:
           if [ -e _site/jannat-stage-preview ]; then echo "::error::المسار لسه موجود"; exit 1; fi
           echo "jannat-stage-preview اتشال من _site"
 
+      - name: SHA فرع الأصول (مفتاح الكاش)
+        id: assetsha
+        run: echo "sha=$(git ls-remote origin refs/heads/assets | cut -f1)" >> "$GITHUB_OUTPUT"
+      - name: كاش صور المصحف المقصوصة (قص مرة واحدة لكل نسخة أصول)
+        id: mushcache
+        uses: actions/cache@v4
+        with:
+          path: _site/mushaf
+          key: mushaf-trim-v2-${{ steps.assetsha.outputs.sha }}
       - name: صور المصحف جوه الموقع — من فرع الأصول (مفيش CDN)
         run: |
           set -euo pipefail
-          git fetch -q --depth=1 origin assets
-          mkdir -p _site/mushaf
-          for ed in madani tajweed hafs; do
-            git archive FETCH_HEAD "mushaf/$ed" | tar -x -C _site
-          done
-          echo "حجم صور المصحف: $(du -sh _site/mushaf | cut -f1)"
-          python3 -m pip install --quiet --disable-pip-version-check pillow numpy
-          python3 tools/trim_mushaf.py _site/mushaf --report trim-report.json
+          if [ "${{ steps.mushcache.outputs.cache-hit }}" = "true" ]; then
+            echo "صور المصحف من الكاش — مفيش قص ولا استخراج: $(du -sh _site/mushaf | cut -f1)"
+          else
+            git fetch -q --depth=1 origin assets
+            mkdir -p _site/mushaf
+            for ed in madani tajweed hafs; do
+              git archive FETCH_HEAD "mushaf/$ed" | tar -x -C _site
+            done
+            echo "حجم صور المصحف: $(du -sh _site/mushaf | cut -f1)"
+            python3 -m pip install --quiet --disable-pip-version-check pillow numpy
+            python3 tools/trim_mushaf.py _site/mushaf --report trim-report.json
+          fi
           python3 - <<'PYMAN'
           import hashlib, json, os, pathlib
           root = pathlib.Path('_site/mushaf')
