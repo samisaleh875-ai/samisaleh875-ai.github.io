@@ -22,9 +22,16 @@ const PAGES = opt('pages', '/,/tafsir/,/hadith/,/quran/,/quran/1.html').split(',
 const WIDTH = Number(opt('width', '911'));
 const MIN = Number(opt('min', '4.5'));
 
-let chromium;
+let chromium = null;
 try { ({ chromium } = await import('playwright')); }
-catch { ({ chromium } = await import(join(ROOT, 'tools/preflight/node_modules/playwright-core/index.mjs'))); }
+catch {
+  try { ({ chromium } = await import(join(ROOT, 'tools/preflight/node_modules/playwright-core/index.mjs'))); }
+  catch { chromium = null; }
+}
+if (!chromium) {
+  console.log('بوابة الوضع الغامق: مفيش متصفح في البيئة — اتخطّت (مش فشل)');
+  process.exit(0);
+}
 
 const LAUNCH = { args: ['--no-sandbox'] };
 if (process.env.CHROME_PATH) LAUNCH.executablePath = process.env.CHROME_PATH;
