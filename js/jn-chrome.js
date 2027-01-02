@@ -236,7 +236,7 @@
     return p === '/' || p === '/index.html';
   }
   function stripHomeOnlyLines() {
-    var kill = document.querySelectorAll('.jn-rights, .jn-sadaqa, .jn-supervised');
+    var kill = document.querySelectorAll('.jn-rights, .jn-sadaqa, .jn-sadaqa-line, .jn-supervised');
     for (var k = 0; k < kill.length; k++) {
       if (kill[k].parentNode) kill[k].parentNode.removeChild(kill[k]);
     }
