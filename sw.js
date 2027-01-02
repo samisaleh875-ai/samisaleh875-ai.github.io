@@ -37,6 +37,7 @@ const CORE = [
   /* jn-reader-core */
   '/read/sira1/', '/read/sira2/', '/js/jn-reader.js', '/assets/css/jn-reader.css',
   '/assets/vendor/pdfjs/pdf.min.mjs', '/assets/vendor/pdfjs/pdf.worker.min.mjs',
+  '/assets/css/jn-home-fix.css', '/assets/js/jn-home-fix.js',
   'quiz/', 'js/jn-quiz.js', 'data/quiz.json'
 
 

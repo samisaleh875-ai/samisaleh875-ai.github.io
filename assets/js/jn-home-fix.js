@@ -136,7 +136,7 @@
       var am=(ref.textContent||'').match(/الآية\s*([\d٠-٩]+)/);
       var a=am?parseInt(am[1].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10):null;
       if(!s||!a)return;
-      if(el.querySelector('.jn-audio'))return;
+      if(el.querySelector('audio'))return;
       var native=document.createElement('audio');
       native.controls=true;native.preload='none';native.className='jn-audio-native';
       native.src=urlFor(s,a);
