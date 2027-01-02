@@ -1902,7 +1902,7 @@ window.__secDefV331 = 1;
   function T(a, b) { return en() ? b : a; }
   /* صوت الآيات بقى من API مؤسسة القرآن (Quran Foundation) — ترخيص مكتوب بيسمح بعرض المحتوى جوه التطبيق.
      مفيش تحميل ولا إعادة توزيع للملفات: بنجيب روابط الـAPI ونشغّلها زي ما هي. */
-  var QREC = { min: 8, alafasy: 7 };
+  var QREC = { min: 8, ahmed_ibn_ali_al_ajamy: 7 };
   var KURL = {};
   function kidUrls(sura, cb) {
     var key = rec + ':' + sura;
@@ -2008,7 +2008,7 @@ window.__secDefV331 = 1;
   var rowRec = el('div', 'jqk_row');
   rowRec.appendChild(el('span', null, T('القارئ:', 'Reciter:')));
   var recBtns = [];
-  [['min', T('المنشاوي', 'Al-Minshawi')], ['alafasy', T('العفاسي', 'Al-Afasy')]].forEach(function (p) {
+  [['min', T('المنشاوي', 'Al-Minshawi')], ['ahmed_ibn_ali_al_ajamy', T('العجمي', 'al-Ajamy')]].forEach(function (p) {
     var b = el('button', 'jqk_p' + (p[0] === 'min' ? ' on' : ''), p[1]); b.type = 'button';
     b.addEventListener('click', function () { rec = p[0]; recBtns.forEach(function (x) { x.classList.toggle('on', x === b); }); stopAudio(); });
     recBtns.push(b); rowRec.appendChild(b);
@@ -2016,7 +2016,7 @@ window.__secDefV331 = 1;
 
   var msg = el('p', 'jqk_msg');
   var stars = el('div', 'jqk_stars');
-  var src = el('p', 'jqk_src', T('التلاوة: الشيخ محمد صديق المنشاوي أو مشاري العفاسي — نصوص الآيات من مصحف المدينة عبر api.alquran.cloud.', 'Recitation: Al-Minshawi or Al-Afasy \u2014 ayah text from api.alquran.cloud.'));
+  var src = el('p', 'jqk_src', T('التلاوة: الشيخ محمد صديق المنشاوي أو أحمد بن علي العجمي — نصوص الآيات من مصحف المدينة عبر api.alquran.cloud.', 'Recitation: Al-Minshawi or al-Ajamy \u2014 ayah text from api.alquran.cloud.'));
   card.appendChild(chips); card.appendChild(box); card.appendChild(ctrl);
   card.appendChild(rowRep); card.appendChild(rowRec);
   card.appendChild(msg); card.appendChild(stars); card.appendChild(src);

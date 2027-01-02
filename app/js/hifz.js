@@ -9,7 +9,7 @@
   var suraSel, fromIn, toIn, repBox, hideBtn, txtEl, playBtn, stopBtn, progEl, doneBtn, edSel;
   var rep = 3, round = 1, pos = 0, seq = [], playing = false, hide = false;
   var EDITIONS = [
-    { id: 'Alafasy_128kbps', ar: 'مشاري العفاسي', en: 'Alafasy' },
+    { id: 'Ahmed_Ibn_Ali_Al_Ajamy_128kbps', ar: 'أحمد بن علي العجمي', en: 'Ahmed_Ibn_Ali_Al_Ajamy' },
     { id: 'Husary_128kbps', ar: 'محمود الحصري', en: 'Husary' },
     { id: 'Abdul_Basit_Murattal_192kbps', ar: 'عبدالباسط عبدالصمد', en: 'Abdul Basit' },
     { id: 'Hudhaify_128kbps', ar: 'علي الحذيفي', en: 'Hudhaify' },

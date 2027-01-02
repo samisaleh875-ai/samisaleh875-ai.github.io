@@ -227,8 +227,8 @@
     el('hifz_txt').style.visibility = 'visible';
     el('hifz_tbox').hidden = true;
     var total = reps;
-    var rec = (el('arec') && el('arec').value) || 'ar.alafasy';
-    var m = window.MQ[rec] || window.MQ['ar.alafasy'];
+    var rec = (el('arec') && el('arec').value) || 'ar.ahmed_ibn_ali_al_ajamy';
+    var m = window.MQ[rec] || window.MQ['ar.ahmed_ibn_ali_al_ajamy'];
     function round() {
       if (!playing) return;
       if (repN >= total) {

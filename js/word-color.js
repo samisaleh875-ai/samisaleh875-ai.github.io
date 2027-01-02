@@ -7,7 +7,7 @@
   var au = document.getElementById("aud");
   if (!box || !au) return;
 
-  var API = "https://api.mp3quran.net/v4/recitations/mishary-alafasy/r1/surahs/";
+  var API = "https://api.mp3quran.net/v4/recitations/mishary-ahmed_ibn_ali_al_ajamy/r1/surahs/";
   var mem = {};
   var words = null;
   var offset = 0;

@@ -375,7 +375,7 @@ function mbAr(n) {
   o.preload = "none";
   var t = 0;
   var EAF = {
-    "ar.alafasy": "Alafasy_128kbps",
+    "ar.ahmed_ibn_ali_al_ajamy": "Ahmed_Ibn_Ali_Al_Ajamy_128kbps",
     "ar.husary": "Husary_128kbps",
     "ar.minshawi": "Minshawy_Murattal_128kbps",
     "ar.shaatree": "Abu_Bakr_Ash-Shaatree_128kbps",
@@ -392,7 +392,7 @@ function mbAr(n) {
     var sur = +document.getElementById("tsur").value,
       ay = +document.getElementById("tay").value,
       rec = document.getElementById("arec").value;
-    return "https://everyayah.com/data/" + (EAF[rec] || "Alafasy_128kbps") + "/" + pad(sur) + pad(ay) + ".mp3";
+    return "https://everyayah.com/data/" + (EAF[rec] || "Ahmed_Ibn_Ali_Al_Ajamy_128kbps") + "/" + pad(sur) + pad(ay) + ".mp3";
   }
   function lbl() {
     var sur = +document.getElementById("tsur").value,
@@ -5486,9 +5486,9 @@ function qrInit() {
     return String(t).padStart(3, "0");
   };
   window.MQ = {
-    "ar.alafasy": {
+    "ar.ahmed_ibn_ali_al_ajamy": {
       id: 123,
-      u: "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/"
+      u: "https://cdn.mp3quran.net/audio/mishary-ahmed_ibn_ali_al_ajamy/r1/"
     },
     "ar.husary": {
       id: 118,

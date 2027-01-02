@@ -142,7 +142,7 @@
   /* ================= محفوظاتي ================= */
   /* ---------- التلاوة آية بآية (everyayah) ---------- */
   var AYAH_REC = [
-    { id: 'Alafasy_64kbps', n: 'مشاري العفاسي', e: 'Mishary al-Afasy' },
+    { id: 'Ahmed_Ibn_Ali_Al_Ajamy_128kbps', n: 'أحمد بن علي العجمي', e: 'Ahmed ibn Ali al-Ajamy' },
     { id: 'Husary_64kbps', n: 'محمود خليل الحصري', e: 'Mahmoud al-Husary' },
     { id: 'Abdul_Basit_Murattal_64kbps', n: 'عبدالباسط عبدالصمد', e: 'Abdul Basit' },
     { id: 'ahmed_ibn_ali_al_ajamy_128kbps', n: 'أحمد بن علي العجمي', e: 'Ahmad al-Ajmi' }

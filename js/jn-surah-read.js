@@ -16,16 +16,22 @@
   var PS = [].slice.call(document.querySelectorAll('p.a[id^="a"]'));
   if (!PS.length) return;
 
+  /* القرّاء: العجمي (المفضّل عند سامي) ثم الحصري والمنشاوي وعبد الباسط والمعيقلي.
+     أحمد بن علي العجمي متشال من الموقع كله — سامي ما بيحبهوش. */
   var RECS = [
+    ['Ahmed_Ibn_Ali_Al_Ajamy_128kbps', 'أحمد بن علي العجمي'],
     ['Husary_128kbps', 'محمود خليل الحصري'],
     ['Minshawy_Murattal_128kbps', 'محمد صديق المنشاوي'],
     ['Abdul_Basit_Murattal_192kbps', 'عبد الباسط عبد الصمد'],
-    ['MaherAlMuaiqly128kbps', 'ماهر المعيقلي'],
-    ['Alafasy_128kbps', 'مشاري العفاسي']
+    ['MaherAlMuaiqly128kbps', 'ماهر المعيقلي']
   ];
   var REC_KEY = 'jn_reciter';
-  var rec = 'Husary_128kbps';
-  try { var r0 = localStorage.getItem(REC_KEY); if (r0) rec = r0; } catch (e) {}
+  var rec = 'Ahmed_Ibn_Ali_Al_Ajamy_128kbps';
+  try {
+    var r0 = localStorage.getItem(REC_KEY);
+    /* أي قيمة قديمة مش في القائمة (زي Ahmed_Ibn_Ali_Al_Ajamy) بتتطنّش */
+    if (r0) { for (var ri = 0; ri < RECS.length; ri++) { if (RECS[ri][0] === r0) { rec = r0; break; } } }
+  } catch (e) {}
 
   var D = '٠١٢٣٤٥٦٧٨٩';
   function ar(x) { return String(x).replace(/[0-9]/g, function (c) { return D[+c]; }); }

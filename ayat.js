@@ -188,7 +188,7 @@ async function saPlay(i,times){
  saStop();
  var e=SA[i],msg=document.getElementById('sa_msg'+i);
  try{
-  var d=(await j2(API2+'ayah/'+e.s+':'+e.a1+'/ar.alafasy')).data;
+  var d=(await j2(API2+'ayah/'+e.s+':'+e.a1+'/ar.ahmed_ibn_ali_al_ajamy')).data;
   if(!d||!d.audio)throw 0;
   SAAU=new Audio(d.audio);SAREP=times;
   var done=function(){SAREP--;if(SAREP>0){if(msg)msg.textContent='باقي '+SAREP+' مرة';SAAU.currentTime=0;SAAU.play()}else if(msg)msg.textContent='خلص التكرار'};

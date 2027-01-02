@@ -1,7 +1,7 @@
 /* جَنَّة — معاينة دفاع الرئيسية: أيقونة جَنَّة + زر ليلي/نهاري + تلاوة لكل آية معروضة */
 (function(){
   'use strict';
-  var CDN='https://verses.quran.com/Alafasy/mp3/';
+  var CDN='https://everyayah.com/data/Ahmed_Ibn_Ali_Al_Ajamy_128kbps/';
   function pad3(n){n=String(n);while(n.length<3)n='0'+n;return n;}
   function urlFor(s,a){return CDN+pad3(s)+pad3(a)+'.mp3';}
 

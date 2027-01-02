@@ -7,7 +7,7 @@
   var KEY = "jn_play_v1";
   var CDN = "https://cdn.mp3quran.net/";
   var RECITERS = [
-    { id: "ar.alafasy", name: "مشاري العفاسي" },
+    { id: "ar.ahmed_ibn_ali_al_ajamy", name: "أحمد بن علي العجمي" },
     { id: "ar.abdulbasitmurattal", name: "عبد الباسط (مرتل)" },
     { id: "ar.husary", name: "محمود خليل الحصري" },
     { id: "ar.minshawi", name: "محمد صديق المنشاوي" }

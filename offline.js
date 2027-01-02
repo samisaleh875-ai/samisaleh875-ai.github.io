@@ -4,7 +4,7 @@
   'use strict';
   var CACHE = 'jq-audio-v1';
   var NAME = {
-    'ar.alafasy': 'مشاري العفاسي', 'ar.husary': 'محمود خليل الحصري',
+    'ar.ahmed_ibn_ali_al_ajamy': 'أحمد بن علي العجمي', 'ar.husary': 'محمود خليل الحصري',
     'ar.minshawi': 'محمد صديق المنشاوي', 'ar.shaatree': 'أبو بكر الشاطري',
     'ar.hudhaify': 'علي الحذيفي', 'ar.basit': 'عبدالباسط عبدالصمد (مرتل)',
     'ar.basit_mj': 'عبدالباسط عبدالصمد (مجود)', 'ar.banna_mj': 'محمود علي البنا (مجود)'

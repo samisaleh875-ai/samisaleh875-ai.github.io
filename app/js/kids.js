@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var KEY = 'qapp2.kids';
-  var ED_KID = 'Minshawy_Teacher_128kbps', ED_BIG = 'Alafasy_128kbps';
+  var ED_KID = 'Minshawy_Teacher_128kbps', ED_BIG = 'Ahmed_Ibn_Ali_Al_Ajamy_128kbps';
   var ORDER = [1, 114, 113, 112, 110, 109, 111, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78];
   var COLORS = ['#e8b83a', '#63b79a', '#7fa8e0', '#e08a6a', '#a98fd6', '#d987a6', '#6fbdd6', '#b8a05c'];
   var DB = 'qapp2-audio', STORE = 'files', dbp = null;
@@ -226,7 +226,7 @@
       '</select></label>' +
       '<label class="ksel">' + L('الصوت', 'Voice') + '<select id="kEd">' +
       '<option value="' + ED_KID + '"' + (ed === ED_KID ? ' selected' : '') + '>' + L('المعلّم', 'Teacher') + '</option>' +
-      '<option value="' + ED_BIG + '"' + (ed === ED_BIG ? ' selected' : '') + '>العفاسي</option>' +
+      '<option value="' + ED_BIG + '"' + (ed === ED_BIG ? ' selected' : '') + '>العجمي</option>' +
       '</select></label>' +
       '<button data-act="next">' + (a >= inf.ayas ? L('انتهت', 'Finish') : L('التالية', 'Next')) + ' ›</button></div>' +
       '<div class="krow2"><button class="kbig alt wide" data-act="playall">▶ ' + L('اسمع السورة كلها', 'Listen to the whole surah') + '</button></div>' +

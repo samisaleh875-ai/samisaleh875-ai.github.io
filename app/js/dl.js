@@ -4,7 +4,7 @@
   'use strict';
   var DB = 'qapp2-audio', STORE = 'files', dbp = null;
   var AYAH_EDS = [
-    { id: 'Alafasy_128kbps', ar: 'مشاري العفاسي' },
+    { id: 'Ahmed_Ibn_Ali_Al_Ajamy_128kbps', ar: 'أحمد بن علي العجمي' },
     { id: 'Minshawy_Teacher_128kbps', ar: 'المنشاوي المعلّم' },
     { id: 'Husary_128kbps', ar: 'محمود الحصري' },
     { id: 'Abdul_Basit_Murattal_192kbps', ar: 'عبدالباسط عبدالصمد' }
