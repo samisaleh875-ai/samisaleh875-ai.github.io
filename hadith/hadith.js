@@ -129,7 +129,12 @@
   function initSearch() {
     var q = el('q'), fcol = el('fcol'), fbook = el('fbook');
     if (!q || !fcol) return;
-    get('/hadith/data/books.json').then(function (d) { books = d; }).catch(function () { books = {}; });
+    /* الفلتر الظاهر في الصفحة يبدأ فعّالًا: البحث من صفحة البخاري يبحث في البخاري أولًا */
+    state.coll = fcol.value || '';
+    get('/hadith/data/books.json').then(function (d) {
+      books = d;
+      if (state.coll) fcol.dispatchEvent(new Event('change'));
+    }).catch(function () { books = {}; });
     var timer = null, pending = false;
 
     function need() { return state.coll ? [state.coll] : COLLS; }
