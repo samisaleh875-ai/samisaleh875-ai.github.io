@@ -106,9 +106,16 @@ if (list.length > 50000) {
   process.exit(1);
 }
 
+// كل مسار بيتعمل له percent-encoding: الحروف العربية بتتحول %D9%85… — الرابط الخام بيرجع ٤٠٠.
+const encSeg = (seg) => {
+  try { return encodeURIComponent(decodeURIComponent(seg)); }
+  catch { return encodeURIComponent(seg); }
+};
+const encPath = (p) => p.split('/').map(encSeg).join('/');
+
 const lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
 for (const u of list) {
-  lines.push('  <url><loc>' + base + u.replace(/&/g, '&amp;') + '</loc><lastmod>' + lastmod(u) + '</lastmod></url>');
+  lines.push('  <url><loc>' + base + encPath(u).replace(/&/g, '&amp;') + '</loc><lastmod>' + lastmod(u) + '</lastmod></url>');
 }
 lines.push('</urlset>');
 const xml = lines.join('\n') + '\n';
