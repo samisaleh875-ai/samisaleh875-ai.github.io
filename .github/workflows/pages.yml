@@ -338,6 +338,15 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: تنزيل الأصول الثقيلة من Release (m3jam · qurra · tafsir-data)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -d m3jam ]; then
+            gh release download jannat-assets-v1 -p jannat-assets-v1.tar.gz -D /tmp
+            tar xzf /tmp/jannat-assets-v1.tar.gz
+          fi
       - uses: actions/checkout@v5
         with:
           repository: samisaleh875-ai/shuyukh
