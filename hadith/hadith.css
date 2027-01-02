@@ -138,6 +138,9 @@ body.hx .meta{color:var(--hx-muted);font-size:17px;margin:0 0 16px}
 .hx-meta dt{color:var(--hx-gold);font-weight:700;white-space:nowrap}
 .hx-meta dd{margin:0;color:var(--hx-ink-2);overflow-wrap:anywhere}
 .hx-meta a{color:#0b3f63}
+.hx-meta dd.hx-na{color:#8a6a1f;font-weight:700}
+.hx-meta .hx-ref{color:#4a6076;font-size:14px;font-weight:400}
+.hx-search-hint{font-size:14px;color:var(--hx-muted);margin:6px 0 0;line-height:1.7}
 .hx-acts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
 .hx-acts button{
   font:inherit;font-size:16px;padding:5px 11px;border-radius:9px;border:1px solid var(--hx-line);
