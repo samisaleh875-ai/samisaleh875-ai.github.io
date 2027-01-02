@@ -916,3 +916,12 @@ html[data-theme="dark"] :is(.jnd-t):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5)
 html :is(p.qb-link a, .qb-link a):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
   color: #e8f0f8 !important;
 }
+
+/* ── زر أساسي على خلفية تيل (ختمة/عمر): النص أبيض زي الوضع الليلي ──
+   قاعدة soft-glass بتحقن color:var(--ink-2) على كل الأزرار جوه الشيت،
+   فكان الزر التيل نصّه كحلي = ٢٫٠١:١. الأبيض على #0f766e = ٥٫٤٧:١. */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#age_in, #khatma_in) .tv_btn:not(.tv_btn2){
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-shadow:none !important;
+}
