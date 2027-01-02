@@ -1,22 +1,22 @@
 /* جَنَّة — معاينة دفعة الرئيسية (٦ بنود) — لا تُحمَّل على الحي */
-/* (١) الخلفية أزرق سماوي فاتح — الهيرو والهيدر كمان */
+/* (١) البانر: صورة المسجد بالليل — والهيرو نفسه غامق عشان النص يبان */
 .hero-stage,.hero-photo{
-  background-color:#e6f2fb!important;
-  background-image:none!important;
+  background-color:#0a1b2e!important;
+  background-image:url(/assets/img/hero-night.webp)!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
 }
 .hero-stage::after,.hero-stage::before,.hero-photo::after,.hero-photo::before{display:none!important}
 .hero-art{display:none!important}
-.hero-stage{border:1px solid #cfe2f5!important}
-.hero-copy .title,.hero-copy h1{
-  color:#0d2b4e!important;background:none!important;
-  -webkit-text-fill-color:#0d2b4e!important;text-shadow:none!important;
-}
-.hero-copy .sub{color:#123a5a!important;background:none!important;text-shadow:none!important}
-.hero-copy .tag{
-  color:#123a5a!important;background:rgba(255,255,255,.82)!important;
-  border:1px solid #cfe2f5!important;text-shadow:none!important;
-}
 
+/* الموبايل: الصورة كاملة (المسجد والهلال) — مش قص من الجناب */
+@media(max-width:559px){
+  .hero-stage{
+    background-size:100% auto!important;
+    background-position:top center!important;
+  }
+}
 /* (٢) مفيش تداخل: العنوان والوصف والشريط فوق بعض — كل واحد في سطر لوحده */
 .hero-copy{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important}
 .hero-copy .title,.hero-copy .sub,.hero-copy .tag{position:static!important;margin:0!important;transform:none!important}

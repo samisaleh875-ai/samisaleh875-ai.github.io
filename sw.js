@@ -34,6 +34,9 @@ const CORE = [
   'mutashabihat/', 'tasmee3/', 'js/jn-mutash.js', 'js/jn-tasmee.js',
   'riwayat/', 'js/jn-riwayat.js',
   'search/tafsir/', 'js/jn-pf.js',
+  /* jn-reader-core */
+  '/read/sira1/', '/read/sira2/', '/js/jn-reader.js', '/assets/css/jn-reader.css',
+  '/assets/vendor/pdfjs/pdf.min.mjs', '/assets/vendor/pdfjs/pdf.worker.min.mjs',
   'quiz/', 'js/jn-quiz.js', 'data/quiz.json'
 
 

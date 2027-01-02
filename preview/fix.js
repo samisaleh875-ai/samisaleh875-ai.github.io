@@ -152,24 +152,41 @@
     var sky='#e6f2fb', ink='#0d2b4e', ink2='#123a5a';
     var hero=document.querySelector('.hero-stage');
     if(hero){
-      hero.style.setProperty('background-color',sky,'important');
-      hero.style.setProperty('background-image','none','important');
+      hero.style.setProperty('background-color','#0a1b2e','important');
+      hero.style.setProperty('background-image','url(/assets/img/hero-night.webp)','important');
+      var mob=window.innerWidth<560;
+      var cp=document.querySelector('.hero-stage .hero-copy');
+      if(cp)cp.style.setProperty('padding-top',mob?'150px':'14px','important');
+      hero.style.setProperty('background-size',mob?'100% auto':'cover','important');
+      hero.style.setProperty('background-position',mob?'top center':'25% center','important');
+      hero.style.setProperty('background-repeat','no-repeat','important');
       hero.style.setProperty('border','1px solid #cfe2f5','important');
     }
+    var hc=document.querySelector('.hero-card');
+    if(hc && !hc.textContent.replace(/\s/g,'').length){
+      hc.style.setProperty('background','transparent','important');
+      hc.style.setProperty('border','0','important');
+      hc.style.setProperty('box-shadow','none','important');
+    }
     var ph=document.querySelector('.hero-photo');
-    if(ph){ph.style.setProperty('background-color',sky,'important');ph.style.setProperty('background-image','none','important');}
+    if(ph){
+      ph.style.setProperty('background-image','url(/assets/img/hero-night.webp)','important');
+      ph.style.setProperty('background-size','cover','important');
+      ph.style.setProperty('background-position','center center','important');
+    }
     document.querySelectorAll('.hero-stage .hero-art,.hero-stage .hero-photo img').forEach(function(e){e.style.setProperty('display','none','important')});
+    var shadow='0 2px 14px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.75)';
     var t=document.querySelector('.hero-stage .title');
-    if(t){t.style.setProperty('color',ink,'important');t.style.setProperty('background','none','important');
-      t.style.setProperty('-webkit-text-fill-color',ink,'important');t.style.setProperty('text-shadow','none','important');}
-    var s=document.querySelector('.hero-stage .sub');
-    if(s){s.style.setProperty('color',ink2,'important');s.style.setProperty('background','none','important');
-      s.style.setProperty('text-shadow','none','important');s.style.setProperty('-webkit-text-fill-color',ink2,'important');}
+    if(t){t.style.setProperty('color','#ffffff','important');t.style.setProperty('background','none','important');
+      t.style.setProperty('-webkit-text-fill-color','#ffffff','important');t.style.setProperty('text-shadow',shadow,'important');}
+    var s2=document.querySelector('.hero-stage .sub');
+    if(s2){s2.style.setProperty('color','#fdf3dc','important');s2.style.setProperty('background','none','important');
+      s2.style.setProperty('-webkit-text-fill-color','#fdf3dc','important');s2.style.setProperty('text-shadow',shadow,'important');}
     var g=document.querySelector('.hero-stage .tag');
-    if(g){g.style.setProperty('color',ink2,'important');g.style.setProperty('text-shadow','none','important');
-      g.style.setProperty('-webkit-text-fill-color',ink2,'important');
-      g.style.setProperty('background','rgba(255,255,255,.82)','important');
-      g.style.setProperty('border','1px solid #cfe2f5','important');}
+    if(g){g.style.setProperty('color','#f6e6c2','important');g.style.setProperty('text-shadow',shadow,'important');
+      g.style.setProperty('-webkit-text-fill-color','#f6e6c2','important');
+      g.style.setProperty('background','rgba(6,18,34,.82)','important');
+      g.style.setProperty('border','1px solid rgba(233,196,111,.35)','important');}
     document.querySelectorAll('.ayah-day,.ay-card,.sura-meta,.sura-stats>div,.hero-stats>div,.card,.pcard').forEach(function(c){
       c.style.setProperty('border','1px solid #4a739b','important');
       c.style.setProperty('box-shadow','0 6px 18px -10px rgba(13,43,78,.45)','important');
@@ -198,6 +215,7 @@
 
   function boot(){
     ensureSprite(); paint(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
+    window.addEventListener('resize',function(){paint();});
     [400,1200,2500,4000].forEach(function(t){setTimeout(function(){
       paint(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
     },t);});

@@ -1,0 +1,36 @@
+/* jn-reader: عارض الكتب داخل الموقع */
+.jn-rd{--ink:#14243d;--mut:#42566f;--line:rgba(13,46,74,.18);--bg:#fbf8f1;--gold:#c9a24a}
+html[data-jn-dark="1"] .jn-rd{--ink:#eaf1fb;--mut:#b9c8dd;--line:rgba(255,255,255,.18);--bg:#0d1a2b}
+.jn-rd *{box-sizing:border-box}
+.jn-rd{max-width:1100px;margin:10px auto 26px;padding:12px 12px 18px;color:#14243d;
+  background:#fbf8f1;border:1px solid rgba(13,46,74,.22);border-radius:16px;
+  box-shadow:0 10px 30px rgba(2,8,18,.18)}
+.jn-rd h1,.jn-rd .sub,.jn-rd .jn-rd-status,.jn-rd .pg{color:#14243d}
+.jn-rd .sub{color:#42566f}
+.jn-rd-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.jn-rd-head h1{font-size:1.05rem;margin:0;line-height:1.5}
+.jn-rd-head .sub{font-size:.82rem;color:var(--mut);margin:0}
+.jn-rd-head .grow{flex:1 1 auto}
+.jn-rd-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);position:sticky;top:0;z-index:5}
+.jn-rd-bar button,.jn-rd-bar a{font:inherit;font-size:.9rem;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.jn-rd-bar button:disabled{opacity:.45;cursor:default}
+.jn-rd-bar .pg{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;color:var(--mut)}
+.jn-rd-bar input{width:64px;font:inherit;font-size:.9rem;padding:8px 6px;border-radius:10px;border:1px solid var(--line);text-align:center;color:var(--ink);background:#fff}
+.jn-rd-bar .dl{background:#0b5a70;color:#fff;border-color:#0b5a70}
+.jn-rd-stage{margin-top:10px;background:#2b3444;border:1px solid var(--line);border-radius:14px;padding:6px;overflow:auto;-webkit-overflow-scrolling:touch}
+.jn-rd-stage canvas{display:block;margin:0 auto;max-width:100%;height:auto;background:#fff;border-radius:4px}
+.jn-rd-status{font-size:.85rem;color:#42566f;margin:8px 2px;min-height:1.4em}
+.jn-rd-err{color:#8a1c1c}
+.jn-rd-toc{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.jn-rd-toc[hidden]{display:none}
+.jn-rd-toc ul{list-style:none;margin:6px 0 0;padding:0}
+.jn-rd-toc li{margin:2px 0}
+.jn-rd-toc button{font:inherit;font-size:.9rem;background:none;border:0;color:#123a5a;cursor:pointer;padding:6px 4px;text-align:right;width:100%}
+.jn-rd-toc button:hover{text-decoration:underline}
+@media(max-width:559px){
+  .jn-rd{padding:8px 6px 14px;margin:6px 6px 20px}
+  .jn-rd-bar{gap:4px;padding:6px}
+  .jn-rd-bar button,.jn-rd-bar a{padding:8px 9px;font-size:.85rem}
+  .jn-rd-bar input{width:52px}
+  .jn-rd-stage{padding:2px;border-radius:10px}
+}
