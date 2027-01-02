@@ -72,6 +72,8 @@ p.a>.jn-audio{margin-inline-start:10px;vertical-align:middle}
    كل لون بيتغير من هنا بس. مفيش JS بيغيّر خلفيات وقت التحميل.
    ============================================================ */
 :root{
+  /* الصفحة فاتحة دايمًا: only light بيمنع كروم (خصوصًا أندرويد بـAuto Dark) يغمّقها لوحده */
+  color-scheme:only light;
   --jn-bg-0:#f7fbff;
   --jn-bg-1:#e6f2fb;
   --jn-bg-2:#dbeaf7;

@@ -23,43 +23,7 @@
   var n=0,iv=setInterval(function(){fix();if(++n>12)clearInterval(iv);},400);
 })();
 
-/* ط١٠ — زر «اقرأ لي»: يقرأ نص الصفحة بصوت المتصفح (بلا ملفات صوت) */
-(function(){
-  if(!('speechSynthesis' in window)) return;
-  var EN = (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;
-  var L_READ = EN ? 'Read to me' : 'اقرأ لي';
-  var L_STOP = EN ? 'Stop' : 'إيقاف';
-  function ready(){
-    var txt=(document.body.innerText||'').trim();
-    if(txt.length<250) return;
-    if(document.getElementById('jn-read')) return;
-    var b=document.createElement('button');
-    b.id='jn-read'; b.type='button';
-    b.setAttribute('aria-label',L_READ);
-    b.textContent='🔊 '+L_READ;
-    var sheet=null, cands=document.querySelectorAll('div.sheet');
-    for(var ci=0;ci<cands.length;ci++){var rr=cands[ci].getBoundingClientRect(); if(rr.width>200&&rr.height>100){sheet=cands[ci];break;}}
-    if(!document.getElementById('jn-read-style')){
-      var st=document.createElement('style'); st.id='jn-read-style';
-      st.textContent='#jn-read{display:inline-block!important;min-height:40px!important;padding:0 14px!important;border-radius:20px!important;border:1px solid #E2DCCB!important;background:#FFFCF5!important;color:#174638!important;font:inherit!important;font-weight:600!important;cursor:pointer!important;box-shadow:0 2px 10px rgba(23,70,56,.12)!important;visibility:visible!important;opacity:1!important;width:auto!important;height:auto!important}'+
-        '#jn-read.jn-float{position:fixed!important;inset-inline-end:12px!important;top:auto!important;bottom:88px!important;z-index:9999!important;width:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;opacity:.92!important}'+
-        '#jn-read.jn-inline{margin:0 0 14px!important;position:static!important}';
-      document.head.appendChild(st);
-    }
-    if(sheet){ b.className='jn-inline'; sheet.insertBefore(b, sheet.firstChild); }
-    else { b.className='jn-float'; b.textContent='🔊'; b.title=L_READ; document.body.appendChild(b); }
-    var speaking=false;
-    b.onclick=function(){
-      if(speaking){ speechSynthesis.cancel(); speaking=false; b.textContent=b.className==='jn-float'?'🔊':'🔊 '+L_READ; return; }
-      var u=new SpeechSynthesisUtterance(txt.slice(0,4000));
-      u.lang=EN?'en':'ar-SA'; u.rate=0.95;
-      u.onend=function(){ speaking=false; b.textContent=b.className==='jn-float'?'🔊':'🔊 '+L_READ; };
-      speaking=true; b.textContent=b.className==='jn-float'?'⏹':'⏹ '+L_STOP;
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    };
-  }
-  if(document.readyState!=='loading') setTimeout(ready,1200); else document.addEventListener('DOMContentLoaded',function(){setTimeout(ready,1200);});
-})();
+/* ط١٠ — زر «اقرأ لي» اتشال نهائيًا (سامي مش طالبه وكان بيسأل هو إيه). */
 
 /* المواقيت: تاريخ اليوم من ساعة الجهاز + عدّاد مقروء (بدون أرقام مقلوبة) */
 (function(){
