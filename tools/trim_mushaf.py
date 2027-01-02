@@ -18,6 +18,30 @@
 """
 import argparse, json, os, shutil, subprocess, sys, tempfile, time
 
+
+class _Done(Exception):
+    pass
+
+
+def _one_pillow(args):
+    d, f, tmp, border, dark = args
+    try:
+        from PIL import Image, ImageOps
+        src = os.path.join(d, f)
+        im = Image.open(src)
+        box = im.convert('L').point(lambda v: 0 if v >= dark else 255).getbbox()
+        if not box:
+            return (f, None)
+        out = os.path.join(tmp, f)
+        cropped = ImageOps.expand(im.crop(box), border=border, fill='white')
+        if im.format == 'WEBP':
+            cropped.save(out, 'WEBP', lossless=True, quality=100)
+        else:
+            cropped.save(out, 'PNG', optimize=True)
+        return (f, out)
+    except Exception:
+        return (f, None)
+
 EXTS = ('.png', '.webp', '.jpg', '.jpeg')
 DARK = 245
 WEBP_TOL = 0.0005   # نسبة تفاوت مسموحة لبكسلات webp بعد إعادة الترميز
@@ -98,8 +122,20 @@ def main():
             else:
                 t0 = time.time()
                 outs = {}
-                for f in files:
-                    src = os.path.join(d, f)
+                jobs = max(1, a.jobs)
+                if jobs > 1:
+                    try:
+                        from concurrent.futures import ProcessPoolExecutor
+                        with ProcessPoolExecutor(max_workers=jobs) as ex:
+                            res = list(ex.map(_one_pillow, [(d, f, tmp, a.border, DARK) for f in files],
+                                              chunksize=16))
+                        outs = {f: o for f, o in res if o}
+                        raise _Done()
+                    except _Done:
+                        pass
+                if not outs:
+                    for f in files:
+                        src = os.path.join(d, f)
                     im = Image.open(src)
                     # دالة المكتبة: عتبة ٢٤٥ → الحبر = ٢٥٥، والخلفية = ٠
                     box = im.convert('L').point(lambda v: 0 if v >= DARK else 255).getbbox()

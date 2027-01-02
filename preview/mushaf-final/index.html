@@ -164,6 +164,13 @@ html[data-theme="dark"] .mf-nav .mf-zoom{border-inline-start-color:#2f4a6b!impor
   body.mf-two .mf-pg{flex:1 1 0!important;min-width:0!important;width:auto!important}
   body.mf-two .mf-stage img{width:100%!important;max-width:none!important;height:auto!important;margin:0!important}
 }
+/* تقليل الهيدر في صفحة المصحف — مساحة القراءة أولوية (سامي على ٩١١×٥١٢) */
+header.hdr{position:static!important}
+.crumbs{display:none!important}
+#main h1{font-size:20px!important;margin:2px 0 8px!important;line-height:1.4!important}
+#main.sheet{padding-top:4px!important}
+.mf-bar{position:sticky!important;top:0!important;z-index:60!important;background:rgba(15,29,51,.92)!important;padding:6px 0!important;border-radius:0!important}
+html[data-theme="light"] .mf-bar{background:rgba(245,241,231,.95)!important}
 /* وضع «صفحة كاملة» — الصفحة كلها في الشاشة */
 body.mf-full .mf-stage{display:flex!important;gap:8px!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
 body.mf-full .mf-pg{flex:1 1 0!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
