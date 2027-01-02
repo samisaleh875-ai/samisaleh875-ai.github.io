@@ -2,11 +2,11 @@
  "schema": 1,
  "app": "جَنَّة القرآن",
  "package": "com.samisaleh.jannatalquran",
- "versionCode": 14,
- "versionName": "1.4.8",
+ "versionCode": 15,
+ "versionName": "1.4.9",
  "apk": "https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk",
- "bytes": 132201113,
- "sha256": "ef131ed87b8071bac869b66229fab687b2d9dd4b2fec8f1af3151069608261d8",
+ "bytes": 55504667,
+ "sha256": "94f9e3e4d0f56e4ade4cb3b5a7b579f24c256ff3a78ac320bfffa9371fbf5a16",
  "updated": "2027-01-02",
  "notes": "جوّه التطبيق موقع جَنَّة كامل للقراءة بدون إنترنت: المصحف بالرسم العثماني، التفسير، الأذكار، الحديث، خطة الحفظ — ١٢٠٤ صفحة. الحجم ٣٠ ميجا تنزيل مرة واحدة، وبعدها كل ده بيفتح بدون نت حتى لو الإشارة ضعيفة. وكمان أذان بمنبّه دقيق وصوت، وويدجت موعد الصلاة وآية اليوم، وتحديث داخلي."
 }
