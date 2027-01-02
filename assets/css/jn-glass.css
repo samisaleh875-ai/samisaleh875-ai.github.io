@@ -194,6 +194,7 @@ html[data-theme="dark"] .jg-btn-ghost{
 }
 .jg-chip:hover{transform:translateY(-2px); background:rgba(217,178,95,.18)}
 .jg-chip:active{transform:scale(.97)}
+.jg-card > .jg-chip{align-self:flex-start}
 html[data-theme="dark"] .jg-chip{background:rgba(16,35,60,.62); border-color:var(--jg-line-dark)}
 
 .jg-search{
