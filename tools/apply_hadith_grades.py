@@ -41,6 +41,8 @@ LATIN = re.compile(r'[A-Za-z]')
 NOTE_SAHIH = ('الحكم: لا توجد أحكام منقولة في المصدر لهذا الكتاب. الكتاب مشروط بالصحة عند مؤلفه، '
               'وده وصف للكتاب كله مش حكم على حديث بعينه.')
 NOTE_NO_DATA = 'الحكم: لا توجد أحكام منقولة في المصدر لهذا الكتاب.'
+NOTE_QUDSI = ('المصدر: النصوص مختصرة، ولم يُوثَّق مصدرها بمصدر مرخّص بعد؛ فلا تُنسب إلى كتاب. '
+              'والحكم غير متوفر لهذا الكتاب.')
 NOTE_GRADED = ('الأحكام منقولة بنصّها من بيانات المصدر مع اسم المحدّث '
                '(fawazahmed0/hadith-api — The Unlicense).')
 SEARCH_HINT = ('<p class="hx-search-hint" data-jn-search-hint="1">البحث يشمل المتن والإسناد. '
@@ -50,7 +52,9 @@ SEARCH_HINT = ('<p class="hx-search-hint" data-jn-search-hint="1">البحث ي�
 def note_for(coll):
     if coll in ('bukhari', 'muslim'):
         return NOTE_SAHIH
-    if coll in ('nawawi', 'qudsi'):
+    if coll == 'qudsi':
+        return NOTE_QUDSI
+    if coll == 'nawawi':
         return NOTE_NO_DATA
     return NOTE_GRADED
 
@@ -102,6 +106,8 @@ def rebuild_dl(coll, n, dl_html, grades):
     """يعيد بناء <dl class="hx-meta"> بنفس ترتيب الصفوف لكل الكتب."""
     rows = {k: v for k, v in ROW.findall(dl_html)}
     src = rows.get('المصدر', '')
+    if coll == 'qudsi':
+        src = 'الأحاديث القدسية — المصدر غير موثّق بعد'
     num = rows.get('الرقم') or ('%s <span class="hx-ref">(ترقيم المصدر)</span>' % ar(n))
     out = ['<dl class="hx-meta">',
            '<div><dt>المصدر</dt><dd>%s</dd></div>' % src,
@@ -151,10 +157,14 @@ def process(path, coll, grades, check, stats, fix):
     s = ''.join(out)
 
     # سطر على مستوى الكتاب — مرة واحدة
-    if 'data-jn-note' not in s:
+    note = note_for(coll)
+    if 'data-jn-note' in s:
+        s = re.sub(r'(<p class="hx-note" data-jn-note="1">).*?(</p>)',
+                   lambda m: m.group(1) + note + m.group(2), s, count=1, flags=re.S)
+    else:
         m = META.search(s)
         if m:
-            s = s[:m.end()] + '<p class="hx-note" data-jn-note="1">%s</p>' % note_for(coll) + s[m.end():]
+            s = s[:m.end()] + '<p class="hx-note" data-jn-note="1">%s</p>' % note + s[m.end():]
             stats['notes'] += 1
         else:
             stats['no_meta'] += 1
