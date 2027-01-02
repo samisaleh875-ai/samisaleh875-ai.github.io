@@ -339,3 +339,24 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ── تحديث الـservice worker: الصفحة تتحدّث لوحدها مرة واحدة بعد أي نشر ──
+   الـSW بيعمل skipWaiting + clients.claim ويبعت JN_SW_UPDATED.
+   هنا بنعمل reload مرة واحدة بس في الجلسة (علم في sessionStorage) عشان ما يحصلش لوب،
+   وبس لو الصفحة كانت متحكَّم فيها من SW قديم أصلًا (مش أول زيارة). */
+(function () {
+  'use strict';
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.addEventListener('message', function (ev) {
+      var d = ev && ev.data;
+      if (!d || d.type !== 'JN_SW_UPDATED') return;
+      if (!navigator.serviceWorker.controller) return;
+      try {
+        if (sessionStorage.getItem('jn.sw.reloaded') === '1') return;
+        sessionStorage.setItem('jn.sw.reloaded', '1');
+      } catch (e) { return; }
+      location.reload();
+    });
+  } catch (e) {}
+})();

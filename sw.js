@@ -1,6 +1,7 @@
 /* جَنَّة — service worker v20 (2 يناير 2027) — أيقونات jannat-v2
    HTML: شبكة أولًا دايمًا، والكاش للأوفلاين بس لما الشبكة تفشل.
-   الأصول الثابتة (css/js/fonts/images): stale-while-revalidate.
+   CSS/JS/JSON: شبكة أولًا (الكاش للأوفلاين بس) — عشان أي نشر جديد يوصل فورًا.
+   الصور والخطوط: stale-while-revalidate (البصمة بتبقى في اسم الملف/الاستعلام).
    الصوت والفيديو: شبكة بس، من غير كاش.
    اسم الكاش = بصمة البناء من build.json، والـactivate بيمسح كل كاش قديم.
    مفتاح إيقاف: انشر ملف /sw-off.txt (أي محتوى) → الـSW بيلغي نفسه ويمسح الكاش. */
@@ -165,6 +166,9 @@ self.addEventListener('fetch', (e) => {
   /* فهرس Pagefind (٩ ميجا) ما يتخزّنش في الكاش — مش جزء من صفحات الموقع */
   if (url.pathname.indexOf('/search/pagefind/') !== -1) return;
 
+  /* build.json: شبكة بس — ما يتخزنش ولا يتقدم من الكاش أبدًا */
+  if (/(^|\/)build\.json$/.test(url.pathname)) return;
+
   const isDoc = req.mode === 'navigate';
   const isAsset = /\.(css|js|mjs|json|webmanifest|webp|png|jpg|jpeg|gif|svg|avif|ico|woff2?|ttf)$/.test(url.pathname);
 
@@ -184,6 +188,25 @@ self.addEventListener('fetch', (e) => {
         const off = await offlinePage();
         if (off) return off;
         return new Response(FALLBACK, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+    })());
+    return;
+  }
+
+  /* CSS/JS/JSON: شبكة أولًا دايمًا. الكاش للأوفلاين بس لما الشبكة تفشل.
+     (كان stale-while-revalidate → أول فتح بعد أي نشر بيرجّع الشكل القديم.) */
+  const isCode = /\.(css|js|mjs|json|webmanifest)$/.test(url.pathname);
+  if (isCode) {
+    e.respondWith((async () => {
+      if (V === BOOT) await resolveV();
+      try {
+        const res = await fetch(req, { cache: 'reload' });
+        if (res && res.ok) put(req, res);
+        return res;
+      } catch (err) {
+        const hit = (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
+        if (hit) return hit;
+        return new Response('', { status: 504, statusText: 'offline' });
       }
     })());
     return;

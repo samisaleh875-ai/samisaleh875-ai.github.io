@@ -853,6 +853,14 @@ jobs:
       - name: بيانات القرآن — تنزيل وتحقّق
         run: node .github/scripts/fetch-quran-data.mjs --site _site
 
+      # بصمة نسخة على كل CSS/JS محلي في الموقع المبني (مربوطة برقم البناء نفسه)،
+      # وشيل أي وسم <link>/<script> مكرر لنفس الملف — النسخة المكررة من غير ?v=
+      # كانت بتتخدم من كاش الـSW القديم وبتلغي الجديدة.
+      - name: بصمة نسخة على كل CSS/JS + شيل الوسوم المكررة
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/version_assets.py _site
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
