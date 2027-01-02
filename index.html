@@ -358,6 +358,8 @@ html.jn-anim .hero .title,html.jn-anim .hero .sub,html.jn-anim .hero .tag,html.j
 select{color-scheme:light}
 select option,select optgroup{background:#ffffff!important;color:#0d1b2e!important}
 input[type="text"],input[type="search"],input[type="number"],input[type="email"],textarea{color-scheme:light}
+/* أداء (بند ٧١): الأقسام اللي تحت الشاشة مش بتترسم ولا بتطلب صورها غير لما تقرب */
+main .group{content-visibility:auto;contain-intrinsic-size:auto 460px}
 </style><link rel="stylesheet" href="/assets/css/jn-home-fix.css?v=20270102a"><script src="/assets/js/jn-home-fix.js?v=20270102a" defer></script><link rel="stylesheet" href="/assets/css/home-glass.css"></head>
 <body data-page="home">
 <header class="hdr" id="hdr">
@@ -455,8 +457,8 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
  <div class="hero-stage">
  <div class="hero-photo" aria-hidden="true"></div>
  <div class="hero-card">
- <img class="hero-art hero-art-l" src="/assets/img/hero-mushaf-hi.webp" alt="" aria-hidden="true" width="972" height="668" fetchpriority="high" decoding="async">
- <img class="hero-art hero-art-r" src="/assets/img/hero-mosque-hi.webp" alt="" aria-hidden="true" width="1536" height="760" fetchpriority="high" decoding="async">
+ <img class="hero-art hero-art-l" src="/assets/img/hero-mushaf-hi.webp" srcset="/assets/img/hero-mushaf-780.webp 780w, /assets/img/hero-mushaf-hi.webp 972w" sizes="(max-width: 900px) 55vw, 486px" alt="" aria-hidden="true" width="972" height="668" fetchpriority="high" decoding="async">
+ <img class="hero-art hero-art-r" src="/assets/img/hero-mosque-hi.webp" srcset="/assets/img/hero-mosque-780.webp 780w, /assets/img/hero-mosque-hi.webp 1536w" sizes="(max-width: 900px) 55vw, 768px" alt="" aria-hidden="true" width="1536" height="760" fetchpriority="high" decoding="async">
  </div>
  <div class="hero-copy">
  <img class="hero-emblem" src="/assets/img/jannat-emblem.webp" alt="" aria-hidden="true">

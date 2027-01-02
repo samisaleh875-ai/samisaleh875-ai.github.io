@@ -360,9 +360,16 @@
   'use strict';
   try {
     if (!('serviceWorker' in navigator)) return;
+    /* هل الصفحة كانت متحكَّم فيها من SW قبل التحميل ده؟
+       على أول زيارة الإجابة لا — الـSW بيسجل ويعمل claim في نفس الزيارة،
+       ورسالة JN_SW_UPDATED كانت بتخلي الصفحة تعمل reload وتنزّل كل حاجة مرتين
+       (الرئيسية كانت بتنزل ٢× ≈ ٣٫٦ ميجا بدل ١٫٨). مفيش داعي للـreload ده:
+       الـSW بيعمل HTML شبكة-أولًا، فالنسخة الجديدة بتوصل من غير reload. */
+    var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('message', function (ev) {
       var d = ev && ev.data;
       if (!d || d.type !== 'JN_SW_UPDATED') return;
+      if (!hadController) return;
       if (!navigator.serviceWorker.controller) return;
       try {
         if (sessionStorage.getItem('jn.sw.reloaded') === '1') return;
@@ -414,4 +421,30 @@
       });
     } catch (_) {}
   });
+})();
+
+/* ── بلوك الإفصاح والترخيص (بند ٦٧) ────────────────────────────────────────
+   سطر واحد آخر محتوى الصفحات اللي بتعرض نصًا من مصدر خارجي (قرآن · تفسير ·
+   حديث · أذكار · كتب · قراءات). مش بيتحط في الرئيسية ولا في صفحات التعريف،
+   ومش بيمسّ الفوتر ولا قاعدة «سطر الحقوق في الرئيسية بس». */
+(function () {
+  'use strict';
+  try {
+    var p = location.pathname;
+    var SEC = /^\/(mushaf|quran|surah|tafsir|hadith|adhkar|ruqya|books|maktaba|qiraat|asma|duaa|ad3iya|arbain|nawawi|qudsi|mutashabihat|tasmee3)\//;
+    if (!SEC.test(p)) return;
+    if (/^\/en(\/|$)/.test(p)) return;
+    if (document.querySelector('.jn-lic')) return;
+    var main = document.querySelector('main') || document.querySelector('#main');
+    if (!main) return;
+    var el = document.createElement('p');
+    el.className = 'jn-lic';
+    el.setAttribute('dir', 'rtl');
+    el.style.cssText = 'margin:22px auto 8px;max-width:720px;padding:10px 12px;border-top:1px solid rgba(201,162,74,.35);' +
+      'font:400 13px/1.9 Tahoma,Arial,sans-serif;color:#5b6b7c;text-align:center';
+    el.innerHTML = 'الإفصاح والترخيص: النص القرآني من مشروع تنزيل برخصة CC BY 3.0 · ' +
+      'الحديث والتلاوات: الرخصة غير موثّقة عندنا بعد · ' +
+      'التفاصيل الكاملة لكل مصدر ورخصته وبصمة ملفه في <a href="/rights/">صفحة الحقوق</a>.';
+    main.appendChild(el);
+  } catch (e) {}
 })();

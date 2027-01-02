@@ -49,7 +49,7 @@
   function pad(n){return ('00'+n).slice(-3);}
   function src(e,p){return ED[e].d+pad(p)+'.'+ED[e].x;}   /* نسبي — JN.setImg بيحلّه */
   function read(){var q=new URLSearchParams(location.search);
-    var e=q.get('e')||'madani'; if(!ED[e])e='madani';
+    var e=q.get('e')||'tajweed'; if(!ED[e])e='tajweed';
     var p=parseInt(q.get('p')||'1',10); if(!(p>=1&&p<=N))p=1; return {e:e,p:p};}
   function show(e,p,push){
     var s=src(e,p);
@@ -267,7 +267,8 @@ html[data-theme="dark"] .mf-nav .mf-zoom{border-inline-start-color:#2f4a6b!impor
 <div class="sheet" id="main" role="main">
 <div class="crumbs"><a href="/">الرئيسية</a> › <a href="/quran/">القرآن</a> › المصحف</div><h1 style="margin:6px 0 14px">المصحف — ٦٠٤ صفحات</h1><div class="mf" id="mf">
 <div class="mf-bar">
-  <div class="g"><select id="mf-ed" aria-label="الطبعة"><option value="madani">المصحف المدني</option><option value="tajweed">مصحف التجويد</option><option value="hafs">حفص عن عاصم</option></select></div>
+  <div class="g"><select id="mf-ed" aria-label="الطبعة"><option value="madani">المصحف المدني</option><option value="tajweed" selected>مصحف التجويد</option><option value="hafs">حفص عن عاصم</option></select></div>
+  <p class="mf-note" style="margin:8px 0 0;font-size:13px;line-height:1.9">الطبعات: <b>مصحف التجويد</b> (الافتراضي) · <b>المصحف المدني</b> · <b>حفص عن عاصم</b>. المصدر والرخصة لكل طبعة: <b>غير موثّق عندنا بعد</b> — مسجّل في <a href="/rights/">صفحة الحقوق</a>.</p>
 </div>
 <div class="mf-stage"><img id="mf-img" src="/mushaf/madani/p001.png" data-jn-asset="mushaf/madani/p001.png" alt="صفحة ١ — المصحف المدني" loading="eager"></div>
 <div class="mf-nav" role="group" aria-label="تنقّل الصفحات">

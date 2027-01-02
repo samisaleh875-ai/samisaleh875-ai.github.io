@@ -145,7 +145,7 @@
       if(!s||!a)return;
       if(el.querySelector('.jn-ap'))return;
       var audio=document.createElement('audio');
-      audio.preload='metadata'; audio.src=urlFor(s,a); audio.style.display='none';
+      audio.preload='none'; audio.style.display='none';
       var wrap=document.createElement('div');
       wrap.className='jn-ap'; wrap.setAttribute('dir','rtl');
       wrap.innerHTML=
@@ -169,6 +169,11 @@
         }
       }
       play.addEventListener('click',function(){
+        /* الملف مبيتنزّلش غير عند أول ضغطة (بند ٧١: كان بيسحب ٢٣٩ كيلو على كل زائر) */
+        if(!audio.getAttribute('src')){
+          audio.src=urlFor(s,a);
+          if(!timeEl.textContent) timeEl.textContent='--:--';
+        }
         if(audio.paused){ var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){}); }
         else audio.pause();
       });
