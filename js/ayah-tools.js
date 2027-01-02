@@ -55,7 +55,11 @@
      تخزين المحتوى في مستودع عام أو تقديمه من ملفات ثابتة (إعادة توزيع).
      الأعمال نفسها ملك عام، وتُعاد بعد استبدال النص بنسخة موثّقة المصدر. */
   var EDS = [
-    { k: 'm', n: 'الميسر', book: 'تفسير الميسر', who: 'مجمع الملك فهد لطباعة المصحف الشريف' }
+    { k: 'm', n: 'الميسر', book: 'تفسير الميسر', who: 'مجمع الملك فهد لطباعة المصحف الشريف' },
+    { k: 'ik', n: 'ابن كثير', book: 'تفسير ابن كثير', who: 'تفسير القرآن العظيم — ملك عام', dir: 'ibnkathir' },
+    { k: 'tb', n: 'الطبري', book: 'تفسير الطبري', who: 'جامع البيان — ملك عام', dir: 'tabari' },
+    { k: 'qr', n: 'القرطبي', book: 'تفسير القرطبي', who: 'الجامع لأحكام القرآن — ملك عام', dir: 'qurtubi' },
+    { k: 'jl', n: 'الجلالين', book: 'تفسير الجلالين', who: 'المحلي والسيوطي — ملك عام', dir: 'jalalayn' }
   ];
   var ED_BY_K = {}; EDS.forEach(function (e) { ED_BY_K[e.k] = e; });
 
@@ -187,6 +191,17 @@
     return CHUNKS[key];
   }
 
+  /* التفاسير الأربعة الجديدة: ملف لكل سورة في /tafsir-data/v2-grouped/ */
+  var SURATAF = {};
+  function suraTaf(ed) {
+    if (!SURATAF[ed.k]) {
+      SURATAF[ed.k] = fetch('/tafsir-data/v2-grouped/' + ed.dir + '/' + pad3(S) + '.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .catch(function (e) { SURATAF[ed.k] = null; throw e; });
+    }
+    return SURATAF[ed.k];
+  }
+
   function showTaf(host, n, k) {
     var box = host.querySelector('.jqt-taf');
     var ed = ED_BY_K[k];
@@ -199,6 +214,22 @@
     }
     box.hidden = false;
     box.innerHTML = '<div class="jqt-taf-h"><b>' + esc(ed.book) + '</b><span class="jqt-taf-s">' + esc(ed.who) + '</span></div><div class="jqt-taf-b">جارٍ التحميل…</div>';
+    if (ed.dir) {
+      suraTaf(ed).then(function (d) {
+        var g = (d && d.ayat) || {}, v = g[S + ':' + n];
+        while (v && typeof v === 'string') v = g[v];
+        var txt = v && v.text ? v.text : '';
+        if (!txt) { box.hidden = true; box.innerHTML = ''; toast('تفسير ' + ed.n + ' غير متاح لهذه الآية'); var s3 = host.querySelector('.jqt-ed'); if (s3) s3.value = ''; return; }
+        var body2 = txt.split('\n').filter(function (l) { return l.trim(); })
+          .map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
+        box.innerHTML = '<div class="jqt-taf-h"><b>' + esc(ed.book) + '</b><button type="button" class="jqt-taf-x" aria-label="إخفاء التفسير">× إخفاء</button><span class="jqt-taf-s">' + esc(ed.who) + '</span></div><div class="jqt-taf-b">' + body2 + '</div><div class="jqt-taf-f">النص كما هو عند المصدر، بلا تعديل ولا اختصار — جَنَّة القُرءَان</div>';
+        var xb2 = box.querySelector('.jqt-taf-x');
+        if (xb2) xb2.addEventListener('click', function () { box.hidden = true; box.innerHTML = ''; var se2 = host.querySelector('.jqt-ed'); if (se2) se2.value = ''; });
+      }).catch(function () {
+        box.innerHTML = '<div class="jqt-taf-h"><b>' + esc(ed.book) + '</b></div><div class="jqt-taf-b">تعذّر تحميل التفسير الآن. تأكد من الاتصال ثم اختر التفسير تاني.</div>';
+      });
+      return;
+    }
     idxReady(function () {
       var from = chunkStart(k, n);
       if (!avail(k, n)) { box.hidden = true; box.innerHTML = ''; toast('تفسير ' + ed.n + ' غير متاح لهذه الآية'); return; }

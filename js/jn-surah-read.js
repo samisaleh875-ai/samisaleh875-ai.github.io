@@ -33,6 +33,19 @@
     if (r0) { for (var ri = 0; ri < RECS.length; ri++) { if (RECS[ri][0] === r0) { rec = r0; break; } } }
   } catch (e) {}
 
+  /* التفاسير المتاحة في ورقة الآية */
+  var EDS = [
+    { k: 'muyassar', n: 'الميسر', book: 'الميسر في تفسير القرآن الكريم', who: 'مجمع الملك فهد لطباعة المصحف الشريف، بإذن مركز تفسير (QuranEnc)', dir: 'tafsir-data/v2/muyassar' },
+    { k: 'saadi', n: 'السعدي', book: 'تيسير الكريم الرحمن', who: 'عبد الرحمن بن ناصر السعدي — ملك عام', dir: 'tafsir-data/v2/saadi' },
+    { k: 'ibnkathir', n: 'ابن كثير', book: 'تفسير القرآن العظيم', who: 'ابن كثير — ملك عام · QUL', dir: 'tafsir-data/v2-grouped/ibnkathir' },
+    { k: 'tabari', n: 'الطبري', book: 'جامع البيان', who: 'الطبري — ملك عام · QUL', dir: 'tafsir-data/v2-grouped/tabari' },
+    { k: 'qurtubi', n: 'القرطبي', book: 'الجامع لأحكام القرآن', who: 'القرطبي — ملك عام · QUL', dir: 'tafsir-data/v2-grouped/qurtubi' },
+    { k: 'jalalayn', n: 'الجلالين', book: 'تفسير الجلالين', who: 'المحلي والسيوطي — ملك عام · quranpedia.net', dir: 'tafsir-data/v2-grouped/jalalayn' }
+  ];
+  var ED_KEY = 'jn_taf_ed', ed = 'muyassar';
+  try { var e0 = localStorage.getItem(ED_KEY); if (e0 && EDS.some(function (x) { return x.k === e0; })) ed = e0; } catch (e) {}
+  function edMeta() { return EDS.filter(function (x) { return x.k === ed; })[0] || EDS[0]; }
+
   var D = '٠١٢٣٤٥٦٧٨٩';
   function ar(x) { return String(x).replace(/[0-9]/g, function (c) { return D[+c]; }); }
   function pad3(x) { return ('00' + x).slice(-3); }
@@ -61,7 +74,7 @@
     '<div class="jns-body">' +
     '<div class="jns-q" id="jnsQ"></div>' +
     '<p class="jns-t" id="jnsT">…</p>' +
-    '<p class="jns-src">التفسير: «الميسر في تفسير القرآن الكريم» — مجمع الملك فهد لطباعة المصحف الشريف، بإذن مركز تفسير (QuranEnc).</p>' +
+    '<p class="jns-src" id="jnsSrc">التفسير: «الميسر في تفسير القرآن الكريم» — مجمع الملك فهد لطباعة المصحف الشريف، بإذن مركز تفسير (QuranEnc).</p>' +
     '</div>' +
     '<div class="jns-f">' +
     '<button class="jns-b dark" type="button" id="jnsPlay">▶ استمع للآية</button>' +
@@ -69,6 +82,9 @@
     '<button class="jns-b" type="button" id="jnsNext">التالية</button>' +
     '<select id="jnsRec" aria-label="القارئ">' +
     RECS.map(function (r) { return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('') +
+    '</select>' +
+    '<select id="jnsEd" aria-label="التفسير">' +
+    EDS.map(function (x) { return '<option value="' + x.k + '">' + x.n + '</option>'; }).join('') +
     '</select></div>' +
     '<div class="jns-f jns-f2">' +
     '<button class="jns-b" type="button" id="jnsCopy" title="انسخ الآية وتفسيرها">نسخ</button>' +
@@ -108,13 +124,26 @@
   /* ---------------- التفسير ---------------- */
   var tcache = {};
   function tafsirFor(a) {
-    var from = 1 + 20 * Math.floor((a - 1) / 20);
-    var k = from;
+    var k = ed + '|' + S;
     if (tcache[k]) return Promise.resolve(tcache[k]);
-    return fetch('/tafsir-data/m/' + S + '-' + from + '.json', { credentials: 'omit' })
+    var meta = edMeta();
+    return fetch('/' + meta.dir + '/' + pad3(S) + '.json', { credentials: 'omit' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (j) { tcache[k] = j; return j; })
       .catch(function () { return null; });
+  }
+  function pickTaf(j, a) {
+    if (!j) return '';
+    var g = j.ayat || j.x || {};
+    var v = g[String(a)];
+    if (v === undefined) v = g[S + ':' + a];
+    while (v && typeof v === 'string' && g[v] !== undefined) v = g[v];
+    if (typeof v === 'string') return v;
+    return v && v.text ? v.text : '';
+  }
+  function setSrc() {
+    var m = edMeta(), el = sheet.querySelector('#jnsSrc');
+    if (el) el.textContent = 'التفسير: «' + m.book + '» — ' + m.who + '.';
   }
 
   /* ---------------- الصوت ---------------- */
@@ -162,10 +191,10 @@
     tEl.textContent = 'جارٍ تحميل التفسير…';
     tafsirFor(a).then(function (j) {
       if (cur !== a) return;
-      var t = j && j.x ? j.x[String(a)] : '';
+      var t = pickTaf(j, a);
       curTafsir = t || '';
       tEl.className = 'jns-t';
-      tEl.textContent = t || 'لا يوجد نص تفسير لهذه الآية في ملف الميسر.';
+      tEl.textContent = t || ('لا يوجد نص تفسير لهذه الآية في ' + edMeta().n + '.');
     });
     var ts = sheet.querySelector('#jnsTasmee');
     if (ts) ts.href = '/tasmee3/?s=' + S + '&a=' + a;
@@ -187,6 +216,17 @@
   back.addEventListener('click', close);
   sheet.querySelector('#jnsX').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) close(); });
+  var edSel = sheet.querySelector('#jnsEd');
+  if (edSel) {
+    edSel.value = ed;
+    edSel.addEventListener('change', function () {
+      ed = this.value;
+      try { localStorage.setItem(ED_KEY, ed); } catch (e) {}
+      setSrc();
+      if (!sheet.hidden && cur) open(cur, false);
+    });
+  }
+  setSrc();
   sheet.querySelector('#jnsPlay').addEventListener('click', function () { play(cur); });
   sheet.querySelector('#jnsPrev').addEventListener('click', function () { if (byN[cur - 1]) { stop(); open(cur - 1); } });
   sheet.querySelector('#jnsNext').addEventListener('click', function () { if (byN[cur + 1]) { stop(); open(cur + 1); } });
@@ -220,7 +260,7 @@
 
   sheet.querySelector('#jnsCopy').addEventListener('click', function () {
     withShare(function (SH) {
-      var t = curTxt + (curTafsir ? '\n\nالتفسير (الميسر): ' + curTafsir : '') + '\n\n' + cite();
+      var t = curTxt + (curTafsir ? '\n\nالتفسير (' + edMeta().n + '): ' + curTafsir : '') + '\n\n' + cite();
       Promise.resolve(SH.copy(t)).then(function (ok) {
         note(ok === false ? 'النسخ مش متاح — حدّد النص وانسخه' : 'اتنسخت الآية والتفسير');
       });
@@ -231,7 +271,7 @@
       var h = '<div class="jp-h">' + suraName + ' · الآية ' + ar(cur) + '</div>' +
         '<div class="jp-b" style="font-size:18pt;line-height:2.3;text-align:center">' + curTxt +
         ' <span class="ayah-end">۝' + ar(cur) + '</span></div>' +
-        (curTafsir ? '<div class="jp-t"><b>التفسير (الميسر):</b> ' + curTafsir + '</div>' : '');
+        (curTafsir ? '<div class="jp-t"><b>التفسير (' + edMeta().n + '):</b> ' + curTafsir + '</div>' : '');
       SH.printHTML(h, suraName + ' · ' + ar(cur));
     });
   });

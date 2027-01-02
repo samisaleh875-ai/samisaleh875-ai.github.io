@@ -366,6 +366,24 @@ jobs:
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '_shuyukh_src' --exclude 'guard-out' ./ _site/
           python3 .github/scripts/inject_csp.py _site
+      - name: تحضير التفاسير — فكّ الضغط (بوابة)
+        run: python3 tools/tafsir_prepare.py _site
+      - name: بوابة التفاسير — ١١٤ ملف لكل تفسير في _site
+        run: |
+          set -euo pipefail
+          for ed in ibnkathir tabari qurtubi jalalayn; do
+            n=$(ls _site/tafsir-data/v2-grouped/$ed/*.json 2>/dev/null | wc -l)
+            echo "$ed: $n ملف"
+            test "$n" = "114" || { echo "::error::عدد ملفات $ed = $n مش 114"; exit 1; }
+          done
+          test -s _site/tafsir-data/v2/manifest.json
+          python3 - <<'PY2'
+          import json
+          m = json.load(open('_site/tafsir-data/v2/manifest.json', encoding='utf-8'))
+          ids = [e['id'] for e in m['editions']]
+          assert len(ids) == 6, ids
+          print('الفهرس:', ', '.join(ids))
+          PY2
       - name: بناء ودمج موسوعة الشيوخ داخل جنة القرءان
         id: shuyukh
         run: |

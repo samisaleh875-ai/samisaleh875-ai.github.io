@@ -20,7 +20,8 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function ls(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function ss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var EDN = { muyassar: 'الميسر', saadi: 'السعدي' };
+  var EDN = { muyassar: 'الميسر', saadi: 'السعدي', ibnkathir: 'ابن كثير', tabari: 'الطبري', qurtubi: 'القرطبي', jalalayn: 'الجلالين' };
+  var LAZY = ['ibnkathir', 'tabari', 'qurtubi', 'jalalayn'];
 
   /* ---------- ١) صفحة السورة ---------- */
   var main = document.getElementById('main');
@@ -36,15 +37,71 @@
       });
     });
 
+    var SURA = (function () {
+      var m = location.pathname.match(/\/tafsir\/(\d{1,3})(?:\.html)?\/?$/);
+      return m ? parseInt(m[1], 10) : 0;
+    })();
+    var LOADED = {}, LOADP = {};
+    function pad3(x) { return ('00' + x).slice(-3); }
+
+    function fillEd(ed, d) {
+      var g = (d && d.ayat) || {};
+      blocks.forEach(function (b) {
+        var n = b.id.slice(1);
+        var box = b.querySelector('.tfbox[data-ed="' + ed + '"]');
+        if (!box) return;
+        var v = g[SURA + ':' + n];
+        while (v && typeof v === 'string') v = g[v];
+        var t = v && v.text ? v.text : '';
+        var tf = box.querySelector('.tf');
+        if (!t) { box.setAttribute('data-empty', '1'); tf.textContent = ''; box.setAttribute('data-n', ''); return; }
+        tf.innerHTML = t.split('\n').filter(function (l) { return l.trim(); })
+          .map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
+        box.setAttribute('data-n', norm(tf.textContent));
+        box.removeAttribute('data-empty');
+      });
+    }
+
+    function ensureEd(ed, cb) {
+      if (LOADED[ed]) return cb();
+      if (!LOADP[ed]) {
+        if (!SURA) { LOADP[ed] = Promise.reject(); }
+        else {
+          LOADP[ed] = fetch('/tafsir-data/v2-grouped/' + ed + '/' + pad3(SURA) + '.json', { cache: 'no-cache' })
+            .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then(function (d) { fillEd(ed, d); LOADED[ed] = 1; })
+            .catch(function (e) { LOADP[ed] = null; throw e; });
+        }
+      }
+      LOADP[ed].then(cb, function () {
+        LOADP[ed] = null;
+        var b0 = blocks[0] && blocks[0].querySelector('.tfbox[data-ed="' + ed + '"]');
+        if (b0) b0.setAttribute('data-failed', '1');
+        cb();
+      });
+    }
+
     function applyMode() {
+      var lazySel = LAZY.indexOf(mode) >= 0;
+      if (lazySel && !LOADED[mode]) {
+        blocks.forEach(function (b) {
+          var box = b.querySelector('.tfbox[data-ed="' + mode + '"]');
+          if (box && !box.getAttribute('data-n')) box.querySelector('.tf').textContent = 'جارٍ التحميل…';
+        });
+        ensureEd(mode, applyMode);
+      }
       blocks.forEach(function (b) {
         [].slice.call(b.querySelectorAll('.tfbox')).forEach(function (x) {
-          x.hidden = !(mode === 'all' || x.getAttribute('data-ed') === mode);
+          var e = x.getAttribute('data-ed');
+          var isLazy = x.hasAttribute('data-lazy');
+          var show;
+          if (mode === 'all') show = !isLazy;
+          else if (e === mode) show = !isLazy || !!LOADED[e];
+          else show = false;
+          x.hidden = !show;
         });
       });
-      ['edAll', 'edMuy', 'edSad'].forEach(function (id) {
-        var btn = document.getElementById(id);
-        if (!btn) return;
+      [].slice.call(document.querySelectorAll('.toolbar [data-ed]')).forEach(function (btn) {
         var on = btn.getAttribute('data-ed') === mode;
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
@@ -68,9 +125,8 @@
       if (nores) nores.hidden = shown > 0;
     }
 
-    ['edAll', 'edMuy', 'edSad'].forEach(function (id) {
-      var btn = document.getElementById(id);
-      if (btn) btn.addEventListener('click', function () { mode = btn.getAttribute('data-ed'); applyMode(); });
+    [].slice.call(document.querySelectorAll('.toolbar [data-ed]')).forEach(function (btn) {
+      btn.addEventListener('click', function () { mode = btn.getAttribute('data-ed'); applyMode(); });
     });
 
     var tmr;
