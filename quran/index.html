@@ -35,6 +35,9 @@
   var ED={madani:{d:'mushaf/madani/p',x:'png',n:'المصحف المدني'},
           tajweed:{d:'mushaf/tajweed/p',x:'png',n:'مصحف التجويد'},
           hafs:{d:'mushaf/hafs/',x:'webp',n:'حفص عن عاصم'}};
+  /* ٢ يناير ٢٠٢٧: صور المدني بس هي اللي بتتنشر مع الموقع (١٢٣ م.ب).
+     أي نسخة تانية مش لاقية صورتها بترجع للمدني، ولو المدني نفسه فشل بترجع لنص عادي. */
+  var SHIPPED={madani:1};
   var N=604;
   function boot(){
   var box=document.getElementById('mf'); if(!box) return;
@@ -46,12 +49,35 @@
   function read(){var q=new URLSearchParams(location.search);
     var e=q.get('e')||'madani'; if(!ED[e])e='madani';
     var p=parseInt(q.get('p')||'1',10); if(!(p>=1&&p<=N))p=1; return {e:e,p:p};}
+  function textFallback(p){
+    try{
+      img.style.display='none';
+      var t=document.getElementById('mf-text');
+      if(!t){t=document.createElement('div');t.id='mf-text';t.className='mf-err';
+        t.setAttribute('style','text-align:center;line-height:2;font-size:17px;color:#3D4C44');
+        box.insertBefore(t,img);}
+      t.innerHTML='<p>صورة الصفحة مش متاحة دلوقتي.</p>'+
+        '<p><a href="/quran/1.html">اقرا المصحف نصًّا من هنا</a></p>'+
+        '<p style="font-size:14px;color:#586A60">صفحة '+p+' — '+ED[e].n+'</p>';
+      t.style.display='';
+    }catch(_e){}
+  }
   function show(e,p,push){
+    var want=e;
+    if(!SHIPPED[e]) e='madani';                 /* النسخة مش متنشره → المدني */
     var s=src(e,p);
+    var t=document.getElementById('mf-text'); if(t) t.style.display='none';
+    img.style.display='';
     img.style.opacity='.35';
-    img.onload=function(){img.style.opacity='1';};
-    img.onerror=function(){img.style.opacity='1';};
+    img.onload=function(){img.style.opacity='1'; var n1=document.getElementById('mf-note'); if(n1) n1.style.display='none';};
+    img.onerror=function(){img.style.opacity='1'; textFallback(p);};
+    img.addEventListener('error',function(){textFallback(p);},{once:true});
     JN.setImg(img,s); img.alt='صفحة '+p+' — '+ED[e].n;
+    var nn=document.getElementById('mf-note');
+    if(nn){
+      if(want!==e){ nn.textContent='نسخة '+ED[want].n+' مش متنشره — بنعرض '+ED[e].n+' لنفس الصفحة'; nn.style.display=''; }
+      else nn.style.display='none';
+    }
     sel.value=e; inp.value=p; lab.textContent='صفحة '+p+' من ٦٠٤ — '+ED[e].n;
     prev.disabled=(p<=1); next.disabled=(p>=N);
     if(push) history.replaceState(null,'',location.pathname+'?e='+e+'&p='+p);
@@ -255,7 +281,8 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
   </div>
   <div class="g"><select id="mf-ed" aria-label="الطبعة"><option value="madani">المصحف المدني</option><option value="tajweed">مصحف التجويد</option><option value="hafs">حفص عن عاصم</option></select></div>
 </div>
-<div class="mf-stage"><img id="mf-img" src="https://cdn.jsdelivr.net/gh/samisaleh875-ai/samisaleh875-ai.github.io@assets-20270102/mushaf/madani/p001.png" data-jn-asset="mushaf/madani/p001.png" alt="صفحة ١ — المصحف المدني" loading="eager"></div>
+<div class="mf-stage"><p id="mf-note" class="mf-num" style="display:none"></p>
+<img id="mf-img" src="/mushaf/madani/p001.png" data-jn-asset="mushaf/madani/p001.png" alt="صفحة ١ — المصحف المدني" loading="eager"></div>
 <p class="mf-num" id="mf-num">صفحة ١ من ٦٠٤ — المصحف المدني</p>
 </div><p class="lead" style="margin:12px 0 18px"><a class="btn btn-main" href="/mushaf/">افتح المصحف في صفحة كاملة ›</a></p><section class="block"><h2 class="blk-h">أدوات القراءة</h2><div class="cards"><a class="card" href="/quran/read.html">
 <div class="card-h"><h2>المصحف</h2></div>

@@ -703,10 +703,10 @@
       if (st.state !== 'granted') return;
       navigator.geolocation.getCurrentPosition(function (pos) {
         var lat = pos.coords.latitude, lng = pos.coords.longitude;
-        var t = TQ.todayIn(tz());
-        var url = 'https://api.aladhan.com/v1/timings/' + t.d + '-' + t.m + '-' + t.y +
-          '?latitude=' + lat.toFixed(4) + '&longitude=' + lng.toFixed(4) + '&method=5';
-        fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        /* ٢ يناير ٢٠٢٧: حساب محلي — مفيش aladhan */
+        var j = null;
+        try { j = window.prayLocal ? window.prayLocal(lat, lng) : null; } catch (e) { j = null; }
+        Promise.resolve(j).then(function (j) {
           var tm = j && j.data && j.data.timings;
           if (!tm) return;
           var now = new Date(), mins = now.getHours() * 60 + now.getMinutes(), best = null;
@@ -717,7 +717,7 @@
           });
           if (!best) best = { name: 'الفجر', time: String(tm.Fajr).slice(0, 5) };
           box.innerHTML = '<p class="tq-small"><b>الصلاة القادمة عندك:</b> ' + esc(best.name) + ' — <bdi dir="ltr">' +
-            esc(best.time) + '</bdi> <span class="tq-small">(محسوبة على موقعك من خدمة Aladhan؛ وتأكد منها على صفحة المواقيت)</span></p>';
+            esc(best.time) + '</bdi> <span class="tq-small">(محسوبة على موقعك بالحساب الفلكي داخل الموقع؛ وتأكد منها على صفحة المواقيت)</span></p>';
         })['catch'](function () { });
       }, function () { }, { timeout: 8000, maximumAge: 600000 });
     })['catch'](function () { });

@@ -163,8 +163,17 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
   if (isOther(url.pathname)) return;
   if (/\.(mp3|ogg|wav|m4a|mp4|webm|m3u8|zip|apk)$/.test(url.pathname)) return;
-  /* فهرس Pagefind (٩ ميجا) ما يتخزّنش في الكاش — مش جزء من صفحات الموقع */
-  if (url.pathname.indexOf('/search/pagefind/') !== -1) return;
+  /* فهرس Pagefind: يتخزّن بعد أول بحث، فالبحث يشتغل أوفلاين بعد أول زيارة */
+  if (url.pathname.indexOf('/search/pagefind/') !== -1) {
+    e.respondWith(caches.open('jn-pf-v1').then(async (c) => {
+      const hit = await c.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) c.put(req, res.clone());
+      return res;
+    }));
+    return;
+  }
 
   /* build.json: شبكة بس — ما يتخزنش ولا يتقدم من الكاش أبدًا */
   if (/(^|\/)build\.json$/.test(url.pathname)) return;

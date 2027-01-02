@@ -360,3 +360,47 @@
     });
   } catch (e) {}
 })();
+
+/* ===== v386 (٢ يناير ٢٠٢٧): مؤشر «محتاج نت» للصوت + رجوع تلقائي لما النت يرجع =====
+   من غير أي طلب خارجي إضافي: بيسمع أخطاء عناصر الصوت الموجودة، ويوري شريط صغير،
+   وأول ما يرجع الاتصال بيحاول يشغّل تاني من نفسه. */
+(function () {
+  if (window.__jnAudioNet) return; window.__jnAudioNet = 1;
+  var box = null, hideT = null;
+  function badge() {
+    if (box && document.body && document.body.contains(box)) return box;
+    if (!document.body) return null;
+    box = document.createElement('div');
+    box.id = 'jn-audio-net';
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-live', 'polite');
+    box.hidden = true;
+    box.style.cssText = 'position:fixed;z-index:9999;inset-inline:0;bottom:18px;margin:auto;width:max-content;' +
+      'max-width:92vw;padding:10px 18px;border-radius:999px;font:600 15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;' +
+      'background:#1f2a37;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center';
+    document.body.appendChild(box);
+    return box;
+  }
+  function show(t) {
+    var b = badge(); if (!b) return;
+    b.textContent = t || 'محتاج نت — التشغيل هيشتغل لوحده أول ما الاتصال يرجع';
+    b.hidden = false;
+    clearTimeout(hideT);
+  }
+  function hide() { if (box) box.hidden = true; clearTimeout(hideT); }
+  function isMedia(t) { return t && (t.tagName === 'AUDIO' || t.tagName === 'VIDEO' || t.tagName === 'SOURCE'); }
+  document.addEventListener('error', function (e) {
+    if (!isMedia(e.target)) return;
+    if (navigator.onLine === false) { show(); try { e.target.pause(); } catch (_) {} }
+  }, true);
+  document.addEventListener('playing', function (e) { if (isMedia(e.target)) hide(); }, true);
+  window.addEventListener('offline', function () { show(); });
+  window.addEventListener('online', function () {
+    hide();
+    try {
+      [].forEach.call(document.querySelectorAll('audio,video'), function (m) {
+        if (m.error || m.networkState === 3) { try { m.load(); } catch (_) {} }
+      });
+    } catch (_) {}
+  });
+})();

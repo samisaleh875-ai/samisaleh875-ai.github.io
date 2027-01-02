@@ -624,6 +624,30 @@ jobs:
           if [ -e _site/jannat-stage-preview ]; then echo "::error::المسار لسه موجود"; exit 1; fi
           echo "jannat-stage-preview اتشال من _site"
 
+      - name: صور المصحف جوه الموقع — من فرع الأصول (مفيش CDN)
+        run: |
+          set -euo pipefail
+          git fetch -q --depth=1 origin assets
+          mkdir -p _site/mushaf
+          for ed in madani; do
+            git archive FETCH_HEAD "mushaf/$ed" | tar -x -C _site
+          done
+          echo "حجم صور المصحف: $(du -sh _site/mushaf | cut -f1)"
+      - name: بناء فهرس البحث — الموقع كله (Pagefind)
+        run: |
+          set -euo pipefail
+          node scripts/build-search.mjs --site _site --out search/pagefind
+          N=$(find _site/search/pagefind -name '*.pf_fragment' | wc -l)
+          echo "مقاطع الفهرس: $N"
+          if [ "$N" -lt 5000 ]; then echo "::error::الفهرس ناقص — $N مقطع بس من ٥٦٨٤ صفحة"; exit 1; fi
+      - name: بوابة الفحص قبل النشر (axe + قص + كونسول + ٤٠٤ + طلبات خارجية)
+        run: |
+          set -euo pipefail
+          (cd tools/preflight && npm ci --no-audit --no-fund)
+          node tools/preflight/preflight.mjs --dir _site \
+            --pages "/,/quran/,/hadith/,/adhkar/,/search/" --widths 390,911,1440 \
+            --bg-map "/:rgb(230, 242, 251);/quran/:rgb(5, 13, 28)" \
+            --allow-host "samisaleh875.workers.dev,everyayah.com"
       - name: بصمة البناء + فحص النسخة عند التحميل
         run: |
           set -euo pipefail

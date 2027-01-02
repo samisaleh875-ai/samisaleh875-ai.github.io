@@ -1,0 +1,14 @@
+{
+  "name": "jannat-preflight",
+  "private": true,
+  "type": "module",
+  "description": "بوابة ما قبل النشر لجنة القرآن: axe (تباين/إتاحة) + قص + كونسول + 404 + طلبات خارجية + أرقام لاتينية + اسم سامي بره الفوتر",
+  "scripts": {
+    "gate": "node preflight.mjs",
+    "index": "node ../../scripts/build-search.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1",
+    "axe-core": "^4.14.1"
+  }
+}

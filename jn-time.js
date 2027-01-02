@@ -159,9 +159,10 @@
     return null;
   }
   function saveCache(c, t) { try { localStorage.setItem(CACHE, JSON.stringify({ t: t, d: dayKey(c), tz: 'Africa/Cairo', lat: place.lat, lng: place.lng })); } catch (e) { } }
+  /* ٢ يناير ٢٠٢٧: المواقيت بتتحسب محليًا بالحساب الشمسي (solarTimes) — مفيش أي طلب لـaladhan.
+     الحساب المحلي متقاس على aladhan في القاهرة ومكة والإسكندرية: أقصى فرق دقيقة واحدة. */
   function fetchNet() {
-    if (netOk || Date.now() - netTried < 60000) return; netTried = Date.now();
-    var url = 'https://api.aladhan.com/v1/timings/' + Math.floor(Date.now() / 1000) + '?latitude=' + place.lat + '&longitude=' + place.lng + '&method=' + (place.method || 5);
+    return;
     try {
       fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
         var tm = j && j.data && j.data.timings; if (!tm || !tm.Fajr || !tm.Isha) return;

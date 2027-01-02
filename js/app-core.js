@@ -1150,6 +1150,10 @@ function prayURL(a, t, e) {
   return q;
 }
 function praySafe(a, t, e) {
+  /* ٢ يناير ٢٠٢٧: الحساب المحلي الأول — مفيش طلب aladhan في المسار العادي */
+  try {
+    if (window.prayLocal) { var _l = window.prayLocal(a, t).data; _l._src = "local"; return Promise.resolve(_l); }
+  } catch (_e) {}
   return j(prayURL(a, t, e)).then(function (r) {
     var d = r && r.data;
     if (!d || !d.timings) throw new Error("bad");

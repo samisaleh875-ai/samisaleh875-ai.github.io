@@ -2,8 +2,8 @@
    ما تعدّلوش بالإيد: عدّل BASE في السكربت وشغّله. كل مسار أصل تقيل (صور المصحف · PDF)
    بيتحل من هنا. القاعدتين بالترتيب: jsDelivr ثم GitHub خام لو jsDelivr وقع أو رجّع 404،
    ولو الاتنين فشلوا بتظهر خانة بديلة بدل أيقونة الصورة المكسورة. */
-window.JN_ASSET_BASE = "https://cdn.jsdelivr.net/gh/samisaleh875-ai/samisaleh875-ai.github.io@assets-20270102/";
-window.JN_ASSET_FALLBACK = "https://raw.githubusercontent.com/samisaleh875-ai/samisaleh875-ai.github.io/assets-20270102/";
+window.JN_ASSET_BASE = "/";
+window.JN_ASSET_FALLBACK = "/";
 (function () {
   "use strict";
   var MSG = "تعذّر تحميل الصفحة — اتأكد من الاتصال ثم أعد المحاولة";
