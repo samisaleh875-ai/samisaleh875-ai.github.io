@@ -139,7 +139,9 @@ def build(site):
     s = open(path, encoding="utf-8").read()
     stations = load(os.path.join(site, "stations.json"))
 
-    grid = "\n      ".join(station_html(x) for x in stations)
+    limit = int(os.environ.get("RADIO_LIMIT", "0") or 0)
+    shown = stations[:limit] if limit else stations
+    grid = "\n      ".join(station_html(x) for x in shown)
 
     # العلامات: أول مرة بندخلها حوالين الـgrid الموجود
     if BEGIN_GRID not in s:
@@ -187,8 +189,10 @@ def build(site):
     s = re.sub(r'(?m)^[^\n{}]*\.rd-fav[^{}]*\{[^{}]*\}\s*', '', s)
     s = re.sub(r'[^{}\n]*\.rd-fav[^{}]*\{[^{}]*\}', '', s)
 
+    if 'stations-loader.js' not in s:
+        s = s.replace('</body>', '<script src="stations-loader.js" defer></script>\n</body>', 1)
     open(path, "w", encoding="utf-8").write(s)
-    print("بنيت %d محطة في %s" % (len(stations), path))
+    print("بنيت %d محطة في %s (ظاهر منها %d)" % (len(stations), path, len(shown)))
     return 0
 
 
