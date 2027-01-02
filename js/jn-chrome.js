@@ -383,7 +383,7 @@
   }
   function show(t) {
     var b = badge(); if (!b) return;
-    b.textContent = t || 'محتاج نت — التشغيل هيشتغل لوحده أول ما الاتصال يرجع';
+    b.textContent = t || 'التلاوة محتاجة نت';
     b.hidden = false;
     clearTimeout(hideT);
   }
@@ -394,7 +394,6 @@
     if (navigator.onLine === false) { show(); try { e.target.pause(); } catch (_) {} }
   }, true);
   document.addEventListener('playing', function (e) { if (isMedia(e.target)) hide(); }, true);
-  window.addEventListener('offline', function () { show(); });
   window.addEventListener('online', function () {
     hide();
     try {
