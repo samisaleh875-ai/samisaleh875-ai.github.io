@@ -30,14 +30,14 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "quiz.json")
 SEED = 20270101
-CHUNK = 30
+CHUNK = 60
 AR = "٠١٢٣٤٥٦٧٨٩"
 DIAC = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u06df\u08f0-\u08ff]")
 TAILNUM = re.compile(r"\s*[٠-٩]+\s*$")
 
 TRACKS = ["المبتدئ", "التدبر", "السيرة", "الفقه المبسط"]
 SLUG = {"المبتدئ": "mubtadi", "التدبر": "tadabbur", "السيرة": "sira", "الفقه المبسط": "fiqh"}
-TARGET = {"المبتدئ": 175, "التدبر": 165, "السيرة": 33, "الفقه المبسط": 160}
+TARGET = {"المبتدئ": 580, "التدبر": 490, "السيرة": 33, "الفقه المبسط": 400}
 
 
 # أسماء سور فيها خطأ مطبعي في عنوان الصفحة نفسها — تُصحَّح في الاختيارات فقط
@@ -196,7 +196,7 @@ def build():
     rng.shuffle(cand)
     made = 0
     for n, i in cand:
-        if made >= TARGET["المبتدئ"] // 2:
+        if made >= 300:
             break
         txt = ayah_of[(n, i)]
         ds = pick_distinct(rng, [names[k] for k in names if k != n], names[n])
@@ -212,7 +212,7 @@ def build():
     # ── ٢) كم عدد آيات سورة كذا؟ (المبتدئ) ──
     made = 0
     for n in rng.sample([k for k in names if counts[k] > 2], 60):
-        if made >= 40:
+        if made >= 80:
             break
         vals = [c for c in counts.values() if c != counts[n]]
         ds = pick_distinct(rng, [ar(c) for c in vals], ar(counts[n]))
@@ -252,8 +252,8 @@ def build():
                 made += 1
         return made
 
-    complete_ayah("المبتدئ", 2, 50, 30, 160)
-    complete_ayah("التدبر", 4, 40, 120, 400)
+    complete_ayah("المبتدئ", 2, 200, 30, 160)
+    complete_ayah("التدبر", 4, 180, 120, 400)
 
     # ── ٤) معنى الآية إجمالًا — من تفسير الميسر (التدبر) ──
     made = 0
@@ -262,7 +262,7 @@ def build():
     rng.shuffle(pool)
     tpool = [t for t in tafsir.values() if 40 <= len(t) <= 150]
     for n, i in pool:
-        if made >= 75:
+        if made >= 250:
             break
         corr = tafsir[(n, i)]
         ds = pick_distinct(rng, tpool, corr)
@@ -283,7 +283,7 @@ def build():
     mpick = mpool[:]
     rng.shuffle(mpick)
     for e in mpick:
-        if made >= 50:
+        if made >= 60:
             break
         ds = pick_distinct(rng, [x["meaning"] for x in mpool], e["meaning"])
         q = mk(rng, "التدبر", "word-meaning",
@@ -417,7 +417,7 @@ def build():
             chunks.append({"file": f, "count": len(part), "questions": part})
         tracks.append({"id": slug, "name": name, "count": len(items), "chunks": chunks})
 
-    manifest = {"v": 1, "seed": SEED, "generated": "2027-01-01", "count": len(out),
+    manifest = {"v": 1, "seed": SEED, "generated": "2027-01-02", "count": len(out),
                 "chunk": CHUNK,
                 "byTrack": dict(Counter(q["t"] for q in out)),
                 "byKind": dict(Counter(q["k"] for q in out)),
