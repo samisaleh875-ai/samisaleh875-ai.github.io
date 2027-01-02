@@ -18,12 +18,24 @@
 
   /* القرّاء: العجمي (المفضّل عند سامي) ثم الحصري والمنشاوي وعبد الباسط والمعيقلي.
      أحمد بن علي العجمي متشال من الموقع كله — سامي ما بيحبهوش. */
+  /* القراء — كل مُعرّف متحقَّق على everyayah.com (طلب 206 على 002001.mp3) */
   var RECS = [
     ['Ahmed_Ibn_Ali_Al_Ajamy_128kbps', 'أحمد بن علي العجمي'],
     ['Husary_128kbps', 'محمود خليل الحصري'],
     ['Minshawy_Murattal_128kbps', 'محمد صديق المنشاوي'],
     ['Abdul_Basit_Murattal_192kbps', 'عبد الباسط عبد الصمد'],
-    ['MaherAlMuaiqly128kbps', 'ماهر المعيقلي']
+    ['MaherAlMuaiqly128kbps', 'ماهر المعيقلي'],
+    ['Abdurrahmaan_As-Sudais_192kbps', 'عبد الرحمن السديس'],
+    ['Saood_ash-Shuraym_128kbps', 'سعود الشريم'],
+    ['Ghamadi_40kbps', 'سعد الغامدي'],
+    ['Yasser_Ad-Dussary_128kbps', 'ياسر الدوسري'],
+    ['Muhammad_Ayyoub_128kbps', 'محمد أيوب'],
+    ['Hudhaify_128kbps', 'علي الحذيفي'],
+    ['Ali_Jaber_64kbps', 'علي جابر'],
+    ['Fares_Abbad_64kbps', 'فارس عباد'],
+    ['Abdullaah_3awwaad_Al-Juhaynee_128kbps', 'عبد الله الجهني'],
+    ['Hani_Rifai_192kbps', 'هاني الرفاعي'],
+    ['Muhsin_Al_Qasim_192kbps', 'محسن القاسم']
   ];
   var REC_KEY = 'jn_reciter';
   var rec = 'Ahmed_Ibn_Ali_Al_Ajamy_128kbps';
@@ -92,7 +104,15 @@
     '<button class="jns-b gold" type="button" id="jnsImg" title="اعمل صورة للآية وشاركها">صورة</button>' +
     '<button class="jns-b" type="button" id="jnsSave" title="احفظ الآية في المفضلة">حفظ</button>' +
     '<a class="jns-b" id="jnsTasmee" href="#" title="سمّع الآية بصوتك">تسميع</a>' +
-    '<span class="jns-note" id="jnsNote" role="status" aria-live="polite"></span></div>';
+    '<span class="jns-note" id="jnsNote" role="status" aria-live="polite"></span></div>' +
+    '<div class="jns-f jns-f3">' +
+    '<label class="jns-l">التكرار <select id="jnsRep" aria-label="تكرار الآية">' +
+      '<option value="1">مرة</option><option value="2">٢</option><option value="3">٣</option><option value="5">٥</option><option value="0">بلا حد</option></select></label>' +
+    '<label class="jns-l">السرعة <select id="jnsRate" aria-label="سرعة التلاوة">' +
+      '<option value="0.75">٠٫٧٥×</option><option value="1" selected>١×</option><option value="1.25">١٫٢٥×</option><option value="1.5">١٫٥×</option></select></label>' +
+    '<label class="jns-l">مؤقت النوم <select id="jnsSleep" aria-label="مؤقت النوم">' +
+      '<option value="0">مقفول</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option></select></label>' +
+    '</div>';
   /* صفحات السور عندها سكربت بيشيل أي عنصر مباشر في body غير معروف،
      فبنعلّق الورقة جوه main عشان ما تتشالش. */
   var host = document.querySelector('main') || document.body;
@@ -106,6 +126,9 @@
       '.jns-f2 .jns-b{min-height:44px}' +
       '.jns-b.gold{background:#e3c07a;color:#0a1226;border-color:#e3c07a;font-weight:700}' +
       '.jns-note{font-size:13px;color:#e3c07a;min-height:1em}' +
+      '.jns-f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;margin-bottom:56px}' +
+      '.jns-f3 .jns-l{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.4;color:#e9dfc7}' +
+      '.jns-f3 select{width:100%;min-height:40px;border-radius:10px;border:1px solid rgba(201,162,74,.45);background:#0b1a2b;color:#f3e8d0;padding:0 6px;font:inherit;font-size:13px}' +
       '@media print{.jns-back,.jns-sheet,.hdr,.nav,.jn-net,footer,.jns-hint{display:none!important}}';
     document.head.appendChild(st);
   }
@@ -113,6 +136,30 @@
       titleEl = sheet.querySelector('#jnsTitle'), recSel = sheet.querySelector('#jnsRec');
   recSel.value = rec;
   recSel.addEventListener('change', function () { rec = this.value; try { localStorage.setItem(REC_KEY, rec); } catch (e) {} });
+
+  /* ---------------- تكرار · سرعة · مؤقت نوم ---------------- */
+  var repSel = sheet.querySelector('#jnsRep'), rateSel = sheet.querySelector('#jnsRate'),
+      sleepSel = sheet.querySelector('#jnsSleep');
+  try {
+    var sv = JSON.parse(localStorage.getItem('jns.player') || '{}');
+    if (sv.rate) { rate = sv.rate; if (rateSel) rateSel.value = String(sv.rate); }
+    if (sv.rep !== undefined) { repN = sv.rep; repLeft = repN || 1; if (repSel) repSel.value = String(sv.rep); }
+  } catch (e) {}
+  function savePlayer() { try { localStorage.setItem('jns.player', JSON.stringify({ rate: rate, rep: repN })); } catch (e) {} }
+  if (repSel) repSel.addEventListener('change', function () { repN = parseInt(this.value, 10) || 0; repLeft = repN || 1; savePlayer(); note(repN === 0 ? 'تكرار بلا حد' : 'تكرار ' + ar(repN)); });
+  if (rateSel) rateSel.addEventListener('change', function () {
+    rate = parseFloat(this.value) || 1; savePlayer();
+    if (audio) { try { audio.playbackRate = rate; } catch (e) {} }
+    note('السرعة ' + this.options[this.selectedIndex].textContent);
+  });
+  var sleepTimer = null;
+  if (sleepSel) sleepSel.addEventListener('change', function () {
+    var m = parseInt(this.value, 10) || 0;
+    clearTimeout(sleepTimer); sleepT = m; sleepEnd = m ? Date.now() + m * 60000 : 0;
+    if (!m) { note('مؤقت النوم مقفول'); return; }
+    note('هيتوقف بعد ' + ar(m) + ' دقيقة');
+    sleepTimer = setTimeout(function () { stop(); note('مؤقت النوم: وقف التشغيل'); }, m * 60000);
+  });
 
   var hint = document.createElement('p');
   hint.className = 'jns-hint';
@@ -149,6 +196,7 @@
 
   /* ---------------- الصوت ---------------- */
   var audio = null, hl = null, playing = false, cur = 0;
+  var rate = 1, repN = 1, repLeft = 1, sleepT = 0, sleepEnd = 0;
 
   function stop() {
     playing = false;
@@ -163,8 +211,17 @@
     var au = new Audio(url);
     audio = au;
     playing = true;
+    au.playbackRate = rate;
     au.onended = function () {
       if (!playing) return;
+      if (repN === 0 || repLeft > 1) {           /* تكرار الآية نفسها */
+        if (repN !== 0) repLeft--;
+        try { au.currentTime = 0; } catch (e) {}
+        au.playbackRate = rate;
+        var p2 = au.play(); if (p2 && p2.catch) p2.catch(function () {});
+        return;
+      }
+      repLeft = repN;
       var n = a + 1;
       if (byN[n]) { open(n, false); play(n); }
       else { playing = false; }
