@@ -25,7 +25,18 @@
 <link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/world.css"><link rel="stylesheet" href="/brand/jannat-v1/reading.css"><link rel="stylesheet" href="../assets/css/videos.css"><link rel="stylesheet" href="/assets/css/soft-glass.css"><link rel="stylesheet" href="../assets/css/mode.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self' https://verses.quran.com https://audio.qurancdn.com; media-src 'self' blob: https://verses.quran.com https://audio.qurancdn.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css?v=20270102a"><script src="/assets/js/jn-soft-glass.js?v=20270102a" defer></script>
-<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --></head>
+<!-- jn-i18n:start --><script src="/i18n/boot.js?v=20270102a" defer></script><!-- jn-i18n:end --><!-- jn-chrome:start --><script>try{if(!localStorage.getItem("jn.theme")){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script><link rel="stylesheet" href="/assets/css/soft-glass.css"><script src="/assets/js/jn-soft-glass.js" defer></script><script src="/js/jn-chrome.js" defer></script><!-- jn-chrome:end --><style>
+/* تنسيق القائمة: كان ملف videos.css مش موجود، فالصفحة كانت بتطلع بلا تخطيط
+   وبتعمل سكرول أفقي على الموبايل. ده تخطيط أساسي بس، مفيش ألوان. */
+.vid-grid{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.vid-card{min-width:0}
+.vid{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:0;border:0;background:none;cursor:pointer;text-align:start;font:inherit;color:inherit}
+.vid-thumb{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#0b1a2e}
+.vid-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.vid-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.vid-t{display:block;margin-top:8px;font-size:14.5px;line-height:1.7;overflow-wrap:anywhere}
+</style>
+</head>
 <body>
 
 <a class="jn-skip" href="#jnMain">تجاوز إلى المحتوى</a>

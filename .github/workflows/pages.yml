@@ -642,7 +642,7 @@ jobs:
           set -euo pipefail
           git fetch -q --depth=1 origin assets
           mkdir -p _site/mushaf
-          for ed in madani tajweed; do
+          for ed in madani tajweed hafs; do
             git archive FETCH_HEAD "mushaf/$ed" | tar -x -C _site
           done
           echo "حجم صور المصحف: $(du -sh _site/mushaf | cut -f1)"
