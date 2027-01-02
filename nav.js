@@ -1140,7 +1140,9 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
         'If sending fails for any reason, tap here to send it straight to the site email: ') +
       '<a class="rayk_mail" id="rayk_mail" href="mailto:' + TO + '">' + TO + '</a></div>';
     var send = document.getElementById('rayk_send');
-    if (send) send.onclick = submit;
+    /* ٢ يناير ٢٠٢٧: soft-glass بيفرض color:var(--ink-2) !important على الأزرار جوه الحاويات
+       الفاتحة، فالنص الغامق على الزر التيل بيسقط التباين (2:1). اللون الأبيض inline !important. */
+    if (send) { send.style.setProperty('color', '#ffffff', 'important'); send.onclick = submit; }
   }
 
   function out(html) { var o = document.getElementById('rayk_out'); if (o) o.innerHTML = html; }

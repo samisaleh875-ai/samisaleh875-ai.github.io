@@ -650,7 +650,9 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
     return false;
   }
   var OWN=isOwner();
-  function fmt(n){ return (n||0).toLocaleString('en-US'); }
+  /* ٢ يناير ٢٠٢٧: الأرقام عربية من المصدر — التحويل في jn-home-fix كان بيسبق وصول الرقم */
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  function fmt(n){ return (n||0).toLocaleString('en-US').replace(/[0-9]/g,function(d){return ARD[+d];}).replace(/,/g,'٬'); }
   function paint(v,d){
     var a=document.getElementById('ctr-visits'), b=document.getElementById('ctr-dl');
     if(a && typeof v==='number') a.textContent=fmt(v);
