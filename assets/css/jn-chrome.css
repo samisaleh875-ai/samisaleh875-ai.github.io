@@ -160,3 +160,7 @@ a.card > p, a.card > .card-h{ padding-inline-end:26px; }
 .alam-grid .alam-t b, .alam-t b{ color:#F7ECD2 !important; }
 .alam-grid .alam-t span, .alam-t span,
 .alam-grid .alam-t small, .alam-t small{ color:#EDE7D4 !important; }
+
+/* jn-hdr-order: v2.css بيعمل body{display:flex;flex-direction:column} و#hdr{order:1}
+   → الهيدر كان بينزل تحت المحتوى (y≈١٤٩٥ في /mushaf/ وy≈٣٤٠٢ في /hadith/). */
+html body #hdr{ order:-1 !important; }

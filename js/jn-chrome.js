@@ -84,6 +84,99 @@
       });
     }
   }
+  /* jn-lang-icon: أيقونة لغة واحدة في الهيدر على كل صفحة + تحميل محرّك اللغات */
+  function ensureLangIcon() {
+    try {
+      if (!window.__jnI18nBoot && !document.getElementById('jn-i18n-boot')) {
+        var bs = document.createElement('script');
+        bs.id = 'jn-i18n-boot';
+        bs.src = '/i18n/boot.js';
+        bs.async = true;
+        document.head.appendChild(bs);
+      }
+    } catch (e) { }
+    var sw = document.getElementById('jnLangSwitch');
+    if (sw && sw.getAttribute('data-jn-lang-open') === null) sw.setAttribute('data-jn-lang-open', '1');
+    wireLangDoc();
+    if (document.getElementById('jn-lang-btn')) return;
+    var cands = document.querySelectorAll('#l-open, .lang-btn');
+    for (var i = 0; i < cands.length; i++) {
+      var r = cands[i].getBoundingClientRect();
+      if (r.width > 4 && r.height > 4) return;
+    }
+    var host = document.querySelector('header .hdr-in') || document.querySelector('.hdr-in') ||
+               document.querySelector('header .tools') || document.querySelector('.hdr .tools') ||
+               document.querySelector('header');
+    if (!host) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'jn-lang-btn';
+    b.className = 'ibtn jn-langbtn';
+    b.setAttribute('data-jn-lang-open', '1');
+    b.setAttribute('aria-label', 'اللغة');
+    b.setAttribute('title', 'اللغة');
+    b.innerHTML = '<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" ' +
+      'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>' +
+      '<path d="M12 3c2.6 2.7 3.9 5.9 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.9-3.9-9S9.4 5.7 12 3z"/></svg>';
+    if (/hdr-in/.test(host.className || '')) host.appendChild(b);
+    else host.insertBefore(b, host.firstChild);
+    try {
+      var hr = host.closest('header') ? host.closest('header').getBoundingClientRect() : null;
+      var br = b.getBoundingClientRect();
+      if (hr && (br.top < hr.top - 4 || br.top > hr.bottom + 4 || br.left < 0 || br.right > window.innerWidth)) {
+        var hd = document.querySelector('header') || document.querySelector('.hdr');
+        if (hd) hd.appendChild(b);
+      }
+    } catch (e) { }
+  }
+
+  /* فتح اللوحة مباشرة — بعض الصفحات بتوقف انتشار الدوسة قبل الزرار،
+     فبنسمعها على المستند في capture (اللي بيوصل فعلًا) وبنفتح إحنا. */
+  function openI18nPanel() {
+    try {
+      if (window.JN_BOOT && window.JN_BOOT.load) { window.JN_BOOT.load(); }
+      else if (!window.JN_I18N && !document.getElementById('jn-i18n-engine')) {
+        var s = document.createElement('script');
+        s.id = 'jn-i18n-engine';
+        s.src = '/i18n/jn-i18n.js';
+        s.async = true;
+        document.head.appendChild(s);
+      }
+    } catch (e) { }
+    var n = 0;
+    var t = setInterval(function () {
+      n++;
+      if (window.JN_I18N && window.JN_I18N.panel) {
+        /* بنعيد النداء كل تيك: بعض الصفحات بتشيل اللوحة من الشجرة أو بتقفلها */
+        try { window.JN_I18N.panel(); } catch (e) { }
+        if (n > 13) { clearInterval(t); }
+      } else if (n > 60) { clearInterval(t); }
+    }, 250);
+  }
+  function wireLangDoc() {
+    if (wireLangDoc._w) return;
+    wireLangDoc._w = 1;
+    function onEvt(e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var hit = t.closest('[data-jn-lang-open]');
+      if (!hit) return;
+      /* بنوقف الدوسة هنا: بعض الصفحات بتعمل reload من handler تاني على نفس الزرار */
+      try { e.preventDefault(); e.stopPropagation(); } catch (err) { }
+      if (wireLangDoc._t) return;
+      wireLangDoc._t = 1;
+      /* بدون setTimeout: بعض الصفحات بتستبدل المؤقتات أو بتعمل reload سريع */
+      openI18nPanel();
+      var _rt = setInterval(function () {
+        if (document.getElementById('jnLangPanel')) { clearInterval(_rt); wireLangDoc._t = 0; }
+      }, 400);
+      setTimeout(function () { wireLangDoc._t = 0; }, 1500);
+    }
+    document.addEventListener('pointerdown', onEvt, true);
+    document.addEventListener('click', onEvt, true);
+  }
+
   function ensureLang() {
     var btn = document.getElementById('l-open');
     if (!btn) return;
@@ -226,6 +319,7 @@
     try { tuneHeader();
     dedupeLang(); } catch (e) { }
     try { ensureLang(); } catch (e) { }
+    try { ensureLangIcon(); } catch (e) { }
     try { ensureFooter(); } catch (e) { }
     try { redrawBook(); } catch (e) { }
     try { fixIcons(); } catch (e) { }

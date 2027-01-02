@@ -232,7 +232,9 @@
   }
 
   function buildPanel() {
-    if (panelEl) { return; }
+    /* jn-lang-panel-survive: بعض الصفحات بتعيد بناء body فبتشيل اللوحة */
+    if (panelEl && (document.body || document.documentElement).contains(panelEl)) { return; }
+    if (panelEl) { panelEl = null; scrimEl = null; labTitle = null; labSub = null; labClose = null; }
     style();
     scrimEl = document.createElement('div');
     scrimEl.className = 'jn-lg-scrim';
@@ -312,6 +314,11 @@
 
   function openPanel() {
     if (!panelEl) { return; }
+    var _host = document.body || document.documentElement;
+    if (!_host.contains(panelEl)) {
+      if (scrimEl) { try { _host.appendChild(scrimEl); } catch (e) { } }
+      try { _host.appendChild(panelEl); } catch (e) { }
+    }
     refreshLabels();
     scrimEl.className = 'jn-lg-scrim on';
     panelEl.className = 'jn-lg on';
@@ -369,14 +376,14 @@
     return q;
   }
 
+  /* jn-lang-samepage: التبديل على نفس الصفحة عبر clusterFor (قيم map أرقام clusters) */
   function setLang(code) {
     writeStore(code);
     if (!state.paths) { location.reload(); return; }
     var p = norm(location.pathname);
     var target = null;
-    if (state.paths && state.paths.map && state.paths.map[p] && state.paths.map[p][code]) {
-      target = state.paths.map[p][code];
-    }
+    var cl = clusterFor(p);
+    if (cl && cl[code]) { target = cl[code]; }
     if (target && target !== location.pathname) { location.href = target; return; }
     location.reload();
   }
