@@ -640,12 +640,17 @@ input[type="text"],input[type="search"],input[type="number"],input[type="email"]
   // سامي وأنا مش بنتعدّ خالص: الصفحة تحطّ علامة على الأجهزة المعروفة وتبعت nocount=1 مع كل طلب،
   // والـWorker كمان بيعرف الأجهزة بالبصمة، فحتى لو اتمسح المتصفح مايتعدّش.
   var OWNER_UA=/(Windows NT 6\.1[\s\S]*Chrome\/109)|(itel[\s_ -]?A70)/i;
+  function markOwner(){
+    // العلامة بتتحفظ في المتصفح وكوكي سنة كاملة، فزيارة واحدة بـ?me=1 بتكفي.
+    try{ localStorage.setItem('sami_me','1'); }catch(e){}
+    try{ document.cookie='sami_me=1;path=/;max-age=31536000;SameSite=Lax'; }catch(e){}
+  }
   function isOwner(){
     try{
       if(localStorage.getItem('sami_me')==='1') return true;
       if(/(^|;\s*)sami_me=1/.test(document.cookie)) return true;
-      if(/[?&](me=1|internal=1)\b/.test(location.search)) return true;
-      if(OWNER_UA.test(navigator.userAgent)){ try{ localStorage.setItem('sami_me','1'); }catch(e){} return true; }
+      if(/[?&](me=1|internal=1)\b/.test(location.search)){ markOwner(); return true; }
+      if(OWNER_UA.test(navigator.userAgent)){ markOwner(); return true; }
     }catch(e){}
     return false;
   }
