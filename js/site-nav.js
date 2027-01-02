@@ -188,18 +188,23 @@
     inst.className = 'jnf-inst';
     inst.innerHTML = 'ثبّت جَنَّة على جهازك: <a href="https://github.com/samisaleh875-ai/samisaleh875-ai.github.io/releases/latest/download/jannat-alquran.apk" download>أندرويد (APK)</a> · <a href="/app/">آيفون وأي جهاز (تثبيت من المتصفح)</a>';
 
-    var rights = document.createElement('p');
-    rights.className = 'jnf-rights';
-    rights.innerHTML = '© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة';
-    var sadaqa = document.createElement('p');
-    sadaqa.className = 'jnf-sadaqa';
-    sadaqa.textContent = 'صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم';
+    /* قاعدة سامي (٢٢ ديسمبر): جملة الصدقة وسطر الحقوق على الرئيسية بس */
+    var isHome = (location.pathname === '/' || location.pathname === '/index.html');
+    var rights = null, sadaqa = null;
+    if (isHome) {
+      rights = document.createElement('p');
+      rights.className = 'jnf-rights';
+      rights.innerHTML = '© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة';
+      sadaqa = document.createElement('p');
+      sadaqa.className = 'jnf-sadaqa';
+      sadaqa.textContent = 'صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم';
+    }
 
     var fl = document.querySelector('.flinks-wrap');
     f.appendChild(inst);
     if (!fl) f.appendChild(ul);
-    f.appendChild(rights);
-    f.appendChild(sadaqa);
+    if (rights) f.appendChild(rights);
+    if (sadaqa) f.appendChild(sadaqa);
     f.appendChild(net);
     if (fl && fl.parentNode) { fl.parentNode.insertBefore(f, fl); } else { document.body.appendChild(f); }
 
