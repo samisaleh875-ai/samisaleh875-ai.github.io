@@ -433,7 +433,10 @@ body .page-body .slist>li>a:hover,body .page-body .sgrid>li>a:hover{color:#4A3D1
 .hdr .hdr-in{min-width:0!important;flex-wrap:nowrap!important}
 .hdr .brand{min-width:0!important;flex:0 1 auto!important}
 .hdr .brand .wm b{white-space:nowrap!important}
-.hdr nav.nav{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+.hdr nav.nav{min-width:0!important;flex:1 1 auto!important;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+.hdr nav.nav::-webkit-scrollbar{display:none!important;height:0!important}
+/* على الشاشات الضيقة: الروابط تلتف في صفين بدل ما تتقص */
+@media(max-width:759px){.hdr nav.nav{flex-wrap:wrap!important;overflow:visible!important;row-gap:2px!important}.hdr nav.nav a{padding:5px 8px!important;font-size:0.84rem!important}}
 .hdr .tools{flex:0 0 auto!important;min-width:0!important}
 @media(max-width:1100px){
  .hdr .brand .wm small{display:none!important}
