@@ -38,7 +38,7 @@
     ['Muhsin_Al_Qasim_192kbps', 'محسن القاسم']
   ];
   var REC_KEY = 'jn_reciter';
-  var rec = 'Ahmed_Ibn_Ali_Al_Ajamy_128kbps';
+  var rec = 'Husary_128kbps';   /* الافتراضي: عنده توقيتات كلمات (تظليل) */
   try {
     var r0 = localStorage.getItem(REC_KEY);
     /* أي قيمة قديمة مش في القائمة (زي Ahmed_Ibn_Ali_Al_Ajamy) بتتطنّش */
@@ -135,7 +135,16 @@
   var qEl = sheet.querySelector('#jnsQ'), tEl = sheet.querySelector('#jnsT'),
       titleEl = sheet.querySelector('#jnsTitle'), recSel = sheet.querySelector('#jnsRec');
   recSel.value = rec;
-  recSel.addEventListener('change', function () { rec = this.value; try { localStorage.setItem(REC_KEY, rec); } catch (e) {} });
+  /* القراء اللي عندهم ملفات توقيتات كلمات في /data/wordtime/ (١١٤ سورة لكل واحد).
+     التظليل بيشتغل معاهم بس — مش بنوعد بيه مع غيرهم. */
+  var HAS_WT = { Husary_128kbps: 1, MaherAlMuaiqly128kbps: 1, Abdul_Basit_Murattal_192kbps: 1, Minshawy_Murattal_128kbps: 1 };
+  function paintHint() {
+    if (!hint) return;
+    hint.textContent = HAS_WT[rec]
+      ? 'اضغط على أي آية لتفسيرها، وزر «استمع» يقرأها مع إضاءة الكلمة التي تُتلى.'
+      : 'اضغط على أي آية لتفسيرها، وزر «استمع» يقرأها. (تظليل الكلمات متاح مع: الحصري · المعيقلي · عبد الباسط · المنشاوي).';
+  }
+  recSel.addEventListener('change', function () { rec = this.value; try { localStorage.setItem(REC_KEY, rec); } catch (e) {} paintHint(); });
 
   /* ---------------- تكرار · سرعة · مؤقت نوم ---------------- */
   var repSel = sheet.querySelector('#jnsRep'), rateSel = sheet.querySelector('#jnsRate'),
@@ -163,7 +172,7 @@
 
   var hint = document.createElement('p');
   hint.className = 'jns-hint';
-  hint.textContent = 'اضغط على أي آية لتفسيرها، وزر «استمع» يقرأها مع إضاءة الكلمة التي تُتلى.';
+  paintHint();
   var h2 = document.querySelector('h2.sh2');
   var firstP = PS[0];
   if (h2 && h2.parentNode) h2.parentNode.insertBefore(hint, h2.nextSibling);
