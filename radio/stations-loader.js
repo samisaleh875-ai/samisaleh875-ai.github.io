@@ -72,10 +72,19 @@
   if (searchEl) { searchEl.addEventListener('input', onSearch); }
   moreBtn.addEventListener('click', function () { render(false); });
 
+  function toAr(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+  function setTotal(n) {
+    var c = document.getElementById('rdStCount'), t = document.getElementById('rdStTotal');
+    if (c) { c.textContent = '(' + toAr(n) + ')'; }
+    if (t) { t.textContent = toAr(n); }
+  }
   fetch('stations.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       all = (d.stations || []).filter(function (s) { return s && s.src && (!s.verified || s.verified.ok !== false); });
+      setTotal(all.length);
       render(true);
     })
     .catch(function () {
