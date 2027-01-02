@@ -168,9 +168,11 @@ html body #top .hero-stage .hero-copy .hero-hint{
 }
 
 /* ============================================================
-   (١١) مشغّل تلاوة «آية اليوم» — من أيقونات الموقع، على نفس منظومة الثيم
+   (١١) مشغّل تلاوة «آية اليوم» — شريط واحد نضيف من أيقونات الموقع
+   زرار تشغيل + شريط تقدّم + الوقت + أيقونة صوت (بتفتح شريط الصوت)
    ============================================================ */
 .jn-ap{
+  position:relative;
   display:flex;align-items:center;gap:10px;
   margin:14px auto 2px;padding:8px 12px;
   width:100%;max-width:520px;box-sizing:border-box;
@@ -199,10 +201,10 @@ html body #top .hero-stage .hero-copy .hero-hint{
 .jn-ap .jn-ap-play:hover{background:#d5ae57}
 .jn-ap .jn-ap-play svg{fill:currentColor;stroke:none}
 .jn-ap .jn-ap-vol svg{fill:none;stroke:currentColor;stroke-width:1.7}
-.jn-ap-cur,.jn-ap-dur{
-  flex:0 0 auto;min-width:38px;text-align:center;
-  font-size:.78rem;line-height:1;color:var(--jn-ink-soft);
-  font-variant-numeric:tabular-nums;
+.jn-ap-time{
+  flex:0 0 auto;min-width:86px;text-align:center;
+  font-size:.92rem;font-weight:600;letter-spacing:.04em;
+  color:var(--jn-ink);font-variant-numeric:tabular-nums;
 }
 .jn-ap-seek{
   flex:1 1 auto;min-width:60px;-webkit-appearance:none;appearance:none;
@@ -214,8 +216,16 @@ html body #top .hero-stage .hero-copy .hero-hint{
   background:var(--jn-gold);border:2px solid #fff;box-shadow:0 2px 6px rgba(13,43,78,.35);
 }
 .jn-ap-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--jn-gold);border:2px solid #fff}
+.jn-ap-volpop{
+  position:absolute;bottom:56px;left:14px;z-index:5;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 12px;border-radius:14px;
+  background:#fff;border:1px solid var(--jn-edge);
+  box-shadow:0 14px 30px -18px rgba(13,43,78,.55);
+}
+.jn-ap-volpop[hidden]{display:none}
 .jn-ap-volr{
-  flex:0 0 72px;-webkit-appearance:none;appearance:none;height:4px;border-radius:999px;
+  width:110px;-webkit-appearance:none;appearance:none;height:4px;border-radius:999px;
   background:rgba(13,43,78,.18);outline:none;cursor:pointer;margin:0;
 }
 .jn-ap-volr::-webkit-slider-thumb{
@@ -224,10 +234,9 @@ html body #top .hero-stage .hero-copy .hero-hint{
 }
 @media(max-width:559px){
   .jn-ap{gap:8px;padding:7px 10px}
-  .jn-ap-volr{display:none}
   .jn-ap .jn-ap-play{width:40px;height:40px}
+  .jn-ap-time{min-width:78px;font-size:.86rem}
 }
-/* الوضع الليلي: نفس المشغّل على غامق أفتح */
 html[data-theme="dark"] .jn-ap{
   background-color:rgba(255,255,255,.075);
   border-color:rgba(255,255,255,.18);
@@ -235,10 +244,10 @@ html[data-theme="dark"] .jn-ap{
 }
 html[data-theme="dark"] .jn-ap button{color:#e8eef7}
 html[data-theme="dark"] .jn-ap button:hover{background:rgba(255,255,255,.10)}
-html[data-theme="dark"] .jn-ap-cur,
-html[data-theme="dark"] .jn-ap-dur{color:#b9c8dc}
+html[data-theme="dark"] .jn-ap-time{color:#e8eef7}
 html[data-theme="dark"] .jn-ap-seek,
 html[data-theme="dark"] .jn-ap-volr{background:rgba(255,255,255,.22)}
+html[data-theme="dark"] .jn-ap-volpop{background:#182a44;border-color:rgba(255,255,255,.18)}
 
 /* ============================================================
    (١٢) الوضع الليلي: كحلي أفتح وأدفأ (مش أسود مزرق) + فوتر موحّد

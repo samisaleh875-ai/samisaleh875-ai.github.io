@@ -150,42 +150,45 @@
       wrap.className='jn-ap'; wrap.setAttribute('dir','rtl');
       wrap.innerHTML=
         '<button type="button" class="jn-ap-play" aria-label="تشغيل التلاوة"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg></button>'+
-        '<span class="jn-ap-cur">٠:٠٠</span>'+
         '<input class="jn-ap-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل">'+
-        '<span class="jn-ap-dur">٠:٠٠</span>'+
-        '<button type="button" class="jn-ap-vol" aria-label="كتم الصوت"><svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-volume"/></svg></button>'+
-        '<input class="jn-ap-volr" type="range" min="0" max="100" value="100" aria-label="مستوى الصوت">';
+        '<span class="jn-ap-time">٠:٠٠ / ٠:٠٠</span>'+
+        '<button type="button" class="jn-ap-vol" aria-label="الصوت" aria-expanded="false"><svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-volume"/></svg></button>'+
+        '<div class="jn-ap-volpop" hidden><input class="jn-ap-volr" type="range" min="0" max="100" value="100" aria-label="مستوى الصوت"></div>';
       el.appendChild(wrap); el.appendChild(audio);
       var play=wrap.querySelector('.jn-ap-play'), icon=play.querySelector('use');
-      var seek=wrap.querySelector('.jn-ap-seek'), cur=wrap.querySelector('.jn-ap-cur'), dur=wrap.querySelector('.jn-ap-dur');
-      var volBtn=wrap.querySelector('.jn-ap-vol'), volIcon=volBtn.querySelector('use'), volr=wrap.querySelector('.jn-ap-volr');
+      var seek=wrap.querySelector('.jn-ap-seek'), timeEl=wrap.querySelector('.jn-ap-time');
+      var volBtn=wrap.querySelector('.jn-ap-vol'), volIcon=volBtn.querySelector('use');
+      var volPop=wrap.querySelector('.jn-ap-volpop'), volr=wrap.querySelector('.jn-ap-volr');
       function setIcon(id){ icon.setAttribute('href',id); }
+      function paintTime(){
+        var d=audio.duration, c=audio.currentTime;
+        timeEl.textContent=fmt(c)+(d&&isFinite(d)?(' / '+fmt(d)):' / ٠:٠٠');
+      }
       play.addEventListener('click',function(){
         if(audio.paused){ var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){}); }
         else audio.pause();
       });
       audio.addEventListener('play',function(){ setIcon('#i-pause'); play.setAttribute('aria-label','إيقاف مؤقت'); });
       audio.addEventListener('pause',function(){ setIcon('#i-play'); play.setAttribute('aria-label','تشغيل التلاوة'); });
-      audio.addEventListener('ended',function(){ setIcon('#i-play'); seek.value=0; cur.textContent='٠:٠٠'; });
-      audio.addEventListener('loadedmetadata',function(){ dur.textContent=fmt(audio.duration); });
+      audio.addEventListener('ended',function(){ setIcon('#i-play'); seek.value=0; paintTime(); });
+      audio.addEventListener('loadedmetadata',paintTime);
       audio.addEventListener('timeupdate',function(){
-        if(!audio.duration)return;
-        seek.value=Math.round(audio.currentTime/audio.duration*1000);
-        cur.textContent=fmt(audio.currentTime);
+        if(audio.duration) seek.value=Math.round(audio.currentTime/audio.duration*1000);
+        paintTime();
       });
       seek.addEventListener('input',function(){
         if(!audio.duration)return;
-        audio.currentTime=(+seek.value/1000)*audio.duration;
-        cur.textContent=fmt(audio.currentTime);
+        audio.currentTime=(+seek.value/1000)*audio.duration; paintTime();
       });
       volBtn.addEventListener('click',function(){
-        audio.muted=!audio.muted;
-        volIcon.setAttribute('href',audio.muted?'#i-mute':'#i-volume');
-        volBtn.setAttribute('aria-label',audio.muted?'إرجاع الصوت':'كتم الصوت');
+        var open=!volPop.hasAttribute('hidden');
+        if(open){ volPop.setAttribute('hidden',''); volBtn.setAttribute('aria-expanded','false'); }
+        else { volPop.removeAttribute('hidden'); volBtn.setAttribute('aria-expanded','true'); }
       });
       volr.addEventListener('input',function(){
-        audio.volume=(+volr.value)/100; audio.muted=false;
-        volIcon.setAttribute('href',audio.volume===0?'#i-mute':'#i-volume');
+        audio.volume=(+volr.value)/100;
+        if(audio.volume===0){ audio.muted=true; volIcon.setAttribute('href','#i-mute'); }
+        else { audio.muted=false; volIcon.setAttribute('href','#i-volume'); }
       });
     }
     build();
@@ -196,8 +199,25 @@
   /* (١) دهان الهيرو: اتشال — بقى ستايل ثابت في assets/css/jn-home-fix.css
      (البانر، نصوصه، شريط الثقة، التلميح). مفيش أي تغيير خلفيات بعد التحميل. */
 
+  /* كل الأرقام في العدّادات عربية (٠١٢٣٤٥٦٧٨٩) — قاعدة ثابتة عند سامي */
+  function arabicDigits(){
+    var D='٠١٢٣٤٥٦٧٨٩';
+    function conv(t){return t.replace(/[0-9]/g,function(d){return D[+d];});}
+    function fix(el){
+      if(!el)return;
+      var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false), n;
+      while((n=w.nextNode())){ if(/[0-9]/.test(n.nodeValue)) n.nodeValue=conv(n.nodeValue); }
+    }
+    function run(){
+      var sel='[data-live],.stat b,.g b,#counters b,[data-count],.counter,.jn-ap-time';
+      Array.prototype.forEach.call(document.querySelectorAll(sel),fix);
+    }
+    run();
+    try{ new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+  }
+
   function boot(){
-    ensureSprite(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
+    ensureSprite(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio(); arabicDigits();
     [1200,2500].forEach(function(t){setTimeout(function(){
       swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
     },t);});
