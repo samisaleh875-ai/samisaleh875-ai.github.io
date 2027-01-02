@@ -1,0 +1,65 @@
+/* جَنَّة — معاينة دفعة الرئيسية (٦ بنود) — لا تُحمَّل على الحي */
+/* (١) الخلفية أزرق سماوي فاتح — الهيرو والهيدر كمان */
+.hero-stage,.hero-photo{
+  background-color:#e6f2fb!important;
+  background-image:none!important;
+}
+.hero-stage::after,.hero-stage::before,.hero-photo::after,.hero-photo::before{display:none!important}
+.hero-art{display:none!important}
+.hero-stage{border:1px solid #cfe2f5!important}
+.hero-copy .title,.hero-copy h1{
+  color:#0d2b4e!important;background:none!important;
+  -webkit-text-fill-color:#0d2b4e!important;text-shadow:none!important;
+}
+.hero-copy .sub{color:#123a5a!important;background:none!important;text-shadow:none!important}
+.hero-copy .tag{
+  color:#123a5a!important;background:rgba(255,255,255,.82)!important;
+  border:1px solid #cfe2f5!important;text-shadow:none!important;
+}
+
+/* (٢) مفيش تداخل: العنوان والوصف والشريط فوق بعض — كل واحد في سطر لوحده */
+.hero-copy{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important}
+.hero-copy .title,.hero-copy .sub,.hero-copy .tag{position:static!important;margin:0!important;transform:none!important}
+.hero-copy .tag{max-width:min(680px,92%)!important;width:auto!important}
+/* الشريط اللاصق ما يغطّيش أول كلمة في أي قسم بيتنقل إليه */
+html{scroll-padding-top:96px}
+[id]{scroll-margin-top:96px}
+@media(max-width:559px){html{scroll-padding-top:84px}[id]{scroll-margin-top:84px}}
+
+/* (٤) زر ليلي/نهاري لوحده في الشريط */
+#jnThemeBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+
+/* (٦) النص كامل دايمًا — مفيش قص ولا سطور محدودة */
+.ayah-day .ad-text,#adText,
+.ay-card p,.ay-card .ad-text,
+p.a,.sura-body p,.ayah-text{
+  display:block!important;
+  -webkit-line-clamp:unset!important;
+  line-clamp:unset!important;
+  -webkit-box-orient:unset!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  white-space:normal!important;
+}
+#ayahDay,.ayah-day,.ay-card{height:auto!important;max-height:none!important;min-height:0!important}
+
+/* (٧) الكارت يبان: حد ≥ ٣:١ مقابل خلفية الصفحة */
+.ayah-day,.ay-card,.sura-meta,.sura-stats>div,.hero-stats>div,.card,.pcard{
+  border:1px solid #4a739b!important;
+  box-shadow:0 6px 18px -10px rgba(13,43,78,.45)!important;
+}
+
+/* مشغّل التلاوة */
+.jn-audio{
+  display:inline-flex;align-items:center;gap:6px;margin:8px 4px 0;
+  padding:6px 12px;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:.86rem;line-height:1;
+  background:#0d2b4e;color:#f7ecd2;border:1px solid #0d2b4e;
+}
+.jn-audio svg{width:15px;height:15px;fill:currentColor}
+.jn-audio.playing{background:#1d6b3a;border-color:#1d6b3a}
+p.a>.jn-audio{margin-inline-start:10px;vertical-align:middle}
+.jn-audio-wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.jn-audio-native{width:100%;max-width:320px;margin:8px auto 0;display:block}
