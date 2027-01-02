@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """قاعدة أصول واحدة لموقع جَنَّة.
 
-كل أصل تقيل (صور المصحف · كتب PDF · صوت) بيتخدّم من CDN على مستودع منفصل،
-وكل مسار أصل في الموقع بيتحل من القاعدة اللي هنا — سطر واحد بس.
+صور المصحف بتتنقل في البناء وبقت محلية (BASE = "/")، وكتب PDF بتفضل على CDN
+على الفرع/الوسم — الاستثناء ده موثّق في CDN.md ومتحقّق في --check.
 
   python3 tools/apply_asset_base.py                 # يطبّق BASE على الموقع كله
   python3 tools/apply_asset_base.py --check         # بوابة: مفيش حاجة برّه BASE
@@ -31,9 +31,9 @@ ASSET_REPO = "samisaleh875-ai/samisaleh875-ai.github.io"
 # مثبّت على وسم، مش فرع متحرك: jsDelivr بيكاش الفرع ساعات، والوسم ثابت للأبد.
 # أي تغيير في الأصول = وسم جديد + تعديل السطر ده + تشغيل السكربت.
 ASSET_REF = "assets-20270102"
-BASE = "https://cdn.jsdelivr.net/gh/%s@%s/" % (ASSET_REPO, ASSET_REF)
+BASE = "/"
 # الاحتياطي التلقائي: نفس الملفات من GitHub مباشرة لو jsDelivr وقع أو رجّع 404
-FALLBACK = "https://raw.githubusercontent.com/%s/%s/" % (ASSET_REPO, ASSET_REF)
+FALLBACK = "/"
 # ══════════════════════════════════════════════════════════════════════════
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,8 +55,9 @@ JSDELIVR_RE = re.compile(
 
 # مسارات اتنقلت للمستودع المنفصل: ممنوع تفضل مكتوبة محليًا في أي صفحة/سكربت.
 MIGRATED_LOCAL = [
-    (re.compile(r"""["'(]/mushaf/(?:madani|tajweed|hafs)/"""), "مسار مصحف محلي"),
-    (re.compile(r"""["'(]/books/sira[12]\.pdf"""), "مسار PDF محلي"),
+    # صور المصحف بقت محلية بقصد (بتتنقل في البناء) — ممنوع ترجع CDN.
+    # كتب PDF مستثناة: مش في المستودع ولا بتتنقل في البناء، فبتفضل على الـCDN.
+    (re.compile(r"""["'(]/books/sira[12]\.pdf"""), "مسار PDF محلي — الكتب على الـCDN"),
 ]
 
 TEMPLATE = r"""/* جَنَّة — قاعدة الأصول الواحدة (CDN) · ملف مولَّد آليًا من tools/apply_asset_base.py
@@ -259,7 +260,8 @@ def main():
         for p in sorted(prefixes, key=len, reverse=True):
             if p and p != base and p in new:
                 new = new.replace(p, base)
-        new = JSDELIVR_RE.sub(base, new)
+        # استثناء موثّق: كتب PDF مش في المستودع ولا بتتنقل في البناء، فبتفضل على الـCDN.
+        new = JSDELIVR_RE.sub(lambda m, _s=new: m.group(0) if _s[m.end():m.end() + 6] == "books/" else base, new)
 
         if a.check:
             if new != src and rel != CONFIG:

@@ -347,6 +347,8 @@ jobs:
         with:
           node-version: '22'
       # الطبقة ٥: بصمة المصحف والحديث. أي حرف بيتغيّر → البناء بيقف والفرق بيطلع.
+      - name: توليد jn-time.<hash>.js من المصدر (مفيش نسخة قديمة متكومتة)
+        run: python3 tools/build_hashed_jntime.py
       - name: حماية المحتوى — بصمة المصحف والحديث
         run: python3 .github/scripts/jguard.py content --root . --out guard-out/content
       - name: تجهيز ملفات الموقع
@@ -646,7 +648,7 @@ jobs:
           (cd tools/preflight && npm ci --no-audit --no-fund)
           node tools/preflight/preflight.mjs --dir _site \
             --pages "/,/quran/,/hadith/,/adhkar/,/search/" --widths 390,911,1440 \
-            --bg-map "/:rgb(230, 242, 251);/quran/:rgb(5, 13, 28)" \
+            --bg-map "/:rgb(230, 242, 251);/hadith/:rgb(230, 242, 251);/adhkar/:rgb(230, 242, 251);/quran/:rgb(5, 13, 28)" \
             --allow-host "samisaleh875.workers.dev,everyayah.com"
       - name: بصمة البناء + فحص النسخة عند التحميل
         run: |
