@@ -94,22 +94,23 @@ select{color-scheme:light}
 select option,select optgroup{background:#ffffff!important;color:#0d1b2e!important}
 input[type="text"],input[type="search"],input[type="number"],input[type="email"],textarea{color-scheme:light}
 </style><style id="mf-fit">
-/* معاينة «ملء الجنبين + تنقّل ثابت + تكبير» — صفحة المصحف */
-#main.sheet{max-width:none;width:100%;margin:0;padding:10px 10px 104px;border-radius:0}
-.mf{max-width:none;width:100%;margin:0}
-.mf-stage{width:100%;padding:6px;border-radius:12px;overflow-x:auto;overflow-y:visible}
-.mf-stage img{display:block;width:calc(var(--mfz,100) * 1%);height:auto;max-width:none;border-radius:8px;margin:0 auto;object-fit:contain}
-@media(min-width:760px){.mf-stage img{max-width:none}}
-.mf-nav{position:fixed;inset-inline:0;bottom:0;z-index:70;display:flex;gap:8px;align-items:center;justify-content:center;
-  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#FFFCF5;border-top:1px solid #E2DCCB;
-  box-shadow:0 -6px 18px rgba(23,70,56,.12)}
-.mf-nav input{width:88px;min-height:44px;text-align:center;border:1px solid #E2DCCB;border-radius:12px;background:#FFFCF5;color:#174638;font:inherit}
-.mf-nav .mf-zoom{display:flex;gap:6px;margin-inline-start:6px;padding-inline-start:10px;border-inline-start:1px solid #E2DCCB}
-.mf-nav .mf-z{min-width:44px;padding:0 10px;font-size:19px;line-height:1}
-html[data-theme="dark"] .mf-nav{background:#16273f;border-top-color:#2a3f5c;box-shadow:0 -6px 18px rgba(0,0,0,.45)}
-html[data-theme="dark"] .mf-nav .mf-btn,html[data-theme="dark"] .mf-nav input{background:#1d3252;color:#e8eefc;border-color:#2f4a6b}
-html[data-theme="dark"] .mf-nav .mf-zoom{border-inline-start-color:#2f4a6b}
-@media(max-width:520px){.mf-nav .mf-btn{padding:0 10px;font-size:15px}.mf-nav input{width:70px}}
+/* المصحف: ملء العرض + شريط تنقّل ثابت + تكبير */
+html,body{overflow-x:hidden}
+#main.sheet{max-width:none!important;width:100%!important;margin:0!important;padding:10px 10px calc(84px + env(safe-area-inset-bottom,0px))!important;border-radius:0!important}
+.mf{max-width:none!important;width:100%!important;margin:0!important}
+.mf-stage{width:100%!important;padding:6px!important;border-radius:12px!important;overflow-x:auto!important;overflow-y:visible!important}
+.mf-stage img{display:block!important;width:calc(var(--mfz,100) * 1%)!important;height:auto!important;max-width:none!important;border-radius:8px!important;margin:0 auto!important;object-fit:contain!important;transform:none!important}
+.mf-nav{position:fixed!important;inset-inline:0!important;bottom:0!important;z-index:70!important;display:flex!important;gap:8px!important;align-items:center!important;justify-content:center!important;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important;background:#FFFCF5!important;border-top:1px solid #E2DCCB!important;
+  box-shadow:0 -6px 18px rgba(23,70,56,.12)!important;margin:0!important;border-radius:0!important}
+.mf-nav input{width:88px!important;min-height:44px!important;text-align:center!important;border:1px solid #E2DCCB!important;border-radius:12px!important;background:#FFFCF5!important;color:#174638!important;font:inherit!important}
+.mf-nav .mf-zoom{display:flex!important;gap:6px!important;margin-inline-start:6px!important;padding-inline-start:10px!important;border-inline-start:1px solid #E2DCCB!important}
+.mf-nav .mf-z{min-width:44px!important;padding:0 10px!important;font-size:19px!important;line-height:1!important}
+html[data-theme="dark"] .mf-nav{background:#16273f!important;border-top-color:#2a3f5c!important;box-shadow:0 -6px 18px rgba(0,0,0,.45)!important}
+html[data-theme="dark"] .mf-nav .mf-btn,html[data-theme="dark"] .mf-nav input{background:#1d3252!important;color:#e8eefc!important;border-color:#2f4a6b!important}
+html[data-theme="dark"] .mf-nav .mf-zoom{border-inline-start-color:#2f4a6b!important}
+@media(max-width:560px){.mf-stage{padding:0!important}}
+@media(max-width:520px){.mf-nav .mf-btn{padding:0 10px!important;font-size:15px!important}.mf-nav input{width:70px!important}}
 </style>
 </head>
 <body>
@@ -328,6 +329,8 @@ html[data-theme="dark"] .mf-nav .mf-zoom{border-inline-start-color:#2f4a6b}
 </script>
 <script>
 (function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  window.addEventListener('load',function(){ window.scrollTo(0,0); });
   var stage=document.querySelector('.mf-stage'); if(!stage) return;
   var steps=[100,125,150,175,200,250,300,400], i=0;
   try{ var s=parseInt(localStorage.getItem('mfz'),10); var k=steps.indexOf(s); if(k>=0) i=k; }catch(e){}
