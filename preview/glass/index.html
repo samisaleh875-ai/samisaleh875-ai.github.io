@@ -41,9 +41,10 @@
     <a href="#">الأذكار</a>
     <a href="#">المكتبة</a>
   </nav>
-  <div class="pv-row" style="margin-inline-start:auto">
+  <div class="jg-actions" style="margin-inline-start:auto">
     <button class="jg-btn jg-btn-ghost" id="pv-theme" type="button" style="min-height:38px;padding:0 12px;font-size:13.5px">الوضع النهاري</button>
-    <button class="jg-btn jg-btn-ghost" id="pv-calm" type="button" style="min-height:38px;padding:0 12px;font-size:13.5px">الوضع الهادئ</button>
+    <button class="jg-btn jg-btn-ghost jg-hide-s" id="pv-calm" type="button" style="min-height:38px;padding:0 12px;font-size:13.5px">الوضع الهادئ</button>
+    <button class="jg-menu" id="pv-menu" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
   </div>
 </header>
 
@@ -156,6 +157,9 @@
     root.setAttribute('data-theme', root.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
     label();
   });
+  var m=document.getElementById('pv-menu');
+  var nav=document.querySelector('.jg-hdr .jg-nav');
+  if(m&&nav){ m.addEventListener('click',function(){ var open=nav.classList.toggle('is-open'); m.setAttribute('aria-expanded',open?'true':'false'); }); }
   var c=document.getElementById('pv-calm');
   c.addEventListener('click',function(){
     var on=root.classList.toggle('jg-calm');
