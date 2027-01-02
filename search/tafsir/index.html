@@ -43,6 +43,9 @@ h1{font-size:26px;margin:0 0 10px;color:#1a2438}
 .pf-more{display:block;width:100%;min-height:50px;font:inherit;font-size:16px;font-weight:700;border-radius:12px;border:1.5px solid #b9d4e2;background:#ffffff;color:#1a2438;padding:12px;cursor:pointer;margin:8px 0 0}
 .note{font-size:14px;color:#4a5568;margin:14px 0 0}
 .src{margin-top:26px;border-top:1px solid #cfe3ec;padding-top:12px;font-size:13px;color:#4a5568}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs a{text-decoration:none;border:1.5px solid #b9d4e2;background:#fff;color:#1a2438;border-radius:999px;padding:8px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current]{border-color:var(--gold);color:var(--gold);font-weight:700}
 @media(max-width:560px){h1{font-size:22px}.nav a{font-size:14px;padding:6px 10px}}
 </style>
 </head>
@@ -62,6 +65,11 @@ h1{font-size:26px;margin:0 0 10px;color:#1a2438}
   <p class="crumb"><a href="/">الرئيسية</a> › <a href="/search/">البحث</a> › التفسير والأذكار</p>
   <h1>بحث في التفسير والأذكار</h1>
   <p class="lead">اكتب كلمة من التفسير أو من الذكر. البحث بيشتغل على جهازك من فهرس جاهز، فنتايجه فورية وبتفضل شغالة بلا إنترنت بعد أول زيارة.</p>
+  <nav class="tabs" aria-label="أنواع البحث">
+    <a href="/search/">الموقع كله</a>
+    <a href="/search/tafsir/" aria-current="page">التفسير والأذكار</a>
+    <a href="/search/trans/">ترجمة المعاني</a>
+  </nav>
   <div class="pf-wrap"><div id="pfsearch"></div></div>
   <noscript><p class="note">البحث يحتاج جافاسكريبت. تقدر تستخدم <a href="/search/">البحث العام</a>.</p></noscript>
   <p class="note">الفهرس مبني بمحرك <a href="https://github.com/pagefind/pagefind" target="_blank" rel="noopener">Pagefind</a> — ٣٩٥ صفحة (تفسير الميسر + الأذكار).</p>
