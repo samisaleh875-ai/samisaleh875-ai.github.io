@@ -145,13 +145,13 @@
       if(!s||!a)return;
       if(el.querySelector('.jn-ap'))return;
       var audio=document.createElement('audio');
-      audio.preload='none'; audio.src=urlFor(s,a); audio.style.display='none';
+      audio.preload='metadata'; audio.src=urlFor(s,a); audio.style.display='none';
       var wrap=document.createElement('div');
       wrap.className='jn-ap'; wrap.setAttribute('dir','rtl');
       wrap.innerHTML=
         '<button type="button" class="jn-ap-play" aria-label="تشغيل التلاوة"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg></button>'+
         '<input class="jn-ap-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل">'+
-        '<span class="jn-ap-time">٠:٠٠ / ٠:٠٠</span>'+
+        '<span class="jn-ap-time" aria-live="off"></span>'+
         '<button type="button" class="jn-ap-vol" aria-label="الصوت" aria-expanded="false"><svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-volume"/></svg></button>'+
         '<div class="jn-ap-volpop" hidden><input class="jn-ap-volr" type="range" min="0" max="100" value="100" aria-label="مستوى الصوت"></div>';
       el.appendChild(wrap); el.appendChild(audio);
@@ -162,7 +162,8 @@
       function setIcon(id){ icon.setAttribute('href',id); }
       function paintTime(){
         var d=audio.duration, c=audio.currentTime;
-        timeEl.textContent=(d&&isFinite(d)&&d>0)?(fmt(c)+' / '+fmt(d)):fmt(c);
+        /* الوقت ما يظهرش غير لما المدة تتحمّل — «٠:٠٠» لوحدها بتتقرأ نقط */
+        if(d&&isFinite(d)&&d>0){ timeEl.textContent=fmt(c)+' / '+fmt(d); }
       }
       play.addEventListener('click',function(){
         if(audio.paused){ var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){}); }
@@ -170,7 +171,7 @@
       });
       audio.addEventListener('play',function(){ setIcon('#i-pause'); play.setAttribute('aria-label','إيقاف مؤقت'); });
       audio.addEventListener('pause',function(){ setIcon('#i-play'); play.setAttribute('aria-label','تشغيل التلاوة'); });
-      audio.addEventListener('ended',function(){ setIcon('#i-play'); seek.value=0; paintTime(); });
+      audio.addEventListener('ended',function(){ setIcon('#i-play'); seek.value=0; audio.currentTime=0; paintTime(); });
       audio.addEventListener('loadedmetadata',paintTime);
       audio.addEventListener('timeupdate',function(){
         if(audio.duration) seek.value=Math.round(audio.currentTime/audio.duration*1000);
