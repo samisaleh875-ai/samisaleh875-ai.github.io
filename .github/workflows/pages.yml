@@ -893,6 +893,11 @@ jobs:
       - name: طبقة الوضع الغامق
         run: node tools/apply-dark-skin.mjs --site _site
 
+      # بوابة الوضع الغامق: ٩ صفحات، أي عنصر نص تحت ٤.٥ يوقف النشر.
+      # الصفحات اللي مفيهاش وضع غامق أصلًا بتتخطّى (مفيش حاجة نقيسها).
+      - name: بوابة الوضع الغامق — تباين ٤.٥
+        run: node tools/check-dark-contrast.mjs --site _site --pages "/,/quran/,/quran/1.html,/hadith/,/adhkar/,/tafsir/,/kids/,/app/,/about/"
+
       - name: خريطة الموقع — من مخرجات البناء
         run: node tools/gen-sitemap.mjs --site _site --out _site/sitemap.xml
 

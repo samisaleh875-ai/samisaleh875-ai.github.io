@@ -82,3 +82,9 @@ html:not([data-theme="dark"]) :is(.card, .pcard, .paper, .jns-card, .sbar, .hdr-
 }
 
 html[data-theme="dark"] body :is(.sh-most-t):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { color: #f2d38a !important; }
+
+/* ألوان التجويد في الوضع الغامق: نفس الدرجة بس أفتح، لأن الأخضر والعنبري
+   الأصليين (#16a34a / #b45309) تباينهم على الخلفية الغامقة ٣.٣٦:١.
+   الوضع الفاتح بيفضل على اللونين الأصليين بالظبط. */
+html[data-theme="dark"] #main p.a .tj-g.tj-g.tj-g, html[data-theme="dark"] .tj-g.tj-g.tj-g { color: #4fce8e !important; }
+html[data-theme="dark"] #main p.a .tj-m.tj-m.tj-m, html[data-theme="dark"] .tj-m.tj-m.tj-m { color: #e8b05a !important; }
