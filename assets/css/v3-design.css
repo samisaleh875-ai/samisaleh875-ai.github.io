@@ -52,12 +52,16 @@ h2.blk-h::after,h2.sh2::after{content:"";position:absolute;inset-inline-start:0;
 .hdr,.hdr-in,.wrap.hdr-in{transition:background-color .3s var(--jn-ease),box-shadow .3s var(--jn-ease),backdrop-filter .3s var(--jn-ease)}
 body.jn-scrolled .hdr,body.jn-scrolled .wrap.hdr-in{background:rgba(13,39,69,.86)!important;backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
-/* الحركة: دخول العناصر عند السكرول */
+/* الحركة: دخول العناصر عند السكرول — تحسين اختياري.
+   الشفافية الصفر بتتطبق بس لما html ياخد .jn-anim (الجافاسكريبت بيضيفها وهو جاهز).
+   من غير جافاسكريبت أو لو وقف: كل شيء ظاهر عادي. */
 @media (prefers-reduced-motion:no-preference){
-  .jn-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--jn-ease),transform .5s var(--jn-ease)}
+  html.jn-anim .jn-reveal:not(.jn-in){opacity:0;transform:translateY(14px);transition:opacity .5s var(--jn-ease),transform .5s var(--jn-ease)}
   .jn-reveal.jn-in{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.jn-reveal{opacity:1!important;transform:none!important}}
+/* حماية إضافية: أي عنصر إخفاء بالشفافية ما يفضلش مخفي لو الحركة اتأخرت أو وقفت */
+html:not(.jn-anim) .jn-reveal, html:not(.jn-anim) .card.reveal{opacity:1!important;transform:none!important}
 html.jn-anim body{animation:jn-fade .32s var(--jn-ease) both}
 @keyframes jn-fade{from{opacity:0}to{opacity:1}}
 /* مؤقت أمان: لو الجافاسكريبت وقع، كل شيء ظاهر */

@@ -2,11 +2,13 @@
 (function(){
   var reduce=false;
   try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  document.documentElement.classList.add('jn-anim');
-  function safe(){ document.documentElement.classList.add('jn-safe'); }
-  var guard=setTimeout(safe,1400); /* مؤقت أمان */
+  // الأنيميشن تحسين اختياري: مانضيفش jn-anim غير لما نكون جاهزين نظهر العناصر.
+  // لو أي حاجة وقعت، الصفحة تفضل ظاهرة عادي (مفيش شفافية صفر بدونها).
+  function safe(){ document.documentElement.classList.remove('jn-anim'); document.documentElement.classList.add('jn-safe'); }
+  var guard=setTimeout(safe,900); /* مؤقت أمان: بعد ٩٠٠ مللي كل شيء ظاهر */
   try{
     var targets=[];
+    document.documentElement.classList.add('jn-anim');
     document.querySelectorAll('.card,.tile,.qa-item,.rq-item,section.block>h2,section.sec>h2,.jnd-t,.stat').forEach(function(el,i){
       if(el.closest('.mushaf')||el.closest('.quran'))return;
       el.classList.add('jn-reveal');
@@ -18,7 +20,7 @@
         es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('jn-in'); io.unobserve(e.target); } });
       },{rootMargin:'0px 0px -8% 0px',threshold:.06});
       targets.forEach(function(t){io.observe(t);});
-      setTimeout(function(){ targets.forEach(function(t){t.classList.add('jn-in');}); },1600);
+      setTimeout(function(){ targets.forEach(function(t){t.classList.add('jn-in');}); safe(); },900);
     } else { targets.forEach(function(t){t.classList.add('jn-in');}); }
 
     /* الأرقام ثابتة: شيلنا أنيميشن العدّ — الرقم النهائي من أول رسم */
