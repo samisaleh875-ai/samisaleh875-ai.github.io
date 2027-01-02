@@ -26,7 +26,7 @@ const UPDATE = has("--update-baseline");
 const STATIC_ONLY = has("--static-only");
 const PAGES = arg("--pages", "/,/quran/,/hadith/,/adhkar/,/search/").split(",").filter(Boolean);
 const WIDTHS = arg("--widths", "390,911,1440").split(",").map(Number);
-const BG_MAP = arg("--bg-map", "/:rgb(230, 242, 251);/quran/:rgb(5, 13, 28)");
+const BG_MAP = arg("--bg-map", "/:rgb(230, 242, 251);/quran/:rgb(230, 242, 251)");
 const ALLOW = (arg("--allow-host", "samisaleh875.workers.dev,everyayah.com,cdn.jsdelivr.net,api.alquran.cloud,www.mp3quran.net") || "")
   .split(",").filter(Boolean);
 const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
