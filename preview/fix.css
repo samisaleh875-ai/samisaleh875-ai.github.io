@@ -56,9 +56,9 @@ p.a,.sura-body p,.ayah-text{
   display:inline-flex;align-items:center;gap:6px;margin:8px 4px 0;
   padding:6px 12px;border-radius:999px;cursor:pointer;
   font-family:inherit;font-size:.86rem;line-height:1;
-  background:#0d2b4e;color:#f7ecd2;border:1px solid #0d2b4e;
+  background:#0d2b4e;color:#fff!important;border:1px solid #0d2b4e;
 }
-.jn-audio svg{width:15px;height:15px;fill:currentColor}
+.jn-audio svg{width:15px;height:15px;fill:#fff}
 .jn-audio.playing{background:#1d6b3a;border-color:#1d6b3a}
 p.a>.jn-audio{margin-inline-start:10px;vertical-align:middle}
 .jn-audio-wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}

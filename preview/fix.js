@@ -103,7 +103,8 @@
     b.setAttribute('data-s',s);b.setAttribute('data-a',a);
     b.setAttribute('aria-pressed','false');
     b.setAttribute('aria-label','تلاوة الآية '+a);
-    b.innerHTML='<svg aria-hidden="true"><use href="#i-play"/></svg><span>تلاوة</span>';
+    b.style.setProperty('color','#ffffff','important');
+    b.innerHTML='<svg aria-hidden="true" style="fill:#ffffff"><use href="#i-play"/></svg><span style="color:#ffffff">تلاوة</span>';
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();play(b,s,a);});
     return b;
   }
@@ -136,9 +137,6 @@
       var a=am?parseInt(am[1].replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10):null;
       if(!s||!a)return;
       if(el.querySelector('.jn-audio'))return;
-      var host=document.createElement('div');host.className='jn-audio-wrap';
-      host.appendChild(makeBtn(s,a));
-      el.appendChild(host);
       var native=document.createElement('audio');
       native.controls=true;native.preload='none';native.className='jn-audio-native';
       native.src=urlFor(s,a);
