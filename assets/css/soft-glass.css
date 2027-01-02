@@ -680,3 +680,10 @@ html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope, body) :is(
   color:#1A1206 !important;
   -webkit-text-fill-color:currentColor !important;
 }
+
+/* v4.7 — استثناء: أزرار تنقّل السور كبسولة كحلي، والنص لازم يبقى فاتح عليها.
+   قاعدة الـlinks العامة فوق بتفرض #123a5a على كل .page-body a وكانت بتخلي «فهرس السور» و«السورة التالية» شبه مخفيين (١٫٢١:١). */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope,.page-body) .sura-nav a,
+html[data-theme="dark"] :is(#jn-scope,.page-body) .sura-nav a,
+html[data-jn-dark="1"] :is(#jn-scope,.page-body) .sura-nav a{color:#f7ecd2!important}
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope,.page-body) .sura-nav a:hover{color:#fff!important}

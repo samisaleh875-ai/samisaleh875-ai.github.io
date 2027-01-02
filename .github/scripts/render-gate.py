@@ -112,6 +112,7 @@ MEASURE_JS = r"""
   const backdrop = (el, includeSelf) => {
     let cols = [{ r: 255, g: 255, b: 255, a: 1 }];
     let photo = false;
+    let gradient = false;   // v4.7: خلفية تدرّج = متعذّر القياس، مفيش رقم مخترع
     const chain = [];
     let e = includeSelf ? el : el.parentElement;
     while (e && e.nodeType === 1) {
@@ -119,6 +120,7 @@ MEASURE_JS = r"""
       const bi = s.backgroundImage || 'none';
       if (bi !== 'none') {
         if (/gradient/i.test(bi)) {
+          gradient = true;
           const st = stops(bi);
           if (st.length) chain.push(st);
         } else if (/url\(/i.test(bi)) {
@@ -142,7 +144,7 @@ MEASURE_JS = r"""
       for (const base of cols) for (const s of picks) next.push(over(s, base));
       cols = [next.reduce((a, b) => (lum(a) <= lum(b) ? a : b)), next.reduce((a, b) => (lum(a) >= lum(b) ? a : b))];
     }
-    return { cols: cols, photo: photo };
+    return { cols: cols, photo: photo, gradient: gradient };
   };
 
   const HIDE_CLASS = /(^|\s)(sr-only|visually-hidden|screen-reader-text|sr-hidden)(\s|$)/;
@@ -257,7 +259,8 @@ MEASURE_JS = r"""
         unmeasured++;
       } else {
         const bd = backdrop(el, true);
-        if (bd.photo) {
+        if (bd.photo || bd.gradient) {
+          // v4.7: صورة أو تدرّج وراء النص — النسبة مش قابلة للقياس بدقة، بنسجّلها متعذّرة بدل رقم مخترع
           unmeasured++;
         } else {
           let worst = 99, wbg = null, wfg = null;
