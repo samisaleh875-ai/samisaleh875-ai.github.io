@@ -439,6 +439,8 @@ jobs:
           cd ..
           mkdir -p _site/shuyukh
           rsync -a _shuyukh_src/out/ _site/shuyukh/
+          # زر السلاسل في الوضع الغامق: نص غامق على الأزرق الفاتح (كان أبيض ١.٩٧:١)
+          node tools/patch-shuyukh-css.mjs --site _site
           # النسخة النظيفة من المستودع تفوز على المولّدة (شالنا منها العفاسي)
           cp -f shuyukh/index.html _site/shuyukh/index.html
           cp -f shuyukh/data.js _site/shuyukh/data.js
