@@ -832,7 +832,7 @@ html:not([data-theme="dark"]) .dl a:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5)
 /* ===== ٦) أسطح layer.css الفاتحة في الوضع الغامق (الكتب · الصدقة · التراث) ===== */
 html[data-theme="dark"] :is(section.sec-paper, .sec-paper, .page-body, .tanbih, .ayah, .hadith,
   .hadith-card, .note, .chip, .lead, .card, .sgrid > li, .sgrid.sgrid-rows > li, .rq-item, .rq-index a,
-  .rd-station, .rd-station-main, #mf-off, #mf-off-note):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  .rd-station, .rd-station-main, #mf-off, #mf-off-note, .qb-notice, .app-surface):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
   background-color: var(--jn-dk-surface) !important;
   background-image: none !important;
   border-color: var(--jn-dk-line) !important;
@@ -840,13 +840,13 @@ html[data-theme="dark"] :is(section.sec-paper, .sec-paper, .page-body, .tanbih, 
 html[data-theme="dark"] :is(.tanbih, .note, .chip, .lead, .ayah, .hadith, .hadith-card):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
   background-color: var(--jn-dk-surface-2) !important;
 }
-html[data-theme="dark"] :is(section.sec-paper, .page-body, .tanbih, .ayah, .hadith, .hadith-card, .note, .card):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) :is(h1, h2, h3, h4, h5) {
+html[data-theme="dark"] :is(section.sec-paper, .page-body, .tanbih, .ayah, .hadith, .hadith-card, .note, .card, .qb-notice, .app-surface):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) :is(h1, h2, h3, h4, h5) {
   color: var(--jn-dk-ink-strong) !important;
 }
-html[data-theme="dark"] :is(section.sec-paper, .page-body, .tanbih, .ayah, .hadith, .hadith-card, .note, .card):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) :is(p, li, td, th, div, span, small, em, i, time, figcaption, blockquote, b, strong) {
+html[data-theme="dark"] :is(section.sec-paper, .page-body, .tanbih, .ayah, .hadith, .hadith-card, .note, .card, .qb-notice, .app-surface):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) :is(p, li, td, th, div, span, small, em, i, time, figcaption, blockquote, b, strong) {
   color: var(--jn-dk-ink) !important;
 }
-html[data-theme="dark"] :is(section.sec-paper, .page-body, .tanbih, .ayah, .hadith, .hadith-card, .note, .card):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) :is(a, a:visited) {
+html[data-theme="dark"] :is(section.sec-paper, .page-body, .tanbih, .ayah, .hadith, .hadith-card, .note, .card, .qb-notice, .app-surface):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) :is(a, a:visited) {
   color: var(--jn-dk-link-hi) !important;
 }
 html[data-theme="dark"] :is(.chip b):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { color: var(--jn-dk-gold) !important; }
@@ -855,7 +855,7 @@ html[data-theme="dark"] :is(.chip b):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5
 html[data-theme="dark"] :is(.card, .card.jn-reveal, .pcard, .paper, .jns-card, .sec-card, .sbar, .tile,
   .panel, .sheet, .tv_res, .tv_row, .tv_big, .item, .row, .rq-item, .block, .box, .box2, .hadith-card,
   .dl a, .hdr-in, #jnTbBead, .sgrid > li, .sgrid.sgrid-rows > li, .mini-card, .list-item, .row-card,
-  .rd-station, .rd-station-main, #mf-off, #mf-off-note):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  .rd-station, .rd-station-main, #mf-off, #mf-off-note, .qb-notice, .app-surface):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
   border: 1px solid rgba(255, 255, 255, .30) !important;
 }
 html[data-theme="dark"] .hdr-in:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { border-color: rgba(255, 255, 255, .30) !important; }
