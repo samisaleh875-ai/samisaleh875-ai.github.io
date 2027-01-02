@@ -1,0 +1,239 @@
+/* ==========================================================================
+   جَنَّة — jn-glass.css
+   الطبقة ١ (Tokens) + الطبقة ٢ (Components) لنظام «الزجاج واللمس الناعم»
+   قيود ملزمة: كروم ١٠٩ / ويندوز ٧ — ممنوع color-mix و:has، وbackdrop-filter
+   لازم يكون له بديل صلب مقيس. لا يُلمس نص المصحف ولا تخطيطه.
+   ========================================================================== */
+
+/* ---------- ١) التوكنز ---------- */
+:root{
+  /* الهوية: كحلي/زمردي ليلي + ذهبي */
+  --jg-night-1:#071120;      /* أعمق نقطة في الخلفية */
+  --jg-night-2:#0b1a2e;      /* أساس الخلفية */
+  --jg-night-3:#10233c;      /* سطح مرتفع */
+  --jg-emerald:#0e4a41;      /* زمردي غامق */
+  --jg-emerald-2:#14655a;    /* زمردي فاتح */
+  --jg-gold:#d9b25f;         /* الذهبي الأساسي */
+  --jg-gold-soft:#f0d79a;    /* ذهبي فاتح للنص على الغامق */
+  --jg-gold-deep:#8a6d1f;    /* ذهبي غامق للنص على الفاتح (٤.٩:١) */
+  --jg-ink:#0d2745;          /* النص على الفاتح */
+  --jg-ink-soft:#41566f;
+  --jg-paper:#e6f2fb;        /* خلفية سامي الفاتحة */
+  --jg-paper-2:#f7fbfe;
+  --jg-ink-night:#dbe6f4;
+  --jg-ink-night-2:#a9bdd6;
+
+  /* الزجاج */
+  --jg-glass-a:.55;
+  --jg-blur:14px;
+  --jg-line-light:rgba(13,46,74,.28);
+  --jg-line-dark:rgba(255,255,255,.28);
+  --jg-hi-light:rgba(255,255,255,.75);
+  --jg-hi-dark:rgba(255,255,255,.16);
+
+  /* الشكل */
+  --jg-r-card:20px;
+  --jg-r-btn:14px;
+  --jg-r-chip:999px;
+  --jg-r-icon:14px;
+
+  /* المسافات */
+  --jg-s1:6px; --jg-s2:10px; --jg-s3:16px; --jg-s4:24px; --jg-s5:36px;
+
+  /* الحركة — اللمس الناعم */
+  --jg-dur:200ms;
+  --jg-ease:cubic-bezier(.2,.7,.2,1);
+
+  /* الخطوط */
+  --jg-font-ui:"JSalawat","JF-Cairo","Cairo","Segoe UI",Tahoma,sans-serif;
+  --jg-font-quran:"KFGQPC Hafs V30","Amiri",serif;
+}
+
+html[data-theme="dark"]{
+  --jg-glass-a:.42;
+  --jg-paper:#071120;
+  --jg-paper-2:#0b1a2e;
+  --jg-ink:#dbe6f4;
+  --jg-ink-soft:#a9bdd6;
+}
+
+/* ---------- ٢) الخلفية: عمق + زخرفة ٦٪ ---------- */
+.jg-page{
+  position:relative;
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 620px at 50% -10%, #12305a 0%, transparent 62%),
+    linear-gradient(180deg, var(--jg-night-2) 0%, var(--jg-night-1) 100%);
+  color:var(--jg-ink-night);
+  font-family:var(--jg-font-ui);
+  font-weight:500;
+}
+html:not([data-theme="dark"]) .jg-page{
+  background:
+    radial-gradient(900px 520px at 50% -8%, #ffffff 0%, transparent 60%),
+    linear-gradient(180deg, var(--jg-paper-2) 0%, var(--jg-paper) 100%);
+  color:var(--jg-ink);
+}
+/* زخرفة إسلامية هندسية خفيفة — SVG مضمّن، ٦٪ شفافية */
+.jg-page::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23ffffff' stroke-width='1'><path d='M60 6 74 32 102 32 88 58 102 84 74 84 60 110 46 84 18 84 32 58 18 32 46 32Z'/><circle cx='60' cy='58' r='22'/></g></svg>");
+  background-size:120px 120px;
+}
+html:not([data-theme="dark"]) .jg-page::before{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%230d2745' stroke-width='1'><path d='M60 6 74 32 102 32 88 58 102 84 74 84 60 110 46 84 18 84 32 58 18 32 46 32Z'/><circle cx='60' cy='58' r='22'/></g></svg>");
+}
+
+/* ---------- ٣) الزجاج (مع بديل صلب لكروم ١٠٩) ---------- */
+.jg-glass{
+  position:relative;
+  background:rgba(255,255,255,.82);
+  border:1px solid var(--jg-line-light);
+  border-radius:var(--jg-r-card);
+  box-shadow:0 10px 28px rgba(13,46,74,.12), inset 0 1px 0 var(--jg-hi-light);
+}
+html[data-theme="dark"] .jg-glass{
+  background:rgba(16,35,60,.86);
+  border-color:var(--jg-line-dark);
+  box-shadow:0 14px 34px rgba(0,0,0,.45), inset 0 1px 0 var(--jg-hi-dark);
+}
+@supports ((backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px))){
+  .jg-glass{
+    background:rgba(255,255,255,var(--jg-glass-a));
+    -webkit-backdrop-filter:blur(var(--jg-blur)) saturate(140%);
+    backdrop-filter:blur(var(--jg-blur)) saturate(140%);
+  }
+  html[data-theme="dark"] .jg-glass{
+    background:rgba(16,35,60,var(--jg-glass-a));
+  }
+}
+
+/* ---------- ٤) الهيدر الموحّد ---------- */
+.jg-hdr{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; gap:var(--jg-s3);
+  padding:10px var(--jg-s4);
+  border-radius:0 0 var(--jg-r-card) var(--jg-r-card);
+  border-width:0 0 1px 0;
+}
+.jg-hdr .jg-brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px}
+.jg-hdr .jg-nav{display:flex; gap:4px; flex-wrap:wrap; margin-inline-start:auto}
+.jg-hdr .jg-nav a{
+  text-decoration:none; padding:8px 12px; border-radius:var(--jg-r-chip);
+  color:inherit; font-size:14.5px; font-weight:700;
+  transition:background var(--jg-dur) var(--jg-ease), color var(--jg-dur) var(--jg-ease), transform var(--jg-dur) var(--jg-ease);
+}
+.jg-hdr .jg-nav a:hover{background:rgba(217,178,95,.16); transform:translateY(-1px)}
+.jg-hdr .jg-nav a:active{transform:scale(.97)}
+.jg-hdr .jg-nav a[aria-current]{background:rgba(217,178,95,.22); color:var(--jg-gold-deep)}
+html[data-theme="dark"] .jg-hdr .jg-nav a[aria-current]{color:var(--jg-gold-soft)}
+
+/* ---------- ٥) الكارت ---------- */
+.jg-card{
+  display:flex; flex-direction:column; gap:var(--jg-s2);
+  padding:var(--jg-s4);
+  transition:transform var(--jg-dur) var(--jg-ease), box-shadow var(--jg-dur) var(--jg-ease), border-color var(--jg-dur) var(--jg-ease);
+}
+.jg-card:hover{transform:translateY(-2px); box-shadow:0 18px 40px rgba(13,46,74,.18)}
+html[data-theme="dark"] .jg-card:hover{box-shadow:0 20px 46px rgba(0,0,0,.55); border-color:rgba(240,215,154,.45)}
+.jg-card:active{transform:scale(.995)}
+.jg-card h3{margin:0; font-size:18px; font-weight:800; letter-spacing:.1px}
+.jg-card p{margin:0; font-size:14.5px; line-height:1.85; color:var(--jg-ink-soft)}
+html[data-theme="dark"] .jg-card p{color:var(--jg-ink-night-2)}
+
+/* مربّع الأيقونة المضيء */
+.jg-icon{
+  width:46px; height:46px; flex:0 0 auto;
+  display:grid; place-items:center;
+  border-radius:var(--jg-r-icon);
+  background:rgba(217,178,95,.16);
+  border:1px solid rgba(217,178,95,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  color:var(--jg-gold-deep);
+}
+html[data-theme="dark"] .jg-icon{color:var(--jg-gold-soft); box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+
+/* ---------- ٦) الأزرار ---------- */
+.jg-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:46px; padding:0 20px;
+  border-radius:var(--jg-r-btn);
+  font-family:inherit; font-size:15px; font-weight:800;
+  text-decoration:none; cursor:pointer;
+  border:1px solid rgba(217,178,95,.55);
+  background:linear-gradient(160deg,#e8c877,#c79a3f);
+  color:#10233c;
+  box-shadow:0 10px 24px rgba(199,154,63,.28), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform var(--jg-dur) var(--jg-ease), box-shadow var(--jg-dur) var(--jg-ease), filter var(--jg-dur) var(--jg-ease);
+}
+.jg-btn:hover{transform:translateY(-2px); filter:brightness(1.04); box-shadow:0 16px 32px rgba(199,154,63,.34)}
+.jg-btn:active{transform:scale(.97)}
+.jg-btn-ghost{
+  background:rgba(255,255,255,.6);
+  color:var(--jg-ink);
+  border-color:var(--jg-line-light);
+  box-shadow:0 6px 18px rgba(13,46,74,.10), inset 0 1px 0 var(--jg-hi-light);
+}
+html[data-theme="dark"] .jg-btn-ghost{
+  background:rgba(16,35,60,.6); color:var(--jg-ink-night); border-color:var(--jg-line-dark);
+  box-shadow:0 8px 22px rgba(0,0,0,.4), inset 0 1px 0 var(--jg-hi-dark);
+}
+
+/* ---------- ٧) الشيبس وحقل البحث ---------- */
+.jg-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 14px; border-radius:var(--jg-r-chip);
+  font-size:13.5px; font-weight:700; text-decoration:none; color:inherit;
+  background:rgba(255,255,255,.62); border:1px solid var(--jg-line-light);
+  transition:transform var(--jg-dur) var(--jg-ease), background var(--jg-dur) var(--jg-ease);
+}
+.jg-chip:hover{transform:translateY(-2px); background:rgba(217,178,95,.18)}
+.jg-chip:active{transform:scale(.97)}
+html[data-theme="dark"] .jg-chip{background:rgba(16,35,60,.62); border-color:var(--jg-line-dark)}
+
+.jg-search{
+  display:flex; align-items:center; gap:10px;
+  padding:0 16px; min-height:52px; border-radius:var(--jg-r-chip);
+}
+.jg-search input{
+  flex:1; min-height:50px; border:0; background:transparent; outline:none;
+  font-family:inherit; font-size:16px; color:inherit;
+}
+.jg-search input::placeholder{color:var(--jg-ink-soft)}
+html[data-theme="dark"] .jg-search input::placeholder{color:var(--jg-ink-night-2)}
+
+/* ---------- ٨) الحركة: دخول ناعم + وضع هادئ ---------- */
+@keyframes jg-rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.jg-rise{animation:jg-rise 420ms var(--jg-ease) both}
+.jg-rise:nth-child(2){animation-delay:60ms}
+.jg-rise:nth-child(3){animation-delay:120ms}
+.jg-rise:nth-child(4){animation-delay:180ms}
+.jg-rise:nth-child(5){animation-delay:240ms}
+.jg-rise:nth-child(6){animation-delay:300ms}
+
+html.jg-calm *, html.jg-calm *::before, html.jg-calm *::after{
+  animation:none !important; transition:none !important;
+}
+@media (prefers-reduced-motion: reduce){
+  .jg-rise{animation:none}
+  *{transition:none !important}
+}
+
+/* ---------- ٩) شبكة الصفحة ---------- */
+.jg-wrap{max-width:1180px; margin:0 auto; padding:var(--jg-s5) var(--jg-s4) 64px}
+.jg-grid{display:grid; gap:var(--jg-s3); grid-template-columns:repeat(3,minmax(0,1fr))}
+.jg-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jg-hero{display:grid; gap:var(--jg-s3); grid-template-columns:1.35fr .65fr}
+@media (max-width:1000px){
+  .jg-grid,.jg-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jg-hero{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .jg-grid,.jg-grid-2{grid-template-columns:1fr}
+  .jg-wrap{padding:var(--jg-s4) var(--jg-s3) 48px}
+  .jg-hdr{padding:8px var(--jg-s3)}
+  .jg-hdr .jg-nav{display:none}
+}

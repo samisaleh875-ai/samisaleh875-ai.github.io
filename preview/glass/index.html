@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة نظام الزجاج — جَنَّةُ القُرءَان</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/assets/css/jn-glass.css">
+<style>
+  /* أنماط خاصة بالمعاينة فقط */
+  .pv-bar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-block-end:24px}
+  .pv-note{font-size:13.5px; line-height:1.9; opacity:.85; margin-block-start:18px}
+  .pv-sec{margin-block-start:36px}
+  .pv-sec > h2{font-size:20px; font-weight:800; margin:0 0 14px}
+  .pv-ayah{
+    font-family:var(--jg-font-quran); font-size:26px; line-height:2.1;
+    margin:0; padding:18px 20px; border-radius:16px;
+    background:rgba(217,178,95,.10); border:1px solid rgba(217,178,95,.35);
+    color:var(--jg-gold-soft);
+  }
+  html:not([data-theme="dark"]) .pv-ayah{color:#7a5f14}
+  .pv-kv{display:flex; gap:16px; flex-wrap:wrap; font-size:14px; opacity:.9}
+  .pv-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .jg-ico{width:22px;height:22px;display:block}
+</style>
+</head>
+<body class="jg-page">
+
+<!-- الهيدر الموحّد (الطبقة ٢) -->
+<header class="jg-hdr jg-glass">
+  <span class="jg-brand">
+    <span class="jg-icon" style="width:38px;height:38px">
+      <svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 19V11a8 8 0 0 1 16 0v8"/><path d="M3 19h18"/><path d="M12 5v3"/></svg>
+    </span>
+    جَنَّةُ القُرآنِ
+  </span>
+  <nav class="jg-nav" aria-label="الأقسام">
+    <a href="#" aria-current="page">المصحف</a>
+    <a href="#">التفسير</a>
+    <a href="#">الحديث</a>
+    <a href="#">الأذكار</a>
+    <a href="#">المكتبة</a>
+  </nav>
+  <div class="pv-row" style="margin-inline-start:auto">
+    <button class="jg-btn jg-btn-ghost" id="pv-theme" type="button" style="min-height:38px;padding:0 12px;font-size:13.5px">الوضع النهاري</button>
+    <button class="jg-btn jg-btn-ghost" id="pv-calm" type="button" style="min-height:38px;padding:0 12px;font-size:13.5px">الوضع الهادئ</button>
+  </div>
+</header>
+
+<main class="jg-wrap">
+
+  <div class="pv-bar">
+    <span class="jg-chip">الطبقة ١: توكنز</span>
+    <span class="jg-chip">الطبقة ٢: مكوّنات</span>
+    <span class="jg-chip">كروم ١٠٩ · بدون color-mix / :has</span>
+  </div>
+
+  <!-- الكارت الكبير: ورد اليوم -->
+  <section class="jg-hero">
+    <article class="jg-card jg-glass jg-rise">
+      <div class="pv-row">
+        <span class="jg-icon">
+          <svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg>
+        </span>
+        <div>
+          <h3 style="margin:0">ورد اليوم</h3>
+          <p style="margin:2px 0 0">صفحة واحدة من المصحف، وآية تسمعها وتقرأ تفسيرها.</p>
+        </div>
+      </div>
+      <p class="pv-ayah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+      <div class="pv-kv">
+        <span>الفاتحة · الآية ١</span>
+        <span>المصحف المدني · ٦٠٤ صفحة</span>
+      </div>
+      <div class="pv-row" style="margin-block-start:6px">
+        <a class="jg-btn" href="#">افتح المصحف</a>
+        <a class="jg-btn jg-btn-ghost" href="#">كمّل حفظك</a>
+      </div>
+    </article>
+
+    <aside class="jg-card jg-glass jg-rise">
+      <h3>ابحث في الموسوعة</h3>
+      <div class="jg-search jg-glass" style="padding-inline:14px">
+        <svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="آية، حديث، كتاب، موضوع…" aria-label="بحث">
+      </div>
+      <div class="pv-row" style="margin-block-start:10px">
+        <a class="jg-chip" href="#">آية اليوم</a>
+        <a class="jg-chip" href="#">سؤال اليوم</a>
+        <a class="jg-chip" href="#">مواقيت الصلاة</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- كروت الأقسام -->
+  <section class="pv-sec">
+    <h2>الأقسام — كلها من نفس الكارت والزجاج</h2>
+    <div class="jg-grid">
+      <a class="jg-card jg-glass jg-rise" href="#" style="text-decoration:none;color:inherit">
+        <span class="jg-icon"><svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg></span>
+        <h3>المصحف</h3>
+        <p>٦٠٤ صفحة بالرسم العثماني، وتلاوة لكل آية.</p>
+      </a>
+      <a class="jg-card jg-glass jg-rise" href="#" style="text-decoration:none;color:inherit">
+        <span class="jg-icon"><svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h12M3 18h8"/></svg></span>
+        <h3>التفسير</h3>
+        <p>الميسر والسعدي، مرتبطين بموضع الآية.</p>
+      </a>
+      <a class="jg-card jg-glass jg-rise" href="#" style="text-decoration:none;color:inherit">
+        <span class="jg-icon"><svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+        <h3>الحديث</h3>
+        <p>١٥٬٨٤٦ حديثًا مع رقمه ورابط التحقق.</p>
+      </a>
+      <a class="jg-card jg-glass jg-rise" href="#" style="text-decoration:none;color:inherit">
+        <span class="jg-icon"><svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+        <h3>الأذكار</h3>
+        <p>أذكار الصباح والمساء والمناسبات، بعدّاد لكل ذكر.</p>
+      </a>
+      <a class="jg-card jg-glass jg-rise" href="#" style="text-decoration:none;color:inherit">
+        <span class="jg-icon"><svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h7v14H4zM13 6h7v14h-7z"/></svg></span>
+        <h3>المكتبة</h3>
+        <p>كتب ومراجع، وكل كتاب بترخيصه ومصدره.</p>
+      </a>
+      <a class="jg-card jg-glass jg-rise" href="#" style="text-decoration:none;color:inherit">
+        <span class="jg-icon"><svg class="jg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M3 12h18"/></svg></span>
+        <h3>الأدوات</h3>
+        <p>مواقيت الصلاة، القبلة، وحاسبة الزكاة.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- الأزرار والشيبس -->
+  <section class="pv-sec">
+    <h2>اللمس الناعم</h2>
+    <div class="pv-row">
+      <button class="jg-btn" type="button">زرار ذهبي أساسي</button>
+      <button class="jg-btn jg-btn-ghost" type="button">زرار ثانوي</button>
+      <a class="jg-chip" href="#">شيب عادي</a>
+      <a class="jg-chip" href="#">شيب نشط</a>
+    </div>
+    <p class="pv-note">
+      المعاينة دي للطبقتين ١ و٢ بس: التوكنز والمكوّنات. مش صفحة من الموقع، ومش مربوطة بأي قسم.
+      الهوية: كحلي/زمردي وذهبي، وخطوط جَنَّة. الحركة ٢٠٠ms، hover يرفع ٢px، active ‎scale(.97).
+    </p>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var t=document.getElementById('pv-theme');
+  function label(){ t.textContent = root.getAttribute('data-theme')==='dark' ? 'الوضع النهاري' : 'الوضع الليلي'; }
+  label();
+  t.addEventListener('click',function(){
+    root.setAttribute('data-theme', root.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+    label();
+  });
+  var c=document.getElementById('pv-calm');
+  c.addEventListener('click',function(){
+    var on=root.classList.toggle('jg-calm');
+    c.textContent = on ? 'الحركة مفعّلة' : 'الوضع الهادئ';
+  });
+})();
+</script>
+</body>
+</html>
