@@ -78,7 +78,7 @@ body.light .vnote{color:#546c8a}
   <p class="lead">أحكام التلاوة مبسّطة، والقراءات، والاستماع لأصوات القرّاء.</p>
   <div class="grid">
     <a class="card" href="/tajweed/"><b>التجويد</b><span>أحكام التلاوة مبسّطة</span></a>
-    <a class="card" href="/quiz/"><b>بنك الأسئلة</b><span>٥٣٥ سؤالًا للاختبار والمراجعة</span></a>
+    <a class="card" href="/quiz/"><b>بنك الأسئلة</b><span><b data-quiz-count>١٢٤٤</b> سؤالًا للاختبار والمراجعة</span></a>
     <a class="card" href="/qiraat/"><b>القراءات</b><span>حفص · ورش · قالون · الدوري</span></a>
     <a class="card" href="/qurra/"><b>القرّاء</b><span>استمع لأي سورة بأصوات القراء</span></a>
     <a class="card" href="/radio/"><b>الإذاعة الإسلامية</b><span>بث القرآن على مدار الساعة</span></a>
@@ -144,5 +144,15 @@ try{ if((localStorage.getItem('jq_portal_theme')||'')==='light') document.body.c
 </script>
 <link rel="stylesheet" href="/janna-theme.css?v=f75595cc"><script src="/js/jn-bar.js?v=20270101a" defer></script><link rel="stylesheet" href="/sami-colors.css?v=h3"><script src="/sami-colors.js?v=h2" data-site="jannat" data-name="جنة القرآن" data-icon="/brand/jannat-v1/header.webp" defer></script><script src="/sami-header.js?v=20261229c" data-site="jannat" data-name="جنة القرآن" data-icon="/brand/jannat-v1/header.webp" data-lang="/langs/" data-hide="btnPalette,btnMode,btnFont" defer></script><script src="../fresh-check.js" defer></script><script src="/assets/js/v3-motion.js?v=20270101a" defer></script>
 <script id="jn-sadaqa-line-js">(function(){var S="صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم";var tries=0;function add(){try{if(tries>=3||!document.body)return;if(document.querySelector(".jn-sadaqa-line"))return;tries++;var p=document.createElement("p");p.className="jn-sadaqa-line";p.setAttribute("style","text-align:center;font-size:16px;font-weight:700;line-height:1.9;padding:14px 16px 18px;margin:0;direction:rtl;color:inherit");p.textContent=S;document.body.appendChild(p);}catch(e){}}function boot(){add();try{new MutationObserver(function(){if(tries<3)add();}).observe(document.body,{childList:true});}catch(e){}setTimeout(add,400);setTimeout(add,1500);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();window.addEventListener("load",boot);})();</script>
+<script>
+/* رقم بنك الأسئلة من مصدره: /data/quiz.json — ما يتكتبش بالإيد عشان ما يقدمش */
+(function(){try{
+  fetch('/data/quiz.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+    var n=+((d&&d.count)||0); if(!n) return;
+    var el=document.querySelector('[data-quiz-count]'); if(!el) return;
+    el.textContent=String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]});
+  }).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>

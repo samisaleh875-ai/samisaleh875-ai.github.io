@@ -81,21 +81,35 @@ function qaLoad(){
  if(QAC)return Promise.resolve(QAC);
  return get('qa.json').then(function(rows){
   QAC=rows.map(function(r){
-   var bag={};toks((r.q||'')+' '+(r.a||'')+' '+(r.t||'')).forEach(function(t){bag[t]=1});
-   return {r:r,bag:bag};
+   var bag={},qb={};
+   toks((r.q||'')+' '+(r.a||'')+' '+(r.t||'')).forEach(function(t){bag[t]=1});
+   var qw={};
+   String(r.q||'').split(/\s+/).forEach(function(w){var k=norm(w).replace(/^ال/,'').trim();if(k)qw[k]=1;});
+   toks(r.q||'').forEach(function(t){qb[t]=1});
+   return {r:r,bag:bag,qb:qb,qw:qw};
   });
   return QAC;
  }).catch(function(){return []});
 }
-function qaSearch(ts){
+function qaSearch(text,ts){
  if(!QAC||!ts||!ts.length)return [];
+ var qws=[];
+ String(text||'').split(/\s+/).forEach(function(w){
+  var k=norm(w).replace(/^ال/,'').trim();
+  if(k.length>=3&&!STOPSET[k]&&qws.indexOf(k)<0)qws.push(k);
+ });
  var out=[];
  QAC.forEach(function(e){
-  var n=0;
-  ts.forEach(function(t){if(e.bag[t])n++});
-  if(n>0)out.push({e:e.r,n:n});
+  var qm=0,nm=0;
+  qws.forEach(function(t){if(e.qw[t])qm++;});
+  ts.forEach(function(t){if(e.bag[t])nm++;});
+  if(!qws.length){ if(nm<2)return; } else if(qm<1){ return; }
+  out.push({e:e.r,score:qm*4+nm,qm:qm,nm:nm});
  });
- out.sort(function(x,y){return y.n-x.n});
+ out.sort(function(x,y){return (y.score-x.score)||(y.qm-x.qm)||(y.nm-x.nm)});
+ if(!out.length)return [];
+ var top=out[0].score;
+ out=out.filter(function(x){return x.score*2>=top});
  return out.slice(0,3);
 }
 
@@ -104,20 +118,16 @@ function clip(s,n){s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?
 
 function ayahCard(h){
  var s=h.s,a=h.a;
- return Promise.all([
-  get('tafsir/m/'+pad3(s)+'.json').catch(function(){return null}),
-  get('tafsir/m/'+pad3(s)+'.json').catch(function(){return null})
- ]).then(function(res){
-  var big=res[0]&&res[0][String(a)]?res[0][String(a)]:'';
-  var sml=res[1]&&res[1][String(a)]?res[1][String(a)]:'';
-  var body=big?esc(clip(big,900)):'';
-  var h2='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
+ return get('tafsir/m/'+pad3(s)+'.json').catch(function(){return null}).then(function(d){
+  var body=(d&&d[String(a)])?d[String(a)]:'';
+  var head='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+
    '<div style="font-size:19px;font-weight:800;color:#0d4f5c">سورة '+esc(suraName(s))+' — الآية '+a+'</div>'+
-   '<span style="font-size:14px;background:#e8f6fb;color:#0d4f5c;border-radius:8px;padding:3px 8px">تفسير الميسر</span></div>'+
-   '<div style="font-size:18px;line-height:1.9;margin-top:8px;text-align:right">'+(body||'مفيش نص تفسير متاح للآية دي.')+'</div>'+
-   (sml?'<div class="src" style="font-size:16px;line-height:1.8;margin-top:8px;text-align:right"><b>التفسير الميسر:</b> '+esc(clip(sml,320))+'</div>':'')+
-   '<div style="margin-top:10px;font-size:16px"><a href="https://quran.com/'+s+'/'+a+'" target="_blank" rel="noopener" style="color:#0e7490;font-weight:700">اقرأ الآية في المصحف</a></div>';
-  return '<div class="card" style="margin:10px 0;border:1px solid #cfe3ec;border-radius:14px;padding:12px;background:#fff">'+h2+'</div>';
+   '<span style="font-size:14px;background:#e8f6fb;color:#0d4f5c;border-radius:8px;padding:3px 8px">تفسير الميسر</span></div>';
+  var txt=body?esc(clip(body,900)):'مفيش نص تفسير متاح للآية دي.';
+  return '<div class="card" style="margin:10px 0;border:1px solid #cfe3ec;border-radius:14px;padding:12px;background:#fff">'+head+
+   '<div style="font-size:18px;line-height:1.9;margin-top:8px;text-align:right">'+txt+'</div>'+
+   '<div style="margin-top:10px;font-size:16px"><a href="/quran/'+s+'.html#a'+a+'" style="color:#0e7490;font-weight:700">الآية في المصحف</a></div>'+
+   '</div>';
  });
 }
 function qaCard(r){
@@ -137,7 +147,7 @@ function ask(){
  if(out)out.innerHTML='';
  search(text).then(function(res){
   return qaLoad().then(function(){
-   var qa=res?qaSearch(res.stems):[];
+   var qa=res?qaSearch(text,res.stems):[];
    var jobs=(res&&res.ayahs?res.ayahs:[]).map(ayahCard);
    return Promise.all(jobs).then(function(cards){
     var html='';
