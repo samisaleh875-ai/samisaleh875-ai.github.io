@@ -22,6 +22,9 @@
     border: 1.5px solid #d9cfb6; background: #fff; color: var(--ink);
   }
   .chips button:hover { border-color: var(--gold); color: var(--gold); }
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+  .tabs a{text-decoration:none;border:1.5px solid #d9cfb6;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+  .tabs a[aria-current]{border-color:var(--gold);color:var(--gold);font-weight:700}
   .foot { max-width: 760px; margin: 34px auto 0; color: #6b6459; font-size: 14px; line-height: 1.9; }
   .foot b { color: var(--ink); font-weight: 600; }
   @media (max-width: 430px) {
@@ -58,7 +61,12 @@
 <body>
 <div class="head">
   <h1>جَنَّة — محرك البحث</h1>
-  <p>ابحث في الآيات والأحاديث وأقسام الموقع وعناوين الكتب من فهرس واحد. البحث يتجاوز التشكيل واختلاف الهمزة والألف المقصورة والتاء المربوطة.</p>
+  <p>ابحث في الآيات والأحاديث <b>والتفسير والأذكار</b> وأقسام الموقع وعناوين الكتب من فهرس واحد. البحث يتجاوز التشكيل واختلاف الهمزة والألف المقصورة والتاء المربوطة.</p>
+  <nav class="tabs" aria-label="أنواع البحث">
+    <a href="/search/" aria-current="page">الموقع كله</a>
+    <a href="/search/tafsir/">التفسير والأذكار</a>
+    <a href="/search/trans/">ترجمة المعاني</a>
+  </nav>
   <div class="chips" id="presets">
     <button type="button">صبر</button>
     <button type="button">الصلاه</button>
