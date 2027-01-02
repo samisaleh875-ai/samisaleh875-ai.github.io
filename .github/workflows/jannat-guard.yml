@@ -43,6 +43,16 @@ jobs:
         with:
           fetch-depth: 2
 
+      - name: تنزيل الأصول الثقيلة من Release (m3jam · qurra · tafsir-data)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -d m3jam ]; then
+            gh release download jannat-assets-v1 -p jannat-assets-v1.tar.gz -D /tmp
+            tar xzf /tmp/jannat-assets-v1.tar.gz
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
