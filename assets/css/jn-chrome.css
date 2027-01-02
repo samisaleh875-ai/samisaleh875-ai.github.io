@@ -165,3 +165,18 @@ a.card > p, a.card > .card-h{ padding-inline-end:26px; }
 /* jn-hdr-order: v2.css بيعمل body{display:flex;flex-direction:column} و#hdr{order:1}
    → الهيدر كان بينزل تحت المحتوى (y≈١٤٩٥ في /mushaf/ وy≈٣٤٠٢ في /hadith/). */
 html body #hdr{ order:-1 !important; }
+
+/* ===== الوضع الغامق: نفس قواعد النص فوق، بس بألوان فاتحة =====
+   القواعد اللي فوق مكتوبة للوضع الفاتح بـ!important وبأولوية عالية (:is(#jn-scope…))،
+   فمن غير النسخة دي النص بيفضل غامق على خلفية غامقة (تباين ١.٠٤). */
+html[data-theme="dark"] :is(#jn-scope, .page-body) :where(h2, h3, .sh2, .sh3){ color:#eaf2fc !important; }
+html[data-theme="dark"] :is(#jn-scope, ol.reflist, .du_i, .page-body, .pager) :where(span, small, p, div, li, em, i, time, .ra, .rt, .tag, .eyebrow, .lead, .chcount){ color:#cfdcec !important; }
+html[data-theme="dark"] :is(#jn-scope, nav.pager) :where(a, small, span){ color:#cfe0f2 !important; }
+html[data-theme="dark"] .jn-rights{ color:#b9c7d8 !important; }
+html[data-theme="dark"] .jn-supervised{ color:#b9c7d8 !important; }
+html[data-theme="dark"] .jn-sadaqa{ color:#F0D79A !important; }
+/* الوضع الغامق: الكروت الورقية بتفضل بيضاء في الثيم الغامق، فبتقلب نص غامق على أبيض — نخليها غامقة. */
+html[data-theme="dark"] .pcard, html[data-theme="dark"] .paper, html[data-theme="dark"] .sura-text,
+html[data-theme="dark"] .jns-card, html[data-theme="dark"] .card{
+  background:#0f1d33 !important; border-color:rgba(255,255,255,.14) !important; color:#e9f1fb !important;
+}

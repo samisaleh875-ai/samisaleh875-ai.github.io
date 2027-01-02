@@ -687,3 +687,21 @@ html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope,.page-body) 
 html[data-theme="dark"] :is(#jn-scope,.page-body) .sura-nav a,
 html[data-jn-dark="1"] :is(#jn-scope,.page-body) .sura-nav a{color:#f7ecd2!important}
 html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope,.page-body) .sura-nav a:hover{color:#fff!important}
+
+/* ===== الوضع الغامق: النص يفتح =====
+   صفحات كتير بتفرض ألوان نص فاتحة-الصفحة (كحلي غامق) بـ!important، وفي الوضع
+   الغامق بتطلع نص غامق على خلفية غامقة (تباين ١.٠٤). القاعدة دي بتفتح النص
+   في الوضع الغامق بس، وبتستثني الألوان المقصودة (الذهبي/الصدقة/الحقوق). */
+html[data-theme="dark"] main, html[data-jn-dark="1"] main,
+html[data-theme="dark"] .page-body, html[data-jn-dark="1"] .page-body{ color:#dfe8f5 }
+html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] h4,
+html[data-theme="dark"] h5, html[data-theme="dark"] h6,
+html[data-jn-dark="1"] h1, html[data-jn-dark="1"] h2, html[data-jn-dark="1"] h3, html[data-jn-dark="1"] h4{ color:#eaf2fc !important }
+html[data-theme="dark"] p, html[data-theme="dark"] small, html[data-theme="dark"] li,
+html[data-theme="dark"] dt, html[data-theme="dark"] dd, html[data-theme="dark"] span:not([class]),
+html[data-jn-dark="1"] p, html[data-jn-dark="1"] small, html[data-jn-dark="1"] li{ color:#cfdcec !important }
+html[data-theme="dark"] .jn-sadaqa, html[data-jn-dark="1"] .jn-sadaqa{ color:#F0D79A !important }
+html[data-theme="dark"] .jn-rights, html[data-jn-dark="1"] .jn-rights{ color:#b9c7d8 !important }
+html[data-theme="dark"] p.a, html[data-jn-dark="1"] p.a{ color:#eaf2fc !important }
+html[data-theme="dark"] .hbtn.hbtn-p, html[data-jn-dark="1"] .hbtn.hbtn-p{ color:#0d172f !important }
+html[data-theme="dark"] .hbtn.hbtn-s, html[data-jn-dark="1"] .hbtn.hbtn-s{ color:#eaf2fc !important }

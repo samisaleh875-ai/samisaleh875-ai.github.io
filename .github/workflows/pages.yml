@@ -889,6 +889,10 @@ jobs:
 
       # خريطة الموقع بتتولّد من مخرجات البناء نفسها، مش من قايمة مكتوبة بإيد —
       # فأي صفحة جديدة تدخل لوحدها من غير ما حد يفتكر يضيفها.
+      # طبقة الوضع الغامق: ملف واحد بيتحمّل آخر <head> في كل صفحة.
+      - name: طبقة الوضع الغامق
+        run: node tools/apply-dark-skin.mjs --site _site
+
       - name: خريطة الموقع — من مخرجات البناء
         run: node tools/gen-sitemap.mjs --site _site --out _site/sitemap.xml
 
