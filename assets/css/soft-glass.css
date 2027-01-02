@@ -818,3 +818,13 @@ html[data-theme="dark"] #jnTbBead { background: #12233c !important; border-color
 html:not([data-theme="dark"]) #jnTbBead { background: #ffffff !important; border-color: rgba(13, 46, 74, .25) !important; }
 html[data-theme="dark"] .dl a { border: 1px solid rgba(255, 255, 255, .35) !important; }
 html:not([data-theme="dark"]) .dl a { border: 1px solid rgba(13, 46, 74, .3) !important; }
+
+/* أولوية قصوى لعناصر الجارد المتبقية (٦ :not) */
+html[data-theme="dark"] .hdr-in:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { background: rgba(15,29,51,.95) !important; border: 1px solid rgba(255,255,255,.22) !important; }
+html:not([data-theme="dark"]) .hdr-in:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { background: rgba(255,255,255,.66) !important; border: 1px solid rgba(13,46,74,.26) !important; }
+html[data-theme="dark"] #jnTbBead:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { background: #12233c !important; border: 1px solid rgba(255,255,255,.24) !important; }
+html:not([data-theme="dark"]) #jnTbBead:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { background: #ffffff !important; border: 1px solid rgba(13,46,74,.28) !important; }
+html[data-theme="dark"] .sbar:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { background: #12203a !important; border: 1px solid rgba(255,255,255,.2) !important; }
+html:not([data-theme="dark"]) .sbar:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { background: #ffffff !important; border: 1px solid rgba(13,46,74,.26) !important; }
+html[data-theme="dark"] .dl a:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { border: 1px solid rgba(255,255,255,.4) !important; }
+html:not([data-theme="dark"]) .dl a:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { border: 1px solid rgba(13,46,74,.35) !important; }
