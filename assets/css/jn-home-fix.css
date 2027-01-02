@@ -19,6 +19,9 @@
 }
 /* (٢) مفيش تداخل: العنوان والوصف والشريط فوق بعض — كل واحد في سطر لوحده */
 .hero-copy{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important}
+/* التلميح تحت خانة البحث كان بيتقص من تحت الهيرو بـ١٥-١٧px على ٩١١ و١١٠٠ و١٤٤٠.
+   تقليل المسافات الرأسية جوه نسخة الهيرو بس (مش البانر) → التلميح بقى كامل. */
+@media(min-width:900px){.hero-copy{gap:4px!important}}
 .hero-copy .title,.hero-copy .sub,.hero-copy .tag{position:static!important;margin:0!important;transform:none!important}
 .hero-copy .tag{max-width:min(680px,92%)!important;width:auto!important}
 /* الشريط اللاصق ما يغطّيش أول كلمة في أي قسم بيتنقل إليه */
