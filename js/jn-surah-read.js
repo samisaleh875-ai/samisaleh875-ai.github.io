@@ -90,6 +90,7 @@
     '<button class="jns-b" type="button" id="jnsCopy" title="انسخ الآية وتفسيرها">نسخ</button>' +
     '<button class="jns-b" type="button" id="jnsPrint" title="اطبع الآية وتفسيرها">طباعة</button>' +
     '<button class="jns-b gold" type="button" id="jnsImg" title="اعمل صورة للآية وشاركها">صورة</button>' +
+    '<button class="jns-b" type="button" id="jnsSave" title="احفظ الآية في المفضلة">حفظ</button>' +
     '<a class="jns-b" id="jnsTasmee" href="#" title="سمّع الآية بصوتك">تسميع</a>' +
     '<span class="jns-note" id="jnsNote" role="status" aria-live="polite"></span></div>';
   /* صفحات السور عندها سكربت بيشيل أي عنصر مباشر في body غير معروف،
@@ -198,6 +199,7 @@
     });
     var ts = sheet.querySelector('#jnsTasmee');
     if (ts) ts.href = '/tasmee3/?s=' + S + '&a=' + a;
+    paintSave();
     back.hidden = false; sheet.hidden = false;
     requestAnimationFrame(function () { back.classList.add('on'); sheet.classList.add('on'); });
     document.documentElement.style.overflow = 'hidden';
@@ -285,6 +287,33 @@
         .catch(function () { note('تعذّر إنشاء الصورة'); })
         .then(function () { b.disabled = false; b.textContent = old; });
     });
+  });
+
+  /* ---------------- حفظ في المفضلة ---------------- */
+  /* نفس مخزن jn.favs اللي بيقرأه /favorites/ والـdashboard، بنفس الشكل
+     {t:'ayah',s,a,nm,ts} — من غير ما نعتمد على تحميل jn-state في الصفحة. */
+  var saveBtn = sheet.querySelector('#jnsSave');
+  function favList() {
+    try { var v = JSON.parse(localStorage.getItem('jn.favs') || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function favIndex(a) {
+    var f = favList();
+    for (var j = 0; j < f.length; j++) { if (f[j] && f[j].t === 'ayah' && f[j].s === S && f[j].a === a) return j; }
+    return -1;
+  }
+  function paintSave() {
+    if (!saveBtn) return;
+    saveBtn.textContent = cur && favIndex(cur) >= 0 ? 'محفوظة ✓' : 'حفظ';
+  }
+  if (saveBtn) saveBtn.addEventListener('click', function () {
+    if (!cur) return;
+    var f = favList(), i = favIndex(cur);
+    if (i >= 0) { f.splice(i, 1); note('اتشالت من المفضلة'); }
+    else { f.unshift({ t: 'ayah', s: S, a: cur, nm: suraName, ts: Date.now() }); note('اتحفظت في المفضلة'); }
+    try { localStorage.setItem('jn.favs', JSON.stringify(f.slice(0, 300))); }
+    catch (e) { note('الحفظ مش متاح على الجهاز ده'); }
+    paintSave();
   });
 
   PS.forEach(function (p) {

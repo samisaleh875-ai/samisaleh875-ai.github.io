@@ -30,6 +30,31 @@
     guard();
   }
 
+  /* أيقونة زر الوضع الليلي: السبرايت i-moon/i-sun مالوش fill ولا stroke،
+     فكانت بتطلع شكل أسود جوّه دايرة غامقة (مش باينة). بنخليها currentColor
+     على الصفحات اللي بتستخدم i-* بس — صفحات ni-* ألوانها جوّه السيمبول. */
+  function themeIcon() {
+    var tb = document.getElementById('t-btn');
+    if (!tb) return;
+    var u = tb.querySelector('use');
+    var s = tb.querySelector('svg');
+    if (!s) return;
+    var href = u ? (u.getAttribute('href') || u.getAttribute('xlink:href') || '') : '';
+    if (href.indexOf('#ni-') === 0) return;
+    s.style.fill = 'currentColor';
+    s.style.stroke = 'currentColor';
+    s.style.strokeWidth = href.indexOf('sun') >= 0 ? '1.6' : '0';
+    s.style.strokeLinecap = 'round';
+  }
+  function themeWatch() {
+    themeIcon();
+    try {
+      new MutationObserver(themeIcon).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['data-theme']
+      });
+    } catch (e) {}
+  }
+
   /* تحميل طبقة الهيدر والفوتر الموحّد — ملف واحد، مفيش تعديل على أي صفحة */
   /* jn-no-double-chrome: ٥٦٧٧ صفحة فيها <script src="/js/jn-chrome.js" defer> أصلًا.
      نحقن بس لو مفيش تاج خالص — كان بيتحمّل مرتين في كل صفحة. */
@@ -42,4 +67,9 @@
       document.head.appendChild(s);
     }
   } catch (e) {}
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', themeWatch, { once: true });
+  } else {
+    themeWatch();
+  }
 })();

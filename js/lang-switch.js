@@ -69,8 +69,16 @@
       a.style.marginInline = '4px';
       bar.insertBefore(a, bar.firstChild);
     } else if (head) {
+      /* جوّه الزجاج: الزرار كان بيتحط كأخ مباشر للهيدر فيزحّ .hdr-in
+         ويقف على الخلفية الكحلي برّه البانل. دلوقتي بيدخل جوه صف الأدوات. */
       a.style.marginInline = '8px';
-      head.insertBefore(a, head.firstChild);
+      var tools = head.querySelector('.tools');
+      if (tools) {
+        tools.appendChild(a);
+      } else {
+        var inner = head.querySelector('.hdr-in');
+        (inner || head).insertBefore(a, (inner || head).firstChild);
+      }
     } else {
       a.style.position = 'fixed';
       a.style.top = '7px';
