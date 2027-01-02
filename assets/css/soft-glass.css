@@ -798,3 +798,12 @@ html[data-theme="dark"] #main p.a .tj-m.tj-m.tj-m, html[data-theme="dark"] .tj-m
 
 /* نص عريض جوه القوايم والإحصاءات كان بيفضل بلونه الغامق */
 html[data-theme="dark"] body :is(b, strong):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { color: var(--jn-dk-ink-strong) !important; }
+
+/* ===== حد الكروت: الجارد بيشترط تباين حد ≥ ١.٢:١ مع الخلفية ===== */
+html:not([data-theme="dark"]) :is(.card, .card.jn-reveal, .pcard, .paper, .jns-card, .sbar, .hdr-in, #jnTbBead, .dl a):not(#a1):not(#a2) {
+  border: 1px solid rgba(13, 46, 74, .22) !important;
+}
+html[data-theme="dark"] body { background: #050d1c !important; }
+html[data-theme="dark"] :is(.card, .card.jn-reveal, .sbar, .hdr-in, #jnTbBead, .dl a):not(#a1):not(#a2) {
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+}
