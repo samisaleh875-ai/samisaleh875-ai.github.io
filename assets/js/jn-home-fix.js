@@ -203,25 +203,26 @@
   /* (١) دهان الهيرو: اتشال — بقى ستايل ثابت في assets/css/jn-home-fix.css
      (البانر، نصوصه، شريط الثقة، التلميح). مفيش أي تغيير خلفيات بعد التحميل. */
 
-  /* كل الأرقام في العدّادات عربية (٠١٢٣٤٥٦٧٨٩) — قاعدة ثابتة عند سامي */
-  function arabicDigits(){
+  /* عدّادات الزوار/التحميل بتيجي من سكربت تاني — نحولها لأرقام عربية كل ١.٥ ثانية (٣ عناصر بس) */
+  function arabicCounters(){
     var D='٠١٢٣٤٥٦٧٨٩';
-    function conv(t){return t.replace(/[0-9]/g,function(d){return D[+d];});}
     function fix(el){
       if(!el)return;
-      var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false), n;
-      while((n=w.nextNode())){ if(/[0-9]/.test(n.nodeValue)) n.nodeValue=conv(n.nodeValue); }
+      var t=el.textContent;
+      if(t&&/[0-9]/.test(t)) el.textContent=t.replace(/[0-9]/g,function(d){return D[+d];});
     }
     function run(){
-      var sel='[data-live],.stat b,.g b,#counters b,[data-count],.counter,.jn-ap-time';
-      Array.prototype.forEach.call(document.querySelectorAll(sel),fix);
+      fix(document.getElementById('ctr-visits'));
+      fix(document.getElementById('ctr-dl'));
+      var g=document.querySelectorAll('.jn-live b[data-live]');
+      for(var i=0;i<g.length;i++)fix(g[i]);
     }
     run();
-    try{ new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+    setInterval(run,1500);
   }
 
   function boot(){
-    ensureSprite(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio(); arabicDigits();
+    ensureSprite(); swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio(); arabicCounters();
     [1200,2500].forEach(function(t){setTimeout(function(){
       swapPaletteIcon(); themeBtn(); addHomeAyahAudio(); addSurahAudio();
     },t);});

@@ -35,8 +35,9 @@
 .jn-sadaqa{
   display:block; margin:14px auto 6px; text-align:center;
   font-size:.95rem; font-weight:600; line-height:1.7;
-  color:#123A5A !important; text-decoration:none !important; border:0 !important;
+  color:var(--jn-gold-ink,#7A560C) !important; text-decoration:none !important; border:0 !important;
 }
+html[data-theme="dark"] .jn-sadaqa{ color:#F0D79A !important; }
 .jn-rights{
   display:block; margin:4px auto 10px; text-align:center;
   font-size:.85rem; color:#3E5668 !important; text-decoration:none !important;

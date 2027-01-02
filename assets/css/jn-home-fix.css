@@ -85,6 +85,7 @@ p.a>.jn-audio{margin-inline-start:10px;vertical-align:middle}
   --jn-edge:#4a739b;
   --jn-glass-shadow:0 16px 36px -24px rgba(13,43,78,.55),0 2px 8px -4px rgba(13,43,78,.16);
   --jn-gold:#c9a24a;
+  --jn-gold-ink:#7a560c;
   --jn-banner:#0a1b2e;
   --jn-banner-ink:#ffffff;
   --jn-banner-sub:#fdf3dc;
@@ -274,3 +275,67 @@ html[data-theme="dark"] :is(#jn-scope,#ayahDay,#jnTasbih,.card,.ayah-day,.ay-car
   box-shadow:0 18px 40px -28px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)!important;
   color:#eaf1f9!important;
 }
+
+/* ============================================================
+   (١٣) الفوتر: نص غامق مقروء على الفاتح، وسطر الصدقة ذهبي واضح
+   (كان فيه قاعدة v2.css بتخلّي روابط الفوتر #e9e4d4 — كريمي على فاتح = باهت)
+   ============================================================ */
+html body footer.jn-foot.jn-foot .sadaqa.sadaqa,
+html body footer.jn-foot.jn-foot .sadaqa.sadaqa *{
+  color:var(--jn-gold-ink)!important;
+  -webkit-text-fill-color:var(--jn-gold-ink)!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+html body footer.jn-foot.jn-foot .flink-big.flink-big,
+html body footer.jn-foot.jn-foot .fgrid.fgrid a,
+html body footer.jn-foot.jn-foot .flinks.flinks a,
+html body footer.jn-foot.jn-foot .fdot.fdot,
+html body footer.jn-foot.jn-foot .counters.counters,
+html body footer.jn-foot.jn-foot .ctr.ctr,
+html body footer.jn-foot.jn-foot .ctr.ctr b,
+html body footer.jn-foot.jn-foot .jn-live.jn-live,
+html body footer.jn-foot.jn-foot .jn-live.jn-live .k,
+html body footer.jn-foot.jn-foot .jn-live.jn-live b,
+html body footer.jn-foot.jn-foot .jn-live.jn-live number-flow{
+  color:var(--jn-ink)!important;
+  -webkit-text-fill-color:var(--jn-ink)!important;
+  opacity:1!important;
+}
+html body footer.jn-foot.jn-foot .copy.copy{
+  color:var(--jn-ink-soft)!important;
+  -webkit-text-fill-color:var(--jn-ink-soft)!important;
+  opacity:1!important;
+}
+html body footer.jn-foot .flinks a{border-bottom-color:rgba(13,43,78,.25)!important}
+html body footer.jn-foot .flinks a:hover{color:var(--jn-gold-ink)!important}
+/* مسافة واضحة بين الرقم والاسم — ما يتلزقوش */
+html body footer.jn-foot .jn-live .g b,
+html body footer.jn-foot .ctr b{margin-inline-start:8px!important;margin-inline-end:2px!important}
+html body footer.jn-foot .jn-live .g .k{margin-inline-end:0!important}
+html body footer.jn-foot .jn-live .sep{margin:0 10px!important;opacity:.35!important}
+html body footer.jn-foot .ctr{gap:8px!important}
+html body footer.jn-foot .ctr-sep{margin:0 6px!important}
+html body footer.jn-foot{opacity:1!important}
+html body footer.jn-foot *{opacity:1!important}
+
+/* الوضع الليلي: نفس الترتيب بألوان فاتحة */
+html[data-theme="dark"] body footer.jn-foot.jn-foot .sadaqa.sadaqa,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .sadaqa.sadaqa *{
+  color:#f0d79a!important;-webkit-text-fill-color:#f0d79a!important;
+}
+html[data-theme="dark"] body footer.jn-foot.jn-foot .flink-big.flink-big,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .fgrid.fgrid a,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .flinks.flinks a,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .fdot.fdot,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .counters.counters,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .ctr.ctr,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .ctr.ctr b,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .jn-live.jn-live,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .jn-live.jn-live .k,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .jn-live.jn-live b,
+html[data-theme="dark"] body footer.jn-foot.jn-foot .jn-live.jn-live number-flow{
+  color:#eef3fa!important;-webkit-text-fill-color:#eef3fa!important;
+}
+html[data-theme="dark"] body footer.jn-foot.jn-foot .copy.copy{color:#c2d0e2!important;-webkit-text-fill-color:#c2d0e2!important}
+html[data-theme="dark"] body footer.jn-foot .flinks a{border-bottom-color:rgba(255,255,255,.22)!important}

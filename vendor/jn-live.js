@@ -1,16 +1,16 @@
 /* jn-live.js — أرقام حية من counts.json (جَنَّة) */
-import './number-flow.bundle.js';
 
 var liveEls = {};
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function arDigits(n) {
+  return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; });
+}
 function paintLive(data) {
   document.querySelectorAll('.jn-live b[data-live]').forEach(function (b) {
     var k = b.getAttribute('data-live'), v = Number(data[k]);
     if (!isFinite(v)) return;
-    if (!liveEls[k]) {
-      var el = document.createElement('number-flow');
-      el.setAttribute('aria-label', String(v));
-      b.textContent = ''; b.appendChild(el); liveEls[k] = el; el.update(v);
-    } else { liveEls[k].update(v); }
+    /* أرقام عربية (٠١٢٣٤٥٦٧٨٩) — سامي ما بيقبلش أرقام لاتينية على الموقع */
+    b.textContent = arDigits(v); b.setAttribute('aria-label', String(v));
   });
   var t = document.getElementById('jnLiveTime');
   /* آخر تحديث = وقت نشر الصفحة نفسه (GitHub Pages بيحطّه في Last-Modified)،

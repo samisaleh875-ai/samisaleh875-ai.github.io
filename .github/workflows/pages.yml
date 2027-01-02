@@ -436,7 +436,12 @@ jobs:
           PY
           cd ..
           mkdir -p _site/shuyukh
-          rsync -a _shuyukh_src/out/ _site/shuyukh/
+          # النسخة النظيفة من المستودع (shuyukh/index.html + shuyukh/data.js) هي اللي تتنشر:
+          # الملفات المولّدة تكمّل بس ما تدوسش على الاتنين دول.
+          rsync -a --exclude 'index.html' --exclude 'data.js' _shuyukh_src/out/ _site/shuyukh/
+          # صفحة الشيخ العفاسي ممسوحة بقصد
+          rm -rf _site/shuyukh/sheikh/afasy
+          echo 'shuyukh: clean copy from repo + afasy page removed'
           test -s _site/shuyukh/index.html
           test -s _site/shuyukh/sitemap.xml
           test -s _site/shuyukh/sheikh/index.html
