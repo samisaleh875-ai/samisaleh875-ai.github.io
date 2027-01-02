@@ -656,11 +656,17 @@ jobs:
               pages = sorted([f for f in d.iterdir() if f.is_file() and f.suffix.lower() in ('.png', '.webp', '.jpg')])
               if not pages:
                   continue
-              out = {'edition': ed, 'count': len(pages), 'bytes_total': 0, 'pages': {}}
+              import re as _re
+              first = pages[0].name
+              pattern = _re.sub(r'\d+', '{NNN}', first)
+              out = {'edition': ed, 'base': '/mushaf/%s/' % ed, 'pattern': pattern,
+                     'count': len(pages), 'bytes_total': 0, 'files': {}, 'pages': {}}
               for f in pages:
                   b = f.read_bytes()
                   out['bytes_total'] += len(b)
-                  out['pages'][f.name] = {'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()}
+                  rec = {'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()}
+                  out['files'][f.name] = rec
+                  out['pages'][f.name] = rec
               (d / 'manifest.json').write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
               print(ed, len(pages), 'صفحة ·', out['bytes_total'], 'بايت')
           PYMAN
