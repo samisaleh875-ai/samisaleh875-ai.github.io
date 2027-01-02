@@ -42,9 +42,9 @@ a{color:var(--gold2);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--gold);color:#08203a;
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--gold);color:#08203a;
   padding:10px 16px;border-radius:0 0 12px 12px;font-weight:700;z-index:60}
-.skip:focus{inset-inline-start:12px}
+.skip:focus{top:8px}
 .shell{width:100%;max-width:880px;margin:0 auto;padding:0 14px}
 
 /* ---------- الشريط العلوي ---------- */
@@ -223,3 +223,13 @@ html.bm .vtext{font-size:29px}
 html.bm .htext{font-size:23px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* هيرو غامق: نص فاتح في الوضعين (كان نصًّا غامقًا على خلفية غامقة) */
+.hero h1, .hero h2{color:#fff !important}
+.hero .eyebrow{color:#f0d79a !important}
+.hero .lead{color:#dbe7f5 !important}
+.hero .stats li{background:rgba(4,16,31,.5) !important;border-color:rgba(255,255,255,.16) !important}
+.hero .stats b{color:#f0d79a !important}
+.hero .stats span{color:#c3d4e6 !important}
+.hero .chips a{color:#f0d79a !important;background:rgba(4,16,31,.45) !important;border-color:rgba(255,255,255,.18) !important}
+.hero .qcount{color:#f0d79a !important}
