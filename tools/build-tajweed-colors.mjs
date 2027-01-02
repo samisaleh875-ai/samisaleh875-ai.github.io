@@ -59,8 +59,59 @@ function lettersFromPlain(text) {
   return out;
 }
 
+// كلمات نص موسوم: [{letters:[{ch,color}], norm}]
+function wordsFromTagged(tagged) {
+  const words = [];
+  let cur = [];
+  let stack = [], i = 0;
+  const push = () => {
+    if (!cur.length) return;
+    words.push({ letters: cur, norm: cur.map(x => fold(x.ch)).join('') });
+    cur = [];
+  };
+  while (i < tagged.length) {
+    if (tagged[i] === '<') {
+      const j = tagged.indexOf('>', i);
+      const tag = tagged.slice(i, j + 1);
+      if (tag.startsWith('</')) stack.pop();
+      else { const m = /class=([a-z_]+)/.exec(tag); stack.push(m ? m[1] : ''); }
+      i = j + 1; continue;
+    }
+    const ch = tagged[i];
+    if (isSpace(ch)) { push(); i++; continue; }
+    if (!isMark(ch)) {
+      const kind = stack.length ? stack[stack.length - 1] : '';
+      cur.push({ ch, color: GHUNNA.has(kind) ? 'g' : MADD.has(kind) ? 'm' : '' });
+    }
+    i++;
+  }
+  push();
+  return words;
+}
+
+// محاذاة كلمات بLCS على تسلسل الحروف المطوي — الكلمات المتطابقة بس
+function alignWords(apiWords, qWords) {
+  const n = apiWords.length, m = qWords.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = apiWords[i].norm && apiWords[i].norm === qWords[j].norm
+        ? dp[i + 1][j + 1] + 1
+        : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const pairs = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (apiWords[i].norm && apiWords[i].norm === qWords[j].norm) { pairs.push([i, j]); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else j++;
+  }
+  return pairs;
+}
+
 const result = {};
-let fromApi = 0, fromRepo = 0, none = 0, coloredWords = 0;
+let fromApi = 0, fromRepo = 0, none = 0, coloredWords = 0, fromWords = 0;
 
 for (let s = 1; s <= 114; s++) {
   const qfile = join(QTEXT, `s${s}.txt`);
@@ -108,7 +159,28 @@ for (let s = 1; s <= 114; s++) {
       }
     }
 
-    // ٢) احتياطي: بيانات المستودع (غنّة بس، بلا مدّ)
+    // ٢) محاذاة على مستوى الكلمة (لما محاذاة الحروف تفشل): الكلمة المتطابقة حرفًا بحرف بس
+    if (!codes && tagged) {
+      const clean = tagged.replace(/<span class=end>[\s\S]*?<\/span>/g, '');
+      const apiWords = wordsFromTagged(clean);
+      const qWordObjs = words.map(w => ({ w, letters: lettersFromPlain(w), norm: lettersFromPlain(w).map(fold).join('') }));
+      const pairs = alignWords(apiWords, qWordObjs);
+      if (pairs.length) {
+        codes = new Array(words.length).fill('.');
+        let any = false;
+        for (const [ai, qi] of pairs) {
+          const aw = apiWords[ai], qw = qWordObjs[qi];
+          if (aw.letters.length !== qw.letters.length) continue; // مش متطابقة حرفًا بحرف
+          if (!aw.letters.every((x, k) => fold(x.ch) === qw.norm[k])) continue;
+          let c = '';
+          for (const L of aw.letters) { if (L.color === 'g') c = 'g'; else if (L.color === 'm' && !c) c = 'm'; }
+          if (c) { codes[qi] = c; any = true; }
+        }
+        if (!any) codes = null; else fromWords++;
+      }
+    }
+
+    // ٣) احتياطي: بيانات المستودع (غنّة بس، بلا مدّ)
     if (!codes && repoData[a]) {
       const ranges = repoData[a];
       const letters = [];
@@ -139,4 +211,4 @@ for (let s = 1; s <= 114; s++) {
 }
 
 writeFileSync(OUT, JSON.stringify(result));
-console.log(JSON.stringify({ verses: Object.keys(result).length, fromApi, fromRepo, none, coloredWords, bytes: readFileSync(OUT).length, out: OUT }, null, 1));
+console.log(JSON.stringify({ verses: Object.keys(result).length, fromApi, fromWords, fromRepo, none, coloredWords, bytes: readFileSync(OUT).length, out: OUT }, null, 1));
