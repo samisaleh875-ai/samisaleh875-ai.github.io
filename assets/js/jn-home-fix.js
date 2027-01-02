@@ -163,7 +163,10 @@
       function paintTime(){
         var d=audio.duration, c=audio.currentTime;
         /* الوقت ما يظهرش غير لما المدة تتحمّل — «٠:٠٠» لوحدها بتتقرأ نقط */
-        if(d&&isFinite(d)&&d>0){ timeEl.textContent=fmt(c)+' / '+fmt(d); }
+        if(d&&isFinite(d)&&d>0){
+          /* في السكون نعرض المدة بس (أرقام مفهومة)، وأثناء التشغيل المنقضي / المدة */
+          timeEl.textContent = (c>0.4) ? (fmt(c)+' / '+fmt(d)) : fmt(d);
+        }
       }
       play.addEventListener('click',function(){
         if(audio.paused){ var pr=audio.play(); if(pr&&pr.catch)pr.catch(function(){}); }
