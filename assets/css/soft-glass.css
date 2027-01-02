@@ -705,3 +705,96 @@ html[data-theme="dark"] .jn-rights, html[data-jn-dark="1"] .jn-rights{ color:#b9
 html[data-theme="dark"] p.a, html[data-jn-dark="1"] p.a{ color:#eaf2fc !important }
 html[data-theme="dark"] .hbtn.hbtn-p, html[data-jn-dark="1"] .hbtn.hbtn-p{ color:#0d172f !important }
 html[data-theme="dark"] .hbtn.hbtn-s, html[data-jn-dark="1"] .hbtn.hbtn-s{ color:#eaf2fc !important }
+/* ==========================================================================
+   jn-dark-skin.css — الوضع الغامق: لوحة واحدة + تغطية الأسطح
+   --------------------------------------------------------------------------
+   • كل القيم في مكان واحد (html[data-theme="dark"] تحت).
+   • بيشتغل في الوضع الغامق بس. الوضع الفاتح ما بيتغيّرش فيه حرف.
+   • أولوية القواعد مرفوعة بتكرار :not(#id) لأن صفحات الموقع بتفرض ألوان
+     الفاتح بـ!important وبأولوية عالية.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --jn-dk-bg: #0b1220;              /* خلفية الصفحة */
+  --jn-dk-surface: #0f1d33;         /* السطح الأساسي */
+  --jn-dk-surface-2: #12233c;       /* سطح مرتفع */
+  --jn-dk-ink: #dbe6f4;             /* النص الأساسي */
+  --jn-dk-ink-strong: #eef4fd;      /* العناوين */
+  --jn-dk-ink-2: #cddbec;           /* نص ثانوي */
+  --jn-dk-link: #9ec8f0;            /* الروابط */
+  --jn-dk-link-hi: #dcebff;         /* روابط على أسطح غامقة */
+  --jn-dk-gold: #f0d79a;            /* الذهبي */
+  --jn-dk-line: rgba(255, 255, 255, .14);
+}
+
+/* ---------- ١) النص ---------- */
+html[data-theme="dark"] body :is(p, span, small, li, em, i, time, dt, dd, div, td, th, label, figcaption, blockquote):not(#jnx1):not(#jnx2):not(#jnx3) {
+  color: var(--jn-dk-ink);
+}
+html[data-theme="dark"] body :is(h1, h2, h3, h4, h5, h6):not(#jnx1):not(#jnx2):not(#jnx3) {
+  color: var(--jn-dk-ink-strong);
+}
+html[data-theme="dark"] body small:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { color: var(--jn-dk-ink-2) !important; }
+
+/* الألوان المقصودة */
+html[data-theme="dark"] .jn-sadaqa:not(#jnx1) { color: var(--jn-dk-gold) !important; }
+html[data-theme="dark"] .jn-rights:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { color: var(--jn-dk-ink-2) !important; }
+html[data-theme="dark"] .jn-supervised:not(#jnx1) { color: var(--jn-dk-ink-2) !important; }
+html[data-theme="dark"] :is(.gold, .jn-gold, [class*="gold"]):not(#jnx1) { color: var(--jn-dk-gold); }
+html[data-theme="dark"] :is(.kicker):not(#jnx1) { color: var(--jn-dk-gold) !important; }
+
+/* ---------- ٢) الأسطح ---------- */
+html[data-theme="dark"] :is(.pcard, .paper, .sura-text, .jns-card, .card, .sec-card, .block, .panel, .box,
+  .item, .row, .qa-item, .rq-item, article, section.card, .sheet, .tile, .stat, .card-body, .box2, .sbar,
+  li, .jns-sheet, .tv_res, .tv_row, .tv_big, .rayk_note, .rayk_box, .mini-card, .list-item, .row-card):not(#jnx1):not(#jnx2) {
+  background: var(--jn-dk-surface) !important;
+  background-image: none !important;
+  border-color: var(--jn-dk-line) !important;
+  color: var(--jn-dk-ink) !important;
+}
+html[data-theme="dark"] :is(.panel, .sheet) :is(h1, h2, h3, h4):not(#jnx1):not(#jnx2) { color: var(--jn-dk-ink-strong) !important; }
+
+/* ---------- ٣) الروابط ---------- */
+html[data-theme="dark"] body a:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) { color: var(--jn-dk-link-hi) !important; }
+html[data-theme="dark"] body a:not(#jnx1):not(#jnx2):not(#jnx3):not(.btn):not(.bprimary):not(.hbtn):not(.jnav-home):not(.rayk_mail):not(.jns-b):not(.download-btn):not(.jnd-btn) {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--jn-dk-link) !important;
+}
+
+/* ---------- ٤) الأزرار ---------- */
+html[data-theme="dark"] :is(.hbtn, .btn, .bbtn, .abtn, .jnd-btn, .download-btn, a.dl, .jn-rd-bar button):not(#jnx1):not(#jnx2) {
+  color: var(--jn-dk-ink-strong) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+}
+html[data-theme="dark"] :is(.hbtn-p, .bprimary, .btn-primary, .bbtn.solid, .abtn.solid):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) {
+  color: #0d172f !important;
+  background: linear-gradient(160deg, #f7dc8e, #d9b45a) !important;
+  border-color: rgba(217, 180, 90, .6) !important;
+}
+html[data-theme="dark"] :is(.jnav-home, .rayk_mail):not(#jnx1) { color: #0b1220 !important; }
+html[data-theme="dark"] :is(.jns-b):not(#jnx1) {
+  background: var(--jn-dk-surface-2) !important;
+  color: var(--jn-dk-ink-strong) !important;
+  border-color: rgba(255, 255, 255, .2) !important;
+}
+
+/* ---------- ٥) الهيدر ---------- */
+html[data-theme="dark"] :is(.jn-brand, .jn-lang-sw, .jn-brand *):not(#jnx1) { color: var(--jn-dk-ink-strong) !important; }
+
+/* ---------- ٦) حد الكارت الزجاجي في الوضع الفاتح (≥ ١.٢:١) ---------- */
+html:not([data-theme="dark"]) :is(.card, .pcard, .paper, .jns-card, .sbar, .hdr-in):not(#jnx1):not(#jnx2) {
+  border: 1px solid rgba(13, 46, 74, .18) !important;
+  box-shadow: 0 6px 18px rgba(13, 46, 74, .08) !important;
+}
+
+html[data-theme="dark"] body :is(.sh-most-t):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { color: #f2d38a !important; }
+
+/* ألوان التجويد في الوضع الغامق: نفس الدرجة بس أفتح، لأن الأخضر والعنبري
+   الأصليين (#16a34a / #b45309) تباينهم على الخلفية الغامقة ٣.٣٦:١.
+   الوضع الفاتح بيفضل على اللونين الأصليين بالظبط. */
+html[data-theme="dark"] #main p.a .tj-g.tj-g.tj-g, html[data-theme="dark"] .tj-g.tj-g.tj-g { color: #4fce8e !important; }
+html[data-theme="dark"] #main p.a .tj-m.tj-m.tj-m, html[data-theme="dark"] .tj-m.tj-m.tj-m { color: #e8b05a !important; }
+
+/* نص عريض جوه القوايم والإحصاءات كان بيفضل بلونه الغامق */
+html[data-theme="dark"] body :is(b, strong):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6) { color: var(--jn-dk-ink-strong) !important; }
