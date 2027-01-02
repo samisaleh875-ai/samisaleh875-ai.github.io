@@ -65,122 +65,99 @@ p.a>.jn-audio{margin-inline-start:10px;vertical-align:middle}
 .jn-audio-native{width:100%;max-width:320px;margin:8px auto 0;display:block}
 
 /* ============================================================
-   (٨) خلفية الصفحة: كحلي غامق متدرّج + ملمس ناعم جدًا
-   متوافق مع Chrome 109 (ويندوز ٧) — مفيش color-mix ولا :has
+   (٨) نظام الألوان بمتغيّرات (design tokens) — الأساس فاتح
+   كل لون بيتغير من هنا بس. مفيش JS بيغيّر خلفيات وقت التحميل.
    ============================================================ */
-:root,html:root,html{
-  background-color:#071427!important;
-  background-image:
-    radial-gradient(1200px 720px at 50% -12%, rgba(31,68,112,.60), rgba(7,20,39,0) 62%),
-    radial-gradient(900px 620px at 88% 18%, rgba(233,196,111,.07), rgba(7,20,39,0) 58%),
-    linear-gradient(180deg,#0a1c31 0%,#071427 58%,#050f1d 100%)!important;
-  background-attachment:fixed!important;
-  background-repeat:no-repeat!important;
+:root{
+  --jn-bg-0:#f7fbff;
+  --jn-bg-1:#e6f2fb;
+  --jn-bg-2:#dbeaf7;
+  --jn-ink:#0d2b4e;
+  --jn-ink-2:#123a5a;
+  --jn-ink-soft:#3a5a7a;
+  --jn-glass:rgba(255,255,255,.60);
+  --jn-glass-fallback:rgba(255,255,255,.93);
+  --jn-edge:#4a739b;
+  --jn-glass-shadow:0 16px 36px -24px rgba(13,43,78,.55),0 2px 8px -4px rgba(13,43,78,.16);
+  --jn-gold:#c9a24a;
+  --jn-banner:#0a1b2e;
+  --jn-banner-ink:#ffffff;
+  --jn-banner-sub:#fdf3dc;
+  --jn-banner-tag:#f6e6c2;
+  --jn-banner-hint:#f3e8d0;
 }
-:root::before,html:root::before,html::before{
+/* الملمس الناعم على الفاتح: نويز خفيف جدًا فوق التدرّج اللي في soft-glass */
+html::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  opacity:.055;
+  opacity:.030;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat:repeat;
 }
-body{background:transparent!important;color:#e8f0f8!important}
 
-/* (٩) الكروت زجاجية — كحلي شفاف + blur + حد ذهبي رفيع + ظل خفيف */
-.card,.ayah-day,.hero-stats>div,.zk,.bab,.panel,.pcard,.sura-meta,.ay-card,
-.tile,.stile,.box,.dl-card,.sec-card,.info-card{
-  background-color:rgba(18,39,66,.62)!important;
+/* (٩) الكروت زجاجية على الخلفية الفاتحة: أبيض شفاف + blur + حد رفيع + ظل خفيف
+   قاعدة soft-glass الفاتحة بتستعمل :is(...) فيه ID (#jn-scope) فوزنها (2,2,1).
+   عشان كده سيلكتورنا هنا بيطابق نفس الوزن بالحرف وملفنا بعدها في الترتيب → بيكسب. */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope,#ayahDay,#jnTasbih,.card,.ayah-day,.ay-card,.sura-meta,.sura-stats>div,.hero-stats>div,.pcard,.tile,.stile,.box,.dl-card,.sec-card,.info-card,.zk,.bab,.panel,.start-here,.sh-paths,.sh-path,.sh-item,.sbar,.jn-tasbih,footer.jn-foot){
+  background-color:var(--jn-glass)!important;
   background-image:none!important;
-  border:1px solid rgba(233,196,111,.30)!important;
-  box-shadow:0 20px 44px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(118%);
-  backdrop-filter:blur(14px) saturate(118%);
-  color:#eaf1f9!important;
+  border:1px solid var(--jn-edge)!important;
+  box-shadow:var(--jn-glass-shadow)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(112%);
+  backdrop-filter:blur(14px) saturate(112%);
 }
-/* fallback لو backdrop-filter مش مدعوم */
+/* كروم ١٠٩ / أي متصفح بلا backdrop-filter: خلفية صلبة قريبة */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .card,.ayah-day,.hero-stats>div,.zk,.bab,.panel,.pcard,.sura-meta,.ay-card,
-  .tile,.stile,.box,.dl-card,.sec-card,.info-card{
-    background-color:rgba(16,34,58,.93)!important;
+  html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(#jn-scope,#ayahDay,#jnTasbih,.card,.ayah-day,.ay-card,.sura-meta,.sura-stats>div,.hero-stats>div,.pcard,.tile,.stile,.box,.dl-card,.sec-card,.info-card,.zk,.bab,.panel,.start-here,.sh-paths,.sh-path,.sh-item,.sbar,.jn-tasbih,footer.jn-foot){
+    background-color:var(--jn-glass-fallback)!important;
   }
 }
-/* النص جوّه الكارت الزجاجي ياخد لون الكارت، والأكسنت الذهبي يفضل ذهبي */
-.card h1,.card h2,.card h3,.card h4,.card p,.card li,.card span,.card small,.card b,.card strong,.card div,.card a,
-.ayah-day h2,.ayah-day p,.ayah-day span,.ayah-day a,
-.hero-stats>div *,.zk .zt,.zk .zr,.bab>summary,.bab>summary small,.panel *,.pcard *,.tile *,.stile *,.dl-card *{
-  color:inherit;
-}
-.card .chip,.dl-card .chip,.tile .chip{color:#f0e2bd!important;border-color:rgba(233,196,111,.38)!important;background:rgba(233,196,111,.10)!important}
-.ayah-day .ad-src a,.card a{color:#f3d99a!important}
 
-/* (١٠) الحاويات الفاتحة تتشال — الخلفية الكحلي تبان */
-#top.hero,.hero,.sbar,.sh-strip,.start-here,.sh-paths,.jn-tasbih,.jn-foot,footer.jn-foot,
-main,main.page-main,.wrap,.page-body,section,div.sh-strip{
+/* شريط الأرقام (.sbar) والبلاطات جوّاه: الزجاج على الحاوية، والجوّه شفاف */
+html:not([data-theme="dark"]):not([data-jn-dark="1"]) :is(.sbar .stat,.hero-stats .stat,.sbar .sbar-in,.sh-head){
   background-color:transparent!important;
   background-image:none!important;
-}
-/* (١١) النص على الخلفية الغامقة */
-body,main,footer,.hero,.sh-strip,.start-here,.jn-foot{
-  color:#e8f0f8!important;
-}
-main h1,main h2,main h3,main h4,.sh-h,.sh-t,.card h3,.tile b,.stile b,footer h2,footer h3{
-  color:#f3d99a!important;
-}
-main p,main li,main span,main small,main div,main a,main b,main strong,
-footer p,footer span,footer a,footer li,.hero p,.hero span{
-  color:inherit;
-}
-main a:hover,footer a:hover{color:#ffe9b8!important}
-/* ويدجت التسبيح والفوتر زجاج برضه */
-.jn-tasbih,footer.jn-foot{
-  background-color:rgba(18,39,66,.62)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(118%);
-  backdrop-filter:blur(14px) saturate(118%);
-  border:1px solid rgba(233,196,111,.22)!important;
+  border:0!important;
+  box-shadow:none!important;
 }
 
-/* (١٢) شبكة أمان: كل الحاويات الفاتحة تبقى شفافة، والكروت الزجاجية تُعاد بعدها */
-body>*,body>*>*,main,main>*,main section,main div[class],main ul,main ol,
-#top.hero,#top.hero>*,footer.jn-foot,footer.jn-foot>*,.sh-strip,.sh-strip>*{
-  background-color:transparent!important;
-  background-image:none!important;
+/* (١٠) البانر والهيرو — نفس القيم اللي كان بيحطها الـJS، بس ثابتة في CSS */
+html body .hero-stage{
+  background-color:var(--jn-banner)!important;
+  background-image:url(/assets/img/hero-night.webp)!important;
+  background-size:cover!important;
+  background-position:25% center!important;
+  background-repeat:no-repeat!important;
+  border:1px solid #cfe2f5!important;
 }
-body>*.card,main .card,main .ayah-day,main .hero-stats>div,main .zk,main .bab,
-main .panel,main .pcard,main .sura-meta,main .ay-card,main .tile,main .stile,
-main .box,main .dl-card,main .sec-card,main .info-card,.jn-tasbih,.sh-strip .sh-paths{
-  background-color:rgba(18,39,66,.62)!important;
-  border:1px solid rgba(233,196,111,.30)!important;
-  box-shadow:0 20px 44px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(118%);
-  backdrop-filter:blur(14px) saturate(118%);
-  color:#eaf1f9!important;
+@media(max-width:559px){
+  html body .hero-stage{background-size:100% auto!important;background-position:top center!important}
+  html body .hero-stage .hero-copy{padding-top:150px!important}
 }
-/* الأزرار والشرائح والبحث تفضل سطح واضح */
-main button,main .btn,.card .chip,.dl-card .chip,.tile .chip,.sbar,.sbar *,
-input,select,textarea,.hs-form,.hero-search{
-  background-color:rgba(255,255,255,.10)!important;
-  color:#eef4fb!important;
-  border-color:rgba(233,196,111,.35)!important;
+html body .hero-photo{
+  background-image:url(/assets/img/hero-night.webp)!important;
+  background-size:cover!important;
+  background-position:center center!important;
 }
-main .btn-gold,main .gold,.cta,.hero-search button{
-  background-color:#c9a24a!important;color:#0d2b4e!important;
+html body .hero-card{background:transparent!important;border:0!important;box-shadow:none!important}
+html body #top .hero-stage .hero-copy .title{
+  color:var(--jn-banner-ink)!important;-webkit-text-fill-color:var(--jn-banner-ink)!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.75)!important;
 }
-
-/* (١٣) نصوص البلاطات والأزرار ما تبقاش غامقة على الغامق */
-main .tile b,main .tile strong,main .tile span,main .tile p,main .tile div,
-main .stile b,main .stile strong,main .stile span,main .stile p,main .stile div,
-main .card b,main .card strong,main .card h3,main .card p,
-.chip,.chip.b,.dl-card .chip{
-  color:#eef4fb!important;
-  -webkit-text-fill-color:#eef4fb!important;
+html body #top .hero-stage .hero-copy .sub{
+  color:var(--jn-banner-sub)!important;-webkit-text-fill-color:var(--jn-banner-sub)!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.75)!important;
 }
-main .tile svg,main .stile svg{color:#e9c46f!important;fill:currentColor!important}
-
-/* (١٤) أزرار الهيرو: الذهبي نصّه غامق، الغامق نصّه فاتح */
-.hbtn-p,.hbtn-p *,.hero-stage .hbtn-p{color:#12243d!important;-webkit-text-fill-color:#12243d!important}
-.hbtn:not(.hbtn-p),.hbtn:not(.hbtn-p) *{color:#f7ecd2!important;-webkit-text-fill-color:#f7ecd2!important}
-/* بلاطات الأقسام */
-.sh-item,.sh-path,.sh-item b,.sh-item small,.sh-path b,.sh-path small,
-.sh-item span,.sh-path span,.sura-stats small,.sura-stats b{
-  color:#eef4fb!important;-webkit-text-fill-color:#eef4fb!important;
+html body #top .hero-stage .hero-copy .tag{
+  color:var(--jn-banner-tag)!important;-webkit-text-fill-color:var(--jn-banner-tag)!important;
+  background:rgba(6,18,34,.82)!important;
+  border:1px solid rgba(233,196,111,.35)!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.92),0 0 3px rgba(0,0,0,.75)!important;
 }
-.sh-item svg,.sh-path svg{color:#e9c46f!important;fill:currentColor!important}
+/* سطر التلميح تحت البحث: فاتح على البانر (كان الـJS بيغمّقه → ١٫٤٧:١) */
+html body #top .hero-stage .hero-copy .hero-search .hs-hint,
+html body #top .hero-stage .hero-copy .hero-hint{
+  color:var(--jn-banner-hint)!important;
+  -webkit-text-fill-color:var(--jn-banner-hint)!important;
+  opacity:1!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.75)!important;
+}
